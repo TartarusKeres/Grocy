@@ -63,7 +63,8 @@ rsync -a --delete \
 stamp="$app/packages/.oracle-composer.lock"
 if [[ $force == 1 || ! -f "$stamp" ]] || ! cmp -s "$app/composer.lock" "$stamp"; then
 	log "composer install"
-	(cd "$app" && composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader) >&2
+	(cd "$app" && { composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader \
+		|| composer install --no-dev --no-interaction --no-progress --prefer-source --optimize-autoloader; }) >&2
 	cp "$app/composer.lock" "$stamp"
 fi
 
