@@ -1,0 +1,34 @@
+// Owner WP: P2-05
+// Legacy view `products_volatile_status` (final definition in migrations/0177.sql).
+// Stub created by P1-02: Not implemented (WP P2-05)
+import "server-only";
+
+import type { ReadModel, ViewRow } from "@/server/contracts";
+import { stubReadModel } from "@/server/contracts/stubs";
+
+// Legacy SQL (migration-plan/reference/legacy-schema.sql):
+//
+// CREATE VIEW products_volatile_status
+// AS
+// SELECT
+//   -1 AS id, -- Dummy
+//   p.id AS product_id,
+//   p.name AS product_name,
+//   CASE WHEN JULIANDAY(sc.best_before_date) - JULIANDAY('now', 'localtime') < 0 THEN
+//     CASE WHEN p.due_type = 1 THEN 'overdue' ELSE 'expired' END
+//   ELSE
+//     CASE WHEN JULIANDAY(sc.best_before_date) - JULIANDAY('now', 'localtime') < CAST(grocy_user_setting('stock_due_soon_days') AS INT) THEN
+//       'due_soon'
+//     ELSE
+//       'ok'
+//     END
+//   END AS current_due_status,
+//   CASE WHEN smp.id IS NOT NULL THEN 1 ELSE 0 END AS is_currently_below_min_stock_amount
+// FROM products p
+// LEFT JOIN stock_current sc
+//   ON p.id = sc.product_id
+// LEFT JOIN stock_missing_products smp
+//   ON p.id = smp.id
+
+export const products_volatile_status: ReadModel<ViewRow<"products_volatile_status">> =
+  stubReadModel("products_volatile_status", "P2-05");
