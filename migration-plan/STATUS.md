@@ -18,7 +18,7 @@
 | WP | Title | Size | Depends on | Status | Owner | Branch | Updated |
 |---|---|---|---|---|---|---|---|
 | [P1-01](work-packages/P1-01-scaffold-web-next-js-typescript-tooling-ci.md) | Scaffold web/ (Next.js, TypeScript, tooling, CI) | M | — | done | agent-4094 | wp/P1-01-scaffold-web | 2026-12-11 |
-| [P1-02](work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md) | Shared contracts, registries & full stub skeleton | L | P1-01 | in-progress | agent-c464 | wp/P1-02-contracts-stubs | 2026-12-11 |
+| [P1-02](work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md) | Shared contracts, registries & full stub skeleton | L | P1-01 | done | agent-c464 | wp/P1-02-contracts-stubs | 2026-12-11 |
 | [GATE-1](work-packages/GATE-1-human-review-contracts-stubs-and-adrs.md) | Human review: contracts, stubs and ADRs | S | P1-02 | todo | human | — | — |
 | [P1-03](work-packages/P1-03-configuration-feature-flags-clock-logging.md) | Configuration, feature flags, clock & logging | M | P1-02 | todo | — | — | — |
 | [P1-04](work-packages/P1-04-mongodb-data-layer-core-connection-ids-transacti.md) | MongoDB data layer core (connection, ids, transactions, repository, hook runner) | L | P1-02, P1-03 | todo | — | — | — |
