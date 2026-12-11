@@ -129,6 +129,7 @@ Found while building the fixtures. They matter for every port that must match th
 ## Using the fixtures
 
 - **Legacy runner:** `eval "$(oracle/legacy-runner/reset.sh edge 8112)"` starts PHP Grocy on a copy (`grocy.db` + `storage/`). Set nothing else: the fixtures need the default instant and timezone.
+- **Contract scenarios (P0-03 harness, Phase 3):** `fixture: empty|demo|edge`. Every timestamp the build wrote (`row_created_timestamp`, `row_updated_timestamp`, `api_keys.last_used`, …) equals the fixture instant `2026-01-15 12:00:00`, which is also the harness default `now`. The harness masks `row_created_timestamp >= now`, so with the default `now` the fixture's own row timestamps are masked as well. To check them, give the scenario a later `now` (e.g. `2026-01-15 12:00:01`; a later **day** also moves "today", so due states and other date-relative results change). The API key row is already in every fixture.
 - **Seeding MongoDB (P1-12):** load `dump/*.json` (`rows`, collections named like the tables), copy `storage/`, set the fake clock to `manifest.json` `now`. Decide what to do with `empty_strings` (see quirk 1); `migrations` is not a domain table.
 - **Read model parity (P1-12, Phase 2):** compare with `views/<view>.json` for user id 1 at `now`; compare as multisets; numbers numerically (`1` = `1.0`). The `id` column of many views is a dummy (`-1`, `1`), keep it.
 - **Questions about other states:** build them in a scenario (P0-03) instead of adding fixtures; a new fixture means a new step in `_build/` and a rebuild of all fixtures.
