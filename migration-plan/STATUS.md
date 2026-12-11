@@ -8,7 +8,7 @@
 
 | WP | Title | Size | Depends on | Status | Owner | Branch | Updated |
 |---|---|---|---|---|---|---|---|
-| [P0-01](work-packages/P0-01-legacy-runner-php-app-deterministic-clock.md) | Legacy runner (PHP app, deterministic clock) | M | — | todo | — | — | — |
+| [P0-01](work-packages/P0-01-legacy-runner-php-app-deterministic-clock.md) | Legacy runner (PHP app, deterministic clock) | M | — | in-progress | agent-3c9e | wp/P0-01-legacy-runner | 2026-12-11 |
 | [P0-02](work-packages/P0-02-fixture-datasets-snapshots.md) | Fixture datasets & snapshots | L | P0-01 | todo | — | — | — |
 | [P0-03](work-packages/P0-03-contract-test-harness-record-verify.md) | Contract test harness (record & verify) | M | P0-01 | todo | — | — | — |
 | [P0-04](work-packages/P0-04-legacy-ui-capture-screenshots-behaviour-notes.md) | Legacy UI capture (screenshots & behaviour notes) | M | P0-01, P0-02 | todo | — | — | — |
