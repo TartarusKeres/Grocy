@@ -42,19 +42,25 @@ RUN --mount=type=secret,id=extra_ca,required=false \
 COPY --from=composer-bin /usr/bin/composer /usr/local/bin/composer
 
 # ---------------------------------------------------------------- frontend packages (yarn, public/packages)
-# Debian's nodejs + yarnpkg (Yarn 1.22, honours .yarnrc: modules folder public/packages).
+# Debian's nodejs + Yarn 1 (classic) from npm. Yarn 1 is required: it reads the legacy .yarnrc
+# (modules folder public/packages). Debian's own "yarnpkg" package is Yarn 4 and ignores it.
 FROM php-base AS yarn-deps
-RUN set -eux; \
+ARG YARN_VERSION=1.22.22
+RUN --mount=type=secret,id=extra_ca,required=false \
+	set -eux; \
 	apt-get update; \
-	apt-get install -y --no-install-recommends nodejs yarnpkg; \
-	rm -rf /var/lib/apt/lists/*
+	apt-get install -y --no-install-recommends nodejs npm; \
+	rm -rf /var/lib/apt/lists/*; \
+	if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
+	npm install -g "yarn@${YARN_VERSION}"; \
+	yarn --version
 WORKDIR /grocy
 COPY package.json yarn.lock .yarnrc ./
 RUN --mount=type=secret,id=extra_ca,required=false \
 	set -eux; \
 	if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
-	if [ -n "${HTTPS_PROXY:-${https_proxy:-}}" ]; then yarnpkg config set https-proxy "${HTTPS_PROXY:-${https_proxy}}"; fi; \
-	yarnpkg install --frozen-lockfile --non-interactive --network-timeout 600000; \
+	if [ -n "${HTTPS_PROXY:-${https_proxy:-}}" ]; then yarn config set https-proxy "${HTTPS_PROXY:-${https_proxy}}"; fi; \
+	yarn install --frozen-lockfile --non-interactive --network-timeout 600000; \
 	test -d public/packages/jquery
 
 # ---------------------------------------------------------------- legacy app + composer packages

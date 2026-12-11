@@ -48,6 +48,7 @@ fi
 # ---- local mode ------------------------------------------------------------------------------
 command -v composer > /dev/null 2>&1 || die "local mode needs composer on PATH"
 command -v yarn > /dev/null 2>&1 || die "local mode needs yarn (v1, classic) on PATH"
+[[ "$(yarn --version 2> /dev/null)" == 1.* ]] || die "local mode needs Yarn 1 (classic), found $(yarn --version 2> /dev/null); the legacy .yarnrc is Yarn 1 syntax"
 command -v rsync > /dev/null 2>&1 || die "local mode needs rsync on PATH"
 
 app="$ORACLE_LOCAL_APP_DIR"
