@@ -54,8 +54,15 @@ unset PHP_CLI_SERVER_WORKERS
 
 echo "serve.sh: php -S ${listen}, FAKETIME='${FAKETIME}', TZ=${TZ}, GROCY_DATAPATH=${GROCY_DATAPATH}" >&2
 # date.timezone: PHP ignores TZ, SQLite's 'localtime' uses it; keep both in step.
+# output_buffering=4096: as in php.ini-production/-development (the CLI default is 0); app.php relies on
+#   a buffer (ob_clean() before $app->run()).
+# display_errors=stderr: PHP notices/warnings go to the server log instead of into responses, as with
+#   display_errors=Off in php.ini-production, so they cannot corrupt recorded API responses.
 exec php \
 	-d "date.timezone=${TZ}" \
+	-d output_buffering=4096 \
+	-d display_errors=stderr \
+	-d log_errors=Off \
 	-S "$listen" \
 	-t "$ORACLE_APP_DIR/public" \
 	"$here/router.php"

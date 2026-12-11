@@ -120,5 +120,8 @@ System Integrity Protection. Homebrew's PHP is fine; check with `api.sh GET /sys
   it gets id 1. It is inserted into whatever database the runner uses, including fixture copies.
 - Data dirs from `reset.sh` live in `.state/data/port-<port>` and are wiped by the next `reset.sh` on
   that port. Pass your own directory to `start.sh` to keep one.
+- PHP settings differ from the CLI defaults on purpose, to match a normal web-server install
+  (`php.ini-production`): `output_buffering=4096` (legacy `app.php` calls `ob_clean()`) and
+  `display_errors=stderr` (notices/warnings go to the server log, never into responses).
 - `php -S` is single-threaded: a slow request blocks the next one. That is intended (determinism).
 - `GROCY_MODE=dev|demo|prerelease` disables authentication (user id 1) and generates demo data on `GET /`.
