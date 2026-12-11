@@ -1,0 +1,15 @@
+# Build context is the repository root. Only the legacy PHP application goes into the image.
+.git
+.github
+.devtools
+.tx
+.vscode
+.idea
+migration-plan
+oracle
+web
+data
+packages
+public/packages
+embedded.txt
+**/node_modules
