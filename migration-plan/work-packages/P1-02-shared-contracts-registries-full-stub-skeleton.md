@@ -107,4 +107,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
-- 2026-12-11 · agent-c464 · Claimed P1-02 (lost the P0-02 race first). Wrote the contracts, the generator, registries and 299 stubs plus the placeholder; check/format/build green, smoke-tested 501s and placeholders with `next start`. Notes to ALL, P1-13 and GATE-1. Next step: none (done; GATE-1 reviews the contracts).
+- 2026-12-11 · agent-c464 · Claimed P1-02 (lost the P0-02 race first). Wrote the contracts, the generator, registries and 299 stubs plus the placeholder; check/format/build green, smoke-tested 501s and placeholders with `next start`. Notes to ALL, P1-13, P1-08 (unknown /api path behaviour) and GATE-1. Next step: none (done; GATE-1 reviews the contracts).
