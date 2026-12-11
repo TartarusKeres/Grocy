@@ -82,7 +82,7 @@ Needs Docker with BuildKit (Docker 23+). The image (`Dockerfile`, build context 
 
 - `php:8.5-cli-trixie` plus `gd` (jpeg, freetype, webp) and `intl`; `fileinfo pdo_sqlite ctype zlib mbstring` are built in. The build fails if one is missing.
 - libfaketime, sqlite3 (for debugging: `docker exec -it grocy-oracle-8111 sqlite3 /data/grocy.db`).
-- the legacy app in `/grocy` with `composer install --no-dev` (`packages/`) and `yarn install` (`public/packages/`, Debian's `yarnpkg`).
+- the legacy app in `/grocy` with `composer install --no-dev` (`packages/`) and `yarn install` (`public/packages/`, Yarn 1.22 from npm: Debian's `yarnpkg` is Yarn 4, which ignores the legacy `.yarnrc`).
 
 At run time the data dir is mounted at `/data` and this directory at `/oracle` (read-only), so script
 changes need no rebuild. Rebuild with `build.sh` after legacy code changes (the image is a snapshot).
