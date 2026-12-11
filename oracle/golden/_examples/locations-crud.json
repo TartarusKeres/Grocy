@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "scenario": "oracle/scenarios/_examples/locations-crud.yaml",
+  "scenarioSha256": "05c03dbd6a631f6c7a799632227d97c7a33e88599e34680b03eff30fdf64b7d3",
+  "fixture": "_fresh",
+  "now": "2026-01-15 12:00:00",
+  "steps": [
+    {
+      "name": "#1 create a location",
+      "request": {
+        "method": "POST",
+        "url": "/api/objects/locations"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "created_object_id": "3"
+          }
+        }
+      }
+    },
+    {
+      "name": "#2 read it back",
+      "request": {
+        "method": "GET",
+        "url": "/api/objects/locations/3"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "id": 3,
+            "name": "Pantry",
+            "description": "Example location",
+            "row_created_timestamp": "<created-during-scenario>",
+            "is_freezer": 0,
+            "active": 1,
+            "userfields": null
+          }
+        }
+      }
+    },
+    {
+      "name": "#3 update the description",
+      "request": {
+        "method": "PUT",
+        "url": "/api/objects/locations/3"
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "empty"
+        }
+      }
+    },
+    {
+      "name": "#4 list with a filter",
+      "request": {
+        "method": "GET",
+        "url": "/api/objects/locations?query%5B%5D=name%3DPantry"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "json",
+          "value": [
+            {
+              "id": 3,
+              "name": "Pantry",
+              "description": "Updated description",
+              "row_created_timestamp": "<created-during-scenario>",
+              "is_freezer": 0,
+              "active": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "#5 list all, ordered by name descending",
+      "request": {
+        "method": "GET",
+        "url": "/api/objects/locations?order=name%3Adesc"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "json",
+          "value": [
+            {
+              "id": 3,
+              "name": "Pantry",
+              "description": "Updated description",
+              "row_created_timestamp": "<created-during-scenario>",
+              "is_freezer": 0,
+              "active": 1
+            },
+            {
+              "id": 2,
+              "name": "Fridge",
+              "description": null,
+              "row_created_timestamp": "<created-during-scenario>",
+              "is_freezer": 0,
+              "active": 1
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "#6 delete it",
+      "request": {
+        "method": "DELETE",
+        "url": "/api/objects/locations/3"
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "empty"
+        }
+      }
+    },
+    {
+      "name": "#7 read after delete",
+      "request": {
+        "method": "GET",
+        "url": "/api/objects/locations/3"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "error_message": "Object not found"
+          }
+        }
+      }
+    },
+    {
+      "name": "#8 unknown entity",
+      "request": {
+        "method": "GET",
+        "url": "/api/objects/no_such_entity"
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "error_message": "Entity does not exist or is not exposed"
+          }
+        }
+      }
+    }
+  ],
+  "afterState": {
+    "locations": {
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "access-control-allow-origin": "*"
+      },
+      "body": {
+        "kind": "json",
+        "value": [
+          {
+            "id": 2,
+            "name": "Fridge",
+            "description": null,
+            "row_created_timestamp": "<created-during-scenario>",
+            "is_freezer": 0,
+            "active": 1
+          }
+        ]
+      }
+    }
+  }
+}

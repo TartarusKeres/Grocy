@@ -1,0 +1,41 @@
+# Example scenario (P0-03): read-only system endpoints, plus the authentication failure.
+name: System info
+description: GET /api/system/info with and without an API key.
+fixture: _fresh
+now: "2026-01-15 12:00:00"
+
+steps:
+  - name: system info
+    method: GET
+    path: /api/system/info
+    expect: { status: 200 }
+    mask:
+      # ADR-003 accepted difference 2: the runtime versions change (PHP/SQLite -> Node/MongoDB)
+      - $.php_version
+      - $.sqlite_version
+      # kernel of the machine the app runs on, not app behaviour
+      - $.os
+
+  - name: system info without credentials
+    method: GET
+    path: /api/system/info
+    auth: none
+    expect: { status: 401 }
+
+  - name: API key as query parameter
+    method: GET
+    path: /api/system/time
+    auth: { in: query }
+    expect: { status: 200 }
+
+  - name: session login (POST /login) instead of an API key
+    method: GET
+    path: /api/system/time
+    auth: { user: admin, password: admin }
+    expect: { status: 200 }
+
+  - name: wrong API key
+    method: GET
+    path: /api/system/time
+    auth: { apiKey: not-a-valid-key }
+    expect: { status: 401 }
