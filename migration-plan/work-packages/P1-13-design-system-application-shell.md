@@ -21,6 +21,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/components/providers/**`
 - `web/src/components/placeholder/**`
 - `web/src/app/(app)/layout.tsx`
+- `web/src/app/layout.tsx` (handover from P1-01 once it is done: `lang`, `dir` and the theme class live on the root `<html>`)
 - `web/src/app/page.tsx`
 - `web/src/app/globals.css`
 - `web/src/app/not-found.tsx`
@@ -53,6 +54,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - [ ] Global providers: QueryClient (from P1-11), i18n provider, theme, toaster (sonner), confirm-dialog service (replacement for bootbox).
 - [ ] Client user-settings store (replacement for `Grocy.UserSettings` + `SaveUserSetting`/`DeleteUserSetting`): hydrated from the server, optimistic updates via `PUT/DELETE /api/user/settings/{key}`, used by night mode, DataTable state, settings pages.
 - [ ] RTL support (`dir` attribute) for `he_IL`.
+- [ ] Root `src/app/layout.tsx` (from P1-01): set `lang` from the resolved locale (P1-10), `dir`, and the night-mode class without a flash. `globals.css` was seeded by P1-01 through `shadcn init` (radix-nova preset, Roboto via Fontsource as `--font-sans`); restyle it freely.
 
 ### Routes (see [ui-routes.md](../reference/ui-routes.md))
 

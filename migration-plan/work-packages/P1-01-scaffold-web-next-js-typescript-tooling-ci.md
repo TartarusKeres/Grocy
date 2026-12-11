@@ -30,8 +30,11 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/.gitignore`
 - `web/README.md`
 - `web/src/app/layout.tsx`
+- `web/.nvmrc`, `web/.prettierignore`, `web/pnpm-workspace.yaml` (native build approvals), `web/AGENTS.md` (written by `next dev`)
+- `web/src/lib/utils.ts` (shadcn `cn` helper, per directory-layout.md)
+- `web/src/app/globals.css`: **initial version only**, because the Tailwind/shadcn init tasks write it. P1-13 owns it.
 - `.github/workflows/web-ci.yml`
-- `.gitignore (append web entries only)`
+- `.gitignore` (append web entries only)
 
 ## Read first
 

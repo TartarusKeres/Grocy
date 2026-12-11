@@ -17,6 +17,7 @@ This tree is binding. P1-02 creates every file marked *stub*. The owner column s
 ├── web/                                the new application
 │   ├── package.json, pnpm-lock.yaml    P1-01, then shared-append (PROTOCOL section 6)
 │   ├── next.config.ts, tsconfig.json, eslint.config.mjs, prettier.config.mjs, components.json, postcss.config.mjs   P1-01
+│   ├── .nvmrc, .prettierignore, .env.example, pnpm-workspace.yaml, AGENTS.md, README.md                         P1-01
 │   ├── vitest.config.ts, playwright.config.ts                                 P1-01 creates, P1-12 owns
 │   ├── Dockerfile, docker-compose.yml, docker/                                P7-03
 │   ├── docs/                           P7-04
@@ -54,7 +55,7 @@ This tree is binding. P1-02 creates every file marked *stub*. The owner column s
 │       │   └── grocy/<component>/      one Phase 4 WP per folder (see phase-4)
 │       ├── features/<feature>/         one Phase 5 WP per folder (page-specific components, server loaders)
 │       ├── app/
-│       │   ├── layout.tsx              P1-01 (html/body only)
+│       │   ├── layout.tsx              P1-01 creates (html/body only), P1-13 owns afterwards (lang, dir, theme class)
 │       │   ├── page.tsx                P1-13 (redirect to ENTRY_PAGE)
 │       │   ├── globals.css, not-found.tsx, error.tsx, global-error.tsx   P1-13
 │       │   ├── (public)/login/page.tsx P5-01
