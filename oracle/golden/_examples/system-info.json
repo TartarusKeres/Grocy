@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "scenario": "oracle/scenarios/_examples/system-info.yaml",
+  "scenarioSha256": "95fd89379ff37a4868a7b9d4adbbb17a5255cf9b96ede69de7d52579a86949bf",
+  "fixture": "_fresh",
+  "now": "2026-01-15 12:00:00",
+  "steps": [
+    {
+      "name": "#1 system info",
+      "request": {
+        "method": "GET",
+        "url": "/api/system/info"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "grocy_version": {
+              "Version": "4.7.1",
+              "ReleaseDate": "2026-09-04"
+            },
+            "php_version": "<masked>",
+            "sqlite_version": "<masked>",
+            "db_version": 261,
+            "os": "<masked>",
+            "client": "grocy-oracle-harness/1"
+          }
+        }
+      }
+    },
+    {
+      "name": "#2 system info without credentials",
+      "request": {
+        "method": "GET",
+        "url": "/api/system/info"
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "body": {
+          "kind": "empty"
+        }
+      }
+    },
+    {
+      "name": "#3 API key as query parameter",
+      "request": {
+        "method": "GET",
+        "url": "/api/system/time"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "timezone": "UTC",
+            "time_local": "2026-01-15 12:00:00",
+            "time_local_sqlite3": "2026-01-15 12:00:00",
+            "time_utc": "2026-01-15 12:00:00",
+            "timestamp": 1768478400,
+            "offset": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "#4 session login (POST /login) instead of an API key",
+      "request": {
+        "method": "GET",
+        "url": "/api/system/time"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "*"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "timezone": "UTC",
+            "time_local": "2026-01-15 12:00:00",
+            "time_local_sqlite3": "2026-01-15 12:00:00",
+            "time_utc": "2026-01-15 12:00:00",
+            "timestamp": 1768478400,
+            "offset": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "#5 wrong API key",
+      "request": {
+        "method": "GET",
+        "url": "/api/system/time"
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "text/html"
+        },
+        "body": {
+          "kind": "empty"
+        }
+      }
+    }
+  ]
+}

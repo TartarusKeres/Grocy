@@ -1,0 +1,60 @@
+# Example scenario (P0-03): create, read, update, list and delete through the generic entity API,
+# with a captured id and an after-state snapshot of the table.
+name: Locations create/read/update/delete
+fixture: _fresh
+now: "2026-01-15 12:00:00"
+
+steps:
+  - name: create a location
+    method: POST
+    path: /api/objects/locations
+    body:
+      name: Pantry
+      description: Example location
+      is_freezer: 0
+    expect: { status: 200 }
+    capture:
+      locationId: $.created_object_id
+
+  - name: read it back
+    method: GET
+    path: /api/objects/locations/${locationId}
+    expect: { status: 200 }
+
+  - name: update the description
+    method: PUT
+    path: /api/objects/locations/${locationId}
+    body:
+      description: Updated description
+    expect: { status: 204 }
+
+  - name: list with a filter
+    method: GET
+    path: /api/objects/locations
+    query:
+      "query[]": ["name=Pantry"]
+    expect: { status: 200 }
+
+  - name: list all, ordered by name descending
+    method: GET
+    path: /api/objects/locations
+    query:
+      order: name:desc
+    expect: { status: 200 }
+
+  - name: delete it
+    method: DELETE
+    path: /api/objects/locations/${locationId}
+    expect: { status: 204 }
+
+  - name: read after delete
+    method: GET
+    path: /api/objects/locations/${locationId}
+
+  - name: unknown entity
+    method: GET
+    path: /api/objects/no_such_entity
+    expect: { status: 400 }
+
+afterState:
+  - locations
