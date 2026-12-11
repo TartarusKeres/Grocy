@@ -60,7 +60,9 @@ RUN --mount=type=secret,id=extra_ca,required=false \
 	set -eux; \
 	if [ -s /run/secrets/extra_ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/extra_ca; fi; \
 	if [ -n "${HTTPS_PROXY:-${https_proxy:-}}" ]; then yarn config set https-proxy "${HTTPS_PROXY:-${https_proxy}}"; fi; \
-	yarn install --frozen-lockfile --non-interactive --network-timeout 600000; \
+	# --ignore-engines: the packages are browser assets copied as-is; Node only runs Yarn here
+	# (e.g. @zxing/library declares node >= 24, Debian trixie ships node 20).
+	yarn install --frozen-lockfile --non-interactive --ignore-engines --network-timeout 600000; \
 	test -d public/packages/jquery
 
 # ---------------------------------------------------------------- legacy app + composer packages

@@ -72,7 +72,7 @@ fi
 stamp="$app/public/packages/.oracle-yarn.lock"
 if [[ $force == 1 || ! -f "$stamp" ]] || ! cmp -s "$app/yarn.lock" "$stamp"; then
 	log "yarn install"
-	(cd "$app" && yarn install --frozen-lockfile --non-interactive) >&2
+	(cd "$app" && yarn install --frozen-lockfile --non-interactive --ignore-engines) >&2
 	cp "$app/yarn.lock" "$stamp"
 fi
 log "local app ready in $app"
