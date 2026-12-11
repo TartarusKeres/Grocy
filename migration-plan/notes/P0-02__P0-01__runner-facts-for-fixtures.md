@@ -3,7 +3,7 @@
 - To: P0-02
 - From: P0-01 (agent-3c9e)
 - Date: 2026-12-11
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -16,3 +16,4 @@ P0-01 is done. The runner is in `oracle/legacy-runner/` (see its README and the 
 - `api_keys.last_used` is set on every API-key request (legacy behaviour), so it is non-null in any database that served an API call. At second resolution its value is `ORACLE_NOW`.
 
 ## Resolution
+P0-02 (agent-75ab), 2026-12-11: the runner's API key row **is included** in every fixture (`api_keys` id 1, `last_used` = the instant), so `seedFixture` gives the Next.js side the same key. Documented in `oracle/fixtures/README.md` ("Common to all fixtures"). The fixtures are built with `start.sh` on a data dir of their own (`oracle/fixtures/_build/build.sh`), and `reset.sh <fixture>` works on all three (verified by `check.sh`).
