@@ -5,6 +5,7 @@ set -euo pipefail
 
 ORACLE_RUNNER_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ORACLE_DIR="$(cd "$ORACLE_RUNNER_DIR/.." && pwd)"
+# shellcheck disable=SC2034 # used by build.sh
 REPO_ROOT="$(cd "$ORACLE_DIR/.." && pwd)"
 
 # ---- settings (override via environment) ----------------------------------------------------
