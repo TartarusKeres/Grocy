@@ -1,0 +1,61 @@
+# P2-09 · Shopping lists
+
+| | |
+|---|---|
+| Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
+| Size | M (about one session) |
+| Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-03](P2-03-quantity-units-conversion-engine.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md) |
+| Unblocks | [P2-08](P2-08-stock-bookings-ii-consume-open-transfer-undo.md), [P2-10](P2-10-recipes-resolution-read-models-integrity.md), [P2-11](P2-11-recipes-operations.md), [P2-20](P2-20-printing-label-printer-webhook-thermal-esc-pos-p.md), [P3-07](P3-07-api-shopping-list.md), [P3-12](P3-12-api-entity-matrix-permission-matrix-contract-cov.md), [P6-03](P6-03-demo-mode-demo-data-generator.md) |
+| Status | Tracked only in [STATUS.md](../STATUS.md) |
+
+## Goal
+
+Shopping list operations and read models.
+
+## Owns (exclusive write scope)
+
+While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL section 5). Unit tests live next to the source files and are included.
+
+- `web/src/server/services/shopping-list/**`
+- `web/src/server/readmodels/shopping_lists_view.ts`
+- `web/src/server/readmodels/uihelper_shopping_list.ts`
+- `web/src/server/hooks/shopping_list/shopping_list_defaults_INS.ts`
+- `web/src/server/hooks/shopping_list/shopping_list_defaults_UPD.ts`
+- `web/src/server/hooks/shopping_lists/remove_items_from_deleted_shopping_list.ts`
+
+## Read first
+
+- [PROTOCOL.md](../PROTOCOL.md), [architecture/conventions.md](../architecture/conventions.md), handoff notes of every dependency WP, `notes/` addressed to P2-09
+- `services/StockService.php (shopping list methods, GetShoppinglistInPrintableStrings)`
+- `controllers/StockController.php (ShoppingList)`
+
+## Tasks
+
+- [ ] Add missing / overdue / expired products, add/remove product (QU conversion aware), copy list, clear list (done only), printable strings for thermal printing (localized).
+
+### Read models (one checkbox per legacy view - see [db-views.md](../reference/db-views.md))
+
+- [ ] `shopping_lists_view` (6 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [ ] `uihelper_shopping_list` (31 SQL lines, exposed via /api/objects) -> parity test on `empty`, `demo`, `edge`
+
+### Hooks (one checkbox per legacy trigger - see [db-triggers.md](../reference/db-triggers.md))
+
+- [ ] `shopping_list.shopping_list_defaults_INS` (AFTER INSERT, fire order 1/1) -> trigger-parity test
+- [ ] `shopping_list.shopping_list_defaults_UPD` (AFTER UPDATE, fire order 1/1) -> trigger-parity test
+- [ ] `shopping_lists.remove_items_from_deleted_shopping_list` (AFTER DELETE, fire order 1/1) -> trigger-parity test
+
+## Out of scope
+
+- Thermal printing transport (P2-20)
+
+## Acceptance criteria
+
+- [ ] Global Definition of Done (PROTOCOL section 7)
+
+## Handoff notes
+
+_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+
+## Work log
+
+_Append-only, owner only. One line per session: date, agent id, what happened, next step._

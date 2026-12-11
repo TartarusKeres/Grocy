@@ -1,0 +1,72 @@
+# P3-05 · API: stock bookings, undo, merge, copy
+
+| | |
+|---|---|
+| Phase | [3 – REST API (compatibility layer)](../phases/phase-3-rest-api.md) |
+| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
+| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P2-04](P2-04-products-barcodes-integrity-rules-merge-copy.md), [P2-07](P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-08](P2-08-stock-bookings-ii-consume-open-transfer-undo.md), [P2-19](P2-19-grocycode-barcode-images.md) |
+| Unblocks | [P5-05](P5-05-pages-products-list-product-barcode-form.md), [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-11](P5-11-pages-stock-journal-journal-summary-spendings-re.md), [P8-01](P8-01-full-api-compatibility-verification.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04](P8-04-security-review-permission-coverage.md) |
+| Status | Tracked only in [STATUS.md](../STATUS.md) |
+
+## Goal
+
+Write side of the stock API.
+
+## Owns (exclusive write scope)
+
+While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL section 5). Unit tests live next to the source files and are included.
+
+- `oracle/scenarios/stock-write/**`
+- `oracle/golden/stock-write/**`
+- `web/src/app/api/stock/bookings/[bookingId]/undo/route.ts`
+- `web/src/app/api/stock/products/[productId]/add/route.ts`
+- `web/src/app/api/stock/products/[productId]/consume/route.ts`
+- `web/src/app/api/stock/products/[productId]/copy/route.ts`
+- `web/src/app/api/stock/products/[productId]/inventory/route.ts`
+- `web/src/app/api/stock/products/[productId]/merge/[productIdToRemove]/route.ts`
+- `web/src/app/api/stock/products/[productId]/open/route.ts`
+- `web/src/app/api/stock/products/[productId]/transfer/route.ts`
+- `web/src/app/api/stock/products/by-barcode/[barcode]/add/route.ts`
+- `web/src/app/api/stock/products/by-barcode/[barcode]/consume/route.ts`
+- `web/src/app/api/stock/products/by-barcode/[barcode]/inventory/route.ts`
+- `web/src/app/api/stock/products/by-barcode/[barcode]/open/route.ts`
+- `web/src/app/api/stock/products/by-barcode/[barcode]/transfer/route.ts`
+- `web/src/app/api/stock/transactions/[transactionId]/undo/route.ts`
+
+## Read first
+
+- [PROTOCOL.md](../PROTOCOL.md), [architecture/conventions.md](../architecture/conventions.md), handoff notes of every dependency WP, `notes/` addressed to P3-05
+- `controllers/Api/StockApiController.php`
+
+## Tasks
+
+- [ ] Add/consume/transfer/inventory/open by product id and by barcode (incl. grocycode stock entry targeting), undo booking/transaction, merge, copy; request validation messages identical to legacy.
+
+### Operations (see [api-endpoints.md](../reference/api-endpoints.md))
+
+- [ ] `POST /api/stock/products/{productId}/add` (STOCK_PURCHASE) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/{productId}/consume` (STOCK_CONSUME) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/{productId}/transfer` (STOCK_TRANSFER) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/{productId}/inventory` (STOCK_INVENTORY) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/{productId}/open` (STOCK_OPEN) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/{productIdToKeep}/merge/{productIdToRemove}` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/{productId}/copy` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/by-barcode/{barcode}/add` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/by-barcode/{barcode}/consume` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/by-barcode/{barcode}/transfer` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/by-barcode/{barcode}/inventory` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/by-barcode/{barcode}/open` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/bookings/{bookingId}/undo` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/transactions/{transactionId}/undo` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js
+
+## Acceptance criteria
+
+- [ ] Global Definition of Done (PROTOCOL section 7)
+
+## Handoff notes
+
+_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+
+## Work log
+
+_Append-only, owner only. One line per session: date, agent id, what happened, next step._

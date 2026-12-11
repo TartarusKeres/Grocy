@@ -1,0 +1,48 @@
+# P7-03 · Docker, compose, backups & upgrades
+
+| | |
+|---|---|
+| Phase | [7 – Data migration & operations](../phases/phase-7-data-migration-ops.md) |
+| Size | M (about one session) |
+| Depends on | [P1-01](P1-01-scaffold-web-next-js-typescript-tooling-ci.md), [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md), [P7-01](P7-01-sqlite-mongodb-importer.md) |
+| Unblocks | [P7-04](P7-04-documentation-admin-developer.md), [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
+| Status | Tracked only in [STATUS.md](../STATUS.md) |
+
+## Goal
+
+Production-ready container setup matching how home-server users run Grocy.
+
+## Owns (exclusive write scope)
+
+While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL section 5). Unit tests live next to the source files and are included.
+
+- `web/Dockerfile`
+- `web/docker-compose.yml`
+- `web/docker/**`
+- `web/scripts/backup.ts`
+
+## Read first
+
+- [PROTOCOL.md](../PROTOCOL.md), [architecture/conventions.md](../architecture/conventions.md), handoff notes of every dependency WP, `notes/` addressed to P7-03
+- `update.sh`
+- `README.md (installation/update sections)`
+
+## Tasks
+
+- [ ] Multi-stage Dockerfile (Next standalone output, non-root, `sharp`/argon2 native deps, `localization/` and spec copied in), healthcheck.
+- [ ] Compose: app + MongoDB single-node replica set (auto `rs.initiate`), volumes for `/data` and Mongo, env template, optional reverse-proxy labels example.
+- [ ] Backup/restore (`mongodump`/`mongorestore` + `data/storage`), retention like `update.sh` (60 days).
+- [ ] Upgrade procedure (pull image, startup runs Mongo-side migrations).
+
+## Acceptance criteria
+
+- [ ] Global Definition of Done (PROTOCOL section 7)
+- [ ] `docker compose up` on a clean host serves Grocy with login; import of a legacy data dir via documented command works inside the container.
+
+## Handoff notes
+
+_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+
+## Work log
+
+_Append-only, owner only. One line per session: date, agent id, what happened, next step._

@@ -1,0 +1,56 @@
+# P3-09 · API: chores
+
+| | |
+|---|---|
+| Phase | [3 – REST API (compatibility layer)](../phases/phase-3-rest-api.md) |
+| Size | S (< half a session) |
+| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P2-13](P2-13-chores.md) |
+| Unblocks | [P4-12](P4-12-chore-battery-calendar-cards.md), [P5-16](P5-16-pages-chores-overview-tracking-journal-list-form.md), [P8-01](P8-01-full-api-compatibility-verification.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04](P8-04-security-review-permission-coverage.md) |
+| Status | Tracked only in [STATUS.md](../STATUS.md) |
+
+## Goal
+
+Chores API.
+
+## Owns (exclusive write scope)
+
+While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL section 5). Unit tests live next to the source files and are included.
+
+- `oracle/scenarios/chores/**`
+- `oracle/golden/chores/**`
+- `web/src/app/api/chores/[choreId]/execute/route.ts`
+- `web/src/app/api/chores/[choreId]/merge/[choreIdToRemove]/route.ts`
+- `web/src/app/api/chores/[choreId]/route.ts`
+- `web/src/app/api/chores/executions/[executionId]/undo/route.ts`
+- `web/src/app/api/chores/executions/calculate-next-assignments/route.ts`
+- `web/src/app/api/chores/route.ts`
+
+## Read first
+
+- [PROTOCOL.md](../PROTOCOL.md), [architecture/conventions.md](../architecture/conventions.md), handoff notes of every dependency WP, `notes/` addressed to P3-09
+- `controllers/Api/ChoresApiController.php`
+
+## Tasks
+
+- [ ] Current, details, execute, undo execution, calculate next assignments, merge.
+
+### Operations (see [api-endpoints.md](../reference/api-endpoints.md))
+
+- [ ] `GET /api/chores` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `GET /api/chores/{choreId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/chores/{choreId}/execute` (CHORE_TRACK_EXECUTION) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/chores/executions/{executionId}/undo` (CHORE_UNDO_EXECUTION) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/chores/executions/calculate-next-assignments` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/chores/{choreIdToKeep}/merge/{choreIdToRemove}` (MASTER_DATA_EDIT) - scenario + golden recorded against PHP, verified against Next.js
+
+## Acceptance criteria
+
+- [ ] Global Definition of Done (PROTOCOL section 7)
+
+## Handoff notes
+
+_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+
+## Work log
+
+_Append-only, owner only. One line per session: date, agent id, what happened, next step._
