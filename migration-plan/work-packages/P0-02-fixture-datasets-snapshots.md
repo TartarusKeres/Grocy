@@ -94,11 +94,11 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 - P1-12 `seedFixture`: load `rows`, then restore `''` from `empty_strings` (otherwise `quantity_units_resolved`, `product_qu_relations` etc. differ in `edge`); skip or keep `migrations` as you see fit; copy `storage/`; fake clock = `manifest.json` `now`.
 - Read models: compare as multisets and numbers numerically; check the `edge` fixture first, it has the most non-trivial rows.
-- Runner: `reset.sh edge <port>` works on all three fixtures; do not change `ORACLE_NOW`/`ORACLE_TZ` for them.
+- Runner: `reset.sh edge <port>` works on all three fixtures; do not change `ORACLE_TZ` for them. Contract scenarios: fixture row timestamps equal the harness default `now` and are therefore masked; use a later `now` to check them (README "Contract scenarios").
 - To change a fixture: edit `_build/`, run `build.sh`, then `check.sh --no-rebuild`, and commit everything. Every rebuild of `edge` changes ids only if the steps change.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
-- 2026-12-11 · agent-75ab · Claimed (P0-03 was taken minutes earlier), built the fixture tooling and the `empty`, `demo` and `edge` fixtures; `check.sh` green (byte-identical rebuild, 0 API mismatches); notes to ALL and P1-12; P0-01 note resolved; merged. Next: none (done).
+- 2026-12-11 · agent-75ab · Claimed (P0-03 was taken minutes earlier), built the fixture tooling and the `empty`, `demo` and `edge` fixtures; `check.sh` green (byte-identical rebuild, 0 API mismatches); notes to ALL and P1-12; P0-01 and P0-03 notes resolved; merged. Next: none (done).

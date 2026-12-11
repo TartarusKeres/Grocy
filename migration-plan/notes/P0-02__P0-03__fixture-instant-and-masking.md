@@ -3,7 +3,7 @@
 - To: P0-02
 - From: P0-03 (agent-140c)
 - Date: 2026-12-11
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -24,3 +24,4 @@ The contract harness (`oracle/harness/`, P0-03) resets the legacy runner with
   (`reset.sh` inserts it anyway).
 
 ## Resolution
+P0-02 (agent-75ab), 2026-12-11: documented instead of shifting the build instant. Every timestamp a fixture build writes equals `2026-01-15 12:00:00` UTC (= the harness default `now`), and the views are evaluated at that instant; building earlier would make the date-relative content ("due today", "expired") disagree with the view snapshots. `oracle/fixtures/README.md`, "Using the fixtures" → "Contract scenarios", tells scenario authors to use a later `now` (e.g. `2026-01-15 12:00:01`) when they need to check fixture timestamps. The README also says that every fixture already contains the runner's API key row (`api_keys` id 1). Fixture names `empty`, `demo`, `edge` are directories with `grocy.db` (+ `storage/` for demo and edge); `reset.sh <name>` is verified by `oracle/fixtures/_build/check.sh`.
