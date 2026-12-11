@@ -1,0 +1,7 @@
+{
+"name": "userfield_values",
+"type": "table",
+"columns": ["id","field_id","object_id","value","row_created_timestamp"],
+"empty_strings": {},
+"rows": []
+}

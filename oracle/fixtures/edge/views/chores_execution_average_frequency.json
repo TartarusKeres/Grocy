@@ -1,0 +1,15 @@
+{
+"name": "chores_execution_average_frequency",
+"type": "view",
+"columns": ["chore_id","average_frequency_hours"],
+"empty_strings": {},
+"rows": [
+{"chore_id":1,"average_frequency_hours":null},
+{"chore_id":2,"average_frequency_hours":15.0},
+{"chore_id":3,"average_frequency_hours":24.0},
+{"chore_id":4,"average_frequency_hours":null},
+{"chore_id":5,"average_frequency_hours":null},
+{"chore_id":6,"average_frequency_hours":null},
+{"chore_id":7,"average_frequency_hours":360.0}
+]
+}

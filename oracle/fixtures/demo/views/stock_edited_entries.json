@@ -1,0 +1,7 @@
+{
+"name": "stock_edited_entries",
+"type": "view",
+"columns": ["stock_id","stock_log_id_of_newest_edited_entry","edited_origin_amount"],
+"empty_strings": {},
+"rows": []
+}

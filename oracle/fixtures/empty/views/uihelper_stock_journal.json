@@ -1,0 +1,7 @@
+{
+"name": "uihelper_stock_journal",
+"type": "view",
+"columns": ["id","row_created_timestamp","correlation_id","undone","undone_timestamp","transaction_type","spoiled","amount","location_id","location_name","product_name","qu_name","qu_name_plural","user_display_name","product_id","note","stock_id"],
+"empty_strings": {},
+"rows": []
+}

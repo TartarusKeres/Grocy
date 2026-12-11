@@ -1,0 +1,7 @@
+{
+"name": "batteries",
+"type": "table",
+"columns": ["id","name","description","used_in","charge_interval_days","row_created_timestamp","active"],
+"empty_strings": {},
+"rows": []
+}

@@ -1,0 +1,12 @@
+{
+"name": "quantity_units_resolved",
+"type": "view",
+"columns": ["id","qu_id","related_qu_id","factor"],
+"empty_strings": {},
+"rows": [
+{"id":-1,"qu_id":13,"related_qu_id":8,"factor":1000.0},
+{"id":-1,"qu_id":8,"related_qu_id":13,"factor":0.001},
+{"id":-1,"qu_id":9,"related_qu_id":11,"factor":1000.0},
+{"id":-1,"qu_id":11,"related_qu_id":9,"factor":0.001}
+]
+}

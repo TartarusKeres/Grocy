@@ -1,0 +1,13 @@
+{
+"name": "uihelper_shopping_list",
+"type": "view",
+"columns": ["id","product_id","note","amount","row_created_timestamp","shopping_list_id","done","qu_id","product_name","last_price_unit","last_price_total","price","default_shopping_location_name","qu_name","qu_name_plural","product_group_id","product_group_name","product_barcodes"],
+"empty_strings": {},
+"rows": [
+{"id":1,"product_id":null,"note":"Some good snacks","amount":1,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":null,"product_name":null,"last_price_unit":null,"last_price_total":null,"price":null,"default_shopping_location_name":null,"qu_name":null,"qu_name_plural":null,"product_group_id":null,"product_group_name":null,"product_barcodes":null},
+{"id":2,"product_id":20,"note":null,"amount":1,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":3,"product_name":"Minced meat","last_price_unit":4.5025,"last_price_total":4.5025,"price":4.5025,"default_shopping_location_name":null,"qu_name":"Pack","qu_name_plural":"Packs","product_group_id":4,"product_group_name":"04 Butchery products","product_barcodes":null},
+{"id":3,"product_id":17,"note":null,"amount":1,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":5,"product_name":"Sieved tomatoes","last_price_unit":null,"last_price_total":null,"price":null,"default_shopping_location_name":null,"qu_name":"Tin","qu_name_plural":"Tins","product_group_id":3,"product_group_name":"03 Tinned food","product_barcodes":null},
+{"id":4,"product_id":3,"note":null,"amount":3,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":3,"product_name":"Gummy bears","last_price_unit":0.56,"last_price_total":1.6800000000000002,"price":0.56,"default_shopping_location_name":null,"qu_name":"Pack","qu_name_plural":"Packs","product_group_id":1,"product_group_name":"01 Sweets","product_barcodes":null},
+{"id":5,"product_id":4,"note":null,"amount":5,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":3,"product_name":"Crisps","last_price_unit":1.9275,"last_price_total":9.6375,"price":1.9275,"default_shopping_location_name":null,"qu_name":"Pack","qu_name_plural":"Packs","product_group_id":1,"product_group_name":"01 Sweets","product_barcodes":"42141099"}
+]
+}

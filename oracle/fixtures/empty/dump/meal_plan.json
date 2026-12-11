@@ -1,0 +1,7 @@
+{
+"name": "meal_plan",
+"type": "table",
+"columns": ["id","day","type","recipe_id","recipe_servings","note","product_id","product_amount","product_qu_id","row_created_timestamp","done","section_id"],
+"empty_strings": {},
+"rows": []
+}

@@ -1,0 +1,11 @@
+{
+"name": "shopping_locations",
+"type": "table",
+"columns": ["id","name","description","row_created_timestamp","active"],
+"empty_strings": {},
+"rows": [
+{"id":1,"name":"Market A","description":"Around the corner","row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":2,"name":"Market B","description":null,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":3,"name":"Closed market","description":null,"row_created_timestamp":"2026-01-15 12:00:00","active":0}
+]
+}

@@ -1,0 +1,9 @@
+{
+"name": "stock_splits",
+"type": "view",
+"columns": ["product_id","total_amount","stock_id_to_keep","id_to_keep","id_group","stock_id_group","id"],
+"empty_strings": {},
+"rows": [
+{"product_id":7,"total_amount":2,"stock_id_to_keep":"6968d6c00a494","id_to_keep":29,"id_group":"28,29","stock_id_group":"6968d6c00a494,6968d6c00a494","id":29}
+]
+}

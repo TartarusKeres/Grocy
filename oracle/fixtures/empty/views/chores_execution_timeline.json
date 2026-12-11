@@ -1,0 +1,7 @@
+{
+"name": "chores_execution_timeline",
+"type": "view",
+"columns": ["chore_id","tracked_time","tracked_time_before","frequency_hours"],
+"empty_strings": {},
+"rows": []
+}

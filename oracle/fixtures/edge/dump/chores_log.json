@@ -1,0 +1,19 @@
+{
+"name": "chores_log",
+"type": "table",
+"columns": ["id","chore_id","tracked_time","done_by_user_id","row_created_timestamp","undone","undone_timestamp","skipped","scheduled_execution_time"],
+"empty_strings": {},
+"rows": [
+{"id":1,"chore_id":2,"tracked_time":"2026-01-14 06:00:00","done_by_user_id":2,"row_created_timestamp":"2026-01-15 12:00:00","undone":0,"undone_timestamp":null,"skipped":0,"scheduled_execution_time":"2026-01-15 12:00:00"},
+{"id":2,"chore_id":2,"tracked_time":"2026-01-14 22:00:00","done_by_user_id":3,"row_created_timestamp":"2026-01-15 12:00:00","undone":0,"undone_timestamp":null,"skipped":0,"scheduled_execution_time":"2026-01-14 18:00:00"},
+{"id":3,"chore_id":3,"tracked_time":"2026-01-12 00:00:00","done_by_user_id":2,"row_created_timestamp":"2026-01-15 12:00:00","undone":0,"undone_timestamp":null,"skipped":0,"scheduled_execution_time":"2026-01-15 23:59:59"},
+{"id":4,"chore_id":3,"tracked_time":"2026-01-13 00:00:00","done_by_user_id":3,"row_created_timestamp":"2026-01-15 12:00:00","undone":0,"undone_timestamp":null,"skipped":1,"scheduled_execution_time":"2026-01-15 23:59:59"},
+{"id":5,"chore_id":4,"tracked_time":"2026-01-08 00:00:00","done_by_user_id":4,"row_created_timestamp":"2026-01-15 12:00:00","undone":0,"undone_timestamp":null,"skipped":0,"scheduled_execution_time":"2026-01-15 23:59:59"},
+{"id":6,"chore_id":5,"tracked_time":"2025-11-06 12:00:00","done_by_user_id":2,"row_created_timestamp":"2026-01-15 12:00:00","undone":0,"undone_timestamp":null,"skipped":0,"scheduled_execution_time":"2026-01-15 12:00:00"},
+{"id":7,"chore_id":6,"tracked_time":"2025-01-20 12:00:00","done_by_user_id":1,"row_created_timestamp":"2026-01-15 12:00:00","undone":0,"undone_timestamp":null,"skipped":0,"scheduled_execution_time":"2024-12-11 09:00:00"},
+{"id":8,"chore_id":7,"tracked_time":"2025-12-06 12:00:00","done_by_user_id":2,"row_created_timestamp":"2026-01-15 12:00:00","undone":0,"undone_timestamp":null,"skipped":0,"scheduled_execution_time":"2026-01-15 12:00:00"},
+{"id":9,"chore_id":7,"tracked_time":"2025-12-21 12:00:00","done_by_user_id":3,"row_created_timestamp":"2026-01-15 12:00:00","undone":0,"undone_timestamp":null,"skipped":0,"scheduled_execution_time":"2025-12-06 12:00:00"},
+{"id":10,"chore_id":7,"tracked_time":"2026-01-10 12:00:00","done_by_user_id":4,"row_created_timestamp":"2026-01-15 12:00:00","undone":1,"undone_timestamp":"2026-01-15 12:00:00","skipped":0,"scheduled_execution_time":"2026-01-05 12:00:00"},
+{"id":11,"chore_id":1,"tracked_time":"2026-01-14 12:00:00","done_by_user_id":1,"row_created_timestamp":"2026-01-15 12:00:00","undone":0,"undone_timestamp":null,"skipped":0,"scheduled_execution_time":null}
+]
+}

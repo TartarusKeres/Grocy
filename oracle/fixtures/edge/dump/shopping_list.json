@@ -1,0 +1,19 @@
+{
+"name": "shopping_list",
+"type": "table",
+"columns": ["id","product_id","note","amount","row_created_timestamp","shopping_list_id","done","qu_id"],
+"empty_strings": {},
+"rows": [
+{"id":1,"product_id":2,"note":null,"amount":300,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":4},
+{"id":2,"product_id":15,"note":null,"amount":1,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":2},
+{"id":3,"product_id":17,"note":null,"amount":6,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":3},
+{"id":4,"product_id":20,"note":null,"amount":1,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":4},
+{"id":5,"product_id":1,"note":"Low fat","amount":2,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":7},
+{"id":6,"product_id":8,"note":null,"amount":2,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":5},
+{"id":7,"product_id":null,"note":"Birthday candles","amount":1,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":0,"qu_id":null},
+{"id":8,"product_id":12,"note":null,"amount":1,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":1,"done":1,"qu_id":2},
+{"id":9,"product_id":10,"note":"Cold ones","amount":2,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":2,"done":0,"qu_id":9},
+{"id":10,"product_id":17,"note":null,"amount":12,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":2,"done":0,"qu_id":8},
+{"id":11,"product_id":null,"note":"AA batteries","amount":8,"row_created_timestamp":"2026-01-15 12:00:00","shopping_list_id":3,"done":0,"qu_id":null}
+]
+}

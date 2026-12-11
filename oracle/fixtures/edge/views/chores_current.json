@@ -1,0 +1,15 @@
+{
+"name": "chores_current",
+"type": "view",
+"columns": ["id","chore_id","chore_name","last_tracked_time","next_estimated_execution_time","track_date_only","next_execution_assigned_to_user_id","is_rescheduled","is_reassigned"],
+"empty_strings": {},
+"rows": [
+{"id":1,"chore_id":1,"chore_name":"Water plants","last_tracked_time":"2026-01-14 12:00:00","next_estimated_execution_time":null,"track_date_only":0,"next_execution_assigned_to_user_id":null,"is_rescheduled":0,"is_reassigned":0},
+{"id":2,"chore_id":2,"chore_name":"Check smoke alarm","last_tracked_time":"2026-01-14 22:00:00","next_estimated_execution_time":"2026-01-15 10:00:00","track_date_only":0,"next_execution_assigned_to_user_id":1,"is_rescheduled":0,"is_reassigned":0},
+{"id":3,"chore_id":3,"chore_name":"Wash dishes","last_tracked_time":"2026-01-13 00:00:00","next_estimated_execution_time":"2026-01-15 23:59:59","track_date_only":1,"next_execution_assigned_to_user_id":4,"is_rescheduled":0,"is_reassigned":0},
+{"id":4,"chore_id":4,"chore_name":"Vacuum","last_tracked_time":"2026-01-08 00:00:00","next_estimated_execution_time":"2026-01-12 23:59:59","track_date_only":1,"next_execution_assigned_to_user_id":1,"is_rescheduled":0,"is_reassigned":0},
+{"id":5,"chore_id":5,"chore_name":"Clean windows","last_tracked_time":"2025-11-06 12:00:00","next_estimated_execution_time":"2026-01-18 10:00:00","track_date_only":0,"next_execution_assigned_to_user_id":3,"is_rescheduled":1,"is_reassigned":1},
+{"id":6,"chore_id":6,"chore_name":"Service boiler","last_tracked_time":"2025-01-20 12:00:00","next_estimated_execution_time":"2026-12-11 12:00:00","track_date_only":0,"next_execution_assigned_to_user_id":null,"is_rescheduled":0,"is_reassigned":0},
+{"id":7,"chore_id":7,"chore_name":"Descale kettle","last_tracked_time":"2025-12-21 12:00:00","next_estimated_execution_time":"2026-01-05 12:00:00","track_date_only":0,"next_execution_assigned_to_user_id":4,"is_rescheduled":0,"is_reassigned":0}
+]
+}

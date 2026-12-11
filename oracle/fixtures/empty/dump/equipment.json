@@ -1,0 +1,7 @@
+{
+"name": "equipment",
+"type": "table",
+"columns": ["id","name","description","instruction_manual_file_name","row_created_timestamp"],
+"empty_strings": {},
+"rows": []
+}

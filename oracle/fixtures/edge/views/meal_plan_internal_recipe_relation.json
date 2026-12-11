@@ -1,0 +1,20 @@
+{
+"name": "meal_plan_internal_recipe_relation",
+"type": "view",
+"columns": ["day","recipe_id"],
+"empty_strings": {},
+"rows": [
+{"day":"2026-01-14","recipe_id":-12},
+{"day":"2026-01-14","recipe_id":-2},
+{"day":"2026-01-14","recipe_id":0},
+{"day":"2026-01-15","recipe_id":-12},
+{"day":"2026-01-15","recipe_id":-8},
+{"day":"2026-01-15","recipe_id":-6},
+{"day":"2026-01-15","recipe_id":-5},
+{"day":"2026-01-16","recipe_id":-12},
+{"day":"2026-01-16","recipe_id":-11},
+{"day":"2026-01-23","recipe_id":-15},
+{"day":"2026-01-23","recipe_id":-14},
+{"day":"2026-01-23","recipe_id":-13}
+]
+}

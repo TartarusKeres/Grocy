@@ -1,0 +1,7 @@
+{
+"name": "products_last_purchased",
+"type": "view",
+"columns": ["id","product_id","amount","best_before_date","purchased_date","location_id","shopping_location_id","price"],
+"empty_strings": {},
+"rows": []
+}

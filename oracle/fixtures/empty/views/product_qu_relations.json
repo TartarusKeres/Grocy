@@ -1,0 +1,7 @@
+{
+"name": "product_qu_relations",
+"type": "view",
+"columns": ["id","product_id","qu_id"],
+"empty_strings": {},
+"rows": []
+}

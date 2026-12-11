@@ -1,0 +1,7 @@
+{
+"name": "batteries_current",
+"type": "view",
+"columns": ["id","battery_id","last_tracked_time","next_estimated_charge_time"],
+"empty_strings": {},
+"rows": []
+}

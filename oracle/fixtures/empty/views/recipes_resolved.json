@@ -1,0 +1,7 @@
+{
+"name": "recipes_resolved",
+"type": "view",
+"columns": ["id","recipe_id","need_fulfilled","need_fulfilled_with_shopping_list","missing_products_count","costs","costs_per_serving","calories","due_score","product_names_comma_separated","prices_incomplete"],
+"empty_strings": {},
+"rows": []
+}

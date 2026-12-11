@@ -1,0 +1,7 @@
+{
+"name": "chores_assigned_users_resolved",
+"type": "view",
+"columns": ["chore_id","user_id"],
+"empty_strings": {},
+"rows": []
+}

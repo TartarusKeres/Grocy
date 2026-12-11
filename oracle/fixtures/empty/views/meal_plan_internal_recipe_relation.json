@@ -1,0 +1,7 @@
+{
+"name": "meal_plan_internal_recipe_relation",
+"type": "view",
+"columns": ["day","recipe_id"],
+"empty_strings": {},
+"rows": []
+}

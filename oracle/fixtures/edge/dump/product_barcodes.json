@@ -1,0 +1,13 @@
+{
+"name": "product_barcodes",
+"type": "table",
+"columns": ["id","product_id","barcode","qu_id","amount","shopping_location_id","last_price","row_created_timestamp","note"],
+"empty_strings": {},
+"rows": [
+{"id":1,"product_id":1,"barcode":"4000000000017","qu_id":7,"amount":1.0,"shopping_location_id":1,"last_price":1.19,"row_created_timestamp":"2026-01-15 12:00:00","note":"Single carton"},
+{"id":2,"product_id":1,"barcode":"4000000000024","qu_id":3,"amount":null,"shopping_location_id":null,"last_price":null,"row_created_timestamp":"2026-01-15 12:00:00","note":"Pack without amount"},
+{"id":3,"product_id":10,"barcode":"4000000000031","qu_id":9,"amount":1.0,"shopping_location_id":null,"last_price":null,"row_created_timestamp":"2026-01-15 12:00:00","note":null},
+{"id":4,"product_id":10,"barcode":"4000000000048","qu_id":8,"amount":1.0,"shopping_location_id":null,"last_price":null,"row_created_timestamp":"2026-01-15 12:00:00","note":null},
+{"id":5,"product_id":8,"barcode":"FLOUR-1KG","qu_id":4,"amount":null,"shopping_location_id":null,"last_price":null,"row_created_timestamp":"2026-01-15 12:00:00","note":null}
+]
+}

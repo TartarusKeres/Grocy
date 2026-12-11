@@ -1,0 +1,28 @@
+{
+"name": "recipes_nestings",
+"type": "table",
+"columns": ["id","recipe_id","includes_recipe_id","row_created_timestamp","servings"],
+"empty_strings": {},
+"rows": [
+{"id":1,"recipe_id":6,"includes_recipe_id":4,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":2,"recipe_id":6,"includes_recipe_id":5,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":5,"recipe_id":-2,"includes_recipe_id":1,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":9,"recipe_id":-5,"includes_recipe_id":2,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":14,"recipe_id":-8,"includes_recipe_id":3,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":15,"recipe_id":-9,"includes_recipe_id":4,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":20,"recipe_id":-11,"includes_recipe_id":4,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":21,"recipe_id":-12,"includes_recipe_id":2,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":26,"recipe_id":-14,"includes_recipe_id":2,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":32,"recipe_id":-17,"includes_recipe_id":1,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":33,"recipe_id":-18,"includes_recipe_id":4,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":38,"recipe_id":-20,"includes_recipe_id":4,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":39,"recipe_id":-21,"includes_recipe_id":2,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":44,"recipe_id":-25,"includes_recipe_id":1,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":49,"recipe_id":-27,"includes_recipe_id":3,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":54,"recipe_id":-29,"includes_recipe_id":1,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":55,"recipe_id":-30,"includes_recipe_id":1,"row_created_timestamp":"2026-01-15 12:00:00","servings":2},
+{"id":56,"recipe_id":-30,"includes_recipe_id":2,"row_created_timestamp":"2026-01-15 12:00:00","servings":2},
+{"id":57,"recipe_id":-30,"includes_recipe_id":3,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":58,"recipe_id":-30,"includes_recipe_id":4,"row_created_timestamp":"2026-01-15 12:00:00","servings":2}
+]
+}

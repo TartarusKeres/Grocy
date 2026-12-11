@@ -1,0 +1,7 @@
+{
+"name": "quantity_unit_conversions",
+"type": "table",
+"columns": ["id","from_qu_id","to_qu_id","factor","product_id","row_created_timestamp"],
+"empty_strings": {},
+"rows": []
+}

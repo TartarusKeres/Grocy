@@ -1,0 +1,9 @@
+{
+"name": "shopping_lists_view",
+"type": "view",
+"columns": ["id","name","description","row_created_timestamp","item_count"],
+"empty_strings": {},
+"rows": [
+{"id":1,"name":"Shopping list","description":null,"row_created_timestamp":"2026-01-15 12:00:00","item_count":0}
+]
+}

@@ -1,0 +1,23 @@
+{
+"name": "recipes",
+"type": "table",
+"columns": ["id","name","description","row_created_timestamp","picture_file_name","base_servings","desired_servings","not_check_shoppinglist","type","product_id"],
+"empty_strings": {},
+"rows": [
+{"id":-15,"name":"2026-01-23#6","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"mealplan-shadow","product_id":null},
+{"id":-14,"name":"2026-03","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"mealplan-week","product_id":null},
+{"id":-13,"name":"2026-01-23","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"mealplan-day","product_id":null},
+{"id":-12,"name":"2026-02","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"mealplan-week","product_id":null},
+{"id":-11,"name":"2026-01-16","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"mealplan-day","product_id":null},
+{"id":-8,"name":"2026-01-15#3","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"mealplan-shadow","product_id":null},
+{"id":-6,"name":"2026-01-15","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"mealplan-day","product_id":null},
+{"id":-5,"name":"2026-01-15#2","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"mealplan-shadow","product_id":null},
+{"id":-2,"name":"2026-01-14#1","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"mealplan-shadow","product_id":null},
+{"id":0,"name":"2026-01-14","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"mealplan-day","product_id":null},
+{"id":1,"name":"Tomato base","description":"Level 3","row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":2,"desired_servings":2,"not_check_shoppinglist":0,"type":"normal","product_id":null},
+{"id":2,"name":"Bolognese sauce","description":"Level 2","row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":4,"desired_servings":4,"not_check_shoppinglist":0,"type":"normal","product_id":null},
+{"id":3,"name":"Lasagne","description":"<p>Level 1</p>","row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":"lasagne.jpg","base_servings":4,"desired_servings":4,"not_check_shoppinglist":0,"type":"normal","product_id":18},
+{"id":4,"name":"Pizza","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":2,"desired_servings":2,"not_check_shoppinglist":1,"type":"normal","product_id":null},
+{"id":5,"name":"Eggs on toast","description":null,"row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null,"base_servings":1,"desired_servings":1,"not_check_shoppinglist":0,"type":"normal","product_id":null}
+]
+}

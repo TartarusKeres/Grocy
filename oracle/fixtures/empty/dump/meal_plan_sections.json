@@ -1,0 +1,9 @@
+{
+"name": "meal_plan_sections",
+"type": "table",
+"columns": ["id","name","sort_number","row_created_timestamp","time_info"],
+"empty_strings": {"name":[0]},
+"rows": [
+{"id":-1,"name":null,"sort_number":-1,"row_created_timestamp":"2026-01-15 12:00:00","time_info":null}
+]
+}

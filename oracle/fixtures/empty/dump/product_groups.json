@@ -1,0 +1,7 @@
+{
+"name": "product_groups",
+"type": "table",
+"columns": ["id","name","description","row_created_timestamp","active"],
+"empty_strings": {},
+"rows": []
+}

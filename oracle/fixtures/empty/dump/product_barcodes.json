@@ -1,0 +1,7 @@
+{
+"name": "product_barcodes",
+"type": "table",
+"columns": ["id","product_id","barcode","qu_id","amount","shopping_location_id","last_price","row_created_timestamp","note"],
+"empty_strings": {},
+"rows": []
+}

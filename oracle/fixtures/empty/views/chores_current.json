@@ -1,0 +1,7 @@
+{
+"name": "chores_current",
+"type": "view",
+"columns": ["id","chore_id","chore_name","last_tracked_time","next_estimated_execution_time","track_date_only","next_execution_assigned_to_user_id","is_rescheduled","is_reassigned"],
+"empty_strings": {},
+"rows": []
+}

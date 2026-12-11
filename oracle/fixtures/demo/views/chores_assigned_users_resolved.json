@@ -1,0 +1,24 @@
+{
+"name": "chores_assigned_users_resolved",
+"type": "view",
+"columns": ["chore_id","user_id"],
+"empty_strings": {},
+"rows": [
+{"chore_id":1,"user_id":1},
+{"chore_id":2,"user_id":1},
+{"chore_id":3,"user_id":1},
+{"chore_id":5,"user_id":1},
+{"chore_id":1,"user_id":2},
+{"chore_id":2,"user_id":2},
+{"chore_id":3,"user_id":2},
+{"chore_id":5,"user_id":2},
+{"chore_id":1,"user_id":3},
+{"chore_id":2,"user_id":3},
+{"chore_id":3,"user_id":3},
+{"chore_id":5,"user_id":3},
+{"chore_id":1,"user_id":4},
+{"chore_id":2,"user_id":4},
+{"chore_id":3,"user_id":4},
+{"chore_id":5,"user_id":4}
+]
+}

@@ -1,0 +1,26 @@
+{
+"name": "stock_current",
+"type": "view",
+"columns": ["product_id","amount","amount_aggregated","value","best_before_date","amount_opened","amount_opened_aggregated","is_aggregated_amount","due_type"],
+"empty_strings": {},
+"rows": [
+{"product_id":1,"amount":3750,"amount_aggregated":3750.0,"value":4087.5,"best_before_date":"2026-01-17","amount_opened":750,"amount_opened_aggregated":750.0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":2,"amount":0,"amount_aggregated":400.0,"value":0,"best_before_date":"2026-01-14","amount_opened":0,"amount_opened_aggregated":50.0,"is_aggregated_amount":1,"due_type":1},
+{"product_id":3,"amount":150,"amount_aggregated":150,"value":1.8,"best_before_date":"2026-01-29","amount_opened":50,"amount_opened_aggregated":50,"is_aggregated_amount":0,"due_type":1},
+{"product_id":4,"amount":250,"amount_aggregated":250,"value":3.75,"best_before_date":"2026-01-14","amount_opened":0,"amount_opened_aggregated":0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":5,"amount":1,"amount_aggregated":6.0,"value":1.5,"best_before_date":"2026-11-11","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":1,"due_type":1},
+{"product_id":6,"amount":3,"amount_aggregated":3,"value":2.67,"best_before_date":"2999-12-31","amount_opened":0,"amount_opened_aggregated":0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":7,"amount":2,"amount_aggregated":2,"value":1.98,"best_before_date":"2027-02-19","amount_opened":0,"amount_opened_aggregated":0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":8,"amount":3400,"amount_aggregated":3400.0,"value":4.18,"best_before_date":"2026-07-04","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":9,"amount":900,"amount_aggregated":900.0,"value":2250.0,"best_before_date":"2999-12-31","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":10,"amount":24,"amount_aggregated":24.0,"value":18.6,"best_before_date":"2026-01-20","amount_opened":1,"amount_opened_aggregated":1.0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":11,"amount":1000,"amount_aggregated":1000.0,"value":9.0,"best_before_date":"2026-01-16","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":12,"amount":12,"amount_aggregated":12.0,"value":1.8,"best_before_date":"2026-01-16","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":13,"amount":12,"amount_aggregated":12.0,"value":3.8,"best_before_date":"2026-01-12","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":0,"due_type":2},
+{"product_id":14,"amount":3,"amount_aggregated":3.0,"value":1.8,"best_before_date":"2026-01-15","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":0,"due_type":2},
+{"product_id":15,"amount":3,"amount_aggregated":3.0,"value":0.45,"best_before_date":"2026-01-20","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":16,"amount":440,"amount_aggregated":440.0,"value":0.88,"best_before_date":"2999-12-31","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":17,"amount":6,"amount_aggregated":6.0,"value":2.4,"best_before_date":"2026-04-25","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":0,"due_type":1},
+{"product_id":18,"amount":3,"amount_aggregated":3.0,"value":2.4,"best_before_date":"2026-01-18","amount_opened":0,"amount_opened_aggregated":0.0,"is_aggregated_amount":0,"due_type":1}
+]
+}

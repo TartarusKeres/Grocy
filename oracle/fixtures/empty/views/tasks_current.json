@@ -1,0 +1,7 @@
+{
+"name": "tasks_current",
+"type": "view",
+"columns": ["id","name","description","due_date","done","done_timestamp","category_id","assigned_to_user_id","row_created_timestamp"],
+"empty_strings": {},
+"rows": []
+}

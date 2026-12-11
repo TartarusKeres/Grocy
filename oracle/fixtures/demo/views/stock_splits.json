@@ -1,0 +1,7 @@
+{
+"name": "stock_splits",
+"type": "view",
+"columns": ["product_id","total_amount","stock_id_to_keep","id_to_keep","id_group","stock_id_group","id"],
+"empty_strings": {},
+"rows": []
+}

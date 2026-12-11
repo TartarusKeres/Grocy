@@ -1,0 +1,9 @@
+{
+"name": "api_keys",
+"type": "table",
+"columns": ["id","api_key","user_id","expires","last_used","row_created_timestamp","key_type","description"],
+"empty_strings": {},
+"rows": [
+{"id":1,"api_key":"oracle-legacy-runner-api-key","user_id":1,"expires":"2999-12-31 23:59:59","last_used":null,"row_created_timestamp":"2026-01-15 12:00:00","key_type":"default","description":"oracle legacy runner"}
+]
+}

@@ -1,0 +1,13 @@
+{
+"name": "product_groups",
+"type": "table",
+"columns": ["id","name","description","row_created_timestamp","active"],
+"empty_strings": {},
+"rows": [
+{"id":1,"name":"Dairy","description":"Milk products","row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":2,"name":"Meat","description":null,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":3,"name":"Baking","description":null,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":4,"name":"Drinks","description":null,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":5,"name":"Retired group","description":null,"row_created_timestamp":"2026-01-15 12:00:00","active":0}
+]
+}

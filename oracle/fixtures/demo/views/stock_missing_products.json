@@ -1,0 +1,10 @@
+{
+"name": "stock_missing_products",
+"type": "view",
+"columns": ["id","name","amount_missing","is_partly_in_stock"],
+"empty_strings": {},
+"rows": [
+{"id":3,"name":"Gummy bears","amount_missing":4.0,"is_partly_in_stock":1},
+{"id":4,"name":"Crisps","amount_missing":5.0,"is_partly_in_stock":1}
+]
+}

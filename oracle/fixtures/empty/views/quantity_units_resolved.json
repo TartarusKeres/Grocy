@@ -1,0 +1,7 @@
+{
+"name": "quantity_units_resolved",
+"type": "view",
+"columns": ["id","qu_id","related_qu_id","factor"],
+"empty_strings": {},
+"rows": []
+}

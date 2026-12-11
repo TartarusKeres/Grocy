@@ -1,0 +1,7 @@
+{
+"name": "chores_log",
+"type": "table",
+"columns": ["id","chore_id","tracked_time","done_by_user_id","row_created_timestamp","undone","undone_timestamp","skipped","scheduled_execution_time"],
+"empty_strings": {},
+"rows": []
+}

@@ -1,0 +1,23 @@
+{
+"name": "recipes_nestings",
+"type": "table",
+"columns": ["id","recipe_id","includes_recipe_id","row_created_timestamp","servings"],
+"empty_strings": {},
+"rows": [
+{"id":1,"recipe_id":2,"includes_recipe_id":1,"row_created_timestamp":"2026-01-15 12:00:00","servings":2},
+{"id":2,"recipe_id":3,"includes_recipe_id":2,"row_created_timestamp":"2026-01-15 12:00:00","servings":4},
+{"id":3,"recipe_id":4,"includes_recipe_id":1,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":4,"recipe_id":0,"includes_recipe_id":4,"row_created_timestamp":"2026-01-15 12:00:00","servings":2},
+{"id":6,"recipe_id":-2,"includes_recipe_id":4,"row_created_timestamp":"2026-01-15 12:00:00","servings":2},
+{"id":10,"recipe_id":-5,"includes_recipe_id":5,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":11,"recipe_id":-6,"includes_recipe_id":3,"row_created_timestamp":"2026-01-15 12:00:00","servings":3},
+{"id":12,"recipe_id":-6,"includes_recipe_id":5,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":16,"recipe_id":-8,"includes_recipe_id":3,"row_created_timestamp":"2026-01-15 12:00:00","servings":3},
+{"id":20,"recipe_id":-12,"includes_recipe_id":3,"row_created_timestamp":"2026-01-15 12:00:00","servings":3},
+{"id":21,"recipe_id":-12,"includes_recipe_id":4,"row_created_timestamp":"2026-01-15 12:00:00","servings":2},
+{"id":22,"recipe_id":-12,"includes_recipe_id":5,"row_created_timestamp":"2026-01-15 12:00:00","servings":1},
+{"id":23,"recipe_id":-13,"includes_recipe_id":3,"row_created_timestamp":"2026-01-15 12:00:00","servings":4},
+{"id":24,"recipe_id":-14,"includes_recipe_id":3,"row_created_timestamp":"2026-01-15 12:00:00","servings":4},
+{"id":25,"recipe_id":-15,"includes_recipe_id":3,"row_created_timestamp":"2026-01-15 12:00:00","servings":4}
+]
+}

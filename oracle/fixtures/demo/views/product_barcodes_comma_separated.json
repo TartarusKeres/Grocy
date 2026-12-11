@@ -1,0 +1,10 @@
+{
+"name": "product_barcodes_comma_separated",
+"type": "view",
+"columns": ["id","product_id","barcodes"],
+"empty_strings": {},
+"rows": [
+{"id":3,"product_id":4,"barcodes":"42141099"},
+{"id":1,"product_id":8,"barcodes":"22111968,22114358"}
+]
+}

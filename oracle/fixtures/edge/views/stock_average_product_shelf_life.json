@@ -1,0 +1,28 @@
+{
+"name": "stock_average_product_shelf_life",
+"type": "view",
+"columns": ["id","average_shelf_life_days"],
+"empty_strings": {},
+"rows": [
+{"id":1,"average_shelf_life_days":21.333333333333332},
+{"id":2,"average_shelf_life_days":-1},
+{"id":3,"average_shelf_life_days":20.0},
+{"id":4,"average_shelf_life_days":39.0},
+{"id":5,"average_shelf_life_days":300.0},
+{"id":6,"average_shelf_life_days":355731.0},
+{"id":7,"average_shelf_life_days":400.0},
+{"id":8,"average_shelf_life_days":217.5},
+{"id":9,"average_shelf_life_days":355731.0},
+{"id":10,"average_shelf_life_days":112.5},
+{"id":11,"average_shelf_life_days":2.0},
+{"id":12,"average_shelf_life_days":1.0},
+{"id":13,"average_shelf_life_days":20.0},
+{"id":14,"average_shelf_life_days":0.0},
+{"id":15,"average_shelf_life_days":5.5},
+{"id":16,"average_shelf_life_days":355731.0},
+{"id":17,"average_shelf_life_days":100.0},
+{"id":18,"average_shelf_life_days":31.5},
+{"id":19,"average_shelf_life_days":-1},
+{"id":20,"average_shelf_life_days":-1}
+]
+}

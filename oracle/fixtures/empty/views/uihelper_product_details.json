@@ -1,0 +1,7 @@
+{
+"name": "uihelper_product_details",
+"type": "view",
+"columns": ["id","last_purchased_date","last_purchased_price","last_purchased_shopping_location_id","average_price","average_shelf_life_days","current_price","last_used_date","next_due_date","spoil_rate","qu_factor_purchase_to_stock","qu_factor_price_to_stock","has_childs"],
+"empty_strings": {},
+"rows": []
+}

@@ -1,0 +1,7 @@
+{
+"name": "products_resolved",
+"type": "view",
+"columns": ["parent_product_id","sub_product_id"],
+"empty_strings": {},
+"rows": []
+}

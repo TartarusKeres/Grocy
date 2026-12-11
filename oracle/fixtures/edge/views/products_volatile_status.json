@@ -1,0 +1,28 @@
+{
+"name": "products_volatile_status",
+"type": "view",
+"columns": ["id","product_id","product_name","current_due_status","is_currently_below_min_stock_amount"],
+"empty_strings": {},
+"rows": [
+{"id":-1,"product_id":1,"product_name":"Milk","current_due_status":"due_soon","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":2,"product_name":"Cheese","current_due_status":"overdue","is_currently_below_min_stock_amount":1},
+{"id":-1,"product_id":3,"product_name":"Gouda","current_due_status":"ok","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":4,"product_name":"Cheddar","current_due_status":"overdue","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":5,"product_name":"Pasta","current_due_status":"ok","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":6,"product_name":"Spaghetti","current_due_status":"ok","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":7,"product_name":"Penne","current_due_status":"ok","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":8,"product_name":"Flour","current_due_status":"ok","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":9,"product_name":"Sugar jar","current_due_status":"ok","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":10,"product_name":"Beer","current_due_status":"due_soon","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":11,"product_name":"Ground meat","current_due_status":"due_soon","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":12,"product_name":"Bread","current_due_status":"due_soon","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":13,"product_name":"Eggs","current_due_status":"expired","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":14,"product_name":"Yogurt","current_due_status":"expired","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":15,"product_name":"Tomatoes","current_due_status":"due_soon","is_currently_below_min_stock_amount":1},
+{"id":-1,"product_id":16,"product_name":"Salt","current_due_status":"ok","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":17,"product_name":"Sparkling water","current_due_status":"ok","is_currently_below_min_stock_amount":1},
+{"id":-1,"product_id":18,"product_name":"Pizza dough","current_due_status":"due_soon","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":19,"product_name":"Discontinued snack","current_due_status":"ok","is_currently_below_min_stock_amount":0},
+{"id":-1,"product_id":20,"product_name":"Saffron","current_due_status":"ok","is_currently_below_min_stock_amount":1}
+]
+}

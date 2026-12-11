@@ -1,0 +1,31 @@
+{
+"name": "userfields",
+"type": "table",
+"columns": ["id","entity","name","caption","type","show_as_column_in_tables","row_created_timestamp","config","sort_number","input_required","default_value"],
+"empty_strings": {},
+"rows": [
+{"id":1,"entity":"products","name":"uf_checkbox","caption":"Organic","type":"checkbox","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":0,"input_required":0,"default_value":null},
+{"id":2,"entity":"products","name":"uf_date","caption":"Opened on","type":"date","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":1,"input_required":0,"default_value":null},
+{"id":3,"entity":"products","name":"uf_datetime","caption":"Last checked","type":"datetime","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":2,"input_required":0,"default_value":null},
+{"id":4,"entity":"products","name":"uf_number_integral","caption":"Shelf","type":"number-integral","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":3,"input_required":0,"default_value":"1"},
+{"id":5,"entity":"products","name":"uf_number_decimal","caption":"Rating","type":"number-decimal","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":4,"input_required":0,"default_value":null},
+{"id":6,"entity":"products","name":"uf_number_currency","caption":"Deposit","type":"number-currency","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":5,"input_required":0,"default_value":null},
+{"id":7,"entity":"products","name":"uf_file","caption":"Data sheet","type":"file","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":6,"input_required":0,"default_value":null},
+{"id":8,"entity":"products","name":"uf_image","caption":"Photo","type":"image","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":7,"input_required":0,"default_value":null},
+{"id":9,"entity":"products","name":"uf_link","caption":"Website","type":"link","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":8,"input_required":0,"default_value":null},
+{"id":10,"entity":"products","name":"uf_link_with_title","caption":"Recipe link","type":"link-with-title","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":9,"input_required":0,"default_value":null},
+{"id":11,"entity":"products","name":"uf_preset_checklist","caption":"Allergens","type":"preset-checklist","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":"Gluten\nLactose\nNuts","sort_number":10,"input_required":0,"default_value":null},
+{"id":12,"entity":"products","name":"uf_preset_list","caption":"Origin","type":"preset-list","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":"Local\nEU\nOverseas","sort_number":11,"input_required":0,"default_value":null},
+{"id":13,"entity":"products","name":"uf_text_single_line","caption":"Brand","type":"text-single-line","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":12,"input_required":1,"default_value":null},
+{"id":14,"entity":"products","name":"uf_text_multi_line","caption":"Notes","type":"text-multi-line","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":13,"input_required":0,"default_value":null},
+{"id":15,"entity":"chores","name":"room","caption":"Room","type":"preset-list","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":"Kitchen\nBathroom\nGarden","sort_number":null,"input_required":0,"default_value":null},
+{"id":16,"entity":"chores","name":"effort","caption":"Effort","type":"number-integral","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":null,"input_required":0,"default_value":null},
+{"id":17,"entity":"batteries","name":"battery_type","caption":"Type","type":"text-single-line","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":null,"input_required":0,"default_value":null},
+{"id":18,"entity":"locations","name":"temperature","caption":"Temperature","type":"number-decimal","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":null,"input_required":0,"default_value":null},
+{"id":19,"entity":"stock","name":"lot","caption":"Lot number","type":"text-single-line","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":null,"input_required":0,"default_value":null},
+{"id":20,"entity":"recipes","name":"cuisine","caption":"Cuisine","type":"preset-list","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":"Italian\nGerman","sort_number":null,"input_required":0,"default_value":null},
+{"id":21,"entity":"users","name":"nickname","caption":"Nickname","type":"text-single-line","show_as_column_in_tables":0,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":null,"input_required":0,"default_value":null},
+{"id":22,"entity":"userentity-books","name":"title","caption":"Title","type":"text-single-line","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":null,"input_required":0,"default_value":null},
+{"id":23,"entity":"userentity-books","name":"read","caption":"Read","type":"checkbox","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":null,"input_required":0,"default_value":null}
+]
+}

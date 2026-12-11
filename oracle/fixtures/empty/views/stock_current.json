@@ -1,0 +1,7 @@
+{
+"name": "stock_current",
+"type": "view",
+"columns": ["product_id","amount","amount_aggregated","value","best_before_date","amount_opened","amount_opened_aggregated","is_aggregated_amount","due_type"],
+"empty_strings": {},
+"rows": []
+}

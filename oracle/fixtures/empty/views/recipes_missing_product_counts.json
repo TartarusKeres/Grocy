@@ -1,0 +1,7 @@
+{
+"name": "recipes_missing_product_counts",
+"type": "view",
+"columns": ["recipe_id","missing_products_count"],
+"empty_strings": {},
+"rows": []
+}

@@ -1,0 +1,7 @@
+{
+"name": "stock_current_location_content",
+"type": "view",
+"columns": ["location_id","product_id","amount","value","best_before_date","amount_opened"],
+"empty_strings": {},
+"rows": []
+}

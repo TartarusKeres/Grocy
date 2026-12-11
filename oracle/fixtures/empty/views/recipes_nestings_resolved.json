@@ -1,0 +1,7 @@
+{
+"name": "recipes_nestings_resolved",
+"type": "view",
+"columns": ["recipe_id","includes_recipe_id","includes_servings","level","id"],
+"empty_strings": {},
+"rows": []
+}

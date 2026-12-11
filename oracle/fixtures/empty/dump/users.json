@@ -1,0 +1,9 @@
+{
+"name": "users",
+"type": "table",
+"columns": ["id","username","first_name","last_name","password","row_created_timestamp","picture_file_name"],
+"empty_strings": {},
+"rows": [
+{"id":1,"username":"admin","first_name":null,"last_name":null,"password":"$argon2id$v=19$m=65536,t=4,p=1$VlV1RlFseTgvcTVwdHZDUA$eNx9FW16LGU9tUAdnEvbrE78EQmnhHD7YIWLUA62VZg","row_created_timestamp":"2026-01-15 12:00:00","picture_file_name":null}
+]
+}

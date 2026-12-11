@@ -1,0 +1,12 @@
+{
+"name": "stock_missing_products",
+"type": "view",
+"columns": ["id","name","amount_missing","is_partly_in_stock"],
+"empty_strings": {},
+"rows": [
+{"id":2,"name":"Cheese","amount_missing":300.0,"is_partly_in_stock":1},
+{"id":15,"name":"Tomatoes","amount_missing":1.0,"is_partly_in_stock":1},
+{"id":17,"name":"Sparkling water","amount_missing":6.0,"is_partly_in_stock":1},
+{"id":20,"name":"Saffron","amount_missing":1,"is_partly_in_stock":0}
+]
+}

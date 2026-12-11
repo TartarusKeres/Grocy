@@ -1,0 +1,7 @@
+{
+"name": "recipes_nestings",
+"type": "table",
+"columns": ["id","recipe_id","includes_recipe_id","row_created_timestamp","servings"],
+"empty_strings": {},
+"rows": []
+}

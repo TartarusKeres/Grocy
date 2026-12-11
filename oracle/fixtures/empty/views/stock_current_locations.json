@@ -1,0 +1,7 @@
+{
+"name": "stock_current_locations",
+"type": "view",
+"columns": ["id","product_id","amount","location_id","location_name","location_is_freezer"],
+"empty_strings": {},
+"rows": []
+}

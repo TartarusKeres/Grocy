@@ -1,0 +1,30 @@
+{
+"name": "quantity_unit_conversions",
+"type": "table",
+"columns": ["id","from_qu_id","to_qu_id","factor","product_id","row_created_timestamp"],
+"empty_strings": {"product_id":[10,11]},
+"rows": [
+{"id":1,"from_qu_id":5,"to_qu_id":4,"factor":1000.0,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":2,"from_qu_id":4,"to_qu_id":5,"factor":0.001,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":3,"from_qu_id":7,"to_qu_id":6,"factor":1000.0,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":4,"from_qu_id":6,"to_qu_id":7,"factor":0.001,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":5,"from_qu_id":11,"to_qu_id":4,"factor":12.5,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":6,"from_qu_id":4,"to_qu_id":11,"factor":0.08,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":7,"from_qu_id":12,"to_qu_id":6,"factor":236.588,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":8,"from_qu_id":6,"to_qu_id":12,"factor":0.0042267570629110525,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":9,"from_qu_id":13,"to_qu_id":2,"factor":12.0,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":10,"from_qu_id":2,"to_qu_id":13,"factor":0.08333333333333333,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":11,"from_qu_id":12,"to_qu_id":11,"factor":16.0,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":12,"from_qu_id":11,"to_qu_id":12,"factor":0.0625,"product_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":13,"from_qu_id":9,"to_qu_id":8,"factor":20.0,"product_id":10,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":14,"from_qu_id":8,"to_qu_id":9,"factor":0.05,"product_id":10,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":15,"from_qu_id":8,"to_qu_id":6,"factor":500.0,"product_id":10,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":16,"from_qu_id":6,"to_qu_id":8,"factor":0.002,"product_id":10,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":17,"from_qu_id":3,"to_qu_id":8,"factor":6.0,"product_id":10,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":18,"from_qu_id":8,"to_qu_id":3,"factor":0.16666666666666666,"product_id":10,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":19,"from_qu_id":2,"to_qu_id":10,"factor":20.0,"product_id":12,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":20,"from_qu_id":10,"to_qu_id":2,"factor":0.05,"product_id":12,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":21,"from_qu_id":3,"to_qu_id":8,"factor":6.0,"product_id":17,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":22,"from_qu_id":8,"to_qu_id":3,"factor":0.16666666666666666,"product_id":17,"row_created_timestamp":"2026-01-15 12:00:00"}
+]
+}

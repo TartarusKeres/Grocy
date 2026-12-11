@@ -1,0 +1,7 @@
+{
+"name": "userentities",
+"type": "table",
+"columns": ["id","name","caption","description","show_in_sidebar_menu","icon_css_class","row_created_timestamp"],
+"empty_strings": {},
+"rows": []
+}

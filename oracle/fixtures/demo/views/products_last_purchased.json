@@ -1,0 +1,32 @@
+{
+"name": "products_last_purchased",
+"type": "view",
+"columns": ["id","product_id","amount","best_before_date","purchased_date","location_id","shopping_location_id","price"],
+"empty_strings": {},
+"rows": [
+{"id":1,"product_id":1,"amount":12,"best_before_date":"2026-07-14","purchased_date":"2026-01-14","location_id":4,"shopping_location_id":1,"price":0.5375},
+{"id":1,"product_id":2,"amount":12,"best_before_date":"2027-01-15","purchased_date":"2026-01-14","location_id":4,"shopping_location_id":2,"price":0.7575},
+{"id":1,"product_id":3,"amount":1,"best_before_date":"2026-07-14","purchased_date":"2026-01-05","location_id":4,"shopping_location_id":1,"price":0.56},
+{"id":1,"product_id":4,"amount":1,"best_before_date":"2026-07-14","purchased_date":"2026-01-05","location_id":4,"shopping_location_id":2,"price":1.9275},
+{"id":1,"product_id":5,"amount":1,"best_before_date":"2026-01-16","purchased_date":"2026-01-14","location_id":2,"shopping_location_id":2,"price":2.465},
+{"id":1,"product_id":6,"amount":1,"best_before_date":"2027-09-07","purchased_date":"2026-01-05","location_id":3,"shopping_location_id":2,"price":5.5075},
+{"id":1,"product_id":7,"amount":1,"best_before_date":"2028-03-25","purchased_date":"2026-01-05","location_id":5,"shopping_location_id":1,"price":0.915},
+{"id":1,"product_id":8,"amount":1,"best_before_date":"2028-07-03","purchased_date":"2026-01-05","location_id":5,"shopping_location_id":2,"price":2.335},
+{"id":1,"product_id":9,"amount":1,"best_before_date":"2026-01-29","purchased_date":"2026-01-05","location_id":2,"shopping_location_id":1,"price":0.825},
+{"id":1,"product_id":10,"amount":1,"best_before_date":"2026-02-05","purchased_date":"2026-01-05","location_id":2,"shopping_location_id":2,"price":2.0475},
+{"id":1,"product_id":11,"amount":1,"best_before_date":"2026-01-25","purchased_date":"2026-01-05","location_id":2,"shopping_location_id":1,"price":1.9575},
+{"id":1,"product_id":12,"amount":1,"best_before_date":"2026-01-17","purchased_date":"2026-01-05","location_id":2,"shopping_location_id":2,"price":1.58},
+{"id":1,"product_id":13,"amount":1,"best_before_date":"2026-01-13","purchased_date":"2026-01-05","location_id":2,"shopping_location_id":1,"price":1.91},
+{"id":1,"product_id":14,"amount":1,"best_before_date":"2026-01-17","purchased_date":"2026-01-05","location_id":2,"shopping_location_id":2,"price":3.0275},
+{"id":1,"product_id":15,"amount":1,"best_before_date":"2026-01-13","purchased_date":"2026-01-05","location_id":2,"shopping_location_id":1,"price":4.9575},
+{"id":1,"product_id":20,"amount":1,"best_before_date":"2026-01-14","purchased_date":"2026-01-05","location_id":2,"shopping_location_id":2,"price":4.5025},
+{"id":1,"product_id":21,"amount":1000,"best_before_date":"2026-08-03","purchased_date":"2026-01-05","location_id":3,"shopping_location_id":1,"price":0},
+{"id":1,"product_id":22,"amount":1,"best_before_date":"2026-08-03","purchased_date":"2026-01-05","location_id":3,"shopping_location_id":1,"price":2.72},
+{"id":1,"product_id":23,"amount":1,"best_before_date":"2026-03-16","purchased_date":"2026-01-15","location_id":2,"shopping_location_id":1,"price":5.1575},
+{"id":1,"product_id":24,"amount":2,"best_before_date":"2026-07-14","purchased_date":"2026-01-05","location_id":4,"shopping_location_id":1,"price":1.1025},
+{"id":1,"product_id":25,"amount":2,"best_before_date":"2026-07-14","purchased_date":"2026-01-05","location_id":4,"shopping_location_id":2,"price":6.185},
+{"id":1,"product_id":27,"amount":1,"best_before_date":"2026-02-14","purchased_date":"2026-01-15","location_id":6,"shopping_location_id":2,"price":3.69},
+{"id":1,"product_id":28,"amount":12,"best_before_date":"2026-07-14","purchased_date":"2026-01-08","location_id":2,"shopping_location_id":2,"price":2.875},
+{"id":1,"product_id":29,"amount":12,"best_before_date":"2027-01-15","purchased_date":"2026-01-01","location_id":2,"shopping_location_id":1,"price":1.7525}
+]
+}

@@ -1,0 +1,12 @@
+{
+"name": "batteries_current",
+"type": "view",
+"columns": ["id","battery_id","last_tracked_time","next_estimated_charge_time"],
+"empty_strings": {},
+"rows": [
+{"id":1,"battery_id":1,"last_tracked_time":"2025-07-19 23:59:59","next_estimated_charge_time":"2026-01-15 23:59:59"},
+{"id":2,"battery_id":2,"last_tracked_time":"2025-11-26 12:00:00","next_estimated_charge_time":"2999-12-31 23:59:59"},
+{"id":3,"battery_id":3,"last_tracked_time":"2025-11-11 12:00:00","next_estimated_charge_time":"2026-01-10 12:00:00"},
+{"id":4,"battery_id":4,"last_tracked_time":"2025-11-20 12:00:00","next_estimated_charge_time":"2026-01-19 12:00:00"}
+]
+}

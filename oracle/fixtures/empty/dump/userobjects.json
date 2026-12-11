@@ -1,0 +1,7 @@
+{
+"name": "userobjects",
+"type": "table",
+"columns": ["id","userentity_id","row_created_timestamp"],
+"empty_strings": {},
+"rows": []
+}

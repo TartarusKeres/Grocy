@@ -1,0 +1,7 @@
+{
+"name": "uihelper_stock_current_overview",
+"type": "view",
+"columns": ["id","amount_opened","tare_weight","enable_tare_weight_handling","amount","value","product_id","best_before_date","product_missing","product_name","product_group_name","default_store_name","on_shopping_list","qu_stock_name","qu_stock_name_plural","qu_purchase_name","qu_purchase_name_plural","qu_consume_name","qu_consume_name_plural","qu_price_name","qu_price_name_plural","is_aggregated_amount","amount_opened_aggregated","amount_aggregated","product_calories","calories","calories_aggregated","quick_consume_amount","quick_consume_amount_qu_consume","quick_open_amount","quick_open_amount_qu_consume","due_type","last_purchased","last_price","average_price","min_stock_amount","product_barcodes","product_description","product_default_location_name","parent_product_id","parent_product_name","product_picture_file_name","product_no_own_stock","product_qu_factor_purchase_to_stock","product_qu_factor_price_to_stock","is_in_stock_or_below_min_stock","disable_open"],
+"empty_strings": {},
+"rows": []
+}

@@ -1,0 +1,23 @@
+{
+"name": "recipes_resolved",
+"type": "view",
+"columns": ["id","recipe_id","need_fulfilled","need_fulfilled_with_shopping_list","missing_products_count","costs","costs_per_serving","calories","due_score","product_names_comma_separated","prices_incomplete"],
+"empty_strings": {},
+"rows": [
+{"id":1,"recipe_id":-15,"need_fulfilled":0,"need_fulfilled_with_shopping_list":0,"missing_products_count":2,"costs":52.226,"costs_per_serving":52.226,"calories":57.6,"due_score":14,"product_names_comma_separated":"Ground meat,Tomatoes,Saffron,Flour,Salt,Milk,Milk,Pasta,Cheese","prices_incomplete":1},
+{"id":1,"recipe_id":-14,"need_fulfilled":0,"need_fulfilled_with_shopping_list":0,"missing_products_count":2,"costs":52.226,"costs_per_serving":52.226,"calories":57.6,"due_score":14,"product_names_comma_separated":"Ground meat,Tomatoes,Saffron,Flour,Salt,Milk,Milk,Pasta,Cheese","prices_incomplete":1},
+{"id":1,"recipe_id":-13,"need_fulfilled":0,"need_fulfilled_with_shopping_list":0,"missing_products_count":2,"costs":52.226,"costs_per_serving":52.226,"calories":57.6,"due_score":14,"product_names_comma_separated":"Ground meat,Tomatoes,Saffron,Flour,Salt,Milk,Milk,Pasta,Cheese","prices_incomplete":1},
+{"id":1,"recipe_id":-12,"need_fulfilled":0,"need_fulfilled_with_shopping_list":0,"missing_products_count":3,"costs":46.6295,"costs_per_serving":46.6295,"calories":43.2,"due_score":68,"product_names_comma_separated":"Ground meat,Tomatoes,Tomatoes,Saffron,Flour,Salt,Salt,Milk,Bread,Milk,Eggs,Beer,Pasta,Pizza dough,Yogurt,Cheddar,Cheese","prices_incomplete":1},
+{"id":1,"recipe_id":-11,"need_fulfilled":1,"need_fulfilled_with_shopping_list":1,"missing_products_count":0,"costs":1.2,"costs_per_serving":1.2,"calories":0.0,"due_score":20,"product_names_comma_separated":"Yogurt","prices_incomplete":0},
+{"id":1,"recipe_id":-8,"need_fulfilled":0,"need_fulfilled_with_shopping_list":0,"missing_products_count":2,"costs":39.1695,"costs_per_serving":39.1695,"calories":43.2,"due_score":14,"product_names_comma_separated":"Ground meat,Tomatoes,Saffron,Flour,Salt,Milk,Milk,Pasta,Cheese","prices_incomplete":1},
+{"id":1,"recipe_id":-6,"need_fulfilled":0,"need_fulfilled_with_shopping_list":0,"missing_products_count":2,"costs":40.0695,"costs_per_serving":40.0695,"calories":43.2,"due_score":35,"product_names_comma_separated":"Ground meat,Tomatoes,Saffron,Flour,Salt,Milk,Bread,Milk,Eggs,Pasta,Cheese","prices_incomplete":1},
+{"id":1,"recipe_id":-5,"need_fulfilled":1,"need_fulfilled_with_shopping_list":1,"missing_products_count":0,"costs":0.8999999999999999,"costs_per_serving":0.8999999999999999,"calories":0.0,"due_score":21,"product_names_comma_separated":"Bread,Eggs","prices_incomplete":0},
+{"id":1,"recipe_id":-2,"need_fulfilled":0,"need_fulfilled_with_shopping_list":1,"missing_products_count":1,"costs":5.36,"costs_per_serving":5.36,"calories":0.0,"due_score":13,"product_names_comma_separated":"Tomatoes,Salt,Beer,Pizza dough,Cheddar","prices_incomplete":0},
+{"id":1,"recipe_id":0,"need_fulfilled":0,"need_fulfilled_with_shopping_list":1,"missing_products_count":1,"costs":5.36,"costs_per_serving":5.36,"calories":0.0,"due_score":13,"product_names_comma_separated":"Tomatoes,Salt,Beer,Pizza dough,Cheddar","prices_incomplete":0},
+{"id":1,"recipe_id":1,"need_fulfilled":0,"need_fulfilled_with_shopping_list":1,"missing_products_count":1,"costs":1.81,"costs_per_serving":0.905,"calories":0.0,"due_score":1,"product_names_comma_separated":"Tomatoes,Salt","prices_incomplete":0},
+{"id":1,"recipe_id":2,"need_fulfilled":0,"need_fulfilled_with_shopping_list":1,"missing_products_count":1,"costs":6.3645000000000005,"costs_per_serving":1.5911250000000001,"calories":1.6,"due_score":3,"product_names_comma_separated":"Tomatoes,Salt,Milk,Ground meat","prices_incomplete":0},
+{"id":1,"recipe_id":3,"need_fulfilled":0,"need_fulfilled_with_shopping_list":0,"missing_products_count":1,"costs":16.8425,"costs_per_serving":4.210625,"calories":9.6,"due_score":14,"product_names_comma_separated":"Tomatoes,Saffron,Flour,Salt,Milk,Milk,Pasta,Cheese,Ground meat","prices_incomplete":1},
+{"id":1,"recipe_id":4,"need_fulfilled":1,"need_fulfilled_with_shopping_list":1,"missing_products_count":0,"costs":4.455,"costs_per_serving":2.2275,"calories":0.0,"due_score":13,"product_names_comma_separated":"Salt,Beer,Tomatoes,Pizza dough,Cheddar","prices_incomplete":0},
+{"id":1,"recipe_id":5,"need_fulfilled":1,"need_fulfilled_with_shopping_list":1,"missing_products_count":0,"costs":0.8999999999999999,"costs_per_serving":0.8999999999999999,"calories":0.0,"due_score":21,"product_names_comma_separated":"Bread,Eggs","prices_incomplete":0}
+]
+}

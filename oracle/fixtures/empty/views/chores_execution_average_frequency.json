@@ -1,0 +1,7 @@
+{
+"name": "chores_execution_average_frequency",
+"type": "view",
+"columns": ["chore_id","average_frequency_hours"],
+"empty_strings": {},
+"rows": []
+}

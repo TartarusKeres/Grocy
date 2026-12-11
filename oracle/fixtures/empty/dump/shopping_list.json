@@ -1,0 +1,7 @@
+{
+"name": "shopping_list",
+"type": "table",
+"columns": ["id","product_id","note","amount","row_created_timestamp","shopping_list_id","done","qu_id"],
+"empty_strings": {},
+"rows": []
+}

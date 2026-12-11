@@ -1,0 +1,7 @@
+{
+"name": "stock_log",
+"type": "table",
+"columns": ["id","product_id","amount","best_before_date","purchased_date","used_date","spoiled","stock_id","transaction_type","price","undone","undone_timestamp","opened_date","location_id","recipe_id","correlation_id","transaction_id","stock_row_id","shopping_location_id","user_id","row_created_timestamp","note"],
+"empty_strings": {},
+"rows": []
+}

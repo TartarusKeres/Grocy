@@ -1,0 +1,14 @@
+{
+"name": "chores_current",
+"type": "view",
+"columns": ["id","chore_id","chore_name","last_tracked_time","next_estimated_execution_time","track_date_only","next_execution_assigned_to_user_id","is_rescheduled","is_reassigned"],
+"empty_strings": {},
+"rows": [
+{"id":1,"chore_id":1,"chore_name":"Change towels in the bathroom","last_tracked_time":"2026-01-15 00:00:00","next_estimated_execution_time":"2026-01-18 23:59:59","track_date_only":1,"next_execution_assigned_to_user_id":2,"is_rescheduled":0,"is_reassigned":0},
+{"id":2,"chore_id":2,"chore_name":"Mop the kitchen floor","last_tracked_time":"2026-01-08 00:00:00","next_estimated_execution_time":"2026-01-12 23:59:59","track_date_only":1,"next_execution_assigned_to_user_id":1,"is_rescheduled":0,"is_reassigned":0},
+{"id":3,"chore_id":3,"chore_name":"Take out the trash","last_tracked_time":"2026-01-13 00:00:00","next_estimated_execution_time":"2026-01-15 23:59:59","track_date_only":1,"next_execution_assigned_to_user_id":4,"is_rescheduled":0,"is_reassigned":0},
+{"id":4,"chore_id":4,"chore_name":"Vacuum the living room floor","last_tracked_time":"2026-01-15 00:00:00","next_estimated_execution_time":"2026-01-17 23:59:59","track_date_only":1,"next_execution_assigned_to_user_id":null,"is_rescheduled":0,"is_reassigned":0},
+{"id":5,"chore_id":5,"chore_name":"Clean the litter box","last_tracked_time":"2026-01-14 00:00:00","next_estimated_execution_time":"2026-01-15 23:59:59","track_date_only":1,"next_execution_assigned_to_user_id":2,"is_rescheduled":0,"is_reassigned":0},
+{"id":6,"chore_id":6,"chore_name":"Change the bed sheets","last_tracked_time":"2025-12-25 00:00:00","next_estimated_execution_time":"2026-01-25 23:59:59","track_date_only":1,"next_execution_assigned_to_user_id":null,"is_rescheduled":1,"is_reassigned":0}
+]
+}

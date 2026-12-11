@@ -1,0 +1,7 @@
+{
+"name": "products_price_history",
+"type": "view",
+"columns": ["id","product_id","price","amount","purchased_date","shopping_location_id","transaction_type"],
+"empty_strings": {},
+"rows": []
+}

@@ -1,0 +1,21 @@
+{
+"name": "quantity_units",
+"type": "table",
+"columns": ["id","name","description","row_created_timestamp","name_plural","plural_forms","active"],
+"empty_strings": {},
+"rows": [
+{"id":2,"name":"Piece","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Pieces","plural_forms":null,"active":1},
+{"id":3,"name":"Pack","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Packs","plural_forms":null,"active":1},
+{"id":4,"name":"Gram","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Grams","plural_forms":null,"active":1},
+{"id":5,"name":"Kilogram","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Kilograms","plural_forms":null,"active":1},
+{"id":6,"name":"Milliliter","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Milliliters","plural_forms":null,"active":1},
+{"id":7,"name":"Liter","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Liters","plural_forms":null,"active":1},
+{"id":8,"name":"Bottle","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Bottles","plural_forms":null,"active":1},
+{"id":9,"name":"Crate","description":"Beer crate","row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Crates","plural_forms":null,"active":1},
+{"id":10,"name":"Slice","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Slices","plural_forms":"Slice\nSlices","active":1},
+{"id":11,"name":"Tablespoon","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Tablespoons","plural_forms":null,"active":1},
+{"id":12,"name":"Cup","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Cups","plural_forms":null,"active":1},
+{"id":13,"name":"Dozen","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Dozens","plural_forms":null,"active":1},
+{"id":14,"name":"Old unit","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Old units","plural_forms":null,"active":0}
+]
+}

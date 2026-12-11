@@ -1,0 +1,10 @@
+{
+"name": "userentities",
+"type": "table",
+"columns": ["id","name","caption","description","show_in_sidebar_menu","icon_css_class","row_created_timestamp"],
+"empty_strings": {},
+"rows": [
+{"id":1,"name":"books","caption":"Books","description":"Home library","show_in_sidebar_menu":1,"icon_css_class":"fa-solid fa-book","row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":2,"name":"plants","caption":"Plants","description":null,"show_in_sidebar_menu":0,"icon_css_class":null,"row_created_timestamp":"2026-01-15 12:00:00"}
+]
+}

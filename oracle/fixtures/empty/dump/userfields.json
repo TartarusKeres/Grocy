@@ -1,0 +1,7 @@
+{
+"name": "userfields",
+"type": "table",
+"columns": ["id","entity","name","caption","type","show_as_column_in_tables","row_created_timestamp","config","sort_number","input_required","default_value"],
+"empty_strings": {},
+"rows": []
+}

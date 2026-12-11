@@ -1,0 +1,7 @@
+{
+"name": "products_current_substitutions",
+"type": "view",
+"columns": ["-1","parent_product_id","product_id_effective"],
+"empty_strings": {},
+"rows": []
+}

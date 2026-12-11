@@ -1,0 +1,31 @@
+{
+"name": "meal_plan_internal_recipe_relation",
+"type": "view",
+"columns": ["day","recipe_id"],
+"empty_strings": {},
+"rows": [
+{"day":"2026-01-11","recipe_id":-24},
+{"day":"2026-01-11","recipe_id":-23},
+{"day":"2026-01-12","recipe_id":-30},
+{"day":"2026-01-12","recipe_id":-25},
+{"day":"2026-01-12","recipe_id":-2},
+{"day":"2026-01-13","recipe_id":-30},
+{"day":"2026-01-13","recipe_id":-21},
+{"day":"2026-01-13","recipe_id":-5},
+{"day":"2026-01-14","recipe_id":-30},
+{"day":"2026-01-14","recipe_id":-27},
+{"day":"2026-01-14","recipe_id":-8},
+{"day":"2026-01-15","recipe_id":-30},
+{"day":"2026-01-15","recipe_id":-11},
+{"day":"2026-01-15","recipe_id":-9},
+{"day":"2026-01-16","recipe_id":-30},
+{"day":"2026-01-16","recipe_id":-14},
+{"day":"2026-01-16","recipe_id":-12},
+{"day":"2026-01-17","recipe_id":-30},
+{"day":"2026-01-17","recipe_id":-29},
+{"day":"2026-01-17","recipe_id":-17},
+{"day":"2026-01-18","recipe_id":-30},
+{"day":"2026-01-18","recipe_id":-20},
+{"day":"2026-01-18","recipe_id":-18}
+]
+}

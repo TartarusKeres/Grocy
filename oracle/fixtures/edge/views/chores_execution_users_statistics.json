@@ -1,0 +1,25 @@
+{
+"name": "chores_execution_users_statistics",
+"type": "view",
+"columns": ["id","chore_id","user_id","execution_count"],
+"empty_strings": {},
+"rows": [
+{"id":2,"chore_id":2,"user_id":1,"execution_count":0},
+{"id":2,"chore_id":2,"user_id":2,"execution_count":1},
+{"id":2,"chore_id":2,"user_id":3,"execution_count":1},
+{"id":2,"chore_id":2,"user_id":4,"execution_count":0},
+{"id":3,"chore_id":3,"user_id":2,"execution_count":1},
+{"id":3,"chore_id":3,"user_id":3,"execution_count":1},
+{"id":3,"chore_id":3,"user_id":4,"execution_count":0},
+{"id":4,"chore_id":4,"user_id":1,"execution_count":0},
+{"id":4,"chore_id":4,"user_id":2,"execution_count":0},
+{"id":4,"chore_id":4,"user_id":3,"execution_count":0},
+{"id":4,"chore_id":4,"user_id":4,"execution_count":1},
+{"id":5,"chore_id":5,"user_id":2,"execution_count":1},
+{"id":5,"chore_id":5,"user_id":3,"execution_count":0},
+{"id":7,"chore_id":7,"user_id":1,"execution_count":0},
+{"id":7,"chore_id":7,"user_id":2,"execution_count":1},
+{"id":7,"chore_id":7,"user_id":3,"execution_count":1},
+{"id":7,"chore_id":7,"user_id":4,"execution_count":0}
+]
+}

@@ -1,0 +1,7 @@
+{
+"name": "uihelper_stock_journal_summary",
+"type": "view",
+"columns": ["id","user_id","user_display_name","product_name","product_id","transaction_type","qu_name","qu_name_plural","amount"],
+"empty_strings": {},
+"rows": []
+}

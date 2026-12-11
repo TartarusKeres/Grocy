@@ -1,0 +1,10 @@
+{
+"name": "quantity_units",
+"type": "table",
+"columns": ["id","name","description","row_created_timestamp","name_plural","plural_forms","active"],
+"empty_strings": {},
+"rows": [
+{"id":2,"name":"Piece","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Pieces","plural_forms":null,"active":1},
+{"id":3,"name":"Pack","description":null,"row_created_timestamp":"2026-01-15 12:00:00","name_plural":"Packs","plural_forms":null,"active":1}
+]
+}

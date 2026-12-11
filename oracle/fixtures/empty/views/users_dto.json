@@ -1,0 +1,9 @@
+{
+"name": "users_dto",
+"type": "view",
+"columns": ["id","username","first_name","last_name","row_created_timestamp","display_name","picture_file_name"],
+"empty_strings": {},
+"rows": [
+{"id":1,"username":"admin","first_name":null,"last_name":null,"row_created_timestamp":"2026-01-15 12:00:00","display_name":"admin","picture_file_name":null}
+]
+}

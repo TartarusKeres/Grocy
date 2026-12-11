@@ -1,0 +1,18 @@
+{
+"name": "battery_charge_cycles",
+"type": "table",
+"columns": ["id","battery_id","tracked_time","undone","undone_timestamp","row_created_timestamp"],
+"empty_strings": {},
+"rows": [
+{"id":1,"battery_id":1,"tracked_time":"2024-01-26 12:00:00","undone":0,"undone_timestamp":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":2,"battery_id":1,"tracked_time":"2024-07-24 12:00:00","undone":0,"undone_timestamp":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":3,"battery_id":1,"tracked_time":"2025-01-20 12:00:00","undone":0,"undone_timestamp":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":4,"battery_id":1,"tracked_time":"2025-07-19 23:59:59","undone":0,"undone_timestamp":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":5,"battery_id":2,"tracked_time":"2025-06-29 12:00:00","undone":0,"undone_timestamp":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":6,"battery_id":2,"tracked_time":"2025-08-18 12:00:00","undone":0,"undone_timestamp":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":7,"battery_id":2,"tracked_time":"2025-10-07 12:00:00","undone":0,"undone_timestamp":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":8,"battery_id":2,"tracked_time":"2025-11-26 12:00:00","undone":0,"undone_timestamp":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":9,"battery_id":3,"tracked_time":"2025-11-11 12:00:00","undone":0,"undone_timestamp":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":10,"battery_id":4,"tracked_time":"2025-11-20 12:00:00","undone":0,"undone_timestamp":null,"row_created_timestamp":"2026-01-15 12:00:00"}
+]
+}

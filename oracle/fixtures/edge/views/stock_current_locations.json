@@ -1,0 +1,29 @@
+{
+"name": "stock_current_locations",
+"type": "view",
+"columns": ["id","product_id","amount","location_id","location_name","location_is_freezer"],
+"empty_strings": {},
+"rows": [
+{"id":1,"product_id":1,"amount":3750,"location_id":2,"location_name":"Fridge","location_is_freezer":0},
+{"id":1,"product_id":3,"amount":150,"location_id":2,"location_name":"Fridge","location_is_freezer":0},
+{"id":1,"product_id":4,"amount":250,"location_id":2,"location_name":"Fridge","location_is_freezer":0},
+{"id":1,"product_id":5,"amount":1,"location_id":4,"location_name":"Pantry","location_is_freezer":0},
+{"id":1,"product_id":6,"amount":3,"location_id":4,"location_name":"Pantry","location_is_freezer":0},
+{"id":1,"product_id":7,"amount":2,"location_id":4,"location_name":"Pantry","location_is_freezer":0},
+{"id":1,"product_id":8,"amount":1000,"location_id":2,"location_name":"Fridge","location_is_freezer":0},
+{"id":1,"product_id":8,"amount":2400,"location_id":4,"location_name":"Pantry","location_is_freezer":0},
+{"id":1,"product_id":9,"amount":900,"location_id":4,"location_name":"Pantry","location_is_freezer":0},
+{"id":1,"product_id":10,"amount":6,"location_id":2,"location_name":"Fridge","location_is_freezer":0},
+{"id":1,"product_id":10,"amount":18,"location_id":5,"location_name":"Cellar","location_is_freezer":0},
+{"id":1,"product_id":11,"amount":250,"location_id":2,"location_name":"Fridge","location_is_freezer":0},
+{"id":1,"product_id":11,"amount":750,"location_id":3,"location_name":"Freezer","location_is_freezer":1},
+{"id":1,"product_id":12,"amount":12,"location_id":4,"location_name":"Pantry","location_is_freezer":0},
+{"id":1,"product_id":13,"amount":12,"location_id":2,"location_name":"Fridge","location_is_freezer":0},
+{"id":1,"product_id":14,"amount":3,"location_id":2,"location_name":"Fridge","location_is_freezer":0},
+{"id":1,"product_id":15,"amount":3,"location_id":2,"location_name":"Fridge","location_is_freezer":0},
+{"id":1,"product_id":16,"amount":440,"location_id":4,"location_name":"Pantry","location_is_freezer":0},
+{"id":1,"product_id":17,"amount":6,"location_id":5,"location_name":"Cellar","location_is_freezer":0},
+{"id":1,"product_id":18,"amount":1,"location_id":2,"location_name":"Fridge","location_is_freezer":0},
+{"id":1,"product_id":18,"amount":2,"location_id":3,"location_name":"Freezer","location_is_freezer":1}
+]
+}

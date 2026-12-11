@@ -1,0 +1,7 @@
+{
+"name": "chores_execution_users_statistics",
+"type": "view",
+"columns": ["id","chore_id","user_id","execution_count"],
+"empty_strings": {},
+"rows": []
+}

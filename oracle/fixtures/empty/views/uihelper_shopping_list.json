@@ -1,0 +1,7 @@
+{
+"name": "uihelper_shopping_list",
+"type": "view",
+"columns": ["id","product_id","note","amount","row_created_timestamp","shopping_list_id","done","qu_id","product_name","last_price_unit","last_price_total","price","default_shopping_location_name","qu_name","qu_name_plural","product_group_id","product_group_name","product_barcodes"],
+"empty_strings": {},
+"rows": []
+}

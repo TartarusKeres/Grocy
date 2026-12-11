@@ -1,0 +1,7 @@
+{
+"name": "chores",
+"type": "table",
+"columns": ["id","name","description","period_type","period_days","row_created_timestamp","period_config","track_date_only","rollover","assignment_type","assignment_config","next_execution_assigned_to_user_id","consume_product_on_execution","product_id","product_amount","period_interval","active","start_date","rescheduled_date","rescheduled_next_execution_assigned_to_user_id"],
+"empty_strings": {},
+"rows": []
+}

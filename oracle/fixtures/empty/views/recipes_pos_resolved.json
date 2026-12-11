@@ -1,0 +1,7 @@
+{
+"name": "recipes_pos_resolved",
+"type": "view",
+"columns": ["recipe_id","recipe_pos_id","product_id","recipe_amount","stock_amount","need_fulfilled","missing_amount","amount_on_shopping_list","need_fulfilled_with_shopping_list","qu_id","costs","is_nested_recipe_pos","ingredient_group","product_group","id","recipe_type","child_recipe_id","note","recipe_variable_amount","only_check_single_unit_in_stock","calories","product_active","due_score","product_id_effective","product_name"],
+"empty_strings": {},
+"rows": []
+}

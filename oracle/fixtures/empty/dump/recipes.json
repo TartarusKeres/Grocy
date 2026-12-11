@@ -1,0 +1,7 @@
+{
+"name": "recipes",
+"type": "table",
+"columns": ["id","name","description","row_created_timestamp","picture_file_name","base_servings","desired_servings","not_check_shoppinglist","type","product_id"],
+"empty_strings": {},
+"rows": []
+}

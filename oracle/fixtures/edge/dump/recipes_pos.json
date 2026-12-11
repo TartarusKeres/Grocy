@@ -1,0 +1,24 @@
+{
+"name": "recipes_pos",
+"type": "table",
+"columns": ["id","recipe_id","product_id","amount","note","qu_id","only_check_single_unit_in_stock","ingredient_group","not_check_stock_fulfillment","row_created_timestamp","variable_amount","price_factor","round_up"],
+"empty_strings": {},
+"rows": [
+{"id":1,"recipe_id":1,"product_id":15,"amount":4.0,"note":null,"qu_id":2,"only_check_single_unit_in_stock":0,"ingredient_group":"Sauce","not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":2,"recipe_id":1,"product_id":16,"amount":5.0,"note":"To taste","qu_id":4,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":"a pinch","price_factor":1.0,"round_up":0},
+{"id":3,"recipe_id":2,"product_id":11,"amount":500.0,"note":null,"qu_id":4,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":4,"recipe_id":2,"product_id":1,"amount":0.1,"note":null,"qu_id":7,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":0.5,"round_up":0},
+{"id":5,"recipe_id":3,"product_id":5,"amount":1.0,"note":null,"qu_id":3,"only_check_single_unit_in_stock":1,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":6,"recipe_id":3,"product_id":2,"amount":250.0,"note":null,"qu_id":4,"only_check_single_unit_in_stock":0,"ingredient_group":"Topping","not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":7,"recipe_id":3,"product_id":8,"amount":2.5,"note":null,"qu_id":11,"only_check_single_unit_in_stock":0,"ingredient_group":"Bechamel","not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":1},
+{"id":8,"recipe_id":3,"product_id":1,"amount":0.5,"note":null,"qu_id":7,"only_check_single_unit_in_stock":0,"ingredient_group":"Bechamel","not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":9,"recipe_id":3,"product_id":20,"amount":1.0,"note":null,"qu_id":4,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":1,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":10,"recipe_id":4,"product_id":18,"amount":1.0,"note":null,"qu_id":2,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":11,"recipe_id":4,"product_id":4,"amount":100.0,"note":null,"qu_id":4,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":12,"recipe_id":4,"product_id":10,"amount":1.0,"note":"For the cook","qu_id":8,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":13,"recipe_id":5,"product_id":13,"amount":2.0,"note":null,"qu_id":2,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":14,"recipe_id":5,"product_id":12,"amount":2.0,"note":null,"qu_id":10,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":17,"recipe_id":-11,"product_id":14,"amount":2.0,"note":null,"qu_id":2,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0},
+{"id":18,"recipe_id":-12,"product_id":14,"amount":2.0,"note":null,"qu_id":2,"only_check_single_unit_in_stock":0,"ingredient_group":null,"not_check_stock_fulfillment":0,"row_created_timestamp":"2026-01-15 12:00:00","variable_amount":null,"price_factor":1.0,"round_up":0}
+]
+}

@@ -1,0 +1,7 @@
+{
+"name": "userfield_values_resolved",
+"type": "view",
+"columns": ["id","entity","name","caption","type","show_as_column_in_tables","row_created_timestamp","config","object_id","value"],
+"empty_strings": {},
+"rows": []
+}

@@ -1,0 +1,19 @@
+{
+"name": "recipes_missing_product_counts",
+"type": "view",
+"columns": ["recipe_id","missing_products_count"],
+"empty_strings": {},
+"rows": [
+{"recipe_id":-15,"missing_products_count":2},
+{"recipe_id":-14,"missing_products_count":2},
+{"recipe_id":-13,"missing_products_count":2},
+{"recipe_id":-12,"missing_products_count":3},
+{"recipe_id":-8,"missing_products_count":2},
+{"recipe_id":-6,"missing_products_count":2},
+{"recipe_id":-2,"missing_products_count":1},
+{"recipe_id":0,"missing_products_count":1},
+{"recipe_id":1,"missing_products_count":1},
+{"recipe_id":2,"missing_products_count":1},
+{"recipe_id":3,"missing_products_count":1}
+]
+}

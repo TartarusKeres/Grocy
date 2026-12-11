@@ -1,0 +1,13 @@
+{
+"name": "locations",
+"type": "table",
+"columns": ["id","name","description","row_created_timestamp","is_freezer","active"],
+"empty_strings": {},
+"rows": [
+{"id":2,"name":"Fridge","description":null,"row_created_timestamp":"2026-01-15 12:00:00","is_freezer":0,"active":1},
+{"id":3,"name":"Freezer","description":"Chest freezer","row_created_timestamp":"2026-01-15 12:00:00","is_freezer":1,"active":1},
+{"id":4,"name":"Pantry","description":null,"row_created_timestamp":"2026-01-15 12:00:00","is_freezer":0,"active":1},
+{"id":5,"name":"Cellar","description":null,"row_created_timestamp":"2026-01-15 12:00:00","is_freezer":0,"active":1},
+{"id":6,"name":"Old shed","description":"Not used any more","row_created_timestamp":"2026-01-15 12:00:00","is_freezer":0,"active":0}
+]
+}

@@ -1,0 +1,18 @@
+{
+"name": "quantity_units_resolved",
+"type": "view",
+"columns": ["id","qu_id","related_qu_id","factor"],
+"empty_strings": {},
+"rows": [
+{"id":-1,"qu_id":5,"related_qu_id":4,"factor":1000.0},
+{"id":-1,"qu_id":4,"related_qu_id":5,"factor":0.001},
+{"id":-1,"qu_id":7,"related_qu_id":6,"factor":1000.0},
+{"id":-1,"qu_id":6,"related_qu_id":7,"factor":0.001},
+{"id":-1,"qu_id":11,"related_qu_id":4,"factor":12.5},
+{"id":-1,"qu_id":4,"related_qu_id":11,"factor":0.08},
+{"id":-1,"qu_id":12,"related_qu_id":6,"factor":236.588},
+{"id":-1,"qu_id":6,"related_qu_id":12,"factor":0.0042267570629110525},
+{"id":-1,"qu_id":13,"related_qu_id":2,"factor":12.0},
+{"id":-1,"qu_id":2,"related_qu_id":13,"factor":0.08333333333333333}
+]
+}

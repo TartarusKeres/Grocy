@@ -1,0 +1,7 @@
+{
+"name": "cache__products_average_price",
+"type": "table",
+"columns": ["id","product_id","price"],
+"empty_strings": {},
+"rows": []
+}

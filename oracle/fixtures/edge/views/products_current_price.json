@@ -1,0 +1,28 @@
+{
+"name": "products_current_price",
+"type": "view",
+"columns": ["id","product_id","price"],
+"empty_strings": {},
+"rows": [
+{"id":-1,"product_id":1,"price":1.09},
+{"id":-1,"product_id":2,"price":null},
+{"id":-1,"product_id":5,"price":1.5},
+{"id":-1,"product_id":8,"price":0.0012},
+{"id":-1,"product_id":9,"price":2.5},
+{"id":-1,"product_id":10,"price":0.85},
+{"id":-1,"product_id":11,"price":0.009},
+{"id":-1,"product_id":12,"price":0.15},
+{"id":-1,"product_id":13,"price":0.3},
+{"id":-1,"product_id":14,"price":0.6},
+{"id":-1,"product_id":15,"price":0.45},
+{"id":-1,"product_id":16,"price":0.002},
+{"id":-1,"product_id":17,"price":0.4},
+{"id":-1,"product_id":18,"price":1.2},
+{"id":-1,"product_id":19,"price":null},
+{"id":-1,"product_id":20,"price":null},
+{"id":-1,"product_id":3,"price":0.012},
+{"id":-1,"product_id":4,"price":0.015},
+{"id":-1,"product_id":6,"price":0.89},
+{"id":-1,"product_id":7,"price":0.99}
+]
+}

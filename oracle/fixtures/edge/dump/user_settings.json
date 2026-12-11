@@ -1,0 +1,10 @@
+{
+"name": "user_settings",
+"type": "table",
+"columns": ["id","user_id","key","value","row_created_timestamp","row_updated_timestamp"],
+"empty_strings": {},
+"rows": [
+{"id":1,"user_id":1,"key":"stock_due_soon_days","value":"7","row_created_timestamp":"2026-01-15 12:00:00","row_updated_timestamp":"2026-01-15 12:00:00"},
+{"id":2,"user_id":1,"key":"shopping_list_show_calendar","value":"1","row_created_timestamp":"2026-01-15 12:00:00","row_updated_timestamp":"2026-01-15 12:00:00"}
+]
+}

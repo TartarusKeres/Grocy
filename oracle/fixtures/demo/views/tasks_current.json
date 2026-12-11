@@ -1,0 +1,13 @@
+{
+"name": "tasks_current",
+"type": "view",
+"columns": ["id","name","description","due_date","done","done_timestamp","category_id","assigned_to_user_id","row_created_timestamp"],
+"empty_strings": {},
+"rows": [
+{"id":1,"name":"Task1","description":null,"due_date":null,"done":0,"done_timestamp":null,"category_id":null,"assigned_to_user_id":null,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":2,"name":"Task2","description":null,"due_date":"2026-01-14","done":0,"done_timestamp":null,"category_id":1,"assigned_to_user_id":1,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":3,"name":"Task3","description":null,"due_date":"2026-01-15","done":0,"done_timestamp":null,"category_id":1,"assigned_to_user_id":1,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":4,"name":"Task4","description":null,"due_date":"2026-01-19","done":0,"done_timestamp":null,"category_id":null,"assigned_to_user_id":1,"row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":5,"name":"Task5","description":null,"due_date":"2026-02-04","done":0,"done_timestamp":null,"category_id":null,"assigned_to_user_id":null,"row_created_timestamp":"2026-01-15 12:00:00"}
+]
+}

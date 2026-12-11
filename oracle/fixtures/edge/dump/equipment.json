@@ -1,0 +1,10 @@
+{
+"name": "equipment",
+"type": "table",
+"columns": ["id","name","description","instruction_manual_file_name","row_created_timestamp"],
+"empty_strings": {},
+"rows": [
+{"id":1,"name":"Stand mixer","description":"<p>Kitchen <i>helper</i></p>","instruction_manual_file_name":"mixer-manual.pdf","row_created_timestamp":"2026-01-15 12:00:00"},
+{"id":2,"name":"Vacuum cleaner","description":null,"instruction_manual_file_name":null,"row_created_timestamp":"2026-01-15 12:00:00"}
+]
+}

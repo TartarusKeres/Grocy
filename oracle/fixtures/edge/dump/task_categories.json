@@ -1,0 +1,10 @@
+{
+"name": "task_categories",
+"type": "table",
+"columns": ["id","name","description","row_created_timestamp","active"],
+"empty_strings": {},
+"rows": [
+{"id":1,"name":"Household","description":null,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":2,"name":"Paperwork","description":"Bills and forms","row_created_timestamp":"2026-01-15 12:00:00","active":1}
+]
+}

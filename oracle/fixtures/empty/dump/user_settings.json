@@ -1,0 +1,7 @@
+{
+"name": "user_settings",
+"type": "table",
+"columns": ["id","user_id","key","value","row_created_timestamp","row_updated_timestamp"],
+"empty_strings": {},
+"rows": []
+}

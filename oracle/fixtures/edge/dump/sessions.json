@@ -1,0 +1,7 @@
+{
+"name": "sessions",
+"type": "table",
+"columns": ["id","user_id","token_type","token_hash","expires","last_used","client_info","row_created_timestamp"],
+"empty_strings": {},
+"rows": []
+}

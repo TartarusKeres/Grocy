@@ -1,0 +1,7 @@
+{
+"name": "stock_average_product_shelf_life",
+"type": "view",
+"columns": ["id","average_shelf_life_days"],
+"empty_strings": {},
+"rows": []
+}

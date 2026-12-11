@@ -1,0 +1,7 @@
+{
+"name": "stock_missing_products",
+"type": "view",
+"columns": ["id","name","amount_missing","is_partly_in_stock"],
+"empty_strings": {},
+"rows": []
+}

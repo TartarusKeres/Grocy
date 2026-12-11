@@ -1,0 +1,13 @@
+{
+"name": "batteries",
+"type": "table",
+"columns": ["id","name","description","used_in","charge_interval_days","row_created_timestamp","active"],
+"empty_strings": {},
+"rows": [
+{"id":1,"name":"Remote AA","description":"Battery: Remote AA","used_in":"Remote control","charge_interval_days":30,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":2,"name":"Smoke detector 9V","description":"Battery: Smoke detector 9V","used_in":"Remote control","charge_interval_days":180,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":3,"name":"Camera pack","description":"Battery: Camera pack","used_in":"Remote control","charge_interval_days":365,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":4,"name":"Spare cells","description":"Battery: Spare cells","used_in":"Remote control","charge_interval_days":0,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":5,"name":"Old phone","description":"Battery: Old phone","used_in":"Remote control","charge_interval_days":90,"row_created_timestamp":"2026-01-15 12:00:00","active":0}
+]
+}

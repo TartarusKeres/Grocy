@@ -1,0 +1,7 @@
+{
+"name": "battery_charge_cycles",
+"type": "table",
+"columns": ["id","battery_id","tracked_time","undone","undone_timestamp","row_created_timestamp"],
+"empty_strings": {},
+"rows": []
+}

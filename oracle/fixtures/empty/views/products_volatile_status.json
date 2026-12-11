@@ -1,0 +1,7 @@
+{
+"name": "products_volatile_status",
+"type": "view",
+"columns": ["id","product_id","product_name","current_due_status","is_currently_below_min_stock_amount"],
+"empty_strings": {},
+"rows": []
+}
