@@ -62,7 +62,12 @@ FROM php-base AS app
 WORKDIR /grocy
 COPY composer.json composer.lock ./
 # (an extra build CA is already in the system trust store of php-base)
-RUN COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --no-interaction --no-progress --prefer-dist --no-autoloader
+# Dist archives come from api.github.com; where that host is unreachable (rate limit, proxy policy)
+# fall back to git clones of the same locked references.
+RUN set -eux; \
+	export COMPOSER_ALLOW_SUPERUSER=1; \
+	composer install --no-dev --no-interaction --no-progress --prefer-dist --no-autoloader \
+	|| composer install --no-dev --no-interaction --no-progress --prefer-source --no-autoloader
 COPY . .
 COPY --from=yarn-deps /grocy/public/packages ./public/packages
 RUN set -eux; \
