@@ -1,0 +1,4 @@
+# runtime state of the legacy runner (pid/container files, logs, temp data dirs)
+/.state/
+# local (non-Docker) mode: staged copy of the legacy app with composer/yarn dependencies
+/.cache/
