@@ -17,6 +17,7 @@ stop_one() {
 		fi
 		return 0
 	fi
+	# shellcheck disable=SC2034 # filled by sourcing the state file
 	local ORACLE_RUNNER="" CONTAINER="" PID="" DATA_DIR="" LOG=""
 	# shellcheck disable=SC1090
 	source "$sf"

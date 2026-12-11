@@ -23,6 +23,7 @@ check() {
 	fi
 }
 
+# shellcheck disable=SC2016 # PHP/Python code, not shell expansions
 json_get() { php -r '$d = json_decode(stream_get_contents(STDIN), true); $v = $d; foreach (explode(".", $argv[1]) as $k) { $v = $v[$k] ?? null; } echo is_scalar($v) ? $v : json_encode($v);' "$1" 2> /dev/null \
 	|| python3 -c 'import json,sys; v=json.load(sys.stdin)
 for k in sys.argv[1].split("."): v=v.get(k) if isinstance(v,dict) else None
