@@ -1,44 +1,29 @@
-# Legacy UI capture (upgrade versions B1–B5)
+# Legacy UI capture: upgrade releases (P0-04b)
 
-Static reference for the legacy pages whose owner WPs are in the upgrade releases (P0-04b). Same format as `../base/`. Built from the Blade views and view JS, verified on the `demo` runner for screenshots only.
+Notes for the legacy routes whose owner WP is in an upgrade release (B1–B5). The route index is in [../README.md](../README.md#upgrade-routes-b1b5-p0-04b); the note format is the same as `../base/`.
 
-Excluded by ADR-011 (userfields, userentities, batteries, tasks, equipment, calendar, API docs, API keys, label/thermal printing): their routes and buttons are not described, except where a kept page has a dropped button, which is marked in the note.
+## How the notes were made
 
-## Reproduce screenshots
+- Code: the Blade view, the view JS and the controller method of each route (several pages read query parameters on the server), plus the shared components they include.
+- Runner: every page was loaded on the `demo` fixture (`reset.sh demo 8111`, user `Demo User` / `admin`) with the browser clock fixed at the runner's instant (2026-01-15 12:00 UTC). Visible sections, filters, menus, dialogs, Grocycode images and the keyboard behaviour called out in the notes were checked there. Each note's Source line says what was checked.
+- ADR-011: dropped buttons on kept pages ("Configure userfields", "Print … on label printer") are named in the notes as dropped. The demo runner has the label printer feature off, so those buttons do not appear on it.
+
+## Screenshots
+
+`screens/`: recipes overview, recipe form (recipe 1 "Pizza"), meal plan (fixture week, `?start=2026-01-11`) and chores overview. Desktop, 1440 px wide.
 
 ```bash
 oracle/legacy-runner/reset.sh demo 8111
 ORACLE_BASE_URL=http://127.0.0.1:8111 ORACLE_USER="Demo User" ORACLE_PASSWORD=admin \
-  node --experimental-strip-types oracle/ui-capture/capture.ts oracle/ui-capture/upgrades/screens /recipes "/recipe/1" /mealplan /choresoverview
+  node --experimental-strip-types oracle/ui-capture/upgrades/capture-fixed-clock.ts \
+  oracle/ui-capture/upgrades/screens /recipes /recipe/1 "/mealplan?start=2026-01-11" /choresoverview
 ```
 
-Screenshots are reduced to 128 colours with Pillow `quantize` when over 150 KB (same as base).
+- `capture-fixed-clock.ts` is `../capture.ts` with the browser clock pinned to `ORACLE_NOW` (default 2026-01-15 12:00:00, UTC only). Without it, the meal plan opens on the real current week (empty) and relative times read "a year ago".
+- Files over 150 KB were reduced to a 128-colour palette with Pillow `quantize`, as in `../base/`.
+- Reset the runner before capturing: saving forms (for example Enter in the chore form) changes the data.
 
-## Caveats
+## Running the runner here
 
-- Notes are static reads. Lines are unverified against the runner unless stated.
-- Only four screenshots (recipes, recipe 1, meal plan, chores overview), as the WP asks. Recipe id 1 is "Pizza" in the `demo` fixture.
-- The legacy runner in this sandbox runs on Docker (PHP 8.3 locally is below the 8.5 needed for local mode).
-
-## Index
-
-| Route | Release | Note |
-|---|---|---|
-| `/recipes` | B2 | [recipes.md](recipes.md) |
-| `/recipe/{recipeId}` | B2 | [recipe.md](recipe.md) |
-| `/recipe/{recipeId}/pos/{recipePosId}` | B2 | [recipe-pos.md](recipe-pos.md) |
-| `/recipessettings` | B2 | [recipes-settings.md](recipes-settings.md) |
-| `/mealplan` | B2 | [mealplan.md](mealplan.md) |
-| `/mealplansections` | B2 | [mealplan-sections.md](mealplan-sections.md) |
-| `/mealplansection/{sectionId}` | B2 | [mealplan-section.md](mealplan-section.md) |
-| `/choresoverview` | B3 | [chores-overview.md](chores-overview.md) |
-| `/choretracking` | B3 | [chore-tracking.md](chore-tracking.md) |
-| `/choresjournal` | B3 | [chores-journal.md](chores-journal.md) |
-| `/chores` | B3 | [chores.md](chores.md) |
-| `/chore/{choreId}` | B3 | [chore.md](chore.md) |
-| `/choressettings` | B3 | [chores-settings.md](chores-settings.md) |
-| `/stockentry/{entryId}/label` | B4 | [stockentry-label.md](stockentry-label.md) |
-| `/barcodescannertesting` | B4 | [barcode-scanner-testing.md](barcode-scanner-testing.md) |
-| `/manifest` | B5 | [manifest.md](manifest.md) |
-
-Routes owned by P2-18 (files), P2-19 (Grocycode images) and P2-17 (barcode lookup) have no legacy page of their own in these releases.
+- `dockerd` has to be started in the sandbox first. The local PHP (8.3) is too old for the runner's local mode, which needs 8.5.
+- UI routes need a logged-in session; the API key header only works under `/api`.

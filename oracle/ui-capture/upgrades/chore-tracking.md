@@ -3,23 +3,23 @@
 - Legacy: `ChoresController::TrackChoreExecution`
 - Blade view: `views/choretracking.blade.php`
 - View JS: `public/viewjs/choretracking.js`
-- Release: B3 (owner P5-16). ADR-011: userfields ignored.
-- Source: static read of the view and JS (P0-04b). No screenshot.
+- Release: B3 (owner P5-16). ADR-011: userfields are ignored.
+- Source: code. Fields and the missing `chore` parameter checked on the runner. No screenshot.
 
-## Visible sections
+## Layout
 - Title "Chore tracking".
-- Chore picker (`Grocy.Components.ChoreCard` shows the selected chore's card) with "You have to select a chore".
-- Tracked time picker (`DateTimePicker`), "A date is required" validation.
-- Buttons: OK (track execution), Skip (track as skipped, `skipped=1`).
-- Userfields form (ignored by ADR-011).
+- Chore: combobox of active chores with a barcode icon ("You have to select a chore").
+- Tracked time: date-time picker, starts at now; switches to date only for date-only chores ("A date is required").
+- Done by: user picker preset to the current user (a hidden field when the assignments feature is off).
+- Buttons OK and Skip. Skip is disabled for period type manually.
+- The chore card of the selected chore below the form (links Edit chore, Chore journal).
+
+## Behaviour
+- Save: `POST chores/{id}/execute` with `tracked_time`, `done_by`, `skipped`. Success toast "Tracked execution of chore %1$s on %2$s" with an Undo button (`POST chores/executions/{id}/undo`). The form then clears for the next chore.
+- A scanned or typed Grocycode `grcy:c:<id>` selects that chore (barcode scanner target `@chorepicker`; camera scan button).
 
 ## Query parameters
-- `chore=<id>`: pre-selects the chore (used from the overview's "Track chore execution now").
-- Other parameters: none read by the view JS beyond the chore.
-
-## API used
-- `POST chores/{id}/execute` with `tracked_time` and `skipped`; `GET objects/chores/{id}` for the card.
-- `POST chores/executions/{id}/undo` is not on this page; undo lives on the journal.
+- None. `?chore=<id>` is not read: on the runner nothing is preselected.
 
 ## Keyboard
-- Enter in the form input submits the form.
+- Enter in an input submits as OK.

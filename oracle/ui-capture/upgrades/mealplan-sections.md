@@ -4,14 +4,17 @@
 - Blade view: `views/mealplansections.blade.php`
 - View JS: `public/viewjs/mealplansections.js`
 - Release: B2 (owner P5-15).
-- Source: static read of the view and JS (P0-04b). No screenshot.
+- Source: code, checked on the runner. No screenshot.
 
-## Visible sections
-- Title "Meal plan sections". Toolbar: Add (opens `/mealplansection/new`), search box, "Clear filter".
-- Table (`table options` menu): Name, Sort number, Time. Row actions: Edit this item, Delete this item.
+## Layout
+- Title "Meal plan sections"; Add opens `/mealplansection/new?embedded` in a dialog.
+- Search, Clear filter.
+- Table: Name, Sort number, Time (`time_info`). Sorted by sort number. Row buttons Edit (opens `/mealplansection/{id}?embedded` in a dialog) and Delete.
+- The built-in unnamed section (id −1) is not listed (the server filters `id > 0`).
 
 ## Dialogs
-- Confirm dialog before delete (`objects/meal_plan_sections/{id}`).
+- Confirm "Are you sure you want to delete meal plan section "%s"?", then `DELETE objects/meal_plan_sections/{id}` and reload.
+- The add/edit dialog posts `Reload` to this page after saving.
 
 ## Query parameters
-- None read by the view JS.
+- None.

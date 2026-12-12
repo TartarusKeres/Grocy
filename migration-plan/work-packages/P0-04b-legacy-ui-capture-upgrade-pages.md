@@ -29,27 +29,34 @@ Same as P0-04a for the routes of the upgrade releases (B1–B5).
 ## Tasks
 
 - [x] Run the P0-04a capture script for routes whose owner WP has Release `B1`–`B5`; text notes only, plus desktop screenshots for recipes overview, recipe form, meal plan, chores overview.
-- [ ] Append the upgrade routes to `oracle/ui-capture/README.md` (handover from P0-04a, PROTOCOL 5.5). **Partly:** the index is in `oracle/ui-capture/upgrades/README.md`; the base README is not in Owns, so its link needs HUMAN.
+- [x] Append the upgrade routes to `oracle/ui-capture/README.md` (handover from P0-04a, PROTOCOL 5.5).
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 - [x] A note exists for every upgrade-release route.
 
 ## Notes & pitfalls
 
 ## Handoff notes
 
-- Output: `oracle/ui-capture/upgrades/` holds 16 route notes (B2: 7, B3: 6, B4: 2, B5: 1) and `README.md` index. Screenshots: `upgrades/screens/` (recipes, recipe_1, mealplan, choresoverview; 128-colour where over 150 KB).
-- Routes covered: `/recipes`, `/recipe/{id}`, `/recipe/{id}/pos/{pos}`, `/recipessettings`, `/mealplan`, `/mealplansections`, `/mealplansection/{id}`, `/choresoverview`, `/choretracking`, `/choresjournal`, `/chores`, `/chore/{id}`, `/choressettings`, `/stockentry/{id}/label`, `/barcodescannertesting`, `/manifest`.
-- Not in these releases: P2-18, P2-19, P2-17 have no own page here.
-- Deviation from the Owns list: the base index `oracle/ui-capture/README.md` is NOT edited (P0-04a is done and frozen). Its handover text asked for an append; instead the index is in `upgrades/README.md`. **Needs HUMAN or P0-04a owner to add one link** to `upgrades/README.md` from the base README.
-- Static reads, not runner-verified, except the four screenshots. The notes mark "Print on label printer" and "Configure userfields" buttons as dropped by ADR-011.
-- Runner: `dockerd` must be started in the sandbox first (`dockerd &`); local PHP here is 8.3 and cannot run the local mode (needs 8.5). `reset.sh demo 8111` took ~2.5 min.
-- Dependants (P5-13..P5-16, P2-19b, P4-10, P6-01): start with the note for your route, then the screenshot if one exists.
+- **Output:** 20 route notes in `oracle/ui-capture/upgrades/` (B2: 7 recipe and meal plan routes, B3: 6 chores routes, B4: 4 Grocycode images + stock entry label + barcode scanner testing, B5: manifest). Index: section "Upgrade routes" of `oracle/ui-capture/README.md`.
+- **Screenshots:** `upgrades/screens/` recipes, recipe_1, `mealplan-start-2026-01-11` (fixture week), choresoverview. Taken with `upgrades/capture-fixed-clock.ts`, which pins the browser clock to the runner's instant; reproduce steps in `upgrades/README.md`.
+- **Verification:** every page was loaded on the `demo` runner (fixed clock) and the notes were checked against the rendered page and against view, view JS and controller. Each note's Source line says what was checked.
+- **Owner notes worth reading first:**
+  - P5-14: Enter does nothing in the recipe form (dead `#save-recipe-button` handler); a new ingredient never takes the product's "not check stock fulfillment" default (`Grocy.Mode` bug). Decide parity or fix.
+  - P5-15: "Week costs" use a Monday-based week (`%Y-%W` of `start`) while the calendar shows Sunday to Saturday, so the figure belongs to a different week after navigation. Entry delete has no confirm. Enter does nothing in the section form.
+  - P5-16: `?chore=` is not read by `/choretracking`; tracking from the overview posts at once with no dialog; journal undo button stays enabled (bug).
+  - P2-19b: Grocycode routes do no existence check (unknown ids return 200 PNG); stock entry codes are `grcy:p:<product>:<stock_id>`. All UI routes need a session.
+  - P6-01: manifest `data` is base64 of `<page title>#<URL>`, not a version.
+- **Keyboard:** no app-wide shortcuts; Escape closes the last dialog; date and number picker shorthands. Written once in the base README ("Keyboard (all pages)"); this corrects the P0-04a "no global bindings" handoff line.
+- **Base coverage re-check (P0-04a request):** every base-release route is indexed except `/api`, `/manageapikeys`, `/manageapikeys/new`, which ADR-011 drops.
+- **Gaps / for HUMAN:** `reference/ui-routes.md` still names P2-19 (split) as owner of the Grocycode routes; P2-19b owns them. `base/screens/` show wrong relative times (real browser clock); noted in the base README, not recaptured (P0-04a's files).
+- **Runner here:** start `dockerd` first; local PHP 8.3 is too old for local mode. UI routes need a logged-in session (API key only under `/api`). Reset the runner before capturing: saving forms changes the data.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-12 · agent-f9f6 (haiku/medium): captured 16 upgrade-route notes and 4 screenshots from the demo runner; index in `upgrades/README.md`. Next: `mp done` (base README link needs HUMAN).
+- 2026-12-12 · agent-f9f6 (opus/xhigh, one-time correction pass approved by HUMAN; WP sized haiku/medium): plan fix gave P0-04b the base README (handover); removed the duplicate HUMAN note commit; re-checked all 16 notes against code and the runner and rewrote them; added 4 Grocycode route notes; retook screenshots with a fixed browser clock; appended the index and keyboard section to the base README. Next: `mp done`.

@@ -2,20 +2,16 @@
 
 - Legacy: `RecipesController::RecipesSettings`
 - Blade view: `views/recipessettings.blade.php`
-- View JS: `public/viewjs/recipessettings.js`
+- View JS: `public/viewjs/recipessettings.js` (only loads the current values)
 - Release: B2 (owner P5-14).
-- Source: static read of the view (P0-04b). No screenshot.
+- Source: code, checked on the runner. No screenshot.
 
-## Visible sections
+## Layout
 - Title "Recipes settings".
-- Recipe card group:
-  - "Show the recipe list and the recipe side by side" (`recipes_show_list_side_by_side`).
-  - "Group ingredients by their product group" (`recipe_ingredients_group_by_product_group`).
-  - Ingredient checkbox option (`recipes_show_ingredient_checkbox`).
-- "OK" button saves each setting as a user setting.
+- "Show the recipe list and the recipe side by side" (`recipes_show_list_side_by_side`).
+- "Show a little checkbox next to each ingredient to mark it as done" (`recipes_show_ingredient_checkbox`; tooltip: the ingredient is crossed out when clicked, not saved, reset on reload).
+- Heading "Recipe card": "Group ingredients by their product group" (`recipe_ingredients_group_by_product_group`).
+- "OK" is a link back to `/recipes`. It does not save anything.
 
-## Query parameters
-- None.
-
-## User settings written
-- The three keys above. Each change is saved immediately as a user setting.
+## Behaviour
+- Each control saves itself when it changes: the shared `user-setting-control` handler in `public/js/grocy.js` calls `SaveUserSetting`. There is no save button.

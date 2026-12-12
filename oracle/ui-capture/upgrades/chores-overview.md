@@ -3,26 +3,26 @@
 - Legacy: `ChoresController::Overview`
 - Blade view: `views/choresoverview.blade.php`
 - View JS: `public/viewjs/choresoverview.js`
-- Release: B3 (owner P5-16). ADR-011: userfields, battery and calendar references ignored; "Print on label printer" dropped.
-- Source: static read of the view and JS (P0-04b). Screenshot: `screens/choresoverview.png` (demo fixture, desktop).
+- Release: B3 (owner P5-16). ADR-011: userfield columns and "Print Chore Grocycode on label printer" are dropped.
+- Source: code (view, view JS, controller). Layout, filters, menus and dialogs checked on the runner. Screenshot: `screens/choresoverview.png`.
 
-## Visible sections
-- Title "Chores overview". Toolbar: "Journal" (link to `/choresjournal`), search, status filter (All, Overdue, Due today, Due soon), assignment (user) filter, "Clear filter".
-- Table (`table options`): Chore, Next estimated tracking, Last tracked, Assigned to. Hidden helper columns: status, assigned user id.
-- Row actions: Track chore execution now, Track next chore schedule, Skip next chore schedule, Reschedule next execution, Chore overview (opens the chore's detail dialog, data-chore-id), Chore journal (opens `/choresjournal?embedded&chore=<id>` in a dialog), Edit chore (`/chore/{id}`), Download Grocycode.
-- Tracking buttons swap order when `chores_overview_swap_tracking_buttons` is set.
+## Layout
+- Title "Chores overview", button Journal (→ `/choresjournal`).
+- Status messages, each a clickable filter (runner: "1 chore is overdue to be done", "2 chores are due to be done today", "4 chores are due to be done within the next 5 days", "1 chore is assigned to me"). The due-soon message is hidden when `chores_due_soon_days` is 0; the assigned-to-me message needs the assignments feature. The counts come from `GET chores` in the browser.
+- Filters: Search, Status (All / Overdue / Due today / Due soon; Due soon only when due soon days > 0), Assignment (users), Clear filter.
+- Table: Chore (click → chore card dialog), Next estimated tracking (date and relative time; clock icon "Rescheduled"), Last tracked, Assigned to (icon "Reassigned"); hidden status and user columns. Sorted by next estimated tracking. Row colours: overdue red, due today blue, due soon yellow.
+- Row buttons: green play "Track next chore schedule", grey "Skip next chore schedule" (disabled for period type manually). Menu: Track chore execution now, Reschedule next execution, Chore overview (chore card dialog), Chore journal (`/choresjournal?embedded&chore=<id>` in a dialog), Edit chore (`/chore/{id}`), Download Chore Grocycode.
+- `chores_overview_swap_tracking_buttons` swaps the play button and the first menu item.
+
+## Behaviour
+- Tracking here posts at once, without a dialog: `POST chores/{id}/execute` with `skipped` and `tracked_time` = the next estimated time (track next, skip) or now (track now); date only for date-only chores. The row updates in place (colour, times, assignee), toast "Tracked execution of chore %1$s on %2$s".
 
 ## Dialogs
-- "Reschedule next execution" modal (`#reschedule-chore-modal`): date picker, saves via `POST chores/executions/calculate-next-assignments` and `PUT objects/chores/{id}`.
-- Tracking a chore with an assignment type shows a user picker (`UserPicker`) before `POST chores/{id}/execute`.
+- Reschedule next execution (`#reschedule-chore-modal`, subtitle the chore name): Next estimated tracking (date or date-time), Assigned to (user picker). Buttons Reset (clears the reschedule), Cancel, OK. Saves `PUT objects/chores/{id}` (`rescheduled_date`, `rescheduled_next_execution_assigned_to_user_id`), then `POST chores/executions/calculate-next-assignments`, then reloads.
+- Chore card: tracked count, average execution frequency, last tracked, last done by; links Chore journal and Edit chore.
 
 ## Query parameters
-- `user=<id>`: pre-selects the assignment filter.
+- `user=<id>`: preselects the Assignment filter; written back when the filter changes.
 
 ## User settings read
-- `chores_overview_swap_tracking_buttons`.
-- `stock_decimal_places_amounts` (amounts of consumed products).
-- Due soon threshold: `chores_due_soon_days` (set on the chores settings page).
-
-## Keyboard
-- No global shortcuts.
+- `chores_due_soon_days` (default 5, read by the server), `chores_overview_swap_tracking_buttons` (default off).

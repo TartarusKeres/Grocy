@@ -3,31 +3,38 @@
 - Legacy: `RecipesController::Overview`
 - Blade view: `views/recipes.blade.php`
 - View JS: `public/viewjs/recipes.js`
-- Release: B2 (owner P5-13). ADR-011: userfields ignored.
-- Source: static read of the view and JS (P0-04b). Screenshot: `screens/recipes.png` (demo fixture, desktop 1440 px, 128 colours).
+- Release: B2 (owner P5-13). ADR-011: userfield columns and "Print Recipe Grocycode on label printer" are dropped.
+- Source: code (view, view JS, controller). Layout, filters, menus and dialogs checked on the `demo` runner. Screenshot: `screens/recipes.png`.
 
-## Visible sections
-- Page title "Recipes", toolbar: "Add" button (new recipe), search box, status filter, "Clear filter".
-- Status filter values: All, Enough in stock, Not enough in stock but already on the shopping list, Not enough in stock.
-- Two tabs: **List** (`#list`, table `#recipes-table`) and **Gallery** (`#gallery`, cards).
-- Table columns: Name, Desired servings, Due score, Requirements fulfilled. Hidden sort/filter helper columns: status, status for grouping, ingredient product names.
-- Row actions: Edit, Add to meal plan, Delete, Copy, Download Grocycode, Print Grocycode on label printer (label printing dropped by ADR-011).
-- Side panel (`recipe-content-container`): ingredients and preparation of the selected recipe, with the buttons "Consume" (`recipe-consume`), "Add not fulfilled products to shopping list" (`recipe-shopping-list`, disabled when already fulfilled) and "Print" (`recipe-print`).
+## Layout
+- Title "Recipes", button Add (→ `/recipe/new`).
+- Filters: Search, Status (All / Enough in stock / Not enough in stock, but already on the shopping list / Not enough in stock), Clear filter.
+- Tabs List and Gallery. The last tab used is kept in `localStorage` (`recipes_last_tab_id`).
+- List table: Name, Desired servings (hidden by default; table options can show it), Due score (help tooltip), Requirements fulfilled (icon and text such as "Not enough in stock, 3 ingredients missing"). Hidden helper columns hold the status for sorting, filtering and grouping. Sorted by name; the first row is selected.
+- Row: Edit button (→ `/recipe/{id}`); menu Add to meal plan, Delete this item, Copy, Download Recipe Grocycode (`/recipe/{id}/grocycode?download=true`).
+- Gallery: one card per recipe (picture, name, status, Edit, Delete, Add to meal plan).
+- Recipe panel (right half when `recipes_show_list_side_by_side` is on, the default):
+  - picture, name, buttons Consume all ingredients needed by this recipe, Put missing products on shopping list (disabled when the missing items are already on the list), Expand to fullscreen, Print;
+  - kcal per serving (only when > 0), Costs (price tracking), Desired servings number picker (a change saves `desired_servings` and reloads);
+  - tabs Ingredients / Preparation. Ingredients are grouped by ingredient group, and by product group when that setting is on. Each shows amount (or the variable amount text), stock status, costs, kcal and note;
+  - included recipes appear as extra tabs in the panel header.
+- With the side-by-side setting off, selecting a recipe opens `/recipes?embedded&recipe=<id>#fullscreen` in a large dialog.
 
 ## Query parameters
-- `tab=gallery` opens the gallery tab. The last tab is also kept in `localStorage` (`recipes_last_tab_id`).
-- `recipe=<id>` pre-selects a recipe (used when the side-by-side setting redirects from the gallery).
-- `status=<value>` and `search=<text>` pre-fill the filters.
+- `recipe=<id>`: the selected recipe (read by the server; default is the first recipe by name).
+- `tab=gallery`, `search=<text>`, `status=<Xenoughinstock|enoughinstockwithshoppinglist|notenoughinstock>`. Search and status are written back to the URL.
+- `embedded` hides the app shell; the hash `#fullscreen` opens the panel full screen.
 
 ## Dialogs
-- "Add to meal plan" modal (`#add-to-mealplan-modal`): date picker, section picker (`#section_id`), servings; saves via `POST objects/meal_plan`.
-- Confirm dialog before consume and before delete.
+- "Add meal plan entry" (`#add-to-mealplan-modal`): Day (required), Recipe, Servings (default 1), Section. Saves via `POST objects/meal_plan`, toast "Successfully added the recipe to the meal plan".
+- Yes/No confirms: delete recipe; consume (warns that ingredients marked "only check if any amount is in stock" are ignored); put missing products on the shopping list (lists the missing products with checkboxes to leave some out).
+- Product card dialog when an ingredient is clicked.
+
+## API used
+- `DELETE objects/recipes/{id}`, `POST recipes/{id}/copy` (then opens the copy), `POST recipes/{id}/consume`, `POST recipes/{id}/add-not-fulfilled-products-to-shoppinglist` (`excludedProductIds`), `PUT objects/recipes/{id}` (desired servings).
 
 ## User settings read
-- `recipes_show_list_side_by_side`: list and recipe shown side by side (otherwise the gallery link is followed).
-- `recipes_show_ingredient_checkbox`: checkbox per ingredient in the side panel.
-- `recipe_ingredients_group_by_product_group`: group ingredients by product group.
-- `stock_decimal_places_amounts`: amount formatting.
+- `recipes_show_list_side_by_side` (default on), `recipes_show_ingredient_checkbox` (default off; adds a "Mark this item as done" button per ingredient that strikes it through, not saved), `recipe_ingredients_group_by_product_group` (default off), `stock_decimal_places_amounts`.
 
 ## Keyboard
-- No global shortcuts. Only the table search field responds to typing.
+- Enter in the meal plan dialog saves. Escape closes the last open dialog (global, see `../README.md`).
