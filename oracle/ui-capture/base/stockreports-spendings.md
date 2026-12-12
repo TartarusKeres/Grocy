@@ -8,7 +8,7 @@
 
 ## Layout
 - Title "Stock report / Spendings"; "Group by:" buttons Product, Product group, Store; Date range picker (`#daterange-filter`, a daterangepicker with cancel); Product group select (All, each group, Ungrouped; used when grouped by product); Clear filter.
-- A Chart.js chart (`#metrics-chart`) above the table, coloured with the Paired12 palette; chart values come from the table cells (`data-chart-value`).
+- A Chart.js doughnut chart with outside labels (`#metrics-chart`, type `outlabeledDoughnut`) above the table, coloured with the Paired12 palette; chart values come from the table cells (`data-chart-value`).
 - Table `#metrics-table`: Name, Total (currency), Product group (hidden when grouped by product group or store). Runner: grouped by product, 23 rows (first: Beer $21.03, 07 Beverages).
 
 ## Query parameters
