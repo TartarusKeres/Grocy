@@ -3,7 +3,7 @@
 - To: P1-08
 - From: P1-02 (agent-c464)
 - Date: 2026-12-11
-- Status: open
+- Status: resolved
 - Urgency: soon
 
 ## Context
@@ -15,3 +15,9 @@ Your WP and `reference/api-endpoints.md` say the fallback `app/api/[...notFound]
 Run a scenario against the oracle before implementing the fallback (also for unknown methods on known paths). If the oracle confirms the 200, correct `reference/api-endpoints.md` (PROTOCOL 8.4) and your WP text. The stub header of `[...notFound]/route.ts` points to both sources.
 
 ## Resolution
+
+P1-08, 2026-12-12: ADR-011 dropped third-party API compatibility and byte-identical errors, so the
+legacy answer (200 with an empty body) is not reproduced. `app/api/[...notFound]/route.ts` answers
+`404 {"error_message": "Not found"}` for every method, without authentication. Unknown methods on
+known paths: Next.js answers 405 by itself. `reference/api-endpoints.md` already says JSON 404, so
+it is unchanged.
