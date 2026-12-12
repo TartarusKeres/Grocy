@@ -7,7 +7,7 @@
 | Model | sonnet |
 | Effort | low |
 | Release | base |
-| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P2-21](P2-21-system-info-changelog-fresh-install-bootstrap.md) |
+| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P2-21](P2-21-system-info-changelog-fresh-install-bootstrap.md), [FIX-001](FIX-001-verify-base-ui-capture-notes.md) |
 | Unblocks | [P8-02a](P8-02a-e2e-journeys-base.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04a](P8-04a-security-smoke-review-base.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 

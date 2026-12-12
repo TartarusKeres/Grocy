@@ -7,7 +7,7 @@
 | Model | sonnet |
 | Effort | medium |
 | Release | base |
-| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md), [P3-05](P3-05-api-stock-bookings-undo-merge-copy.md), [P4-06](P4-06-product-amount-picker-qu-aware.md) |
+| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md), [P3-05](P3-05-api-stock-bookings-undo-merge-copy.md), [P4-06](P4-06-product-amount-picker-qu-aware.md), [FIX-001](FIX-001-verify-base-ui-capture-notes.md) |
 | Unblocks | [P8-02a](P8-02a-e2e-journeys-base.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 

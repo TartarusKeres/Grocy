@@ -102,18 +102,18 @@
 
 | WP | Title | Size | Model | Effort | Release | Depends on | Status | Owner | Branch | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [P5-01](work-packages/P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) | Pages: login, about | S | sonnet | low | base | P4-11, P1-09, P2-21 | todo | — | — | — |
-| [P5-02](work-packages/P5-02-pages-users-permissions-sessions-user-settings.md) | Pages: users, permissions, sessions, user settings | M | sonnet | medium | base | P4-11, P2-01, P4-01 | todo | — | — | — |
+| [P5-01](work-packages/P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) | Pages: login, about | S | sonnet | low | base | P4-11, P1-09, P2-21, FIX-001 | todo | — | — | — |
+| [P5-02](work-packages/P5-02-pages-users-permissions-sessions-user-settings.md) | Pages: users, permissions, sessions, user settings | M | sonnet | medium | base | P4-11, P2-01, P4-01, FIX-001 | todo | — | — | — |
 | [P5-03](work-packages/P5-03-pages-userfields-user-entities-user-objects.md) | Pages: userfields, user entities, user objects | M | — | — | dropped | P4-11 | abandoned | — | — | 2026-12-12 |
-| [P5-04](work-packages/P5-04-pages-locations-shopping-locations-product-group.md) | Pages: locations, shopping locations, product groups, quantity units, conversions | M | sonnet | medium | base | P4-11, P3-02, P4-01 | todo | — | — | — |
-| [P5-05](work-packages/P5-05-pages-products-list-product-barcode-form.md) | Pages: products list & product barcode form | M | sonnet | medium | base | P4-11, P3-02, P3-05, P4-06 | todo | — | — | — |
-| [P5-06](work-packages/P5-06-page-product-form.md) | Page: product form | L | sonnet | high | base | P4-11, P3-02, P4-05, P4-06, P4-09 | todo | — | — | — |
-| [P5-07](work-packages/P5-07-pages-stock-overview-stock-entries-entry-form-la.md) | Pages: stock overview, stock entries, entry form, location content sheet, stock settings | L | sonnet | high | base | P4-11, P3-04, P3-05, P2-09, P4-04, P4-07 | todo | — | — | — |
-| [P5-08](work-packages/P5-08-page-purchase.md) | Page: purchase | L | sonnet | high | base | P4-11, P4-03, P4-04, P4-06, P4-07, P3-05, P2-09 | todo | — | — | — |
-| [P5-09](work-packages/P5-09-page-consume.md) | Page: consume | L | sonnet | high | base | P4-11, P4-04, P4-06, P4-07, P3-05 | todo | — | — | — |
-| [P5-10](work-packages/P5-10-pages-transfer-inventory.md) | Pages: transfer & inventory | L | sonnet | high | base | P4-11, P4-03, P4-04, P4-06, P4-07, P3-05 | todo | — | — | — |
-| [P5-11](work-packages/P5-11-pages-stock-journal-journal-summary-spendings-re.md) | Pages: stock journal, journal summary, spendings report | M | sonnet | medium | base | P4-11, P3-04, P3-05, P4-09 | todo | — | — | — |
-| [P5-12](work-packages/P5-12-pages-shopping-list-list-form-item-form-settings.md) | Pages: shopping list, list form, item form, settings | L | sonnet | high | base | P4-11, P2-09, P4-04, P4-06, P4-07 | todo | — | — | — |
+| [P5-04](work-packages/P5-04-pages-locations-shopping-locations-product-group.md) | Pages: locations, shopping locations, product groups, quantity units, conversions | M | sonnet | medium | base | P4-11, P3-02, P4-01, FIX-001 | todo | — | — | — |
+| [P5-05](work-packages/P5-05-pages-products-list-product-barcode-form.md) | Pages: products list & product barcode form | M | sonnet | medium | base | P4-11, P3-02, P3-05, P4-06, FIX-001 | todo | — | — | — |
+| [P5-06](work-packages/P5-06-page-product-form.md) | Page: product form | L | sonnet | high | base | P4-11, P3-02, P4-05, P4-06, P4-09, FIX-001 | todo | — | — | — |
+| [P5-07](work-packages/P5-07-pages-stock-overview-stock-entries-entry-form-la.md) | Pages: stock overview, stock entries, entry form, location content sheet, stock settings | L | sonnet | high | base | P4-11, P3-04, P3-05, P2-09, P4-04, P4-07, FIX-001 | todo | — | — | — |
+| [P5-08](work-packages/P5-08-page-purchase.md) | Page: purchase | L | sonnet | high | base | P4-11, P4-03, P4-04, P4-06, P4-07, P3-05, P2-09, FIX-001 | todo | — | — | — |
+| [P5-09](work-packages/P5-09-page-consume.md) | Page: consume | L | sonnet | high | base | P4-11, P4-04, P4-06, P4-07, P3-05, FIX-001 | todo | — | — | — |
+| [P5-10](work-packages/P5-10-pages-transfer-inventory.md) | Pages: transfer & inventory | L | sonnet | high | base | P4-11, P4-03, P4-04, P4-06, P4-07, P3-05, FIX-001 | todo | — | — | — |
+| [P5-11](work-packages/P5-11-pages-stock-journal-journal-summary-spendings-re.md) | Pages: stock journal, journal summary, spendings report | M | sonnet | medium | base | P4-11, P3-04, P3-05, P4-09, FIX-001 | todo | — | — | — |
+| [P5-12](work-packages/P5-12-pages-shopping-list-list-form-item-form-settings.md) | Pages: shopping list, list form, item form, settings | L | sonnet | high | base | P4-11, P2-09, P4-04, P4-06, P4-07, FIX-001 | todo | — | — | — |
 | [P5-13](work-packages/P5-13-page-recipes-overview.md) | Page: recipes overview | L | sonnet | high | B2 | P4-11, P3-08, P3-02, P4-09 | todo | — | — | — |
 | [P5-14](work-packages/P5-14-pages-recipe-form-ingredient-form-recipe-setting.md) | Pages: recipe form, ingredient form, recipe settings | M | sonnet | medium | B2 | P4-11, P3-08, P3-02, P2-18, P4-04, P4-06, P4-09 | todo | — | — | — |
 | [P5-15](work-packages/P5-15-pages-meal-plan-sections.md) | Pages: meal plan & sections | L | sonnet | high | B2 | P4-11, P3-02, P3-08, P4-05 | todo | — | — | — |

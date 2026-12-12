@@ -8,7 +8,7 @@
 | Effort | medium |
 | Release | base |
 | Depends on | [P0-04a](P0-04a-legacy-ui-capture-base-pages.md), [P0-04b](P0-04b-legacy-ui-capture-upgrade-pages.md) |
-| Unblocks | — |
+| Unblocks | [P5-01](P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md), [P5-02](P5-02-pages-users-permissions-sessions-user-settings.md), [P5-04](P5-04-pages-locations-shopping-locations-product-group.md), [P5-05](P5-05-pages-products-list-product-barcode-form.md), [P5-06](P5-06-page-product-form.md), [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-11](P5-11-pages-stock-journal-journal-summary-spendings-re.md), [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 | Origin | FIX for P0-04a, found during the P0-04b correction pass (HUMAN decision, 2026-12-12) |
 
