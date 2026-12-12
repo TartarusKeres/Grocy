@@ -8,7 +8,7 @@
 | Effort | medium |
 | Release | base |
 | Depends on | [P0-01](P0-01-legacy-runner-php-app-deterministic-clock.md), [P0-02](P0-02-fixture-datasets-snapshots.md) |
-| Unblocks | [P0-04b](P0-04b-legacy-ui-capture-upgrade-pages.md) |
+| Unblocks | [FIX-001](FIX-001-verify-base-ui-capture-notes.md), [P0-04b](P0-04b-legacy-ui-capture-upgrade-pages.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 | Origin | Split of P0-04 (ADR-011) |
 

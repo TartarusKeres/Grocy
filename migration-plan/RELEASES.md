@@ -27,7 +27,7 @@ Generated from STATUS.md by `mp graph`.
 <!-- mp:generated:start (do not edit by hand; run `mp graph`) -->
 ### Base version
 
-48 of 54 WPs left (S 7 · M 22 · L 19; sonnet 37 · opus 11).
+49 of 55 WPs left (S 7 · M 23 · L 19; sonnet 38 · opus 11).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -87,6 +87,7 @@ Generated from STATUS.md by `mp graph`.
 | [P8-02a](work-packages/P8-02a-e2e-journeys-base.md) | E2E journeys: base version | M | sonnet | medium | todo |
 | [P8-04a](work-packages/P8-04a-security-smoke-review-base.md) | Security smoke review: base version | M | opus | medium | todo |
 | [GATE-BASE](work-packages/GATE-BASE-human-go-no-go-base-version.md) | Human go/no-go: base version live | S | human | — | todo |
+| [FIX-001](work-packages/FIX-001-verify-base-ui-capture-notes.md) | Verify base UI capture notes against the runner | M | sonnet | medium | todo |
 
 ### B1 · Files & pictures
 

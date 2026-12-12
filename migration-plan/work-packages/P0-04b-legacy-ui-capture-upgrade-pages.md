@@ -8,7 +8,7 @@
 | Effort | medium |
 | Release | B1 |
 | Depends on | [P0-04a](P0-04a-legacy-ui-capture-base-pages.md) |
-| Unblocks | — |
+| Unblocks | [FIX-001](FIX-001-verify-base-ui-capture-notes.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 | Origin | Split of P0-04 (ADR-011) |
 
