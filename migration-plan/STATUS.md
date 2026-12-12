@@ -31,7 +31,7 @@
 | [P1-08](work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) | API framework (route wrapper, errors, body parsing, sanitisation, entity exposure) | M | sonnet | medium | base | P1-02, P1-03, P1-07 | todo | — | — | — |
 | [P1-09](work-packages/P1-09-authentication-sessions-api-keys-permissions-req.md) | Authentication, sessions, permissions & request context | M | opus | medium | base | P1-03, P1-04, P1-06 | todo | — | — | — |
 | [P1-10](work-packages/P1-10-localization-gettext-po-locale-resolution-format.md) | English strings & formatting | S | sonnet | low | base | P1-02, P1-03 | todo | — | — | — |
-| [P1-11](work-packages/P1-11-typed-api-client-openapi-types-fetch-client-tans.md) | Typed API client (OpenAPI types, fetch client, TanStack Query setup) | S | sonnet | low | base | P1-02 | in-progress | agent-ccfb | wp/P1-11-typed-api-client | 2026-12-12 |
+| [P1-11](work-packages/P1-11-typed-api-client-openapi-types-fetch-client-tans.md) | Typed API client (OpenAPI types, fetch client, TanStack Query setup) | S | sonnet | low | base | P1-02 | done | agent-ccfb | wp/P1-11-typed-api-client | 2026-12-12 |
 | [P1-12](work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) | Test infrastructure, fixture seeding & parity helpers | M | opus | medium | base | P1-04, P1-05, P1-06, P0-02, P0-03 | todo | — | — | — |
 | [P1-13](work-packages/P1-13-design-system-application-shell.md) | Design system & application shell | L | opus | medium | base | P1-02, P1-03, P1-10 | todo | — | — | — |
 
