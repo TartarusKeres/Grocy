@@ -13,7 +13,7 @@
 | [P0-02](work-packages/P0-02-fixture-datasets-snapshots.md) | Fixture datasets & snapshots | L | — | — | base | P0-01 | done | agent-75ab | wp/P0-02-fixtures | 2026-12-11 |
 | [P0-03](work-packages/P0-03-contract-test-harness-record-verify.md) | Contract test harness (record & verify) | M | — | — | base | P0-01 | done | agent-140c | wp/P0-03-contract-harness | 2026-12-11 |
 | [P0-04](work-packages/P0-04-legacy-ui-capture-screenshots-behaviour-notes.md) | Legacy UI capture (screenshots & behaviour notes) | M | — | — | — | P0-01, P0-02 | split | — | — | 2026-12-12 |
-| [P0-04a](work-packages/P0-04a-legacy-ui-capture-base-pages.md) | Legacy UI capture: base-version pages (text notes, few screenshots) | M | haiku | medium | base | P0-01, P0-02 | todo | — | — | 2026-12-12 |
+| [P0-04a](work-packages/P0-04a-legacy-ui-capture-base-pages.md) | Legacy UI capture: base-version pages (text notes, few screenshots) | M | haiku | medium | base | P0-01, P0-02 | in-progress | agent-c2e0 | wp/P0-04a-legacy-ui-capture-base | 2026-12-12 |
 | [P0-04b](work-packages/P0-04b-legacy-ui-capture-upgrade-pages.md) | Legacy UI capture: upgrade pages | S | haiku | medium | B1 | P0-04a | todo | — | — | 2026-12-12 |
 
 ## Phase 1 – Foundation
