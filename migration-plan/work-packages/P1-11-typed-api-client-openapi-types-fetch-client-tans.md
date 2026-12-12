@@ -32,10 +32,10 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Generate types from `grocy.openapi.json` with `openapi-typescript` into `src/generated/openapi.d.ts` (script + `predev`/`prebuild` hook).
-- [ ] `openapi-fetch` client with base path support, JSON error parsing into a typed `GrocyApiError` (`error_message`).
-- [ ] TanStack Query provider, query-key conventions (`["objects", entity, params]`, `["stock", ...]`), mutation helper that invalidates keys and shows a toast with the legacy error text.
-- [ ] File upload helper equivalent to `Grocy.Api.UploadFile` (base64 file name in path, binary body).
+- [x] Generate types from `grocy.openapi.json` with `openapi-typescript` into `src/generated/openapi.d.ts` (script done; `predev`/`prebuild` hook deferred to HUMAN, see handoff).
+- [x] `openapi-fetch` client with base path support, JSON error parsing into a typed `GrocyApiError` (`error_message`).
+- [x] TanStack Query provider, query-key conventions (`["objects", entity, params]`, `["stock", ...]`), mutation helper that invalidates keys and shows a toast with the legacy error text.
+- [x] File upload helper equivalent to `Grocy.Api.UploadFile` (base64 file name in path, binary body).
 
 ## Out of scope
 
@@ -43,8 +43,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Types regenerate deterministically; a sample typed call compiles and is covered by a unit test with a mocked fetch.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Types regenerate deterministically; a sample typed call compiles and is covered by a unit test with a mocked fetch.
 
 ## Notes & pitfalls
 
