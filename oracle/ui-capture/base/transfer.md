@@ -4,6 +4,7 @@
 - Blade view: `views/transfer.blade.php`
 - View JS: `public/viewjs/transfer.js`
 - Owner: P5-10. ADR-011: userfields are dropped.
+- Screenshot: `screens/transfer.png`.
 - Source: code (view, view JS, controller). Fields, defaults and validation text checked on the runner (`?embedded&product=4`); save and undo read from the JS.
 
 ## Layout

@@ -4,6 +4,7 @@
 - Blade view: `views/consume.blade.php`
 - View JS: `public/viewjs/consume.js`
 - Owner: P5-09. ADR-011: userfields and label printing are dropped.
+- Screenshot: `screens/consume.png`.
 - Source: code (view, view JS, controller). Fields and defaults after choosing a product (`?embedded&product=4`) checked on the runner; save and undo flows read from the JS.
 
 ## Layout

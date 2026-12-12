@@ -25,7 +25,8 @@ The `_fresh` runner has no products, so screenshots from it are empty. The scrip
 
 ## Status and caveats
 
-- Notes are a **static read** of the views and JS. Lines marked "to be checked in the runner" have not been verified against a running legacy app.
+- Base notes were first written as a static read (P0-04a) and then checked page by page on the `demo` runner with the browser clock fixed (FIX-001): controller method, Blade view, view JS, rendered sections, filters, table columns (including hidden ones), row buttons and menus, query parameters and dialogs. Each note's Source line says what was checked. Flows that post data (save, undo, merge, print, stock-add workflow) were read from the JS and not run, unless the note says otherwise. Facts that differ from the P0-04a notes are corrected, for example `/stockoverview` reads no query parameters and `/stockjournal/summary` filters by `product_id`.
+- Legacy bugs and quirks found are listed in the FIX-001 handoff notes by owner WP and in each note.
 - Routes whose owner WP is in an upgrade release (B1–B5) are under `upgrades/` (P0-04b, index below).
 - Use `upgrades/capture-fixed-clock.ts` for new captures (see Reproduce).
 - Routes dropped by ADR-011 (userfields, user entities, batteries, tasks, equipment, calendar, API docs, API keys) are excluded.

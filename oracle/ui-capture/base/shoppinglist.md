@@ -4,6 +4,7 @@
 - Blade view: `views/shoppinglist.blade.php`
 - View JS: `public/viewjs/shoppinglist.js`
 - Owner: P5-12. ADR-011: userfields, thermal printer printing and the label printer are dropped.
+- Screenshot: `screens/shoppinglist.png`.
 - Source: code (view, view JS, controller). Layout, menus, row buttons, table options dialog, status messages, `?list=` and the product-card modal checked on the runner (`demo`, fixed clock). Dialogs that post data were read from the JS only.
 
 ## Layout

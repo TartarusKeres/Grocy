@@ -4,6 +4,7 @@
 - Blade view: `views/inventory.blade.php`
 - View JS: `public/viewjs/inventory.js`
 - Owner: P5-10. ADR-011: stock label type and userfields are dropped.
+- Screenshot: `screens/inventory.png`.
 - Source: code (view, view JS, controller). Fields, defaults and validation text checked on the runner (`?embedded&product=4`); save flow read from the JS.
 
 ## Layout
