@@ -56,6 +56,23 @@ Make every base route note in `oracle/ui-capture/base/` match the legacy app. P0
 
 ## Handoff notes
 
+Partial, released after 16 of 39 notes (session agent-8aa7, sonnet/medium). Work is on branch `wp/FIX-001-verify-base-ui-capture` (pushed); claim again and continue there.
+
+**Done and checked on the runner (Source line updated):** users, user, user-permissions, user-sessions, user-settings, about, login, logout, root, stock-settings, locations, location, productgroups, productgroup, shopping-locations, shopping-location.
+
+**Still to do (23):** consume, inventory, location-content-sheet, product-barcode, product, products, purchase, quantityunit-conversion, quantityunit-conversions-resolved, quantityunit-plural-testing, quantityunit, quantityunits, shoppinglist-form, shoppinglist-settings, shoppinglist, shoppinglistitem, stockentries, stockentry, stockjournal-summary, stockjournal, stockoverview, stockreports-spendings, transfer. Then: "Status and caveats" in `oracle/ui-capture/README.md`, the final grep for "to be checked", and the grouped quirk list below. Suggested split: A = quantity units (5) + shopping list (4) + settings; B = stock pages; C = products pages.
+
+**Runner tips:** `dockerd` in background, then `reset.sh demo 8111` (build ~10 min; Docker Hub may answer 429 once, just rerun). Throwaway scripts in the scratchpad: `dump.js` (all routes: headings, buttons, labels, inputs, tables, modals) and `probe.js` (login + clock, then runs a module). Do not reuse `/user/1` clicks: the fixed header overlaps inputs, use `evaluate`.
+
+**Legacy bugs and quirks found so far (by owner WP):**
+- P1-09 / P5-01: `/logout` is a plain GET (prefetch logs out) and redirects to `/` then `/login`. `/login` while logged in does not redirect. Login does not return to the requested page (always `/` entry page). Password is sent base64 in a hidden field. Enter on the login inputs works (fires the button click).
+- P1-13: `/` entry page comes from `GROCY_ENTRY_PAGE` (config), per feature flag; falls back to stock overview.
+- P5-01: About page rows (PHP, SQLite, DB version) have no equivalent in the new stack; changelog has 84 cards, newest 5 open.
+- P5-02: delete errors only reach the console (no toast); `all` search clears the filter (all lists); user form: typo `DeleteUserePictureOnSave` keeps the delete-picture flag after choosing a new file, picture uploads after the user saves; permission tree: ticking a parent ticks and disables children, unticking leaves them ticked; ADMIN self-untick confirm; "This session" can be deleted without guard; the user settings page has only a Language select, `checked` on `<option>` is a no-op.
+- P5-04: product group form always posts CloseLastModal (ignores `embedded`, does nothing as a plain page); location and store forms post Reload when `embedded`, else go to the list. The quantity unit pages are not checked yet. Demo data has no disabled rows, so the muted style was read from the view only.
+- P5-07: stock settings: defaults for consume amount are disabled when "quick consume amount" is ticked; the opened-tracking preset is feature-flagged.
+
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+2026-12-12 agent-8aa7 (sonnet/medium): runner up, checked and rewrote 16 of 39 base notes (users, system, locations, product groups, stores), pushed; released. Next: remaining 23 notes, README caveats.
