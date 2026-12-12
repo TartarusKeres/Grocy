@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { createLogger, isQueryLoggingEnabled, log } from "./log";
+import { createLogger, isQueryLoggingEnabled, log } from "../log";
 
 afterEach(() => {
   delete process.env.GROCY_LOG_QUERIES;

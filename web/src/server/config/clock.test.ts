@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { clock, createFrozenClock, formatLocalDateTime, parseFakeNow } from "./clock";
+import { clock, createFrozenClock, formatLocalDateTime, parseFakeNow } from "../clock";
 
 afterEach(() => {
   delete process.env.GROCY_FAKE_NOW;
