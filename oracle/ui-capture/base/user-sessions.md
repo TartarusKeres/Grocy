@@ -3,10 +3,13 @@
 - Legacy: `UsersController::SessionList`
 - Blade view: `views/managesessions.blade.php`
 - View JS: `public/viewjs/managesessions.js`
-- Source: static read of the view and JS (P0-04a). Verify against the runner screenshot where one exists.
+- Owner: P5-02.
+- Source: code (view, view JS, controller). Table, badge and relative times checked on the runner for user 1.
 
-## Visible sections
-- Table of sessions: Token type, Token hash, Created, Expires, Last access, Client.
+## Layout
+- Title "Sessions" with the user name; Search input, Clear filter button.
+- Table: row buttons (eye menu, delete), Token type (`access` for type 1, `remember_me` for type 2), Token hash (first 8 characters; badge "This session" on the current session), Created, Expires, Last access (each a timestamp plus relative time, "Today", "in 10 days"), Client (user agent). Sorted by Last access, newest first.
+- Runner: the demo user has 2 access sessions (one carries the "This session" badge).
 
-## Actions
-- Delete a session (logs that client out).
+## Behaviour
+- Delete asks "Are you sure you want to delete the selected session?" (No / Yes), then `DELETE objects/sessions/{id}`; the row fades out. Deleting "This session" is allowed and logs you out on the next request (legacy has no guard).
