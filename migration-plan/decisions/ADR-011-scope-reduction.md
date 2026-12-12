@@ -1,6 +1,6 @@
 # ADR-011: Scope reduction, base version first, sized work packages
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-12
 - Supersedes: ADR-008 (localization). Amends: ADR-003 (API compatibility), ADR-007 (authentication), the "Scope: full feature parity for v1" row of the README.
 
