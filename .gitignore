@@ -2,3 +2,6 @@ embedded.txt
 /.release
 /packages
 /public/packages
+
+# migration-plan tool state (agent id, session model, check logs)
+.mp/

@@ -1,0 +1,43 @@
+# CI for the migration plan: mp tests, plan consistency and claim sizing (ADR-011).
+name: plan-ci
+
+on:
+  pull_request:
+    paths:
+      - "migration-plan/**"
+      - ".github/workflows/plan-ci.yml"
+  push:
+    branches:
+      - nextjs-migration
+    paths:
+      - "migration-plan/**"
+      - ".github/workflows/plan-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: mp lint + tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Configure git identity for the workflow tests
+        run: git config --global user.name ci && git config --global user.email ci@localhost
+      - run: node --test migration-plan/tools/test/*.test.mjs
+      - name: Plan consistency and claim sizing
+        env:
+          BEFORE: ${{ github.event.before }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          range=""
+          if [ -n "$BASE" ]; then range="$BASE..HEAD";
+          elif [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ]; then range="$BEFORE..HEAD"; fi
+          if [ -n "$range" ]; then node migration-plan/tools/mp lint --commits "$range"; else node migration-plan/tools/mp lint; fi
