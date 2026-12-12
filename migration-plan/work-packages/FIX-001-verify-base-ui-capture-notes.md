@@ -30,18 +30,18 @@ Make every base route note in `oracle/ui-capture/base/` match the legacy app. P0
 
 ## Tasks
 
-- [ ] Start the runner (`dockerd`, then `oracle/legacy-runner/reset.sh demo 8111`) and load each of the 39 base routes logged in as `Demo User` / `admin`, with the browser clock fixed at the runner's instant. Compare the rendered page (sections, filters, table columns including hidden ones, row menus, dialogs, select options) with the note.
-- [ ] For each route, read the controller method, the view and the view JS. Correct wrong claims and add what is missing: query parameters read by the server or the JS, dialogs and confirms, what saving does, Enter handling, legacy bugs and quirks.
-- [ ] Resolve the two "to be checked in the runner" lines (`users.md`, `user-permissions.md`).
-- [ ] Make each note's Source line say what was checked on the runner.
-- [ ] Update the base caveat lines in "Status and caveats" of `oracle/ui-capture/README.md` (they still describe the notes as a static read).
+- [x] Start the runner (`dockerd`, then `oracle/legacy-runner/reset.sh demo 8111`) and load each of the 39 base routes logged in as `Demo User` / `admin`, with the browser clock fixed at the runner's instant. Compare the rendered page (sections, filters, table columns including hidden ones, row menus, dialogs, select options) with the note.
+- [x] For each route, read the controller method, the view and the view JS. Correct wrong claims and add what is missing: query parameters read by the server or the JS, dialogs and confirms, what saving does, Enter handling, legacy bugs and quirks.
+- [x] Resolve the two "to be checked in the runner" lines (`users.md`, `user-permissions.md`).
+- [x] Make each note's Source line say what was checked on the runner.
+- [x] Update the base caveat lines in "Status and caveats" of `oracle/ui-capture/README.md` (they still describe the notes as a static read).
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] No "to be checked in the runner" line remains in `oracle/ui-capture/base/`.
-- [ ] Every base note's Source line names what was checked on the runner.
-- [ ] The handoff notes list the legacy bugs and quirks found, grouped by the page WP that owns the route (P1-09, P1-13, P5-01, P5-02, P5-04 to P5-12).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] No "to be checked in the runner" line remains in `oracle/ui-capture/base/`.
+- [x] Every base note's Source line names what was checked on the runner.
+- [x] The handoff notes list the legacy bugs and quirks found, grouped by the page WP that owns the route (P1-09, P1-13, P5-01, P5-02, P5-04 to P5-12).
 
 ## Notes & pitfalls
 
