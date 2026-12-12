@@ -78,6 +78,6 @@ All 39 base notes in `oracle/ui-capture/base/` were checked on the `demo` runner
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
-2026-12-12 agent-8aa7 (sonnet/medium): runner up, checked and rewrote 16 of 39 base notes (users, system, locations, product groups, stores), pushed; released. Next: remaining 23 notes, README caveats.
-2026-12-12 agent-8aa7 (sonnet/medium): second session, 9 more notes (quantity units, shopping list) checked and pushed; stopped at the context budget. Next: the 14 notes above, README caveats, final grep.
-2026-12-12 agent-8aa7 (sonnet/medium): third session, finished the remaining 14 notes and the README caveats; all 39 base notes checked on the runner; done.
+- 2026-12-12 agent-8aa7 (sonnet/medium): runner up, checked and rewrote 16 of 39 base notes (users, system, locations, product groups, stores), pushed; released. Next: remaining 23 notes, README caveats.
+- 2026-12-12 agent-8aa7 (sonnet/medium): second session, 9 more notes (quantity units, shopping list) checked and pushed; stopped at the context budget. Next: the 14 notes above, README caveats, final grep.
+- 2026-12-12 agent-8aa7 (sonnet/medium): third session, finished the remaining 14 notes and the README caveats; all 39 base notes checked on the runner; done.
