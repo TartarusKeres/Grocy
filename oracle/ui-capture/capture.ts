@@ -60,7 +60,7 @@ async function main(): Promise<void> {
 		await page.screenshot({ path: file, fullPage: false });
 		const size = fs.statSync(file).size;
 		const note = size > 150 * 1024 ? "  (over 150 KB)" : "";
-		console.log(`${route} -> ${file} (${Math.round(size / 1024)} KB)${note}`);
+		process.stdout.write(`${route} -> ${file} (${Math.round(size / 1024)} KB)${note}\n`);
 	}
 
 	await browser.close();

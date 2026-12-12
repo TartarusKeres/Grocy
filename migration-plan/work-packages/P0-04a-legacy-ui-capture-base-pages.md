@@ -36,7 +36,7 @@ Give base-version UI agents a behavioural reference of the legacy pages they reb
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 - [x] A note exists for every base-version route; screenshots exist for the 8 listed pages.
 
 ## Notes & pitfalls
