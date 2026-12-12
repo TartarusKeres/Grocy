@@ -35,12 +35,12 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Parser for `query[]=<field><op><value>` with the exact legacy regexes (`PATTERN_FIELD`, `PATTERN_OPERATOR` incl. `!` negation and `§` regex, `PATTERN_VALUE` unicode classes), `order=<field>[:asc|desc]`, `limit`, `offset` (legacy: limit without offset, offset without limit = `-1`).
-- [ ] Null semantics: value `null` (case-insensitive) on `=`/`!=` adds `OR field IS NULL`, exactly as legacy (note the legacy quirk: `!=null` also matches NULL).
-- [ ] Comparison semantics: SQLite compares mixed types by storage class; document and mimic for numeric vs string fields (compare numerically when the field is numeric in the model/read model column metadata).
-- [ ] `LIKE` is case-insensitive for ASCII only (SQLite default) - mimic.
-- [ ] Two executors: `toMongo(ast, schemaInfo)` and `applyInMemory(rows, ast)`; ordering of NULLs like SQLite (NULLs first on ASC).
-- [ ] Errors: invalid query -> same message/status as legacy (`Invalid query` / `Invalid sort order ...`, surfaced as HTTP 500 via the exception handler unless the contract tests show otherwise).
+- [ ] Parser for `query[]=<field><op><value>` with the exact legacy regexes (`PATTERN_FIELD`, `PATTERN_OPERATOR` incl. `!` negation and `§` regex, `PATTERN_VALUE` unicode classes), `order=<field>[:asc|desc]`, `limit`, `offset` (legacy: limit without offset, offset without limit = `-1`). (ADR-011: string parsing dropped; `parseOrder` and `fromLegacyAst` cover order/limit/offset)
+- [x] Null semantics: value `null` (case-insensitive) on `=`/`!=` adds `OR field IS NULL`, exactly as legacy (note the legacy quirk: `!=null` also matches NULL).
+- [x] Comparison semantics: SQLite compares mixed types by storage class; document and mimic for numeric vs string fields (compare numerically when the field is numeric in the model/read model column metadata).
+- [x] `LIKE` is case-insensitive for ASCII only (SQLite default) - mimic.
+- [x] Two executors: `toMongo(ast, schemaInfo)` and `applyInMemory(rows, ast)`; ordering of NULLs like SQLite (NULLs first on ASC).
+- [x] Errors: invalid query -> same message/status as legacy (`Invalid query` / `Invalid sort order ...`, surfaced as HTTP 500 via the exception handler unless the contract tests show otherwise).
 
 ## Out of scope
 
@@ -48,8 +48,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Table-driven unit tests covering every operator, null handling, unicode values, invalid input, order/limit/offset combinations, both executors returning identical results.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Table-driven unit tests covering every operator, null handling, unicode values, invalid input, order/limit/offset combinations, both executors returning identical results.
 
 ## Notes & pitfalls
 
