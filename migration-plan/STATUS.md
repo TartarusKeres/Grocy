@@ -23,7 +23,7 @@
 | [P1-01](work-packages/P1-01-scaffold-web-next-js-typescript-tooling-ci.md) | Scaffold web/ (Next.js, TypeScript, tooling, CI) | M | — | — | base | — | done | agent-4094 | wp/P1-01-scaffold-web | 2026-12-11 |
 | [P1-02](work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md) | Shared contracts, registries & full stub skeleton | L | — | — | base | P1-01 | done | agent-c464 | wp/P1-02-contracts-stubs | 2026-12-11 |
 | [GATE-1](work-packages/GATE-1-human-review-contracts-stubs-and-adrs.md) | Human review: contracts, stubs and ADRs | S | human | — | base | P1-02 | done | human | — | — |
-| [P1-03](work-packages/P1-03-configuration-feature-flags-clock-logging.md) | Configuration, feature flags, clock & logging | M | sonnet | medium | base | P1-02 | in-progress | agent-01b7 | wp/P1-03-configuration-feature-flags-clock | 2026-12-12 |
+| [P1-03](work-packages/P1-03-configuration-feature-flags-clock-logging.md) | Configuration, feature flags, clock & logging | M | sonnet | medium | base | P1-02 | done | agent-01b7 | wp/P1-03-configuration-feature-flags-clock | 2026-12-12 |
 | [P1-04](work-packages/P1-04-mongodb-data-layer-core-connection-ids-transacti.md) | MongoDB data layer core (connection, ids, transactions, repository, hook runner) | L | opus | high | base | P1-02, P1-03 | todo | — | — | — |
 | [P1-05](work-packages/P1-05-mongoose-models-a-master-data-stock-shopping-lis.md) | Mongoose models A: master data, stock, shopping list, caches | M | sonnet | medium | base | P1-04 | todo | — | — | — |
 | [P1-06](work-packages/P1-06-mongoose-models-b-users-auth-recipes-meal-plan-c.md) | Mongoose models B: users/auth, recipes, meal plan, chores | M | sonnet | low | base | P1-04 | todo | — | — | — |
