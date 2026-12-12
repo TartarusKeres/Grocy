@@ -51,7 +51,6 @@ const ALLOWED: Readonly<Record<string, readonly string[]>> = {
 const GLOBAL_ATTRIBUTES = ["style", "class", "id"];
 
 /** Characters HTMLPurifier's `Encoder::cleanUTF8` strips (non-SGML control characters). */
-// eslint-disable-next-line no-control-regex -- stripping control characters is the point
 const CONTROL_CHARS = /[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/g;
 
 const ID_PATTERN = /^[A-Za-z][A-Za-z0-9_:.-]*$/;
