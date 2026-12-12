@@ -1,16 +1,28 @@
-# P1-09 · Authentication, sessions, API keys, permissions & request context
+# P1-09 · Authentication, sessions, permissions & request context
 
 | | |
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
+| Size | M |
+| Model | opus |
+| Effort | medium |
+| Release | base |
 | Depends on | [P1-03](P1-03-configuration-feature-flags-clock-logging.md), [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md), [P1-06](P1-06-mongoose-models-b-users-auth-recipes-meal-plan-c.md) |
-| Unblocks | [P5-01](P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md), [P6-02](P6-02-ldap-authentication-provider.md), all P2 |
+| Unblocks | [P2-01](P2-01-users-user-settings-permission-administration.md), [P2-03](P2-03-quantity-units-conversion-engine.md), [P2-04](P2-04-products-barcodes-integrity-rules-merge-copy.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md), [P2-06](P2-06-stock-history-prices-journals-caches.md), [P2-07](P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-08](P2-08-stock-bookings-ii-consume-open-transfer-undo.md), [P2-09](P2-09-shopping-lists.md), [P2-10](P2-10-recipes-resolution-read-models-integrity.md), [P2-11](P2-11-recipes-operations.md), [P2-12](P2-12-meal-plan.md), [P2-13](P2-13-chores.md), [P2-17](P2-17-external-barcode-lookup-plugins.md), [P2-18](P2-18-files-image-processing.md), [P2-19](P2-19-grocycode-barcode-images.md), [P2-19a](P2-19a-grocycode-parse-format.md), [P2-21](P2-21-system-info-changelog-fresh-install-bootstrap.md), [P5-01](P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Byte-compatible auth: existing session cookies, API keys and password hashes keep working after import.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Fresh installs only: no compatibility with legacy session tokens, API keys or `$2y$` hashes. Hash with argon2id only.
+- Dropped: API key service (header/query auth, `GROCY-API-KEY`, iCal secret), the LDAP stub, `demo`/`prerelease` modes.
+- Kept: session cookies (access + remember-me), `default` and `reverse-proxy` providers, `DISABLE_AUTH`, request context, permission read models (snapshot parity still required).
+- Acceptance "Imported legacy password hashes and API keys authenticate" is replaced by "login, logout, remember-me, reverse-proxy and DISABLE_AUTH are covered by integration tests".
 
 ## Owns (exclusive write scope)
 

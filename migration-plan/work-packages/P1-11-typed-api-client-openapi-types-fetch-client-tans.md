@@ -3,7 +3,10 @@
 | | |
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
-| Size | S (< half a session) |
+| Size | S |
+| Model | sonnet |
+| Effort | low |
+| Release | base |
 | Depends on | [P1-02](P1-02-shared-contracts-registries-full-stub-skeleton.md) |
 | Unblocks | [P4-01](P4-01-datatable-component-replaces-datatables-net.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |

@@ -3,9 +3,12 @@
 | | |
 |---|---|
 | Phase | [5 – UI pages](../phases/phase-5-ui-pages.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | base |
 | Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P3-04](P3-04-api-stock-reads-stock-entry.md), [P3-05](P3-05-api-stock-bookings-undo-merge-copy.md), [P4-09](P4-09-charts-rich-text.md) |
-| Unblocks | [P8-02](P8-02-cross-domain-e2e-journeys.md), [P8-04](P8-04-security-review-permission-coverage.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
+| Unblocks | [P8-02a](P8-02a-e2e-journeys-base.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

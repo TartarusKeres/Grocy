@@ -1,11 +1,16 @@
-# P3-11 · API: files
+# P3-11 · API: files (merged into P2-18)
+
+> **Merged into [P2-18](P2-18-files-image-processing.md) by [ADR-011](../decisions/ADR-011-scope-reduction.md).** P2-18 owns and delivers this scope; contract scenarios and golden files are replaced by integration tests. Do not claim.
 
 | | |
 |---|---|
 | Phase | [3 – REST API (compatibility layer)](../phases/phase-3-rest-api.md) |
-| Size | S (< half a session) |
-| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P2-18](P2-18-files-image-processing.md) |
-| Unblocks | [P4-08](P4-08-userfields-form-display-components.md), [P5-06](P5-06-page-product-form.md), [P5-14](P5-14-pages-recipe-form-ingredient-form-recipe-setting.md), [P5-19](P5-19-pages-equipment.md), [P8-01](P8-01-full-api-compatibility-verification.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04](P8-04-security-review-permission-coverage.md) |
+| Size | S |
+| Model | — |
+| Effort | — |
+| Release | dropped |
+| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
+| Unblocks | [P8-03](P8-03-performance-large-datasets.md), [P8-04b](P8-04b-security-review-full.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

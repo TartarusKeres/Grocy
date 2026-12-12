@@ -3,7 +3,10 @@
 | | |
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | base |
 | Depends on | [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md) |
 | Unblocks | [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |

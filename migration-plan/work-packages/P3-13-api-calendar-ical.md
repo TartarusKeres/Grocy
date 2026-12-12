@@ -1,11 +1,16 @@
 # P3-13 · API: calendar (iCal)
 
+> **Abandoned by [ADR-011](../decisions/ADR-011-scope-reduction.md):** calendar and iCal are dropped. Do not claim. Its stubs keep the dropped marker.
+
 | | |
 |---|---|
 | Phase | [3 – REST API (compatibility layer)](../phases/phase-3-rest-api.md) |
-| Size | S (< half a session) |
-| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P2-16](P2-16-calendar-events-ical.md) |
-| Unblocks | [P5-20](P5-20-page-calendar.md), [P8-01](P8-01-full-api-compatibility-verification.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04](P8-04-security-review-permission-coverage.md) |
+| Size | S |
+| Model | — |
+| Effort | — |
+| Release | dropped |
+| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
+| Unblocks | [P8-03](P8-03-performance-large-datasets.md), [P8-04b](P8-04b-security-review-full.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

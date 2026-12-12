@@ -3,7 +3,10 @@
 | | |
 |---|---|
 | Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
+| Size | L |
+| Model | opus |
+| Effort | medium |
+| Release | C |
 | Depends on | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
 | Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
@@ -11,6 +14,12 @@
 ## Goal
 
 The repository becomes the Next.js application.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Delete the PHP app including `localization/`; nothing to relocate for translations.
 
 ## Owns (exclusive write scope)
 

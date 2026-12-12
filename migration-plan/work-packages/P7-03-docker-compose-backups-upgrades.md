@@ -1,16 +1,25 @@
-# P7-03 · Docker, compose, backups & upgrades
+# P7-03 · Docker, compose & backups
 
 | | |
 |---|---|
 | Phase | [7 – Data migration & operations](../phases/phase-7-data-migration-ops.md) |
-| Size | M (about one session) |
-| Depends on | [P1-01](P1-01-scaffold-web-next-js-typescript-tooling-ci.md), [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md), [P7-01](P7-01-sqlite-mongodb-importer.md) |
-| Unblocks | [P7-04](P7-04-documentation-admin-developer.md), [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | base |
+| Depends on | [P1-01](P1-01-scaffold-web-next-js-typescript-tooling-ci.md), [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md) |
+| Unblocks | [GATE-BASE](GATE-BASE-human-go-no-go-base-version.md), [P7-04](P7-04-documentation-admin-developer.md), [P7-04a](P7-04a-deployment-guide-base.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Production-ready container setup matching how home-server users run Grocy.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- No upgrade path from the PHP app and no `localization/` copy in the image. Backup/restore and updates of the new app stay.
 
 ## Owns (exclusive write scope)
 

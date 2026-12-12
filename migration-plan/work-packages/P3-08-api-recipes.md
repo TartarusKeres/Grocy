@@ -3,14 +3,23 @@
 | | |
 |---|---|
 | Phase | [3 – REST API (compatibility layer)](../phases/phase-3-rest-api.md) |
-| Size | S (< half a session) |
-| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P2-11](P2-11-recipes-operations.md) |
-| Unblocks | [P5-13](P5-13-page-recipes-overview.md), [P5-14](P5-14-pages-recipe-form-ingredient-form-recipe-setting.md), [P5-15](P5-15-pages-meal-plan-sections.md), [P8-01](P8-01-full-api-compatibility-verification.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04](P8-04-security-review-permission-coverage.md) |
+| Size | S |
+| Model | sonnet |
+| Effort | low |
+| Release | B2 |
+| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-11](P2-11-recipes-operations.md) |
+| Unblocks | [P5-13](P5-13-page-recipes-overview.md), [P5-14](P5-14-pages-recipe-form-ingredient-form-recipe-setting.md), [P5-15](P5-15-pages-meal-plan-sections.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04b](P8-04b-security-review-full.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Recipes API.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Integration tests against Next.js instead of PHP scenarios + golden files.
 
 ## Owns (exclusive write scope)
 

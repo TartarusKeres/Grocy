@@ -8,7 +8,7 @@
 | GET | `/` | `SystemController::Root` | — | — | `page.tsx` | [P1-13](../work-packages/P1-13-design-system-application-shell.md) |
 | GET | `/about` | `SystemController::About` | `about` | `about` | `(app)/about/page.tsx` | [P5-01](../work-packages/P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) |
 | GET | `/manifest` | `SystemController::Manifest` | — | — | `manifest/route.ts` | [P6-01](../work-packages/P6-01-client-runtime-behaviours-web-manifest.md) |
-| GET | `/barcodescannertesting` | `SystemController::BarcodeScannerTesting` | `barcodescannertesting` | `barcodescannertesting` | `(app)/barcodescannertesting/page.tsx` | [P5-01](../work-packages/P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) |
+| GET | `/barcodescannertesting` | `SystemController::BarcodeScannerTesting` | `barcodescannertesting` | `barcodescannertesting` | `(app)/barcodescannertesting/page.tsx` | [P4-10](../work-packages/P4-10-camera-barcode-scanner.md) |
 | GET | `/login` | `LoginController::LoginPage` | `login` | `login` | `(public)/login/page.tsx` | [P5-01](../work-packages/P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) |
 | POST | `/login` | `LoginController::ProcessLogin` | — | — | `(public)/login/page.tsx` | [P5-01](../work-packages/P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) |
 | GET | `/logout` | `LoginController::Logout` | — | — | `logout/route.ts` | [P1-09](../work-packages/P1-09-authentication-sessions-api-keys-permissions-req.md) |
@@ -47,7 +47,7 @@
 | GET | `/stockjournal/summary` | `StockController::JournalSummary` | `stockjournalsummary` | `stockjournalsummary` | `(app)/stockjournal/summary/page.tsx` | [P5-11](../work-packages/P5-11-pages-stock-journal-journal-summary-spendings-re.md) |
 | GET | `/productbarcodes/{productBarcodeId}` | `StockController::ProductBarcodesEditForm` | `productbarcodeform` | `productbarcodeform` | `(app)/productbarcodes/[productBarcodeId]/page.tsx` | [P5-05](../work-packages/P5-05-pages-products-list-product-barcode-form.md) |
 | GET | `/stockentry/{entryId}/grocycode` | `StockController::StockEntryGrocycodeImage` | — | — | `(app)/stockentry/[entryId]/grocycode/route.ts` | [P2-19](../work-packages/P2-19-grocycode-barcode-images.md) |
-| GET | `/stockentry/{entryId}/label` | `StockController::StockEntryGrocycodeLabel` | `stockentrylabel` | — | `(app)/stockentry/[entryId]/label/page.tsx` | [P5-07](../work-packages/P5-07-pages-stock-overview-stock-entries-entry-form-la.md) |
+| GET | `/stockentry/{entryId}/label` | `StockController::StockEntryGrocycodeLabel` | `stockentrylabel` | — | `(app)/stockentry/[entryId]/label/page.tsx` | [P2-19b](../work-packages/P2-19b-grocycode-barcode-images-label-page.md) |
 | GET | `/quantityunitconversionsresolved` | `StockController::QuantityUnitConversionsResolved` | `quantityunitconversionsresolved` | `quantityunitconversionsresolved` | `(app)/quantityunitconversionsresolved/page.tsx` | [P5-04](../work-packages/P5-04-pages-locations-shopping-locations-product-group.md) |
 | GET | `/stockreports/spendings` | `StockReportsController::Spendings` | `stockreportspendings` | `stockreportspendings` | `(app)/stockreports/spendings/page.tsx` | [P5-11](../work-packages/P5-11-pages-stock-journal-journal-summary-spendings-re.md) |
 | GET | `/shoppinglocations` | `StockController::ShoppingLocationsList` | `shoppinglocations` | `shoppinglocations` | `(app)/shoppinglocations/page.tsx` | [P5-04](../work-packages/P5-04-pages-locations-shopping-locations-product-group.md) |

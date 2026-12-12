@@ -1,16 +1,25 @@
-# P8-03 · Performance & large datasets
+# P8-03 · Performance smoke check
 
 | | |
 |---|---|
 | Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
-| Size | M (about one session) |
-| Depends on | [P7-01](P7-01-sqlite-mongodb-importer.md), all P3 |
+| Size | S |
+| Model | sonnet |
+| Effort | medium |
+| Release | C |
+| Depends on | all P3 |
 | Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 No regressions on big households.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Smoke-level check on a generated dataset (no imported legacy data). Size S.
 
 ## Owns (exclusive write scope)
 

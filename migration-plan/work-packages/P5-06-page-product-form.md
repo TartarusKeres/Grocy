@@ -3,14 +3,23 @@
 | | |
 |---|---|
 | Phase | [5 – UI pages](../phases/phase-5-ui-pages.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
-| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md), [P3-06](P3-06-api-printing-external-barcode-lookup.md), [P3-11](P3-11-api-files.md), [P4-05](P4-05-entity-pickers-location-shopping-location-recipe.md), [P4-06](P4-06-product-amount-picker-qu-aware.md), [P4-08](P4-08-userfields-form-display-components.md), [P4-09](P4-09-charts-rich-text.md) |
-| Unblocks | [P8-02](P8-02-cross-domain-e2e-journeys.md), [P8-04](P8-04-security-review-permission-coverage.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
+| Size | L |
+| Model | sonnet |
+| Effort | high |
+| Release | base |
+| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md), [P4-05](P4-05-entity-pickers-location-shopping-location-recipe.md), [P4-06](P4-06-product-amount-picker-qu-aware.md), [P4-09](P4-09-charts-rich-text.md) |
+| Unblocks | [P2-18](P2-18-files-image-processing.md), [P8-02a](P8-02a-e2e-journeys-base.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Re-implement the legacy pages listed for this WP in reference/ui-routes.md.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- No picture upload/delete (P2-18, release B1, adds it by handover), no userfields, no external barcode lookup (release B4).
 
 ## Owns (exclusive write scope)
 

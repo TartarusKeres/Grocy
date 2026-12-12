@@ -1,11 +1,16 @@
 # P7-04 · Documentation (admin & developer)
 
+> **Split by [ADR-011](../decisions/ADR-011-scope-reduction.md)** into [P7-04a](P7-04a-deployment-guide-base.md) and [P7-04b](P7-04b-documentation-admin-developer.md). This file is the shared background; claim a sub-WP.
+
 | | |
 |---|---|
 | Phase | [7 – Data migration & operations](../phases/phase-7-data-migration-ops.md) |
-| Size | M (about one session) |
-| Depends on | [P7-01](P7-01-sqlite-mongodb-importer.md), [P7-02](P7-02-config-php-conversion-settings-compatibility.md), [P7-03](P7-03-docker-compose-backups-upgrades.md), [P2-17](P2-17-external-barcode-lookup-plugins.md) |
-| Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | — |
+| Depends on | [P7-03](P7-03-docker-compose-backups-upgrades.md) |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

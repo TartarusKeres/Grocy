@@ -1,11 +1,16 @@
 # P6-02 · LDAP authentication provider
 
+> **Abandoned by [ADR-011](../decisions/ADR-011-scope-reduction.md):** LDAP is dropped. Do not claim. Its stubs keep the dropped marker.
+
 | | |
 |---|---|
 | Phase | [6 – Cross-cutting features](../phases/phase-6-cross-cutting.md) |
-| Size | S (< half a session) |
+| Size | S |
+| Model | — |
+| Effort | — |
+| Release | dropped |
 | Depends on | [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md) |
-| Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

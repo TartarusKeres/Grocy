@@ -3,9 +3,12 @@
 | | |
 |---|---|
 | Phase | [0 – Legacy oracle](../phases/phase-0-legacy-oracle.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | base |
 | Depends on | — |
-| Unblocks | [P0-02](P0-02-fixture-datasets-snapshots.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P0-04](P0-04-legacy-ui-capture-screenshots-behaviour-notes.md) |
+| Unblocks | [P0-02](P0-02-fixture-datasets-snapshots.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P0-04](P0-04-legacy-ui-capture-screenshots-behaviour-notes.md), [P0-04a](P0-04a-legacy-ui-capture-base-pages.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

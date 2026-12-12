@@ -3,14 +3,23 @@
 | | |
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | base |
 | Depends on | [P4-09](P4-09-charts-rich-text.md), [P3-04](P3-04-api-stock-reads-stock-entry.md) |
-| Unblocks | [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md) |
+| Unblocks | [P2-18](P2-18-files-image-processing.md), [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 The product side card shown on stock booking pages and the stock overview.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- No picture in the base version; P2-18 (release B1) adds it through a handover of this folder.
 
 ## Owns (exclusive write scope)
 

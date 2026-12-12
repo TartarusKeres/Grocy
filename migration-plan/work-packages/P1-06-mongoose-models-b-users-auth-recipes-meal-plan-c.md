@@ -1,9 +1,12 @@
-# P1-06 · Mongoose models B: users/auth, recipes, meal plan, chores, batteries, tasks, equipment, userfields
+# P1-06 · Mongoose models B: users/auth, recipes, meal plan, chores
 
 | | |
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | sonnet |
+| Effort | low |
+| Release | base |
 | Depends on | [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md) |
 | Unblocks | [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
@@ -11,6 +14,12 @@
 ## Goal
 
 Exact MongoDB equivalents of the listed legacy tables.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Do not implement the models `api_keys`, `batteries`, `battery_charge_cycles`, `equipment`, `task_categories`, `tasks`, `userentities`, `userfield_values`, `userfields`, `userobjects`. Replace their stub bodies with the dropped marker (PROTOCOL section 7, item 4).
 
 ## Owns (exclusive write scope)
 

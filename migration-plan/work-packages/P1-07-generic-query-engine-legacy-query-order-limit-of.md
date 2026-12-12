@@ -1,9 +1,12 @@
-# P1-07 · Generic query engine (legacy query/order/limit/offset syntax)
+# P1-07 · Generic query engine (filter/order/limit/offset for /objects)
 
 | | |
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
-| Size | M (about one session) |
+| Size | S |
+| Model | sonnet |
+| Effort | medium |
+| Release | base |
 | Depends on | [P1-02](P1-02-shared-contracts-registries-full-stub-skeleton.md) |
 | Unblocks | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
@@ -11,6 +14,12 @@
 ## Goal
 
 Parse the legacy filter syntax once and apply it either as a MongoDB filter or in memory (for computed read models).
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Only what the new UI needs for `/api/objects`: typed filters (equality, comparison, `IN`, `LIKE`), order, limit, offset. Do not parse the legacy `query[]=` string syntax.
 
 ## Owns (exclusive write scope)
 

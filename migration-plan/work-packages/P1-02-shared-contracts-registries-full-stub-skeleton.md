@@ -3,7 +3,10 @@
 | | |
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
+| Size | L |
+| Model | — |
+| Effort | — |
+| Release | base |
 | Depends on | [P1-01](P1-01-scaffold-web-next-js-typescript-tooling-ci.md) |
 | Unblocks | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-03](P1-03-configuration-feature-flags-clock-logging.md), [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md), [P1-07](P1-07-generic-query-engine-legacy-query-order-limit-of.md), [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-11](P1-11-typed-api-client-openapi-types-fetch-client-tans.md), [P1-13](P1-13-design-system-application-shell.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |

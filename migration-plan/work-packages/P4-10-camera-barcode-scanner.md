@@ -1,22 +1,34 @@
-# P4-10 · Camera barcode scanner
+# P4-10 · Camera barcode scanner & barcode extras in the product picker
 
 | | |
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
-| Size | M (about one session) |
-| Depends on | [P1-13](P1-13-design-system-application-shell.md) |
-| Unblocks | [P4-04](P4-04-product-picker-barcode-workflows.md), [P5-01](P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | B4 |
+| Depends on | [P1-13](P1-13-design-system-application-shell.md), [P4-04](P4-04-product-picker-barcode-workflows.md), [P4-11](P4-11-page-templates-ux-patterns.md), [P3-06](P3-06-api-printing-external-barcode-lookup.md) |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Scan barcodes with the device camera.
 
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Moved in from P5-01: the `/barcodescannertesting` page (`web/src/app/(app)/barcodescannertesting/page.tsx`).
+- **Handover (PROTOCOL 5.5):** this WP also owns `web/src/components/grocy/product-picker/**`, to add the camera scan button and the external-lookup → create-product flow (P3-06).
+
 ## Owns (exclusive write scope)
 
 While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL section 5). Unit tests live next to the source files and are included.
 
 - `web/src/components/grocy/barcode-scanner/**`
+- `web/src/app/(app)/barcodescannertesting/page.tsx` (+ siblings per ui-routes rules) (moved from P5-01, ADR-011)
+- `web/src/components/grocy/product-picker/**` (handover after P4-04, ADR-011)
 
 ## Read first
 

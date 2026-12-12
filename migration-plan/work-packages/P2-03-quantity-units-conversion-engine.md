@@ -3,9 +3,12 @@
 | | |
 |---|---|
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
+| Size | L |
+| Model | opus |
+| Effort | high |
+| Release | base |
 | Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) |
-| Unblocks | [P2-04](P2-04-products-barcodes-integrity-rules-merge-copy.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md), [P2-09](P2-09-shopping-lists.md), [P2-10](P2-10-recipes-resolution-read-models-integrity.md), [P3-12](P3-12-api-entity-matrix-permission-matrix-contract-cov.md), [P6-03](P6-03-demo-mode-demo-data-generator.md), [P7-01](P7-01-sqlite-mongodb-importer.md) |
+| Unblocks | [P2-04](P2-04-products-barcodes-integrity-rules-merge-copy.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md), [P2-09](P2-09-shopping-lists.md), [P2-10](P2-10-recipes-resolution-read-models-integrity.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

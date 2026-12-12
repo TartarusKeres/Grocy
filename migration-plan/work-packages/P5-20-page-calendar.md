@@ -1,11 +1,16 @@
 # P5-20 · Page: calendar
 
+> **Abandoned by [ADR-011](../decisions/ADR-011-scope-reduction.md):** calendar and iCal are dropped. Do not claim. Its stubs keep the dropped marker.
+
 | | |
 |---|---|
 | Phase | [5 – UI pages](../phases/phase-5-ui-pages.md) |
-| Size | M (about one session) |
-| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P3-13](P3-13-api-calendar-ical.md) |
-| Unblocks | [P8-02](P8-02-cross-domain-e2e-journeys.md), [P8-04](P8-04-security-review-permission-coverage.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | dropped |
+| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md) |
+| Unblocks | [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

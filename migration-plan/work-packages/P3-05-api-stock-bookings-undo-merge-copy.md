@@ -3,14 +3,23 @@
 | | |
 |---|---|
 | Phase | [3 – REST API (compatibility layer)](../phases/phase-3-rest-api.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
-| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P2-04](P2-04-products-barcodes-integrity-rules-merge-copy.md), [P2-07](P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-08](P2-08-stock-bookings-ii-consume-open-transfer-undo.md), [P2-19](P2-19-grocycode-barcode-images.md) |
-| Unblocks | [P5-05](P5-05-pages-products-list-product-barcode-form.md), [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-11](P5-11-pages-stock-journal-journal-summary-spendings-re.md), [P8-01](P8-01-full-api-compatibility-verification.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04](P8-04-security-review-permission-coverage.md) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | base |
+| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-04](P2-04-products-barcodes-integrity-rules-merge-copy.md), [P2-07](P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-08](P2-08-stock-bookings-ii-consume-open-transfer-undo.md), [P2-19a](P2-19a-grocycode-parse-format.md) |
+| Unblocks | [P5-05](P5-05-pages-products-list-product-barcode-form.md), [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-11](P5-11-pages-stock-journal-journal-summary-spendings-re.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04a](P8-04a-security-smoke-review-base.md), [P8-04b](P8-04b-security-review-full.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Write side of the stock API.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Integration tests against Next.js instead of PHP scenarios + golden files. Grocycode stock-entry targeting uses P2-19a.
 
 ## Owns (exclusive write scope)
 

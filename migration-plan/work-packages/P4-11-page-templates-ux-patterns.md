@@ -3,9 +3,12 @@
 | | |
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | opus |
+| Effort | medium |
+| Release | base |
 | Depends on | [P4-01](P4-01-datatable-component-replaces-datatables-net.md), [P4-02](P4-02-form-kit-number-input.md) |
-| Unblocks | all P5 |
+| Unblocks | [P2-19b](P2-19b-grocycode-barcode-images-label-page.md), [P4-10](P4-10-camera-barcode-scanner.md), [P5-01](P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md), [P5-02](P5-02-pages-users-permissions-sessions-user-settings.md), [P5-04](P5-04-pages-locations-shopping-locations-product-group.md), [P5-05](P5-05-pages-products-list-product-barcode-form.md), [P5-06](P5-06-page-product-form.md), [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-11](P5-11-pages-stock-journal-journal-summary-spendings-re.md), [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md), [P5-13](P5-13-page-recipes-overview.md), [P5-14](P5-14-pages-recipe-form-ingredient-form-recipe-setting.md), [P5-15](P5-15-pages-meal-plan-sections.md), [P5-16](P5-16-pages-chores-overview-tracking-journal-list-form.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

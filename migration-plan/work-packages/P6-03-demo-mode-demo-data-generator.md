@@ -1,11 +1,16 @@
 # P6-03 · Demo mode & demo data generator
 
+> **Abandoned by [ADR-011](../decisions/ADR-011-scope-reduction.md):** demo mode is dropped. Do not claim. Its stubs keep the dropped marker.
+
 | | |
 |---|---|
 | Phase | [6 – Cross-cutting features](../phases/phase-6-cross-cutting.md) |
-| Size | M (about one session) |
-| Depends on | [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), all P2 |
-| Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | dropped |
+| Depends on | [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md) |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

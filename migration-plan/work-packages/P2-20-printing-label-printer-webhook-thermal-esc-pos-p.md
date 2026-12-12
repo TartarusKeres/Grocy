@@ -1,11 +1,16 @@
 # P2-20 · Printing: label printer webhook & thermal (ESC/POS) printer
 
+> **Abandoned by [ADR-011](../decisions/ADR-011-scope-reduction.md):** label and thermal printing are dropped. Do not claim. Its stubs keep the dropped marker.
+
 | | |
 |---|---|
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
-| Size | M (about one session) |
-| Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-09](P2-09-shopping-lists.md), [P2-19](P2-19-grocycode-barcode-images.md) |
-| Unblocks | [P3-06](P3-06-api-printing-external-barcode-lookup.md), [P3-12](P3-12-api-entity-matrix-permission-matrix-contract-cov.md), [P6-03](P6-03-demo-mode-demo-data-generator.md) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | dropped |
+| Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

@@ -1,11 +1,16 @@
-# P3-07 · API: shopping list
+# P3-07 · API: shopping list (merged into P2-09)
+
+> **Merged into [P2-09](P2-09-shopping-lists.md) by [ADR-011](../decisions/ADR-011-scope-reduction.md).** P2-09 owns and delivers this scope; contract scenarios and golden files are replaced by integration tests. Do not claim.
 
 | | |
 |---|---|
 | Phase | [3 – REST API (compatibility layer)](../phases/phase-3-rest-api.md) |
-| Size | S (< half a session) |
-| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P2-09](P2-09-shopping-lists.md) |
-| Unblocks | [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md), [P8-01](P8-01-full-api-compatibility-verification.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04](P8-04-security-review-permission-coverage.md) |
+| Size | S |
+| Model | — |
+| Effort | — |
+| Release | dropped |
+| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
+| Unblocks | [P8-03](P8-03-performance-large-datasets.md), [P8-04b](P8-04b-security-review-full.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

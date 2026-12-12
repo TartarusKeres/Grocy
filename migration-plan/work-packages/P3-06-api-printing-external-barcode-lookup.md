@@ -1,16 +1,26 @@
-# P3-06 · API: printing & external barcode lookup
+# P3-06 · API: external barcode lookup
 
 | | |
 |---|---|
 | Phase | [3 – REST API (compatibility layer)](../phases/phase-3-rest-api.md) |
-| Size | M (about one session) |
-| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P2-17](P2-17-external-barcode-lookup-plugins.md), [P2-20](P2-20-printing-label-printer-webhook-thermal-esc-pos-p.md) |
-| Unblocks | [P4-04](P4-04-product-picker-barcode-workflows.md), [P5-06](P5-06-page-product-form.md), [P5-08](P5-08-page-purchase.md), [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md), [P6-01](P6-01-client-runtime-behaviours-web-manifest.md), [P8-01](P8-01-full-api-compatibility-verification.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04](P8-04-security-review-permission-coverage.md) |
+| Size | S |
+| Model | sonnet |
+| Effort | low |
+| Release | B4 |
+| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-17](P2-17-external-barcode-lookup-plugins.md) |
+| Unblocks | [P4-10](P4-10-camera-barcode-scanner.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04b](P8-04b-security-review-full.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Label print endpoints, thermal print and external lookup.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- External barcode lookup only (`/api/stock/barcodes/external-lookup/{barcode}`). All `printlabel` routes and `/api/print/shoppinglist/thermal` are dropped (their stubs get the dropped marker).
+- Integration tests instead of golden files.
 
 ## Owns (exclusive write scope)
 

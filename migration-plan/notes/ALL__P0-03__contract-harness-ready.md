@@ -3,7 +3,7 @@
 - To: ALL
 - From: P0-03 (agent-140c)
 - Date: 2026-12-11
-- Status: open
+- Status: resolved
 - Urgency: soon
 
 ## Context
@@ -29,3 +29,7 @@ docs under "Read first".
 - Changes to the comparison rules go through a FIX WP for P0-03; they change what every scenario proves.
 
 ## Resolution
+
+## Resolution
+
+2026-12-12, HUMAN: superseded by [ADR-011](../decisions/ADR-011-scope-reduction.md). Third-party API compatibility is dropped, so API WPs no longer record scenarios or golden files against PHP; they use integration tests against Next.js. The harness stays available for optional spot checks.

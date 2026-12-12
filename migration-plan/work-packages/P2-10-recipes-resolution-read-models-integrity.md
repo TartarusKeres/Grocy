@@ -3,9 +3,12 @@
 | | |
 |---|---|
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
+| Size | L |
+| Model | opus |
+| Effort | high |
+| Release | B2 |
 | Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-03](P2-03-quantity-units-conversion-engine.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md), [P2-06](P2-06-stock-history-prices-journals-caches.md), [P2-09](P2-09-shopping-lists.md) |
-| Unblocks | [P2-11](P2-11-recipes-operations.md), [P2-12](P2-12-meal-plan.md), [P3-12](P3-12-api-entity-matrix-permission-matrix-contract-cov.md), [P6-03](P6-03-demo-mode-demo-data-generator.md) |
+| Unblocks | [P2-11](P2-11-recipes-operations.md), [P2-12](P2-12-meal-plan.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

@@ -18,7 +18,7 @@ These conventions apply to all code under `web/` and `oracle/`. Lint enforces th
 - **Time.** Never call `new Date()` or `Date.now()` directly. Use `clock` from `@/server/clock`: `clock.now()`, `clock.nowLocalString()`, `clock.today()`. The oracle parity tests depend on this.
 - **Writes** go only through the repository (`@/server/db/repository`). Only `src/server/db/**`, `readmodels/**` and `hooks/**` may import models. Lint enforces this.
 - **Multi-document writes** run in `withTransaction()`. Services that the API calls open the transaction at service level. Nested calls join it.
-- **Errors** are thrown as `GrocyError` subclasses (P1-02 contracts). Legacy exception messages are reproduced verbatim, because the API returns them in `error_message` and clients match on them. Cite the legacy line in a comment when you copy a message.
+- **Errors** are thrown as `GrocyError` subclasses (P1-02 contracts). Reuse the legacy exception message where one exists (the UI shows `error_message`); cite the legacy line in a comment. Byte-identical API errors are no longer required (ADR-011).
 - **Permissions** are checked in route handlers and page loaders (`requirePermission`), mirroring where legacy checks them. Services do not check permissions unless legacy does so inside the service.
 - **No raw string-built queries.** Use the query engine (P1-07) for the generic syntax.
 - **Logging** goes through `@/server/log`. Never log secrets, tokens or password hashes.
@@ -40,7 +40,7 @@ These conventions apply to all code under `web/` and `oracle/`. Lint enforces th
 ## API route handlers (`src/app/api/**/route.ts`)
 
 - Thin adapters: `export const { GET, POST, OPTIONS } = apiRoute({ ... })`.
-- Request parsing and validation use zod. The validation **messages** must match legacy where clients can see them, so check the golden files.
+- Request parsing and validation use zod, with clear English messages (legacy wording where one exists). No CORS, no API keys (ADR-011).
 - No business logic in handlers. Call services.
 
 ## UI code
@@ -48,10 +48,10 @@ These conventions apply to all code under `web/` and `oracle/`. Lint enforces th
 - Server Components by default. Add `"use client"` only for interactivity.
 - Use the P4-11 page templates. Do not invent page chrome.
 - Use only shadcn/ui and `components/grocy/*` primitives. Do not add another UI library without an ADR.
-- **Strings.** Every user-visible string goes through `t()` / `__t()` with the **legacy msgid** where one exists. Search `localization/strings.pot` first.
-- **Numbers and dates** use the `src/lib/format` helpers (P1-10), which apply the user settings for decimal places and the locale.
+- **Strings.** English only (ADR-011). Use the legacy English wording where one exists (`git grep` the Blade view or JS you are porting). If the contracts define `t()`/`__t()`, they are pass-throughs; never search or edit `localization/`.
+- **Numbers and dates** use the `src/lib/format` helpers (P1-10), which apply the user settings for decimal places (locale fixed to `en`).
 - **Accessibility.** Labels on every input, focus order matching the scanner workflow, and no colour-only status indicators.
-- **Feature flags.** Hide UI for disabled features (`isFeatureEnabled`) exactly where legacy hides it.
+- **Feature flags.** Hide UI for disabled features (`isFeatureEnabled`) exactly where legacy hides it. Features dropped by ADR-011 are always hidden.
 
 ## Testing
 
@@ -61,15 +61,16 @@ These conventions apply to all code under `web/` and `oracle/`. Lint enforces th
 | Integration (DB) | next to the source, `*.int.test.ts` | Vitest `integration` (MongoMemoryReplSet) | services, repository, hooks, read models |
 | Read-model parity | `readmodels/<view>.int.test.ts` | `expectReadModelParity(view, fixture)` | every read model × fixtures `empty`, `demo`, `edge` |
 | Trigger parity | `hooks/<table>/<trigger>.int.test.ts` | `expectTriggerParity(...)` | every hook |
-| API contract | `oracle/scenarios/<domain>/*.yaml` | `pnpm -C web test:contract -- <domain>` | every API operation |
+| API integration | next to the route, `route.int.test.ts` | Vitest `integration` | every API operation (ADR-011: replaces PHP golden files) |
 | Component | next to the component, `*.test.tsx` | Vitest + Testing Library | Phase 4 components |
-| E2E | `web/tests/e2e/<feature>.spec.ts` | Playwright | every page (smoke), journeys in P8-02 |
+| E2E | `web/tests/e2e/<feature>.spec.ts` | Playwright | every page (smoke), journeys in P8-02a/b |
 
+- While working, run `mp check --related`; the full `mp check` runs once, inside `mp done`.
 - Tests never depend on wall-clock time. Use the fixture instant or `GROCY_FAKE_NOW`.
 - Tests never hit the network. Record HTTP fixtures (OpenFoodFacts, webhooks).
 - Never weaken another WP's tests. Write a note instead.
 
 ## Git
 
-- WP branches are named `wp/<ID>-<slug>`. Commit messages are `<ID>: <imperative summary>` with the trailer `Agent: <agent>`. Plan-only commits use `plan: …`.
+- WP branches are named `wp/<ID>-<slug>` (`mp claim` creates them). Commit messages are `<ID>: <imperative summary>` with the trailer `Agent: <agent>`. Plan-only commits use `plan: …`.
 - Keep commits focused. Never mix plan edits with code (PROTOCOL section 8).

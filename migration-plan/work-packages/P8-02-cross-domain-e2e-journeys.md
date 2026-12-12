@@ -1,11 +1,16 @@
 # P8-02 · Cross-domain E2E journeys
 
+> **Split by [ADR-011](../decisions/ADR-011-scope-reduction.md)** into [P8-02a](P8-02a-e2e-journeys-base.md) and [P8-02b](P8-02b-e2e-journeys-upgrades.md). This file is the shared background; claim a sub-WP.
+
 | | |
 |---|---|
 | Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
-| Size | M (about one session) |
-| Depends on | all P5 |
-| Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | — |
+| Depends on | — |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

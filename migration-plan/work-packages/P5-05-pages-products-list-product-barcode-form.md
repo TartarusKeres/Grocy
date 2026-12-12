@@ -3,14 +3,23 @@
 | | |
 |---|---|
 | Phase | [5 – UI pages](../phases/phase-5-ui-pages.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | base |
 | Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md), [P3-05](P3-05-api-stock-bookings-undo-merge-copy.md), [P4-06](P4-06-product-amount-picker-qu-aware.md) |
-| Unblocks | [P8-02](P8-02-cross-domain-e2e-journeys.md), [P8-04](P8-04-security-review-permission-coverage.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
+| Unblocks | [P8-02a](P8-02a-e2e-journeys-base.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Re-implement the legacy pages listed for this WP in reference/ui-routes.md.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- No userfield sections.
 
 ## Owns (exclusive write scope)
 

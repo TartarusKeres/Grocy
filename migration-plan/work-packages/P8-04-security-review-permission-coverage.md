@@ -1,11 +1,16 @@
 # P8-04 · Security review & permission coverage
 
+> **Split by [ADR-011](../decisions/ADR-011-scope-reduction.md)** into [P8-04a](P8-04a-security-smoke-review-base.md) and [P8-04b](P8-04b-security-review-full.md). This file is the shared background; claim a sub-WP.
+
 | | |
 |---|---|
 | Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
-| Size | M (about one session) |
-| Depends on | all P3, all P5 |
-| Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | — |
+| Depends on | — |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

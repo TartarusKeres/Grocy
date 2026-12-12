@@ -1,11 +1,16 @@
 # P4-08 · Userfields form & display components
 
+> **Abandoned by [ADR-011](../decisions/ADR-011-scope-reduction.md):** userfields, user entities and user objects are dropped. Do not claim. Its stubs keep the dropped marker.
+
 | | |
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
-| Size | M (about one session) |
-| Depends on | [P4-02](P4-02-form-kit-number-input.md), [P4-03](P4-03-date-time-pickers-with-grocy-shortcuts.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md), [P3-11](P3-11-api-files.md) |
-| Unblocks | [P5-03](P5-03-pages-userfields-user-entities-user-objects.md), [P5-06](P5-06-page-product-form.md) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | dropped |
+| Depends on | [P4-02](P4-02-form-kit-number-input.md) |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

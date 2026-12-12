@@ -3,7 +3,10 @@
 | | |
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
+| Size | L |
+| Model | opus |
+| Effort | medium |
+| Release | base |
 | Depends on | [P1-13](P1-13-design-system-application-shell.md), [P1-11](P1-11-typed-api-client-openapi-types-fetch-client-tans.md) |
 | Unblocks | [P4-11](P4-11-page-templates-ux-patterns.md), [P5-02](P5-02-pages-users-permissions-sessions-user-settings.md), [P5-04](P5-04-pages-locations-shopping-locations-product-group.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
@@ -11,6 +14,12 @@
 ## Goal
 
 One table component for all ~40 legacy tables.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- No userfield columns.
 
 ## Owns (exclusive write scope)
 

@@ -3,7 +3,10 @@
 | | |
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | base |
 | Depends on | — |
 | Unblocks | [P1-02](P1-02-shared-contracts-registries-full-stub-skeleton.md), [P7-03](P7-03-docker-compose-backups-upgrades.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |

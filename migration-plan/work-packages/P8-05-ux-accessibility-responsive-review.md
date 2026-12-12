@@ -3,7 +3,10 @@
 | | |
 |---|---|
 | Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | opus |
+| Effort | medium |
+| Release | C |
 | Depends on | all P5 |
 | Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
@@ -11,6 +14,12 @@
 ## Goal
 
 Consistent, accessible UI (the human's weakest area - be thorough).
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- No locale or RTL checks.
 
 ## Owns (exclusive write scope)
 

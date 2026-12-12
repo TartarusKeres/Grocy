@@ -1,16 +1,25 @@
-# P4-12 · Chore, battery & calendar cards
+# P4-12 · Chore card
 
 | | |
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
-| Size | S (< half a session) |
-| Depends on | [P1-13](P1-13-design-system-application-shell.md), [P3-09](P3-09-api-chores.md), [P3-10](P3-10-api-batteries-tasks.md) |
-| Unblocks | [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md), [P5-16](P5-16-pages-chores-overview-tracking-journal-list-form.md), [P5-17](P5-17-pages-batteries-overview-tracking-journal-list-f.md) |
+| Size | S |
+| Model | sonnet |
+| Effort | low |
+| Release | B3 |
+| Depends on | [P1-13](P1-13-design-system-application-shell.md), [P3-09](P3-09-api-chores.md) |
+| Unblocks | [P5-16](P5-16-pages-chores-overview-tracking-journal-list-form.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Side cards for chore/battery tracking pages and the inline mini calendar.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Chore card only. Battery card and calendar card are dropped (their folders keep the dropped marker).
 
 ## Owns (exclusive write scope)
 

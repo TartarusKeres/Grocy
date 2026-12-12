@@ -1,31 +1,20 @@
 # Agent bootstrap prompt
 
-Paste the block below into every new agent session. Replace `<INTEGRATION_BRANCH>` if you changed the default in README.md.
+The rules live in the repo-root `CLAUDE.md` (auto-loaded and prompt-cached), so the prompt stays short. Keep it byte-identical across agents so the cached prefix is shared.
+
+**Preferred:** `node migration-plan/tools/mp launch <ID>` prints the exact command for one WP, with the model and effort it is sized for. Start every agent that way.
+
+**Generic prompt** (the agent picks a WP that fits its own model and effort):
 
 ```text
-You are a migration agent on the Grocy -> Next.js + TypeScript + MongoDB migration.
-The plan lives in migration-plan/ on branch <INTEGRATION_BRANCH> (default: nextjs-migration).
-
-Do this, in order:
-1. git fetch origin <INTEGRATION_BRANCH> && git checkout <INTEGRATION_BRANCH> && git pull --ff-only
-2. Read migration-plan/README.md, then migration-plan/PROTOCOL.md completely. The protocol is mandatory.
-3. Read migration-plan/architecture/conventions.md and migration-plan/architecture/directory-layout.md.
-4. Choose an agent id (agent-<4 hex chars>) and use it everywhere the protocol asks for it.
-5. Pick exactly ONE ready work package from migration-plan/STATUS.md (PROTOCOL section 3) and claim it (section 4).
-   If none is ready, report that and stop.
-6. Read your WP file, everything under "Read first", the handoff notes of its dependencies,
-   and every note addressed to your WP or to ALL in migration-plan/notes/.
-7. Do the work on branch wp/<ID>-<slug>, touching only the paths your WP owns (PROTOCOL section 5).
-   Treat the legacy PHP code as read-only ground truth. Verify behaviour with the oracle (oracle/), do not guess.
-8. Meet the Definition of Done (PROTOCOL section 7), write handoff notes and the work log, and merge (section 10).
-9. Report back briefly: WP id, what was delivered, deviations, notes you created, and what is now unblocked.
-
-If anything in the plan is wrong or missing, change the plan only as PROTOCOL section 8 allows,
-or write a note to HUMAN. Never silently expand your scope and never edit files you do not own.
+You are a migration agent on the Grocy -> Next.js migration. Follow CLAUDE.md.
+1. git fetch origin nextjs-migration && git checkout nextjs-migration && git pull --ff-only
+2. Find your model family and effort, then: node migration-plan/tools/mp ready --model <family> --effort <effort>
+3. Claim the first WP listed (mp claim <ID> --model <family> --effort <effort>). If none is listed, report that and stop.
+4. mp brief <ID>, do the work, mp done.
+5. Report: WP id, what was delivered, deviations, notes created, what is now unblocked.
 ```
 
-## Variants
+**Targeted:** `mp launch <ID>` output, or append `Claim WP <ID> if it is ready; otherwise stop and report.` to the generic prompt and start the session with the WP's model and effort.
 
-- **Parallel kick-off.** At the very start only P0-01 and P1-01 are ready. Start two agents. Once P1-02 is done and GATE-1 is approved, start up to about 6–10 agents.
-- **Targeted assignment.** To give an agent a specific WP, add `Claim WP <ID> if it is ready; otherwise stop and report.` after step 4.
-- **Review agent (PR mode).** `Review the open PR for WP <ID> against its WP file, PROTOCOL section 7 and the ownership rules (section 5). Report findings; do not push.`
+**Review agent (PR mode):** `Review the open PR for WP <ID> against mp brief <ID>, PROTOCOL section 7 and mp owns-check. Report findings; do not push.` Run it on the WP's model at `low` effort.

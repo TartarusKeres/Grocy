@@ -8,7 +8,7 @@ Placeholders used below: `$INT` is the integration branch and `$MODE` is the mer
 
 ## 1. Identity
 
-- When your session starts, pick an agent id: `agent-` followed by 4 random hex characters (for example `agent-7f3a`), or your session name if it is unique.
+- Your agent id is `agent-` plus 4 random hex characters. `mp claim` creates one and keeps it in `.mp/agent-id`; pass `--agent <id>` to choose your own.
 - Use this id in STATUS.md, in the WP work log and as a commit trailer: `Agent: <agent>`.
 - Hold **at most one** WP in `in-progress` at a time.
 
@@ -34,45 +34,51 @@ stateDiagram-v2
 
 ## 3. Picking a WP
 
-1. Sync the integration branch: `git fetch origin $INT && git checkout $INT && git pull --ff-only origin $INT`.
-2. Read every note addressed to `ALL` in `notes/` that is not marked `resolved`.
-3. List the ready WPs in [STATUS.md](STATUS.md). Rank them:
-   1. lowest phase number,
-   2. then WPs on the critical path ([phases/README.md](phases/README.md)),
-   3. then WPs that unblock the most other WPs (the "Unblocks" row in the WP file).
-4. Take the first one. If no WP is ready, tell the human so and stop. Never start a WP before its dependencies are done, not even "partially".
+1. Run `node migration-plan/tools/mp ready --model <your model> --effort <your effort>`. It syncs nothing; run `git pull --ff-only` on `$INT` first if you are not fresh.
+2. Take the first line. The ranking is: release (`base` first, see [RELEASES.md](RELEASES.md)), then the critical path, then how many WPs it unblocks.
+3. If nothing is listed for your model and effort, stop and tell the human (the output says which tiers have ready work). Never start a WP before its dependencies are done, not even "partially". Never pick a WP sized for another tier.
+
+Notes to `ALL` reach you through the digest inside `mp brief`.
 
 ## 4. Claiming (git is the lock)
 
-Pushing the STATUS row to `$INT` is the lock. If two agents claim the same WP, the second push fails, and that agent loses.
-
 ```bash
-# on $INT, clean working tree
-# 1. edit ONLY your WP's row in migration-plan/STATUS.md:
-#    Status=in-progress | Owner=<agent> | Branch=wp/<ID>-<slug> | Updated=<YYYY-MM-DD>
-git add migration-plan/STATUS.md
-git commit -m "plan: claim <ID>" -m "Agent: <agent>"
-git push origin $INT
+node migration-plan/tools/mp claim <ID> --model <your model> --effort <your effort>
 ```
 
-If the push is rejected:
+`mp claim` syncs `$INT`, checks that the WP is ready and sized for you (section 4a), sets your STATUS row to `in-progress`, commits `plan: claim <ID>` with the trailers `Agent`, `Model` and `Effort`, and pushes. Pushing the row is the lock: if another agent pushed first, `mp claim` reports that you lost (exit code 4) and changes nothing; pick again. On success you are on `wp/<ID>-<slug>` (a released WIP branch is reused).
 
-```bash
-git pull --rebase origin $INT
-```
-
-- **Conflict on your WP's row**, and the upstream row is no longer `todo`: you lost the race. Run `git rebase --abort && git reset --hard origin/$INT`. This discards only your claim commit. Go back to section 3.
-- **Conflict on other rows only.** Git conflicts on neighbouring lines too. Keep the upstream version of every other row plus your own row change, then `git add`, `git rebase --continue` and push again.
-
-After a successful push:
-
-```bash
-git checkout -b wp/<ID>-<slug>
-```
-
-Then read everything listed under "Read first" in your WP file, the handoff notes of every dependency WP, and every note in `notes/` addressed to `<ID>`.
+Then run `mp brief <ID>`. It contains your WP file, the scope changes, the handoff notes of your dependencies, the notes addressed to you, the notes to ALL, the relevant conventions and pattern cards. Read nothing else up front.
 
 If your environment cannot push to `$INT` (for example, you may only push to one pre-assigned branch), do not claim. Tell the human in chat and stop.
+
+## 4a. Sizing: model, effort and budgets
+
+Every WP has a **Model** (`haiku`, `sonnet`, `opus`) and an **Effort** (`low`, `medium`, `high`, `xhigh`) in STATUS.md and in its header. They are chosen so the cheapest model that can do the WP well does it.
+
+1. **Exact match.** Claim only WPs whose Model family and Effort equal your session's. A bigger model on a small WP wastes budget; a smaller one fails it. `mp claim` refuses a mismatch (exit code 3), and CI (`mp lint --commits`) flags claim commits whose trailers do not match the row. If the SessionStart hook recorded your session model in `.mp/session-model`, `mp claim` also refuses a `--model` that differs from it.
+2. **Know your model.** In a cloud session call `get_session` and use `session_context.model`; otherwise use the model named in your system prompt. Effort: the value you were launched with (`claude --effort`, or the session's effort). If you cannot tell, stop and ask the human.
+3. **Launching.** The human starts agents with `mp launch <ID>`, which prints the exact model, effort and prompt.
+4. **Context budget.** `mp brief` should stay under ~12k tokens; `mp claim` refuses a WP whose brief exceeds twice that (split it first, section 8.1). When your context is about 65 % full, stop starting new work: commit, push, write the work log line and either finish or release.
+5. **Escalation.** After two honest attempts that fail the Definition of Done, or when the WP is clearly beyond your tier, push your WIP and run `mp release <ID> --escalate --reason "<what failed>"`. That moves the row one tier up (haiku → sonnet → opus, then opus effort up), keeps your branch, and writes a note to HUMAN. Never use `max` effort; `xhigh` only arrives through escalation.
+6. **Chaining.** After `mp done`, you may claim one more WP only if it has the same Model and Effort, is in the same domain (shares dependencies or code with the one you finished) and your context is under 40 %. Otherwise end the session; a fresh session is cheaper than a full one.
+7. **No subagents**, except a read-only search agent on the smallest model for wide searches of the legacy code. Their results enter your context anyway; most lookups are cheaper with `mp`.
+
+## 4b. Reading rules
+
+Context is the main cost. Every token you read is re-sent on every later turn.
+
+| Need | Use | Never |
+|---|---|---|
+| Your task, scope, dependencies, notes | `mp brief <ID>` | reading STATUS.md, phase files or other WP files whole |
+| A protocol rule | CLAUDE.md, then `mp section PROTOCOL.md <n>` | reading PROTOCOL.md whole |
+| Legacy SQL | the header of your stub file; `mp sql <name>`, `mp sql --on <table>` | reading `reference/legacy-schema.sql` |
+| Legacy PHP | `mp php <Class>` (method list), `mp php <Class>::<method>` | reading `services/StockService.php` and other large files whole |
+| Inventories (endpoints, routes, tables, permissions, settings) | `mp ref <name> <terms>` | reading `reference/*.md` whole |
+| Any other markdown section | `mp section <file> <heading>` | |
+| Test results | `mp check --related` while working; `mp check` once | piping full test or lint logs into your context |
+
+A Claude Code hook (`migration-plan/tools/hooks/guard-read.mjs`) blocks whole-file reads of the files in the "Never" column.
 
 ## 5. Ownership
 
@@ -83,7 +89,6 @@ If your environment cannot push to `$INT` (for example, you may only push to one
    - new files in `notes/`;
    - new WP files and their STATUS rows, when splitting or adding discovered work (section 8);
    - new ADR files with status Proposed;
-   - `web/i18n-pending/<ID>.pot`, for genuinely new msgids;
    - the shared-append files in section 6, under the rules given there.
 3. **Everything else is read-only for you.** That includes other WPs' files, any file a `done` WP produced, the legacy PHP application (all of `controllers/`, `services/`, `views/`, `public/`, `migrations/`, `localization/`, `routes.php`, …) and `grocy.openapi.json`. The OpenAPI file is the public contract: any change to it needs human approval through an ADR.
 4. **Stubs.** P1-02 creates a stub for every future file. The header comment of each stub names its owner WP. A stub belongs to that WP. Replace it; do not create a parallel file.
@@ -91,7 +96,7 @@ If your environment cannot push to `$INT` (for example, you may only push to one
    - a later WP whose "Owns" explicitly lists the path (handover, for example `vitest.config.ts` passing from P1-01 to P1-12), or
    - a `FIX-NNN` WP (section 8.2).
 6. **Need a change in a file you do not own?** Write a note to the owning WP (or to `HUMAN` if that WP is `done`) and design around the gap until it is resolved. Small, isolated helpers you need may live inside your own folder.
-7. **Check before you merge.** Run `git diff --name-only origin/$INT...HEAD`. Every path must match your Owns, the always-allowed list or section 6.
+7. **Check before you merge.** `mp owns-check` (also run by `mp done`) compares `git diff --name-only origin/$INT...HEAD` with your Owns, the always-allowed list and section 6.
 
 ## 6. Shared-append files
 
@@ -107,25 +112,35 @@ These few files cannot have a single owner. Only the operations listed here are 
 ## 7. Definition of Done (applies to every WP)
 
 1. Every task and acceptance checkbox in the WP file is ticked. If something is consciously deferred, it is written down and points to a new `FIX-`/`ADD-` WP.
-2. `pnpm -C web check` is green: typecheck, lint, and unit plus integration tests.
+2. `mp check` is green (`pnpm -C web check`: typecheck, lint, unit and integration tests). `mp done` runs it.
 3. Parity proven where it applies:
    - read models: parity with snapshots (`expectReadModelParity`);
    - hooks: trigger parity (`expectTriggerParity`);
-   - API: contract scenarios recorded against PHP and verified against Next.js;
+   - API: integration tests against Next.js for every operation (ADR-011; no PHP golden files);
    - pages: a Playwright smoke test.
 4. Nothing unfinished in owned files:
-   - no stub marker remains (`grep -r "Not implemented (WP <ID>)" web/` is empty);
+   - no stub marker remains (`git grep "Not implemented (WP <ID>)" web/` is empty). Stubs of features dropped by ADR-011 get `// Dropped by ADR-011` instead of the marker and keep their 501/placeholder body;
    - no `TODO` without a WP/FIX reference;
    - no `console.log` debugging left behind.
 5. The ownership diff check (section 5.7) passes.
-6. **Handoff notes** are written in the WP file: what exists, where, public API, deviations, gaps, tips for dependants. The **work log** is updated.
-7. User-facing strings use existing msgids. Genuinely new msgids go into `web/i18n-pending/<ID>.pot`.
-8. Every deliberate behaviour difference from legacy is listed in the handoff notes, and a note to `HUMAN` asks for it to be added to the accepted differences in ADR-003.
+6. **Handoff notes** are written in the WP file: what exists, where, public API, deviations, gaps, tips for dependants, in at most ~40 lines (dependants see only the first 60 lines). The **work log** is updated. `mp done` refuses without both.
+7. User-facing strings are plain English, using the legacy wording where one exists (ADR-011). No `.pot` files.
+8. Every deliberate difference from legacy **business logic** (read models, hooks, service behaviour) is listed in the handoff notes, and a note to `HUMAN` asks for it to be accepted. API shape differences need no note (ADR-011).
 9. The STATUS row is `done` (`MODE=direct`) or `review` (`MODE=pr`).
+
+## 7a. ADR-011 rules (apply to every WP)
+
+[ADR-011](decisions/ADR-011-scope-reduction.md) overrides older WP text. A WP's own "Scope changes (ADR-011)" section overrides its tasks.
+
+- **Dropped, do not build:** languages other than English, batteries, tasks, equipment, calendar/iCal, LDAP, label and thermal printing, demo mode, userfields/user entities/user objects, API keys, the OpenAPI endpoint and API docs page, SQLite import, config.php conversion, upgrade from the PHP app. Their flags are forced off and their navigation is hidden.
+- **Ignore** task lines about `.po` files, locales, Plural-Forms, Transifex, `i18n-pending`, contract scenarios, golden files, CORS, legacy session/API-key/hash compatibility, or the dropped features above. Do not tick them; `mp done` accepts unticked boxes that mention ADR-011, or use `--force` when the WP's Scope changes section covers them.
+- **Keep:** parity of business logic with the fixture snapshots and the SQLite oracle (read models, hooks), legacy field names and paths, the frozen P1-02 contracts.
 
 ## 8. Changing the plan
 
 The plan is expected to evolve. Make plan-only changes in separate commits with the prefix `plan:`, pushed to `$INT`. Never mix plan changes with code.
+
+STATUS.md is the single source of truth for size, model, effort, release and dependencies. After changing any of them, or adding or splitting WPs, run `mp graph` (regenerates WP headers, phase tables and graphs, waves, RELEASES.md) and `mp lint`. A new WP gets a Model and Effort like the others: the cheapest tier that can do it well.
 
 ### 8.1 Splitting your WP
 
@@ -133,7 +148,7 @@ Split when the WP will clearly take more than about two sessions, or when part o
 
 1. Create `<ID>a`, `<ID>b`, … WP files from the template in [work-packages/README.md](work-packages/README.md).
 2. Divide the Owns between them. The sets must not overlap.
-3. Add their rows to STATUS.md directly below the parent row.
+3. Add their rows to STATUS.md directly below the parent row, with Size, Model, Effort and Release each.
 4. Set the parent row to `split`.
 5. You may keep one sub-WP claimed.
 
@@ -175,36 +190,27 @@ After GATE-1, any change to `web/src/server/contracts/**` requires an accepted A
 
 ## 9. Communication and blocking
 
-- **Notes.** Create `notes/<TO>__<FROM>__<slug>.md`, where `<TO>` is a WP id, `HUMAN` or `ALL`. Use the template in [notes/README.md](notes/README.md).
+- **Notes.** `mp note <TO> <slug> --from <ID>` creates `notes/<TO>__<FROM>__<slug>.md` from the template, where `<TO>` is a WP id, `HUMAN` or `ALL`. After writing an `ALL` note, run `mp digest` and commit `notes/DIGEST.md` with it.
   - The owner of `<TO>` (or the next agent to claim it) resolves the note: they append a "Resolution" section and set `Status: resolved`.
   - Never delete notes.
 - **Blocked.** If you cannot continue because of a question or a missing dependency behaviour:
   1. Write the note.
-  2. Set your row to `blocked` and push the row change.
-  3. Push your WIP branch.
+  2. Run `mp block <ID> --note <path>` (pushes your WIP branch and the row change). `mp touch <ID>` unblocks.
   4. If the block will be long, release the WP instead (section 11).
 - **Questions about legacy behaviour** are answered by running the oracle (P0-01, P0-03), not by guessing. If the oracle is not available yet, write the question down in your work log and in a note to `HUMAN`.
 
 ## 10. Completing and merging
 
 ```bash
-git fetch origin $INT
-git rebase origin/$INT                           # on wp/<ID>-…
-pnpm -C web install && pnpm -C web check         # plus contract/e2e suites your WP touches
-git diff --name-only origin/$INT...HEAD          # ownership check (section 5.7)
+node migration-plan/tools/mp done          # from your wp/<ID>-… branch, clean tree
 ```
 
-- **`MODE=direct`:**
-  ```bash
-  git checkout $INT && git pull --ff-only origin $INT
-  git merge --ff-only wp/<ID>-…
-  # edit your STATUS row: done + date; commit "plan: <ID> done"
-  git push origin $INT
-  ```
-  If the push is rejected, rebase the WP branch again, re-run the checks and retry.
-- **`MODE=pr`:** push the WP branch, open a PR into `$INT` titled `<ID>: <title>`, and set your STATUS row to `review` in a `plan:` commit on `$INT`. The human merges and sets `done`.
+`mp done` checks the handoff notes, work log, ticked boxes and stub markers, rebases on `origin/$INT`, runs the ownership check and `mp check`, pushes the WP branch, then:
 
-Commit messages on WP branches use `<ID>: <imperative summary>` with the trailer `Agent: <agent>`.
+- **`MODE=direct`:** fast-forwards `$INT`, sets your row to `done` and pushes (retrying if `$INT` moved).
+- **`MODE=pr`:** sets your row to `review`; open a PR into `$INT` titled `<ID>: <title>`. The human merges and sets `done`.
+
+`--no-check` is only for WPs that change nothing under `web/`. Commit messages on WP branches use `<ID>: <imperative summary>` with the trailer `Agent: <agent>`.
 
 ## 11. Session hygiene
 
@@ -213,8 +219,8 @@ Context windows end. Leave the WP resumable at all times.
 - Commit and push your WP branch often. WIP commits are fine on WP branches.
 - End every session with a work-log line: date, agent id, what was done, the exact next step.
 - Choose one of these:
-  - **Keep the claim.** The WP stays `in-progress`. Update `Updated` in STATUS at least once a day, or the claim goes stale.
-  - **Release it.** Set the row back to `todo` with `Owner = —`. Keep `Branch`, so the next agent continues from your WIP branch.
+  - **Keep the claim.** The WP stays `in-progress`. Run `mp touch <ID>` at least once a day, or the claim goes stale.
+  - **Release it.** `mp release <ID>` pushes your WIP branch and sets the row back to `todo` (Branch kept, so the next agent continues from it). Add `--escalate --reason "…"` if the WP needs a bigger tier (section 4a).
 - Only the human reassigns a stale claim (older than 24 h). Never take over another agent's `in-progress` WP.
 
 ## 12. Never

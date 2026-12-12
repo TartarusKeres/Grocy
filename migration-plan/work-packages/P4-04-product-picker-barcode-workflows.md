@@ -3,14 +3,23 @@
 | | |
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
-| Depends on | [P4-02](P4-02-form-kit-number-input.md), [P4-10](P4-10-camera-barcode-scanner.md), [P2-19](P2-19-grocycode-barcode-images.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md), [P3-04](P3-04-api-stock-reads-stock-entry.md), [P3-06](P3-06-api-printing-external-barcode-lookup.md) |
-| Unblocks | [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md), [P5-14](P5-14-pages-recipe-form-ingredient-form-recipe-setting.md), [P5-16](P5-16-pages-chores-overview-tracking-journal-list-form.md) |
+| Size | L |
+| Model | sonnet |
+| Effort | high |
+| Release | base |
+| Depends on | [P4-02](P4-02-form-kit-number-input.md), [P2-19a](P2-19a-grocycode-parse-format.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md), [P3-04](P3-04-api-stock-reads-stock-entry.md) |
+| Unblocks | [P4-10](P4-10-camera-barcode-scanner.md), [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md), [P5-14](P5-14-pages-recipe-form-ingredient-form-recipe-setting.md), [P5-16](P5-16-pages-chores-overview-tracking-journal-list-form.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 The most-used input in Grocy.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Base version: keyboard/USB-scanner input, grocycode handling, unknown barcode → create product / add barcode to existing product. **No camera button and no external-lookup flow**; P4-10 (release B4) adds both through a handover of this folder. Keep one clearly named extension point for each (for example a `barcodeSources` prop or registry).
 
 ## Owns (exclusive write scope)
 

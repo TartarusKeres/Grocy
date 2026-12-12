@@ -1,11 +1,16 @@
 # P7-02 · config.php conversion & settings compatibility
 
+> **Abandoned by [ADR-011](../decisions/ADR-011-scope-reduction.md):** fresh installs only; no config.php conversion. Do not claim. Its stubs keep the dropped marker.
+
 | | |
 |---|---|
 | Phase | [7 – Data migration & operations](../phases/phase-7-data-migration-ops.md) |
-| Size | S (< half a session) |
+| Size | S |
+| Model | — |
+| Effort | — |
+| Release | dropped |
 | Depends on | [P1-03](P1-03-configuration-feature-flags-clock-logging.md) |
-| Unblocks | [P7-04](P7-04-documentation-admin-developer.md), [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

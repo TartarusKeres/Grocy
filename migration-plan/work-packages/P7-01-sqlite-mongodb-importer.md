@@ -1,11 +1,16 @@
 # P7-01 · SQLite -> MongoDB importer
 
+> **Abandoned by [ADR-011](../decisions/ADR-011-scope-reduction.md):** fresh installs only; no SQLite import. Do not claim. Its stubs keep the dropped marker.
+
 | | |
 |---|---|
 | Phase | [7 – Data migration & operations](../phases/phase-7-data-migration-ops.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
-| Depends on | [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-03](P2-03-quantity-units-conversion-engine.md), [P2-06](P2-06-stock-history-prices-journals-caches.md), [P2-18](P2-18-files-image-processing.md), [P2-21](P2-21-system-info-changelog-fresh-install-bootstrap.md) |
-| Unblocks | [P7-03](P7-03-docker-compose-backups-upgrades.md), [P7-04](P7-04-documentation-admin-developer.md), [P8-03](P8-03-performance-large-datasets.md), [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
+| Size | L |
+| Model | — |
+| Effort | — |
+| Release | dropped |
+| Depends on | [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

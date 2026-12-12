@@ -1,11 +1,16 @@
 # P8-01 · Full API compatibility verification
 
+> **Abandoned by [ADR-011](../decisions/ADR-011-scope-reduction.md):** third-party API compatibility is dropped. Do not claim. Its stubs keep the dropped marker.
+
 | | |
 |---|---|
 | Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
-| Size | M (about one session) |
-| Depends on | all P3 |
-| Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | dropped |
+| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

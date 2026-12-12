@@ -3,14 +3,25 @@
 | | |
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | base |
 | Depends on | [P1-02](P1-02-shared-contracts-registries-full-stub-skeleton.md) |
-| Unblocks | [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md), [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-13](P1-13-design-system-application-shell.md), [P7-02](P7-02-config-php-conversion-settings-compatibility.md) |
+| Unblocks | [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md), [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-13](P1-13-design-system-application-shell.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 A typed, validated configuration object with the same keys, defaults and precedence as the legacy `Setting()` system.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Settings of dropped features (LDAP_*, LABEL_PRINTER_*, TPRINTER_*, CALENDAR_*, demo/prerelease modes) are not implemented.
+- Feature flags `BATTERIES`, `TASKS`, `EQUIPMENT`, `CALENDAR`, `LABEL_PRINTER`, `THERMAL_PRINTER` are forced `false` and cannot be overridden.
+- `DEFAULT_LOCALE` is fixed to `en`. Validation messages only need to be clear English, not identical to legacy.
 
 ## Owns (exclusive write scope)
 

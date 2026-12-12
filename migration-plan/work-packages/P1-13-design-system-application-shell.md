@@ -3,7 +3,10 @@
 | | |
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
+| Size | L |
+| Model | opus |
+| Effort | medium |
+| Release | base |
 | Depends on | [P1-02](P1-02-shared-contracts-registries-full-stub-skeleton.md), [P1-03](P1-03-configuration-feature-flags-clock-logging.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md) |
 | Unblocks | [P4-01](P4-01-datatable-component-replaces-datatables-net.md), [P4-02](P4-02-form-kit-number-input.md), [P4-09](P4-09-charts-rich-text.md), [P4-10](P4-10-camera-barcode-scanner.md), [P4-12](P4-12-chore-battery-calendar-cards.md), [P6-01](P6-01-client-runtime-behaviours-web-manifest.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
@@ -11,6 +14,12 @@
 ## Goal
 
 The look, navigation and global chrome of the new app; every later page drops into this shell.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Navigation hides dropped features (batteries, tasks, equipment, calendar, userfields/user entities, API keys, API docs). No locale switcher.
 
 ## Owns (exclusive write scope)
 

@@ -3,14 +3,23 @@
 | | |
 |---|---|
 | Phase | [5 – UI pages](../phases/phase-5-ui-pages.md) |
-| Size | M (about one session) |
-| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P3-03](P3-03-api-users-user-settings.md), [P4-01](P4-01-datatable-component-replaces-datatables-net.md) |
-| Unblocks | [P8-02](P8-02-cross-domain-e2e-journeys.md), [P8-04](P8-04-security-review-permission-coverage.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | base |
+| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P2-01](P2-01-users-user-settings-permission-administration.md), [P4-01](P4-01-datatable-component-replaces-datatables-net.md) |
+| Unblocks | [P8-02a](P8-02a-e2e-journeys-base.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04a](P8-04a-security-smoke-review-base.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Re-implement the legacy pages listed for this WP in reference/ui-routes.md.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- No API key management and no locale setting.
 
 ## Owns (exclusive write scope)
 

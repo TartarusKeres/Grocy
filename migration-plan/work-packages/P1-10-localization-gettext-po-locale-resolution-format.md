@@ -1,16 +1,28 @@
-# P1-10 · Localization (gettext .po), locale resolution & formatting
+# P1-10 · English strings & formatting
 
 | | |
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
-| Size | M (about one session) |
+| Size | S |
+| Model | sonnet |
+| Effort | low |
+| Release | base |
 | Depends on | [P1-02](P1-02-shared-contracts-registries-full-stub-skeleton.md), [P1-03](P1-03-configuration-feature-flags-clock-logging.md) |
-| Unblocks | [P1-13](P1-13-design-system-application-shell.md), [P3-01](P3-01-api-system-openapi.md), [P6-03](P6-03-demo-mode-demo-data-generator.md), all P2 |
+| Unblocks | [P1-13](P1-13-design-system-application-shell.md), [P2-01](P2-01-users-user-settings-permission-administration.md), [P2-03](P2-03-quantity-units-conversion-engine.md), [P2-04](P2-04-products-barcodes-integrity-rules-merge-copy.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md), [P2-06](P2-06-stock-history-prices-journals-caches.md), [P2-07](P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-08](P2-08-stock-bookings-ii-consume-open-transfer-undo.md), [P2-09](P2-09-shopping-lists.md), [P2-10](P2-10-recipes-resolution-read-models-integrity.md), [P2-11](P2-11-recipes-operations.md), [P2-12](P2-12-meal-plan.md), [P2-13](P2-13-chores.md), [P2-17](P2-17-external-barcode-lookup-plugins.md), [P2-18](P2-18-files-image-processing.md), [P2-19](P2-19-grocycode-barcode-images.md), [P2-19a](P2-19a-grocycode-parse-format.md), [P2-21](P2-21-system-info-changelog-fresh-install-bootstrap.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Reuse the existing gettext catalogues (and the Transifex workflow) unchanged.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- English only. No `.po` loading, no locale resolution, no Plural-Forms, no missing-translation logging, no `/api/system/localization-strings` catalogue.
+- If the frozen contracts define `t()` / `__t()` / `__n()`, implement them as English pass-throughs (sprintf placeholders; `__n` picks singular/plural; QU plurals use `name_plural`). Otherwise UI code uses plain string literals.
+- Formatting helpers stay, with a fixed `en` locale: decimal places from user settings, `CURRENCY`, energy unit, relative dates.
+- `web/i18n-pending/README.md` only needs a one-line note that the folder is unused (ADR-011).
 
 ## Owns (exclusive write scope)
 

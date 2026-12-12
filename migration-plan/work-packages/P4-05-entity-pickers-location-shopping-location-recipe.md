@@ -3,7 +3,10 @@
 | | |
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
-| Size | S (< half a session) |
+| Size | S |
+| Model | sonnet |
+| Effort | low |
+| Release | base |
 | Depends on | [P4-02](P4-02-form-kit-number-input.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md) |
 | Unblocks | [P5-06](P5-06-page-product-form.md), [P5-15](P5-15-pages-meal-plan-sections.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |

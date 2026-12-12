@@ -1,16 +1,26 @@
-# P2-21 · System info, changelog & fresh-install bootstrap
+# P2-21 · System info, changelog & fresh-install bootstrap (+ system API, merged P3-01)
 
 | | |
 |---|---|
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
-| Size | M (about one session) |
-| Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) |
-| Unblocks | [P3-01](P3-01-api-system-openapi.md), [P3-12](P3-12-api-entity-matrix-permission-matrix-contract-cov.md), [P5-01](P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md), [P6-03](P6-03-demo-mode-demo-data-generator.md), [P7-01](P7-01-sqlite-mongodb-importer.md) |
+| Size | L |
+| Model | sonnet |
+| Effort | medium |
+| Release | base |
+| Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
+| Unblocks | [P5-01](P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md), [P6-01](P6-01-client-runtime-behaviours-web-manifest.md), [P8-04a](P8-04a-security-smoke-review-base.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Everything a fresh install needs and the system endpoints' data.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Fresh-install bootstrap only (no upgrade from a legacy database). No demo data.
+- Merged scope: P3-01, reduced to `/api/system/info`, `/api/system/time`, `/api/system/db-changed-time`, `/api/system/config`, with integration tests. Dropped: `/api/openapi/specification`, `/api/system/localization-strings`, `/api/system/log-missing-localization`.
 
 ## Owns (exclusive write scope)
 
@@ -18,8 +28,19 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 - `web/src/server/services/system/**`
 
+Merged from [P3-01](P3-01-api-system-openapi.md) (ADR-011):
+
+- `web/src/app/api/openapi/specification/route.ts`
+- `web/src/app/api/system/config/route.ts`
+- `web/src/app/api/system/db-changed-time/route.ts`
+- `web/src/app/api/system/info/route.ts`
+- `web/src/app/api/system/localization-strings/route.ts`
+- `web/src/app/api/system/log-missing-localization/route.ts`
+- `web/src/app/api/system/time/route.ts`
+
 ## Read first
 
+- [P3-01](P3-01-api-system-openapi.md) Goal and Tasks (merged scope)
 - [PROTOCOL.md](../PROTOCOL.md), [architecture/conventions.md](../architecture/conventions.md), handoff notes of every dependency WP, `notes/` addressed to P2-21
 - `services/ApplicationService.php`
 - `controllers/SystemController.php`

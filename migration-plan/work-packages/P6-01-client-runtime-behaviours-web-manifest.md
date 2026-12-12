@@ -3,14 +3,23 @@
 | | |
 |---|---|
 | Phase | [6 – Cross-cutting features](../phases/phase-6-cross-cutting.md) |
-| Size | M (about one session) |
-| Depends on | [P1-13](P1-13-design-system-application-shell.md), [P3-01](P3-01-api-system-openapi.md), [P3-06](P3-06-api-printing-external-barcode-lookup.md) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | B5 |
+| Depends on | [P1-13](P1-13-design-system-application-shell.md), [P2-21](P2-21-system-info-changelog-fresh-install-bootstrap.md) |
 | Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 The small global behaviours users rely on.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Client-side label-printer webhook execution is dropped.
 
 ## Owns (exclusive write scope)
 

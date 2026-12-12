@@ -1,16 +1,25 @@
-# P5-01 · Pages: login, about, API docs, API keys, barcode scanner testing
+# P5-01 · Pages: login, about
 
 | | |
 |---|---|
 | Phase | [5 – UI pages](../phases/phase-5-ui-pages.md) |
-| Size | M (about one session) |
-| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P3-01](P3-01-api-system-openapi.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P2-21](P2-21-system-info-changelog-fresh-install-bootstrap.md), [P4-10](P4-10-camera-barcode-scanner.md) |
-| Unblocks | [P8-02](P8-02-cross-domain-e2e-journeys.md), [P8-04](P8-04-security-review-permission-coverage.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
+| Size | S |
+| Model | sonnet |
+| Effort | low |
+| Release | base |
+| Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P2-21](P2-21-system-info-changelog-fresh-install-bootstrap.md) |
+| Unblocks | [P8-02a](P8-02a-e2e-journeys-base.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04a](P8-04a-security-smoke-review-base.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Re-implement the legacy pages listed for this WP in reference/ui-routes.md.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Login and about pages only. The API docs page (`/api`) and API key pages (`/manageapikeys`, `/manageapikeys/new`) are dropped. `/barcodescannertesting` moved to P4-10.
 
 ## Owns (exclusive write scope)
 
@@ -18,7 +27,6 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 - `web/src/app/(app)/about/page.tsx` (+ siblings per ui-routes rules)
 - `web/src/app/(app)/api/page.tsx` (+ siblings per ui-routes rules)
-- `web/src/app/(app)/barcodescannertesting/page.tsx` (+ siblings per ui-routes rules)
 - `web/src/app/(app)/manageapikeys/new/route.ts`
 - `web/src/app/(app)/manageapikeys/page.tsx` (+ siblings per ui-routes rules)
 - `web/src/app/(public)/login/page.tsx` (+ siblings per ui-routes rules)

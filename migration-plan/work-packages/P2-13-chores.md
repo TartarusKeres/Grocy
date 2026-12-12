@@ -3,14 +3,23 @@
 | | |
 |---|---|
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
-| Size | L (one to two sessions - split if it grows, PROTOCOL section 8) |
+| Size | L |
+| Model | opus |
+| Effort | medium |
+| Release | B3 |
 | Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-01](P2-01-users-user-settings-permission-administration.md), [P2-08](P2-08-stock-bookings-ii-consume-open-transfer-undo.md) |
-| Unblocks | [P2-16](P2-16-calendar-events-ical.md), [P3-09](P3-09-api-chores.md), [P3-12](P3-12-api-entity-matrix-permission-matrix-contract-cov.md), [P6-03](P6-03-demo-mode-demo-data-generator.md) |
+| Unblocks | [P3-09](P3-09-api-chores.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Chore scheduling (all period types incl. adaptive), assignments, tracking with product consumption, undo, merge.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Battery and calendar references are dropped.
 
 ## Owns (exclusive write scope)
 

@@ -3,8 +3,11 @@
 | | |
 |---|---|
 | Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
-| Size | S (< half a session) |
-| Depends on | [P8-01](P8-01-full-api-compatibility-verification.md), [P8-02](P8-02-cross-domain-e2e-journeys.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04](P8-04-security-review-permission-coverage.md), [P8-05](P8-05-ux-accessibility-responsive-review.md), [P6-01](P6-01-client-runtime-behaviours-web-manifest.md), [P6-02](P6-02-ldap-authentication-provider.md), [P6-03](P6-03-demo-mode-demo-data-generator.md), [P7-01](P7-01-sqlite-mongodb-importer.md), [P7-02](P7-02-config-php-conversion-settings-compatibility.md), [P7-03](P7-03-docker-compose-backups-upgrades.md), [P7-04](P7-04-documentation-admin-developer.md) |
+| Size | S |
+| Model | human |
+| Effort | — |
+| Release | C |
+| Depends on | [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md), [P6-01](P6-01-client-runtime-behaviours-web-manifest.md), [P7-04b](P7-04b-documentation-admin-developer.md) |
 | Unblocks | [P8-06](P8-06-cutover-remove-php-relocate-shared-assets-finali.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 

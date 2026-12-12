@@ -3,9 +3,12 @@
 | | |
 |---|---|
 | Phase | [0 – Legacy oracle](../phases/phase-0-legacy-oracle.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | base |
 | Depends on | [P0-01](P0-01-legacy-runner-php-app-deterministic-clock.md) |
-| Unblocks | [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), all P3 |
+| Unblocks | [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

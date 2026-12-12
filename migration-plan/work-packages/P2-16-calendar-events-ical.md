@@ -1,11 +1,16 @@
 # P2-16 · Calendar events & iCal
 
+> **Abandoned by [ADR-011](../decisions/ADR-011-scope-reduction.md):** calendar and iCal are dropped. Do not claim. Its stubs keep the dropped marker.
+
 | | |
 |---|---|
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
-| Size | M (about one session) |
-| Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md), [P2-12](P2-12-meal-plan.md), [P2-13](P2-13-chores.md), [P2-14](P2-14-batteries.md), [P2-15](P2-15-tasks-equipment.md) |
-| Unblocks | [P3-12](P3-12-api-entity-matrix-permission-matrix-contract-cov.md), [P3-13](P3-13-api-calendar-ical.md), [P6-03](P6-03-demo-mode-demo-data-generator.md) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | dropped |
+| Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) |
+| Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

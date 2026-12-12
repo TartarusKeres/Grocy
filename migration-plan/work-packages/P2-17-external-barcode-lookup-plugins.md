@@ -3,9 +3,12 @@
 | | |
 |---|---|
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | sonnet |
+| Effort | medium |
+| Release | B4 |
 | Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-04](P2-04-products-barcodes-integrity-rules-merge-copy.md) |
-| Unblocks | [P3-06](P3-06-api-printing-external-barcode-lookup.md), [P3-12](P3-12-api-entity-matrix-permission-matrix-contract-cov.md), [P6-03](P6-03-demo-mode-demo-data-generator.md), [P7-04](P7-04-documentation-admin-developer.md) |
+| Unblocks | [P3-06](P3-06-api-printing-external-barcode-lookup.md), [P7-04b](P7-04b-documentation-admin-developer.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal

@@ -1,9 +1,14 @@
 # P0-04 · Legacy UI capture (screenshots & behaviour notes)
 
+> **Split by [ADR-011](../decisions/ADR-011-scope-reduction.md)** into [P0-04a](P0-04a-legacy-ui-capture-base-pages.md) and [P0-04b](P0-04b-legacy-ui-capture-upgrade-pages.md). This file is the shared background; claim a sub-WP.
+
 | | |
 |---|---|
 | Phase | [0 – Legacy oracle](../phases/phase-0-legacy-oracle.md) |
-| Size | M (about one session) |
+| Size | M |
+| Model | — |
+| Effort | — |
+| Release | — |
 | Depends on | [P0-01](P0-01-legacy-runner-php-app-deterministic-clock.md), [P0-02](P0-02-fixture-datasets-snapshots.md) |
 | Unblocks | — |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |

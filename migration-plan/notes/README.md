@@ -17,7 +17,8 @@ Example: `P2-07__P2-08__need-location-default-helper.md`
 
 - **Create only.** Never edit someone else's note, except to append a "Resolution" section when you are the recipient. Never delete notes.
 - The **recipient** is the owner of `<TO>`, or whoever claims `<TO>` later. When claiming a WP, read every unresolved note addressed to it.
-- `ALL` notes are read by every agent at the start of a session (PROTOCOL section 3).
+- `ALL` notes reach every agent through `notes/DIGEST.md`, which `mp brief` includes. After creating or resolving an `ALL` note, run `mp digest` and commit the digest with it. Resolve an `ALL` note when it is superseded, so the digest drops it.
+- `mp note <TO> <slug> --from <ID>` creates a note from the template below.
 - `HUMAN` notes are answered by the human orchestrator.
 
 ## Template

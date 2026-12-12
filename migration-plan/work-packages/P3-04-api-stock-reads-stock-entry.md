@@ -3,14 +3,23 @@
 | | |
 |---|---|
 | Phase | [3 – REST API (compatibility layer)](../phases/phase-3-rest-api.md) |
-| Size | M (about one session) |
-| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P0-03](P0-03-contract-test-harness-record-verify.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md), [P2-06](P2-06-stock-history-prices-journals-caches.md), [P2-07](P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-19](P2-19-grocycode-barcode-images.md) |
-| Unblocks | [P4-04](P4-04-product-picker-barcode-workflows.md), [P4-07](P4-07-product-card.md), [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-11](P5-11-pages-stock-journal-journal-summary-spendings-re.md), [P8-01](P8-01-full-api-compatibility-verification.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04](P8-04-security-review-permission-coverage.md) |
+| Size | M |
+| Model | sonnet |
+| Effort | low |
+| Release | base |
+| Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md), [P2-06](P2-06-stock-history-prices-journals-caches.md), [P2-07](P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-19a](P2-19a-grocycode-parse-format.md) |
+| Unblocks | [P4-04](P4-04-product-picker-barcode-workflows.md), [P4-07](P4-07-product-card.md), [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-11](P5-11-pages-stock-journal-journal-summary-spendings-re.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04a](P8-04a-security-smoke-review-base.md), [P8-04b](P8-04b-security-review-full.md) |
 | Status | Tracked only in [STATUS.md](../STATUS.md) |
 
 ## Goal
 
 Read side of the stock API.
+
+## Scope changes (ADR-011)
+
+These override the tasks and acceptance criteria below. The global ADR-011 rules in PROTOCOL section 7a also apply.
+
+- Integration tests against Next.js instead of PHP scenarios + golden files. Grocycode lookups use P2-19a.
 
 ## Owns (exclusive write scope)
 
