@@ -52,8 +52,18 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**Built** (`web/src/client/api/`, import from `@/client/api`):
+- `api` / `createApiClient(fetch?, origin?)`: openapi-fetch client typed with generated `paths`, base `${NEXT_PUBLIC_GROCY_BASE_PATH}/api`. Any non-2xx throws `GrocyApiError` (`status`, `message` = legacy `error_message`, `body`).
+- `uploadFile(file, group, fileName)`: port of `Grocy.Api.UploadFile`.
+- `QueryProvider`, `makeQueryClient` (mutation errors toast via sonner), `queryKeys.objects/stock`, `useApiMutation(fn, invalidateKeys)`.
+- `web/scripts/gen-api-types.ts` writes committed `src/generated/openapi.d.ts` (`pnpm exec tsx scripts/gen-api-types.ts`).
+
+**Deviations / gaps**
+- No `predev`/`prebuild` hook: `package.json` is not mine. Asked HUMAN (`notes/HUMAN__P1-11__openapi-gaps-and-predev-hook.md`).
+- Spec has 5 undefined `ExposedEntity_*` schemas; generator fills them as `string` in memory.
+- `QueryProvider` is not mounted in a layout yet (P1-13 owns layouts).
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+- 2026-12-12 agent-ccfb: implemented client, upload, query setup, generator, unit tests; check/lint/format green. Done.
