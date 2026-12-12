@@ -27,7 +27,7 @@
 | [P1-04](work-packages/P1-04-mongodb-data-layer-core-connection-ids-transacti.md) | MongoDB data layer core (connection, ids, transactions, repository, hook runner) | L | opus | high | base | P1-02, P1-03 | todo | — | — | — |
 | [P1-05](work-packages/P1-05-mongoose-models-a-master-data-stock-shopping-lis.md) | Mongoose models A: master data, stock, shopping list, caches | M | sonnet | medium | base | P1-04 | todo | — | — | — |
 | [P1-06](work-packages/P1-06-mongoose-models-b-users-auth-recipes-meal-plan-c.md) | Mongoose models B: users/auth, recipes, meal plan, chores | M | sonnet | low | base | P1-04 | todo | — | — | — |
-| [P1-07](work-packages/P1-07-generic-query-engine-legacy-query-order-limit-of.md) | Generic query engine (filter/order/limit/offset for /objects) | S | sonnet | medium | base | P1-02 | in-progress | agent-0654 | wp/P1-07-generic-query-engine | 2026-12-12 |
+| [P1-07](work-packages/P1-07-generic-query-engine-legacy-query-order-limit-of.md) | Generic query engine (filter/order/limit/offset for /objects) | S | sonnet | medium | base | P1-02 | done | agent-0654 | wp/P1-07-generic-query-engine | 2026-12-12 |
 | [P1-08](work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) | API framework (route wrapper, errors, body parsing, sanitisation, entity exposure) | M | sonnet | medium | base | P1-02, P1-03, P1-07 | todo | — | — | — |
 | [P1-09](work-packages/P1-09-authentication-sessions-api-keys-permissions-req.md) | Authentication, sessions, permissions & request context | M | opus | medium | base | P1-03, P1-04, P1-06 | todo | — | — | — |
 | [P1-10](work-packages/P1-10-localization-gettext-po-locale-resolution-format.md) | English strings & formatting | S | sonnet | low | base | P1-02, P1-03 | todo | — | — | — |
