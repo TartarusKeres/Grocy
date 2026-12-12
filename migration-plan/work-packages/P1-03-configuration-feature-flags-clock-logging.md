@@ -44,14 +44,14 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Typed `Config` with every setting from reference/config-settings.md; defaults identical to `config-dist.php`.
-- [ ] Precedence (highest first): `data/settingoverrides/<NAME>.txt`, env `GROCY_<NAME>`, `data/config.json`, defaults. Value parsing identical to `ExternalSettingValue` (bool/int/array handling).
-- [ ] `GROCY_DATAPATH` resolution (default `<repo>/data` during migration, `/data` in Docker), creation of `storage/`, writability check (port of PrerequisiteChecker, minus PHP-extension checks; add MongoDB replica-set check hook).
-- [ ] Default user settings table (`DefaultUserSetting` list) exported for P2-01.
-- [ ] Validation port of `ConfigurationValidator` (fail fast with the same messages).
-- [ ] Feature flags helper `isFeatureEnabled("STOCK_PRICE_TRACKING")` usable on server and serialisable to the client.
-- [ ] `clock.ts`: `now()`, `today()`, local datetime string helpers in the legacy format `YYYY-MM-DD HH:mm:ss`; overridable via `GROCY_FAKE_NOW` for tests/oracle parity. **All server code must use this instead of `new Date()`.**
-- [ ] `log.ts`: structured logger (pino or console wrapper) with dev-mode SQL/query logging switch.
+- [x] Typed `Config` with every setting from reference/config-settings.md; defaults identical to `config-dist.php`.
+- [x] Precedence (highest first): `data/settingoverrides/<NAME>.txt`, env `GROCY_<NAME>`, `data/config.json`, defaults. Value parsing identical to `ExternalSettingValue` (bool/int/array handling).
+- [x] `GROCY_DATAPATH` resolution (default `<repo>/data` during migration, `/data` in Docker), creation of `storage/`, writability check (port of PrerequisiteChecker, minus PHP-extension checks; add MongoDB replica-set check hook).
+- [x] Default user settings table (`DefaultUserSetting` list) exported for P2-01.
+- [x] Validation port of `ConfigurationValidator` (fail fast with the same messages).
+- [x] Feature flags helper `isFeatureEnabled("STOCK_PRICE_TRACKING")` usable on server and serialisable to the client.
+- [x] `clock.ts`: `now()`, `today()`, local datetime string helpers in the legacy format `YYYY-MM-DD HH:mm:ss`; overridable via `GROCY_FAKE_NOW` for tests/oracle parity. **All server code must use this instead of `new Date()`.**
+- [x] `log.ts`: structured logger (pino or console wrapper) with dev-mode SQL/query logging switch.
 
 ## Out of scope
 
@@ -59,9 +59,9 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Unit tests for precedence and value parsing incl. arrays (`DEFAULT_PERMISSIONS`, `LABEL_PRINTER_PARAMS`).
-- [ ] Setting `GROCY_FAKE_NOW` freezes every server timestamp.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Unit tests for precedence and value parsing incl. arrays (`DEFAULT_PERMISSIONS`, `LABEL_PRINTER_PARAMS`).
+- [x] Setting `GROCY_FAKE_NOW` freezes every server timestamp.
 
 ## Notes & pitfalls
 
