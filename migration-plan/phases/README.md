@@ -60,7 +60,7 @@ Earliest possible start of each remaining WP, assuming unlimited agents. Wave 0 
 
 | Wave | Ready WPs (earliest, unlimited agents) |
 |---|---|
-| 0 | GATE-1, P0-04a, P1-03, P1-07, P1-11 |
+| 0 | P0-04a, P1-03, P1-07, P1-11 |
 | 1 | P1-04, P1-08, P1-10 |
 | 2 | P1-05, P1-06, P1-13, P7-03 |
 | 3 | P1-09, P1-12, P4-01, P4-02, P4-09, P7-04a |
@@ -79,7 +79,7 @@ Earliest possible start of each remaining WP, assuming unlimited agents. Wave 0 
 
 | Wave | Ready WPs (earliest, unlimited agents) |
 |---|---|
-| 0 | GATE-1, P0-04a, P1-03, P1-07, P1-11 |
+| 0 | P0-04a, P1-03, P1-07, P1-11 |
 | 1 | P0-04b, P1-04, P1-08, P1-10 |
 | 2 | P1-05, P1-06, P1-13, P7-03 |
 | 3 | P1-09, P1-12, P4-01, P4-02, P4-09, P7-04a |

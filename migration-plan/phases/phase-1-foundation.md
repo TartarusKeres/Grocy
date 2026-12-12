@@ -21,7 +21,7 @@ Every API route, page, model, read model and hook exists as a stub; `pnpm check`
 |---|---|---|---|---|---|---|---|
 | [P1-01](../work-packages/P1-01-scaffold-web-next-js-typescript-tooling-ci.md) | Scaffold web/ (Next.js, TypeScript, tooling, CI) | M | — | — | base | done | — |
 | [P1-02](../work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md) | Shared contracts, registries & full stub skeleton | L | — | — | base | done | [P1-01](../work-packages/P1-01-scaffold-web-next-js-typescript-tooling-ci.md) |
-| [GATE-1](../work-packages/GATE-1-human-review-contracts-stubs-and-adrs.md) | Human review: contracts, stubs and ADRs | S | human | — | base | todo | [P1-02](../work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md) |
+| [GATE-1](../work-packages/GATE-1-human-review-contracts-stubs-and-adrs.md) | Human review: contracts, stubs and ADRs | S | human | — | base | done | [P1-02](../work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md) |
 | [P1-03](../work-packages/P1-03-configuration-feature-flags-clock-logging.md) | Configuration, feature flags, clock & logging | M | sonnet | medium | base | todo | [P1-02](../work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md) |
 | [P1-04](../work-packages/P1-04-mongodb-data-layer-core-connection-ids-transacti.md) | MongoDB data layer core (connection, ids, transactions, repository, hook runner) | L | opus | high | base | todo | [P1-02](../work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md), [P1-03](../work-packages/P1-03-configuration-feature-flags-clock-logging.md) |
 | [P1-05](../work-packages/P1-05-mongoose-models-a-master-data-stock-shopping-lis.md) | Mongoose models A: master data, stock, shopping list, caches | M | sonnet | medium | base | todo | [P1-04](../work-packages/P1-04-mongodb-data-layer-core-connection-ids-transacti.md) |
@@ -46,7 +46,7 @@ Live and done WPs of this phase; arrows come from dependencies (split parents ar
 flowchart LR
   P1_01["P1-01<br/>Scaffold web/ (Next.js, TypeScript, tool"]:::done
   P1_02["P1-02<br/>Shared contracts, registries & full stub"]:::done
-  GATE_1["GATE-1<br/>Human review: contracts, stubs and ADRs"]
+  GATE_1["GATE-1<br/>Human review: contracts, stubs and ADRs"]:::done
   P1_03["P1-03<br/>Configuration, feature flags, clock & lo"]
   P1_04["P1-04<br/>MongoDB data layer core (connection, ids"]
   P1_05["P1-05<br/>Mongoose models A: master data, stock, s"]
