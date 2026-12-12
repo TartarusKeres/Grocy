@@ -139,8 +139,8 @@
 | [P7-02](work-packages/P7-02-config-php-conversion-settings-compatibility.md) | config.php conversion & settings compatibility | S | — | — | dropped | P1-03 | abandoned | — | — | 2026-12-12 |
 | [P7-03](work-packages/P7-03-docker-compose-backups-upgrades.md) | Docker, compose & backups | M | sonnet | medium | base | P1-01, P1-04 | todo | — | — | — |
 | [P7-04](work-packages/P7-04-documentation-admin-developer.md) | Documentation (admin & developer) | M | — | — | — | P7-03 | split | — | — | 2026-12-12 |
-| [P7-04a](work-packages/P7-04a-deployment-guide-base.md) | Deployment guide (base version) | S | haiku | medium | base | P7-03 | todo | — | — | 2026-12-12 |
-| [P7-04b](work-packages/P7-04b-documentation-admin-developer.md) | Documentation (admin & developer) | S | haiku | medium | C | P7-04a, P2-17 | todo | — | — | 2026-12-12 |
+| [P7-04a](work-packages/P7-04a-deployment-guide-base.md) | Deployment guide (base version) | S | sonnet | low | base | P7-03 | todo | — | — | 2026-12-12 |
+| [P7-04b](work-packages/P7-04b-documentation-admin-developer.md) | Documentation (admin & developer) | S | sonnet | low | C | P7-04a, P2-17 | todo | — | — | 2026-12-12 |
 
 ## Phase 8 – Verification & cutover
 

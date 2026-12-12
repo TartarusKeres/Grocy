@@ -27,7 +27,7 @@ Generated from STATUS.md by `mp graph`.
 <!-- mp:generated:start (do not edit by hand; run `mp graph`) -->
 ### Base version
 
-48 of 54 WPs left (S 7 · M 22 · L 19; sonnet 36 · opus 11 · haiku 1).
+48 of 54 WPs left (S 7 · M 22 · L 19; sonnet 37 · opus 11).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -83,7 +83,7 @@ Generated from STATUS.md by `mp graph`.
 | [P5-11](work-packages/P5-11-pages-stock-journal-journal-summary-spendings-re.md) | Pages: stock journal, journal summary, spendings report | M | sonnet | medium | todo |
 | [P5-12](work-packages/P5-12-pages-shopping-list-list-form-item-form-settings.md) | Pages: shopping list, list form, item form, settings | L | sonnet | high | todo |
 | [P7-03](work-packages/P7-03-docker-compose-backups-upgrades.md) | Docker, compose & backups | M | sonnet | medium | todo |
-| [P7-04a](work-packages/P7-04a-deployment-guide-base.md) | Deployment guide (base version) | S | haiku | medium | todo |
+| [P7-04a](work-packages/P7-04a-deployment-guide-base.md) | Deployment guide (base version) | S | sonnet | low | todo |
 | [P8-02a](work-packages/P8-02a-e2e-journeys-base.md) | E2E journeys: base version | M | sonnet | medium | todo |
 | [P8-04a](work-packages/P8-04a-security-smoke-review-base.md) | Security smoke review: base version | M | opus | medium | todo |
 | [GATE-BASE](work-packages/GATE-BASE-human-go-no-go-base-version.md) | Human go/no-go: base version live | S | human | — | todo |
@@ -143,11 +143,11 @@ Generated from STATUS.md by `mp graph`.
 
 ### C · Hardening & cutover
 
-6 of 6 WPs left (S 2 · M 3 · L 1; haiku 1 · sonnet 2 · opus 3).
+6 of 6 WPs left (S 2 · M 3 · L 1; sonnet 3 · opus 3).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
-| [P7-04b](work-packages/P7-04b-documentation-admin-developer.md) | Documentation (admin & developer) | S | haiku | medium | todo |
+| [P7-04b](work-packages/P7-04b-documentation-admin-developer.md) | Documentation (admin & developer) | S | sonnet | low | todo |
 | [P8-02b](work-packages/P8-02b-e2e-journeys-upgrades.md) | E2E journeys: upgrades | M | sonnet | medium | todo |
 | [P8-03](work-packages/P8-03-performance-large-datasets.md) | Performance smoke check | S | sonnet | medium | todo |
 | [P8-04b](work-packages/P8-04b-security-review-full.md) | Security review & permission coverage (full) | M | opus | high | todo |

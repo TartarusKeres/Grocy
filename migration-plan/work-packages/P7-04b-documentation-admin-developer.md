@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [7 – Data migration & operations](../phases/phase-7-data-migration-ops.md) |
 | Size | S |
-| Model | haiku |
-| Effort | medium |
+| Model | sonnet |
+| Effort | low |
 | Release | C |
 | Depends on | [P7-04a](P7-04a-deployment-guide-base.md), [P2-17](P2-17-external-barcode-lookup-plugins.md) |
 | Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |

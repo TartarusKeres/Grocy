@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [7 – Data migration & operations](../phases/phase-7-data-migration-ops.md) |
 | Size | S |
-| Model | haiku |
-| Effort | medium |
+| Model | sonnet |
+| Effort | low |
 | Release | base |
 | Depends on | [P7-03](P7-03-docker-compose-backups-upgrades.md) |
 | Unblocks | [GATE-BASE](GATE-BASE-human-go-no-go-base-version.md), [P7-04b](P7-04b-documentation-admin-developer.md) |
