@@ -57,8 +57,22 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/server/query/`, import from `@/server/query`):
+
+- `ObjectsQuery` = `{ conditions?, order?, limit?, offset? }`. Condition ops: `eq ne lt lte gt gte like not_like regexp` (scalar `value: string | number | null`) and `in` (array). `like` takes a raw SQL pattern (`%`, `_` wildcards); no `query[]=` string parsing (ADR-011).
+- `applyInMemory(rows, query, schema?)` for computed read models; `toMongo(query, schema?)` -> `{ filter, sort, limit?, skip? }`. Field names stay legacy (`id`); the repository maps `id` -> `_id`. Add an `id` tie-breaker to the sort yourself.
+- `fromLegacyAst(QueryAst)` adapts the frozen contract (for `ReadModelQueryOptions.query`): `~`/`!~` wrap `%v%`, ignored negations (`!<` ...) dropped, `null` quirk kept via `orNull`, limit/offset defaults as legacy. `parseOrder("field[:asc|desc]")` ports the `order` parsing (`Invalid sort order x`).
+- `schemaInfoForTable(t)` / `schemaInfoForView(v)` give the declared SQL types that drive numeric vs text comparison. Pass them whenever the field set is known: they also reject unknown columns (`Invalid query`).
+- Errors: `GrocyError("Invalid query")` / `("Invalid sort order x")` (legacy 500s). Fields must match `[A-Za-z_][A-Za-z0-9_]+`.
+
+**Semantics (SQLite)**: NULL < number < text; text binary by code point; numeric-looking params coerced on numeric columns, otherwise text (numbers sort below any text). Columns with no declared type (computed view columns) are treated as numeric: deliberate deviation (strict SQLite would make `amount > 5` false). `LIKE` ASCII case-insensitive only. `x != v` and `<`... exclude NULL; `''` stored in numeric columns compares as text (above all numbers) in both executors. `REGEXP` runs for NULL cells as `''` (legacy user function).
+
+**Known differences**: regex dialect is JS/PCRE, not Oniguruma. `LIKE`/`REGEXP` on numeric columns cast via `$toString` in Mongo (float formatting may differ). `limit: 0` is emulated with `$expr: false` (Mongo `limit(0)` = unlimited). No `IN` negation, no `$in` on legacy AST (contract has none).
+
+**Tests**: `query.test.ts` (unit, 117 cases incl. both executors' shared table in `test-cases.ts`) and `query.int.test.ts` (uses a raw `MongoMemoryServer`; P1-12 may switch it to its helper) assert identical ids from both executors. Verified: `mp check --related`.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-12 agent-0654 (sonnet/medium): implemented types, validation, SQLite semantics, both executors, legacy AST adapter, tests; ready for `mp done`.
