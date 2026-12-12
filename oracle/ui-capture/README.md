@@ -6,8 +6,18 @@ Built from the legacy Blade views and view JS in `views/` and `public/viewjs/`, 
 ## Contents
 
 - `base/<route-slug>.md`: one note per base-version route (max ~60 lines each). Visible sections, actions, query parameters, dialogs.
-- `base/screens/`: desktop screenshots (1440 px, PNG) for the eight pages listed in P0-04a.
+- `base/screens/`: desktop screenshots (1440 px, PNG) for the eight pages listed in P0-04a: stockoverview, purchase, consume, transfer, inventory, shoppinglist, product (`product_1.png`, product id 1), products.
+  Captured from the runner with the `demo` fixture (`reset.sh demo 8111`), logged in as `Demo User` / `admin`. Three files (stockoverview, product_1, products) were over 150 KB, so they were reduced to a 128-colour palette with Pillow `quantize`; the others are plain captures.
 - `capture.ts`: reusable Playwright capture script (route list as input) for P0-04b.
+
+## Reproduce
+
+```bash
+oracle/legacy-runner/reset.sh demo 8111
+ORACLE_USER="Demo User" ORACLE_PASSWORD=admin node --experimental-strip-types oracle/ui-capture/capture.ts oracle/ui-capture/base/screens /stockoverview /purchase /consume /transfer /inventory /shoppinglist /product/1 /products
+```
+
+The `_fresh` runner has no products, so screenshots from it are empty. The script defaults to `admin`, which only exists in the `empty` and `edge`-style fixtures; the `demo` fixture uses `Demo User`.
 
 ## Status and caveats
 

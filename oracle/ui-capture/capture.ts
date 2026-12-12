@@ -48,10 +48,10 @@ async function main(): Promise<void> {
 	await page.goto(`${baseUrl}/login`, { waitUntil: "networkidle" });
 	await page.fill("#username", user);
 	await page.fill("#password_input", password);
-	await Promise.all([
-		page.waitForLoadState("networkidle"),
-		page.click("#login-button"),
-	]);
+	await page.click("#login-button");
+	// Wait for the redirect away from /login; a failed login stays on it.
+	await page.waitForURL((url: URL) => !url.pathname.startsWith("/login"), { timeout: 30000 });
+	await page.waitForLoadState("networkidle");
 
 	for (const route of routes) {
 		const target = `${baseUrl}${route.startsWith("/") ? route : "/" + route}`;
