@@ -27,14 +27,14 @@ Generated from STATUS.md by `mp graph`.
 <!-- mp:generated:start (do not edit by hand; run `mp graph`) -->
 ### Base version
 
-49 of 54 WPs left (S 7 · M 23 · L 19; haiku 2 · sonnet 36 · opus 11).
+48 of 54 WPs left (S 7 · M 22 · L 19; sonnet 36 · opus 11 · haiku 1).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
 | [P0-01](work-packages/P0-01-legacy-runner-php-app-deterministic-clock.md) | Legacy runner (PHP app, deterministic clock) | M | — | — | done |
 | [P0-02](work-packages/P0-02-fixture-datasets-snapshots.md) | Fixture datasets & snapshots | L | — | — | done |
 | [P0-03](work-packages/P0-03-contract-test-harness-record-verify.md) | Contract test harness (record & verify) | M | — | — | done |
-| [P0-04a](work-packages/P0-04a-legacy-ui-capture-base-pages.md) | Legacy UI capture: base-version pages (text notes, few screenshots) | M | haiku | medium | todo |
+| [P0-04a](work-packages/P0-04a-legacy-ui-capture-base-pages.md) | Legacy UI capture: base-version pages (text notes, few screenshots) | M | haiku | medium | done |
 | [P1-01](work-packages/P1-01-scaffold-web-next-js-typescript-tooling-ci.md) | Scaffold web/ (Next.js, TypeScript, tooling, CI) | M | — | — | done |
 | [P1-02](work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md) | Shared contracts, registries & full stub skeleton | L | — | — | done |
 | [GATE-1](work-packages/GATE-1-human-review-contracts-stubs-and-adrs.md) | Human review: contracts, stubs and ADRs | S | human | — | done |
@@ -90,11 +90,11 @@ Generated from STATUS.md by `mp graph`.
 
 ### B1 · Files & pictures
 
-2 of 2 WPs left (S 1 · M 0 · L 1; haiku 1 · sonnet 1).
+1 of 2 WPs left (S 0 · M 0 · L 1; sonnet 1).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
-| [P0-04b](work-packages/P0-04b-legacy-ui-capture-upgrade-pages.md) | Legacy UI capture: upgrade pages | S | haiku | medium | todo |
+| [P0-04b](work-packages/P0-04b-legacy-ui-capture-upgrade-pages.md) | Legacy UI capture: upgrade pages | S | haiku | medium | done |
 | [P2-18](work-packages/P2-18-files-image-processing.md) | Files & image processing (+ API, merged P3-11) | L | sonnet | medium | todo |
 
 ### B2 · Recipes & meal plan
