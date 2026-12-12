@@ -1,4 +1,6 @@
 // Owner WP: P1-07 (shared table for the unit and integration tests; not imported by app code)
+import "server-only";
+
 import type { ObjectsQuery, SchemaInfo } from "./types";
 
 export interface TestRow {

@@ -1,4 +1,6 @@
 import { MongoMemoryServer } from "mongodb-memory-server";
+// Raw driver on purpose: the repository (P1-04) does not exist yet. Replace with its helper then.
+// eslint-disable-next-line @typescript-eslint/no-restricted-imports
 import { MongoClient, type Collection } from "mongodb";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
