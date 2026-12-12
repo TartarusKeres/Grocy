@@ -19,6 +19,7 @@ Same as P0-04a for the routes of the upgrade releases (B1–B5).
 ## Owns (exclusive write scope)
 
 - `oracle/ui-capture/upgrades/**`
+- `oracle/ui-capture/README.md` (handover from P0-04a, PROTOCOL 5.5)
 
 ## Read first
 
