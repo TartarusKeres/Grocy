@@ -54,32 +54,32 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Read models listed below; cache collections `cache__products_average_price`, `cache__products_last_purchased` maintained by the `stock_log` hooks.
-- [ ] Service: `getProductPriceHistory`, journal queries with paging/filtering used by pages, spendings report query (port the raw SQL in `StockReportsController`).
+- [x] Read models listed below; cache collections `cache__products_average_price`, `cache__products_last_purchased` maintained by the `stock_log` hooks.
+- [x] Service: `getProductPriceHistory`, journal queries with paging/filtering used by pages, spendings report query (port the raw SQL in `StockReportsController`).
 
 ### Read models (one checkbox per legacy view - see [db-views.md](../reference/db-views.md))
 
-- [ ] `products_average_price` (20 SQL lines, exposed via /api/objects) -> parity test on `empty`, `demo`, `edge`
-- [ ] `products_current_price` (26 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `products_last_purchased` (49 SQL lines, exposed via /api/objects) -> parity test on `empty`, `demo`, `edge`
-- [ ] `products_price_history` (23 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `stock_average_product_shelf_life` (19 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `stock_edited_entries` (39 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `uihelper_product_details` (64 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `uihelper_stock_journal` (29 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `uihelper_stock_journal_summary` (20 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `products_average_price` (20 SQL lines, exposed via /api/objects) -> parity test on `empty`, `demo`, `edge`
+- [x] `products_current_price` (26 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `products_last_purchased` (49 SQL lines, exposed via /api/objects) -> parity test on `empty`, `demo`, `edge`
+- [x] `products_price_history` (23 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `stock_average_product_shelf_life` (19 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `stock_edited_entries` (39 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `uihelper_product_details` (64 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `uihelper_stock_journal` (29 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `uihelper_stock_journal_summary` (20 SQL lines) -> parity test on `empty`, `demo`, `edge`
 
 ### Hooks (one checkbox per legacy trigger - see [db-triggers.md](../reference/db-triggers.md))
 
-- [ ] `stock_log.set_products_default_location_if_empty_stock_log` (AFTER INSERT, fire order 2/2) -> trigger-parity test
-- [ ] `stock_log.stock_log_DEL` (AFTER DELETE, fire order 1/1) -> trigger-parity test
-- [ ] `stock_log.stock_log_INS` (AFTER INSERT, fire order 1/2) -> trigger-parity test
-- [ ] `stock_log.stock_log_UPD` (AFTER UPDATE, fire order 1/1) -> trigger-parity test
+- [x] `stock_log.set_products_default_location_if_empty_stock_log` (AFTER INSERT, fire order 2/2) -> trigger-parity test
+- [x] `stock_log.stock_log_DEL` (AFTER DELETE, fire order 1/1) -> trigger-parity test
+- [x] `stock_log.stock_log_INS` (AFTER INSERT, fire order 1/2) -> trigger-parity test
+- [x] `stock_log.stock_log_UPD` (AFTER UPDATE, fire order 1/1) -> trigger-parity test
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Parity for all 9 read models; cache contents equal legacy after a sequence of bookings (trigger parity).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Parity for all 9 read models; cache contents equal legacy after a sequence of bookings (trigger parity).
 
 ## Handoff notes
 
@@ -103,3 +103,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-5055 · Ported 9 stock history views (prices, last purchase, shelf life, journals), stock_log cache hooks and history/journal/spendings services with parity tests
