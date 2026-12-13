@@ -6,7 +6,11 @@
 // Merged into P2-01 (ADR-011).
 import { apiResponse, apiRoute, emptyResponse } from "@/server/api";
 import { PERMISSION } from "@/server/contracts";
-import { addUserPermission, listUserPermissions, setUserPermissions } from "@/server/services/users";
+import {
+  addUserPermission,
+  listUserPermissions,
+  setUserPermissions,
+} from "@/server/services/users";
 import {
   asGenericError,
   parseAddPermissionBody,

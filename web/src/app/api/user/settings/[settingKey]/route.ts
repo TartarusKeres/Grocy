@@ -11,12 +11,16 @@ import { asGenericError, currentUserId, parseUserSettingBody } from "@/server/se
 export const { GET, PUT, DELETE, OPTIONS } = apiRoute({
   GET: {
     handler: async ({ ctx, params }) =>
-      apiResponse({ value: await getUserSetting(ctx, currentUserId(ctx), params.settingKey ?? "") }),
+      apiResponse({
+        value: await getUserSetting(ctx, currentUserId(ctx), params.settingKey ?? ""),
+      }),
   },
   PUT: {
     handler: async ({ ctx, params, body }) => {
       const value = parseUserSettingBody(await body());
-      await asGenericError(() => setUserSetting(ctx, currentUserId(ctx), params.settingKey ?? "", value));
+      await asGenericError(() =>
+        setUserSetting(ctx, currentUserId(ctx), params.settingKey ?? "", value),
+      );
       return emptyResponse();
     },
   },

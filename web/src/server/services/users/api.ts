@@ -105,9 +105,12 @@ export function parseSetPermissionsBody(body: Record<string, unknown>): number[]
 /** Body of `PUT /api/user/settings/{settingKey}`: `{"value": scalar}` (`null` arrives as `''`). */
 export function parseUserSettingBody(body: Record<string, unknown>): UserSettingValue {
   return parse(
-    z.object({ value: z.union([z.string(), z.number(), z.boolean()]) }, {
-      error: "value: a string, number or boolean is required",
-    }),
+    z.object(
+      { value: z.union([z.string(), z.number(), z.boolean()]) },
+      {
+        error: "value: a string, number or boolean is required",
+      },
+    ),
     body,
   ).value;
 }

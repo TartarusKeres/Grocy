@@ -34,18 +34,16 @@ export const users_dto: ReadModel<ViewRow<"users_dto">> = {
   columns: VIEW_SCHEMA.users_dto.map((c) => c.name),
   async query(ctx, options) {
     const users = await createRepository(ctx).find("users", {}, { sort: [["id", "asc"]] });
-    const rows = users.map(
-      (u): ViewRow<"users_dto"> => ({
-        id: u.id,
-        username: u.username,
-        first_name: u.first_name ?? null,
-        last_name: u.last_name ?? null,
-        row_created_timestamp: u.row_created_timestamp ?? null,
-        // The CASE expression is GetUserDisplayName() (IFNULL(x, '') = '' covers NULL and '').
-        display_name: getUserDisplayName(u),
-        picture_file_name: u.picture_file_name ?? null,
-      }),
-    );
+    const rows = users.map((u): ViewRow<"users_dto"> => ({
+      id: u.id,
+      username: u.username,
+      first_name: u.first_name ?? null,
+      last_name: u.last_name ?? null,
+      row_created_timestamp: u.row_created_timestamp ?? null,
+      // The CASE expression is GetUserDisplayName() (IFNULL(x, '') = '' covers NULL and '').
+      display_name: getUserDisplayName(u),
+      picture_file_name: u.picture_file_name ?? null,
+    }));
     return applyReadModelOptions<ViewRow<"users_dto">>("users_dto", rows, options);
   },
 };

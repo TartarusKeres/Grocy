@@ -1,5 +1,7 @@
 // Owner WP: P2-01
 // Test-only helpers for the user API route tests (never import from app code).
+import "server-only";
+
 import type { NextRouteContext } from "@/server/contracts";
 
 /** The second route-handler argument with these params. */

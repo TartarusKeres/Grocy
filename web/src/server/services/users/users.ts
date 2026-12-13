@@ -1,7 +1,12 @@
 // Owner WP: P2-01
 import "server-only";
 
-import { NotFoundError, type RequestContext, type TableRow, type ViewRow } from "@/server/contracts";
+import {
+  NotFoundError,
+  type RequestContext,
+  type TableRow,
+  type ViewRow,
+} from "@/server/contracts";
 import { createRepository } from "@/server/db/repository";
 import { users_dto } from "@/server/readmodels/users_dto";
 
