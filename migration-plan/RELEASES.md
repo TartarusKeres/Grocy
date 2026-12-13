@@ -27,7 +27,7 @@ Generated from STATUS.md by `mp graph`.
 <!-- mp:generated:start (do not edit by hand; run `mp graph`) -->
 ### Base version
 
-49 of 55 WPs left (S 7 · M 23 · L 19; sonnet 38 · opus 11).
+44 of 55 WPs left (S 5 · M 20 · L 19; opus 11 · sonnet 33).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -38,15 +38,15 @@ Generated from STATUS.md by `mp graph`.
 | [P1-01](work-packages/P1-01-scaffold-web-next-js-typescript-tooling-ci.md) | Scaffold web/ (Next.js, TypeScript, tooling, CI) | M | — | — | done |
 | [P1-02](work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md) | Shared contracts, registries & full stub skeleton | L | — | — | done |
 | [GATE-1](work-packages/GATE-1-human-review-contracts-stubs-and-adrs.md) | Human review: contracts, stubs and ADRs | S | human | — | done |
-| [P1-03](work-packages/P1-03-configuration-feature-flags-clock-logging.md) | Configuration, feature flags, clock & logging | M | sonnet | medium | todo |
+| [P1-03](work-packages/P1-03-configuration-feature-flags-clock-logging.md) | Configuration, feature flags, clock & logging | M | sonnet | medium | done |
 | [P1-04](work-packages/P1-04-mongodb-data-layer-core-connection-ids-transacti.md) | MongoDB data layer core (connection, ids, transactions, repository, hook runner) | L | opus | high | todo |
 | [P1-05](work-packages/P1-05-mongoose-models-a-master-data-stock-shopping-lis.md) | Mongoose models A: master data, stock, shopping list, caches | M | sonnet | medium | todo |
 | [P1-06](work-packages/P1-06-mongoose-models-b-users-auth-recipes-meal-plan-c.md) | Mongoose models B: users/auth, recipes, meal plan, chores | M | sonnet | low | todo |
-| [P1-07](work-packages/P1-07-generic-query-engine-legacy-query-order-limit-of.md) | Generic query engine (filter/order/limit/offset for /objects) | S | sonnet | medium | todo |
-| [P1-08](work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) | API framework (route wrapper, errors, body parsing, sanitisation, entity exposure) | M | sonnet | medium | todo |
+| [P1-07](work-packages/P1-07-generic-query-engine-legacy-query-order-limit-of.md) | Generic query engine (filter/order/limit/offset for /objects) | S | sonnet | medium | done |
+| [P1-08](work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) | API framework (route wrapper, errors, body parsing, sanitisation, entity exposure) | M | sonnet | medium | done |
 | [P1-09](work-packages/P1-09-authentication-sessions-api-keys-permissions-req.md) | Authentication, sessions, permissions & request context | M | opus | medium | todo |
 | [P1-10](work-packages/P1-10-localization-gettext-po-locale-resolution-format.md) | English strings & formatting | S | sonnet | low | todo |
-| [P1-11](work-packages/P1-11-typed-api-client-openapi-types-fetch-client-tans.md) | Typed API client (OpenAPI types, fetch client, TanStack Query setup) | S | sonnet | low | todo |
+| [P1-11](work-packages/P1-11-typed-api-client-openapi-types-fetch-client-tans.md) | Typed API client (OpenAPI types, fetch client, TanStack Query setup) | S | sonnet | low | done |
 | [P1-12](work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) | Test infrastructure, fixture seeding & parity helpers | M | opus | medium | todo |
 | [P1-13](work-packages/P1-13-design-system-application-shell.md) | Design system & application shell | L | opus | medium | todo |
 | [P2-01](work-packages/P2-01-users-user-settings-permission-administration.md) | Users, user settings & permission administration (+ API, merged P3-03) | L | sonnet | medium | todo |
@@ -87,7 +87,7 @@ Generated from STATUS.md by `mp graph`.
 | [P8-02a](work-packages/P8-02a-e2e-journeys-base.md) | E2E journeys: base version | M | sonnet | medium | todo |
 | [P8-04a](work-packages/P8-04a-security-smoke-review-base.md) | Security smoke review: base version | M | opus | medium | todo |
 | [GATE-BASE](work-packages/GATE-BASE-human-go-no-go-base-version.md) | Human go/no-go: base version live | S | human | — | todo |
-| [FIX-001](work-packages/FIX-001-verify-base-ui-capture-notes.md) | Verify base UI capture notes against the runner | M | sonnet | medium | todo |
+| [FIX-001](work-packages/FIX-001-verify-base-ui-capture-notes.md) | Verify base UI capture notes against the runner | M | sonnet | medium | done |
 
 ### B1 · Files & pictures
 
