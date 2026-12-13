@@ -74,7 +74,7 @@
 | [P3-05](work-packages/P3-05-api-stock-bookings-undo-merge-copy.md) | API: stock bookings, undo, merge, copy | M | opus | xhigh | base | P1-08, P1-12, P2-04, P2-07, P2-08, P2-19a | in-progress | agent-8305 | wp/P3-05-api-stock-bookings-undo | 2026-12-13 |
 | [P3-06](work-packages/P3-06-api-printing-external-barcode-lookup.md) | API: external barcode lookup | S | opus | xhigh | B4 | P1-08, P1-12, P2-17 | done | agent-911c | wp/P3-06-api-external-barcode-lookup | 2026-12-13 |
 | [P3-07](work-packages/P3-07-api-shopping-list.md) | API: shopping list (merged into P2-09) | S | — | — | dropped | P1-08 | abandoned | — | — | 2026-12-12 |
-| [P3-08](work-packages/P3-08-api-recipes.md) | API: recipes | S | opus | xhigh | B2 | P1-08, P1-12, P2-11 | in-progress | agent-dca5 | wp/P3-08-api-recipes | 2026-12-13 |
+| [P3-08](work-packages/P3-08-api-recipes.md) | API: recipes | S | opus | xhigh | B2 | P1-08, P1-12, P2-11 | done | agent-dca5 | wp/P3-08-api-recipes | 2026-12-13 |
 | [P3-09](work-packages/P3-09-api-chores.md) | API: chores | S | opus | xhigh | B3 | P1-08, P1-12, P2-13 | done | agent-f6cd | wp/P3-09-api-chores | 2026-12-13 |
 | [P3-10](work-packages/P3-10-api-batteries-tasks.md) | API: batteries & tasks | S | — | — | dropped | P1-08 | abandoned | — | — | 2026-12-12 |
 | [P3-11](work-packages/P3-11-api-files.md) | API: files (merged into P2-18) | S | — | — | dropped | P1-08 | abandoned | — | — | 2026-12-12 |
