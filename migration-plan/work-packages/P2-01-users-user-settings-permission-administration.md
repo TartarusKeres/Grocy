@@ -49,24 +49,43 @@ Merged from [P3-03](P3-03-api-users-user-settings.md) (ADR-011):
 
 ## Tasks
 
-- [ ] Port `CreateUser` (applies `DEFAULT_PERMISSIONS`), `EditUser`, `DeleteUser` (legacy side effects), `GetUsersAsDto`.
-- [ ] User settings: get (falls back to defaults from P1-03), get all (defaults merged), set, delete; value typing identical to legacy (strings in DB).
-- [ ] Permission administration: list, add, set (replace) for a user.
-- [ ] `getUserDisplayName(user)`.
+- [x] Port `CreateUser` (applies `DEFAULT_PERMISSIONS`), `EditUser`, `DeleteUser` (legacy side effects), `GetUsersAsDto`.
+- [ ] User settings: get (falls back to defaults from P1-03), get all (defaults merged), set, delete; value typing identical to legacy (strings in DB). _(not applicable: ADR-011)_
+- [x] Permission administration: list, add, set (replace) for a user.
+- [x] `getUserDisplayName(user)`.
 
 ### Read models (one checkbox per legacy view - see [db-views.md](../reference/db-views.md))
 
-- [ ] `users_dto` (17 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `users_dto` (17 SQL lines) -> parity test on `empty`, `demo`, `edge`
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Parity with legacy behaviour for settings defaults (fixtures `empty`/`demo`).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Parity with legacy behaviour for settings defaults (fixtures `empty`/`demo`).
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- `web/src/server/readmodels/users_dto.ts`: port of the view (TS, `id` order, `getUserDisplayName`); parity on empty/demo/edge (`users_dto.int.test.ts`).
+- `web/src/server/services/users/` (barrel `@/server/services/users`):
+  - `users.ts`: `createUser(ctx, input)` (delegates to P1-09 `auth/users.createUser`, DEFAULT_PERMISSIONS), `editUser(ctx, id, input)` (empty password keeps it), `deleteUser(ctx, id)`, `getUsersAsDto(ctx, options?)`, `getUserDisplayName` re-export, types `UserInput`, `UserDto`.
+  - `user-settings.ts`: `getUserSetting`, `getUserSettings` (array_merge order: defaults first, then extra stored keys), `setUserSetting`, `deleteUserSetting`, `storedSettingValue`.
+  - `permissions.ts`: `listUserPermissions`, `addUserPermission`, `setUserPermissions` (transaction).
+  - `api.ts`: zod body parsers, `parseUserId`, `currentUserId`, `asGenericError(fn)` (service GrocyError -> 400 like legacy GenericErrorResponse).
+  - `testing.ts` (tests only): `apiRequest`, `routeContext`, `read`.
+- Routes `/api/users`, `/api/users/{userId}`, `/api/users/{userId}/permissions`, `/api/user`, `/api/user/settings`, `/api/user/settings/{settingKey}` with `route.int.test.ts` next to each (happy path, validation, 403, not found).
+
+**Decisions**: `p2-01-users-api` (400 for missing users incl. DELETE, body validation, `order`/`limit`/`offset` only on GET /api/users, `/api/user` returns an array, settings stored as text true "1" / false "0", delete has no cascade, demo ADMIN rule dropped). Oracle-verified: settings typing, `/api/user` shape, duplicate permission message, `order=username:desc&limit=2`.
+
+**Tips for dependants**
+- User admin pages (Phase 5): call the services directly from loaders/Server Functions; `getUsersAsDto` takes `ReadModelQueryOptions`.
+- Route test pattern without cookies: `vi.hoisted` + `vi.mock("@/server/api/context", () => ({ resolveApiRequestContext: () => Promise.resolve(auth.ctx) }))` with `setupFixtureDatabase("edge").context({ permissions })`. Note `fx.context()` permissions are not resolved: ADMIN alone does not imply USERS_* there; pass `Object.values(PERMISSION)` for an all-permissions admin.
+- `asGenericError` may be worth moving to `@/server/api` once more API WPs need the same 400 mapping.
+- `ctx.userSettings` (P1-09 reader) caches per request: a setting changed in the same request is not seen through it.
+- Route files keep the header `// Owner WP: P3-03` (merged scope).
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-7b01 · agent-7b01: users_dto read model, users/settings/permissions services and all /api/users*, /api/user* routes with integration tests; oracle-checked settings typing and response shapes
