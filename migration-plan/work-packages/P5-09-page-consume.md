@@ -49,7 +49,21 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- Page `web/src/app/(app)/consume/page.tsx` (Server Component) → `ConsumeForm` in `web/src/features/consume/components/consume-form.tsx` (client, BookingPage + ProductCard side card).
+- Loader `features/consume/server/load.ts`: `loadConsumePageData(ctx)` (active in-stock products_view rows with barcodes, normal recipes, format options), `parseConsumeQuery(searchParams)` (`embedded`, `locationId`, `stockId`).
+- Pure logic `features/consume/logic.ts`: `locationOptions`, `defaultLocationOf`, `entriesAtLocation`, `stockEntryLabel`, `amountLimits`, `canMarkOpened`, `consumeBody`, `openBody`, `removedMessage`, `openedMessage`.
+- Client API `features/consume/api.ts`: `useStockLocations`, `useStockEntries` (keys `queryKeys.stock("products", id, "locations"|"entries")`), `fetchBarcodeDefaults`, `consumeProduct`, `openProduct`, `undoTransaction`.
+- Tests: `logic.test.ts`, `server/load.int.test.ts` (edge oracle), e2e `web/tests/e2e/consume.spec.ts` (consume + Undo, mark as opened).
+
+**Behaviour**: product picker (in-stock only, add-barcode flow only), amount + unit (default consume unit, quick consume amount setting), location (stock locations, "(Default location)"), spoiled, specific stock item, recipe (RECIPES flag), "Consume exact amount" for tare weight, OK / Mark as opened (STOCK_PRODUCT_OPENED_TRACKING flag, STOCK_OPEN permission), Undo toasts, "Moved to …" info, scan mode button (user setting `scan_mode_consume_enabled`, auto-submit + sounds), product grocycodes with stock id select that entry.
+
+**Decision**: `p5-09-consume-page` (locationId/stockId without embedded, embedded hides scan mode/card, split entries listed once, small text deviations).
+
+**Tips**
+- P5-07 stock entries menu: link `/consume?product=<id>&locationId=<loc>&stockId=<stock_id>`; or render `<ConsumeForm data query onBooked>` in a dialog.
+- The e2e spec logs in only without GROCY_DISABLE_AUTH; until P5-01 merges run it with `GROCY_DISABLE_AUTH=1`.
+- P5-08/P5-10 can copy the init-once-per-selection pattern (wait for details, conversions, locations, entries; then set values; scan mode submits via `form.trigger()` + `requestSubmit()`).
 
 ## Work log
 
