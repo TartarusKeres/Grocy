@@ -56,7 +56,18 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- Page `web/src/app/(app)/recipes/page.tsx` (`/recipes`): reads `recipe`, `search`, `status`, `tab` and renders `RecipesOverview`.
+- `web/src/features/recipes/server/load.ts`: `loadRecipesOverview(ctx, recipeId|null)` (port of `RecipesController::Overview`: list rows with status/due score, selected recipe + included recipes with resolved ingredient lines, missing products, meal plan sections, settings, format options), `parseRecipeParam`, `recipePictureUrl`.
+- `components/recipes-overview.tsx` (DetailPage: Search/Status/Clear filter, List/Gallery tabs with `recipes_last_tab_id`, row menu Add to meal plan / Delete / Copy / Download Recipe Grocycode), `components/recipe-panel.tsx` (included-recipe tabs, Consume, Put missing products on shopping list with exclude checkboxes, fullscreen `#fullscreen`, Print, kcal, costs, desired servings, Ingredients/Preparation, ingredient grouping + "Mark this item as done"; `ingredientLayout()` exported), `components/add-to-meal-plan-dialog.tsx` (reusable "Add meal plan entry" dialog), `status.ts` (status texts), `api.ts` (typed client writes).
+- Tests: `server/load.int.test.ts` (edge: order, nesting amounts, grouping order, sub products, missing products), `status.test.ts`, e2e `web/tests/e2e/recipes.spec.ts` (select, shopping list, status filter, meal plan).
+
+**Deviations / decisions**: `p5-13-recipes-overview` (link-based selection, dialog instead of iframe when side-by-side is off, mobile shows the list first, debounced desired servings, consume refreshes, product card slot, userfields and label printing dropped).
+
+**Tips for dependants**
+- P4-07 (product card): ingredient names in `recipe-panel.tsx` carry a "Slot: product card" comment where the dialog should open.
+- P5-14 (meal plan) can reuse `AddToMealPlanDialog` or copy its schema.
+- e2e: login page not on nextjs-migration at the time; the spec calls `useLogin` only without `GROCY_DISABLE_AUTH`. Run with `GROCY_DISABLE_AUTH=1` and an external mongod until P5-01 lands.
 
 ## Work log
 
