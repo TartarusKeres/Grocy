@@ -24,7 +24,7 @@ export function isWorkPackageId(value: string): value is WorkPackageId {
 }
 
 /**
- * The stub marker text: `Not implemented (WP P3-02)`.
+ * The stub marker text: `Not implemented (WP <ID>)`.
  * Stub API routes return it as `error_message`; the DoD grep searches for it.
  */
 export function notImplementedMessage(wp: WorkPackageId): string {
