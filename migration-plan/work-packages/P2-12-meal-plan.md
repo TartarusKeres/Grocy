@@ -26,6 +26,11 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/hooks/meal_plan/update_internal_recipe.ts`
 - `web/src/server/hooks/meal_plan_sections/prevent_internal_meal_plan_section_removal.ts`
 - `web/src/server/hooks/recipes/remove_recipe_from_meal_plans.int.test.ts` (adopted from P2-10: recipe-delete-parity note from P2-10: compare internal recipes now that meal_plan hooks exist)
+- `web/src/server/hooks/meal_plan/create_internal_recipe.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/meal_plan/remove_internal_recipe.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/meal_plan/update_internal_recipe.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/meal_plan_sections/prevent_internal_meal_plan_section_removal.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/meal_plan_internal_recipe_relation.int.test.ts` (adopted from nobody: test next to owned file)
 
 ## Read first
 
