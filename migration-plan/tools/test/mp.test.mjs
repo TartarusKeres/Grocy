@@ -54,11 +54,12 @@ test('briefs of live WPs stay under budget', () => {
   }
 });
 
-test('ready lists ready WPs, all sized for the single agent tier', () => {
-  const r = mp(['ready']).out;
-  const lines = r.split('\n').filter((x) => /^(P\d|FIX|ADD)/.test(x));
-  assert.ok(lines.length > 0, r);
-  for (const l of lines) assert.match(l, /opus\/xhigh/);
+test('ready WPs on the local board are all sized for the single agent tier', async () => {
+  const { parseStatus, rankedReady, isGate } = await import('../lib/plan.mjs');
+  const ready = rankedReady(parseStatus()).filter((x) => !isGate(x.r));
+  assert.ok(ready.length > 0);
+  for (const { r } of ready) assert.equal(`${r.model}/${r.effort}`, 'opus/xhigh', r.id);
+  assert.equal(mp(['ready']).code, 0);
 });
 
 test('fixture, sqlite and page answer legacy questions compactly', () => {
