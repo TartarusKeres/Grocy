@@ -35,22 +35,22 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Hooks creating/updating/removing internal recipes, internal section protection, read model `meal_plan_internal_recipe_relation`, service queries used by the meal plan page (week ranges incl. `MEAL_PLAN_FIRST_DAY_OF_WEEK` = -1 meaning today).
+- [x] Hooks creating/updating/removing internal recipes, internal section protection, read model `meal_plan_internal_recipe_relation`, service queries used by the meal plan page (week ranges incl. `MEAL_PLAN_FIRST_DAY_OF_WEEK` = -1 meaning today).
 
 ### Read models (one checkbox per legacy view - see [db-views.md](../reference/db-views.md))
 
-- [ ] `meal_plan_internal_recipe_relation` (26 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `meal_plan_internal_recipe_relation` (26 SQL lines) -> parity test on `empty`, `demo`, `edge`
 
 ### Hooks (one checkbox per legacy trigger - see [db-triggers.md](../reference/db-triggers.md))
 
-- [ ] `meal_plan.create_internal_recipe` (AFTER INSERT, fire order 1/1) -> trigger-parity test
-- [ ] `meal_plan.remove_internal_recipe` (AFTER DELETE, fire order 1/1) -> trigger-parity test
-- [ ] `meal_plan.update_internal_recipe` (AFTER UPDATE, fire order 1/1) -> trigger-parity test
-- [ ] `meal_plan_sections.prevent_internal_meal_plan_section_removal` (BEFORE DELETE, fire order 1/1, RAISE) -> trigger-parity test
+- [x] `meal_plan.create_internal_recipe` (AFTER INSERT, fire order 1/1) -> trigger-parity test
+- [x] `meal_plan.remove_internal_recipe` (AFTER DELETE, fire order 1/1) -> trigger-parity test
+- [x] `meal_plan.update_internal_recipe` (AFTER UPDATE, fire order 1/1) -> trigger-parity test
+- [x] `meal_plan_sections.prevent_internal_meal_plan_section_removal` (BEFORE DELETE, fire order 1/1, RAISE) -> trigger-parity test
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
@@ -74,3 +74,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-eaee · Meal plan: internal recipe triggers, section guard, meal_plan_internal_recipe_relation, page queries; recipe-delete parity extended
