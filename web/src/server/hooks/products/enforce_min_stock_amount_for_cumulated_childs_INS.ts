@@ -1,10 +1,10 @@
 // Owner WP: P2-04
 // Legacy trigger `enforce_min_stock_amount_for_cumulated_childs_INS` on `products`: AFTER INSERT, fire order 6 (final definition in migrations/0207.sql).
-// Stub created by P1-02: Not implemented (WP P2-04)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { sqlGreaterThanZero, stored } from "@/server/services/products";
+import { sqlEquals } from "@/server/services/quantity-units";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -29,13 +29,27 @@ import { stubHook } from "@/server/contracts/stubs";
 //     AND min_stock_amount > 0;
 // END
 
-export const enforce_min_stock_amount_for_cumulated_childs_INS: TriggerHook<"products", "INSERT"> =
-  stubHook(
-    {
-      name: "enforce_min_stock_amount_for_cumulated_childs_INS",
-      table: "products",
-      timing: "AFTER",
-      event: "INSERT",
-    },
-    "P2-04",
-  );
+export const enforce_min_stock_amount_for_cumulated_childs_INS: TriggerHook<"products", "INSERT"> = {
+  name: "enforce_min_stock_amount_for_cumulated_childs_INS",
+  table: "products",
+  timing: "AFTER",
+  event: "INSERT",
+  async run(ctx, NEW) {
+    const parent = await ctx.repository.findById("products", NEW.id);
+    // IFNULL(p_parent.cumulate_min_stock_amount_of_sub_products, 0) = 1
+    if (!parent || !sqlEquals(stored(parent.cumulate_min_stock_amount_of_sub_products) ?? 0, 1)) {
+      return;
+    }
+    const children = (await ctx.repository.find("products")).filter(
+      (child) =>
+        sqlEquals(stored(child.parent_product_id), stored(parent.id)) &&
+        sqlGreaterThanZero(child.min_stock_amount),
+    );
+    if (children.length === 0) return;
+    await ctx.repository.update(
+      "products",
+      { id: { $in: children.map((c) => c.id) } },
+      { min_stock_amount: 0 },
+    );
+  },
+};

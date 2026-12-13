@@ -1,10 +1,10 @@
 // Owner WP: P2-04
 // Legacy trigger `enfore_product_nesting_level` on `products`: BEFORE UPDATE, fire order 2, RAISE(ABORT) (final definition in migrations/0254.sql).
-// Stub created by P1-02: Not implemented (WP P2-04)
 import "server-only";
 
-import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { ConstraintError, type TriggerHook } from "@/server/contracts";
+import { isNullOrEmpty, stored } from "@/server/services/products";
+import { sqlEquals } from "@/server/services/quantity-units";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -19,7 +19,19 @@ import { stubHook } from "@/server/contracts/stubs";
 //     ) NOTNULL) THEN RAISE(ABORT, 'Unsupported product nesting level detected (currently only 1 level is supported)') END;
 // END
 
-export const enfore_product_nesting_level: TriggerHook<"products", "UPDATE"> = stubHook(
-  { name: "enfore_product_nesting_level", table: "products", timing: "BEFORE", event: "UPDATE" },
-  "P2-04",
-);
+export const enfore_product_nesting_level: TriggerHook<"products", "UPDATE"> = {
+  name: "enfore_product_nesting_level",
+  table: "products",
+  timing: "BEFORE",
+  event: "UPDATE",
+  async run(ctx, NEW) {
+    if (isNullOrEmpty(NEW.parent_product_id)) return;
+    // IFNULL(parent_product_id, '') = NEW.id
+    const products = await ctx.repository.find("products");
+    if (products.some((p) => sqlEquals(stored(p.parent_product_id) ?? "", stored(NEW.id)))) {
+      throw new ConstraintError(
+        "Unsupported product nesting level detected (currently only 1 level is supported)",
+      );
+    }
+  },
+};

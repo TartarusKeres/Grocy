@@ -1,10 +1,10 @@
 // Owner WP: P2-04
 // Legacy trigger `prevent_self_referenced_parent_product_INS` on `products`: AFTER INSERT, fire order 1, RAISE(ABORT) (final definition in migrations/0257.sql).
-// Stub created by P1-02: Not implemented (WP P2-04)
 import "server-only";
 
-import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { ConstraintError, type TriggerHook } from "@/server/contracts";
+import { sqlEquals } from "@/server/services/quantity-units";
+import { stored } from "@/server/services/products";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -19,13 +19,15 @@ import { stubHook } from "@/server/contracts/stubs";
 //   NOTNULL) THEN RAISE(ABORT, 'A product cannot reference itself as a parent product') END;
 // END
 
-export const prevent_self_referenced_parent_product_INS: TriggerHook<"products", "INSERT"> =
-  stubHook(
-    {
-      name: "prevent_self_referenced_parent_product_INS",
-      table: "products",
-      timing: "AFTER",
-      event: "INSERT",
-    },
-    "P2-04",
-  );
+export const prevent_self_referenced_parent_product_INS: TriggerHook<"products", "INSERT"> = {
+  name: "prevent_self_referenced_parent_product_INS",
+  table: "products",
+  timing: "AFTER",
+  event: "INSERT",
+  async run(ctx, NEW) {
+    const product = await ctx.repository.findById("products", NEW.id);
+    if (product && sqlEquals(stored(product.id), stored(product.parent_product_id))) {
+      throw new ConstraintError("A product cannot reference itself as a parent product");
+    }
+  },
+};

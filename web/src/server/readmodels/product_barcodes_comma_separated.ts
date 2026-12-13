@@ -1,10 +1,12 @@
 // Owner WP: P2-04
 // Legacy view `product_barcodes_comma_separated` (final definition in migrations/0123.sql).
-// Stub created by P1-02: Not implemented (WP P2-04)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+
+import { computeBarcodesCommaSeparated } from "@/server/services/products";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -20,6 +22,14 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // WHERE p.active = 1
 // GROUP BY pb.product_id
 
-export const product_barcodes_comma_separated: ReadModel<
-  ViewRow<"product_barcodes_comma_separated">
-> = stubReadModel("product_barcodes_comma_separated", "P2-04");
+type Row = ViewRow<"product_barcodes_comma_separated">;
+
+/** Port of the view `product_barcodes_comma_separated` (one row per active product with barcodes). */
+export const product_barcodes_comma_separated: ReadModel<Row> = {
+  name: "product_barcodes_comma_separated",
+  columns: VIEW_SCHEMA.product_barcodes_comma_separated.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeBarcodesCommaSeparated(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>("product_barcodes_comma_separated", rows as Row[], options);
+  },
+};

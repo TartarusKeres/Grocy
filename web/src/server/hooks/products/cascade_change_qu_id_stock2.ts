@@ -1,10 +1,14 @@
 // Owner WP: P2-04
 // Legacy trigger `cascade_change_qu_id_stock2` on `products`: AFTER UPDATE, fire order 4, has WHEN clause (final definition in migrations/0214.sql).
-// Stub created by P1-02: Not implemented (WP P2-04)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import {
+  findResolvedFactor,
+  sqlDivide,
+  sqlMultiply,
+  sqlNotEquals,
+} from "@/server/services/products";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -21,7 +25,25 @@ import { stubHook } from "@/server/contracts/stubs";
 //   WHERE id = NEW.id;
 // END
 
-export const cascade_change_qu_id_stock2: TriggerHook<"products", "UPDATE"> = stubHook(
-  { name: "cascade_change_qu_id_stock2", table: "products", timing: "AFTER", event: "UPDATE" },
-  "P2-04",
-);
+export const cascade_change_qu_id_stock2: TriggerHook<"products", "UPDATE"> = {
+  name: "cascade_change_qu_id_stock2",
+  table: "products",
+  timing: "AFTER",
+  event: "UPDATE",
+  when: (_ctx, NEW, OLD) => sqlNotEquals(NEW.qu_id_stock, OLD.qu_id_stock),
+  async run(ctx, NEW, OLD) {
+    const conversion = await findResolvedFactor(
+      ctx.repository,
+      NEW.id,
+      OLD.qu_id_stock,
+      NEW.qu_id_stock,
+    );
+    const factor = conversion?.factor ?? 1.0;
+    await ctx.repository.update("products", { id: NEW.id }, (row) => ({
+      quick_consume_amount: sqlMultiply(row.quick_consume_amount, factor) as never,
+      quick_open_amount: sqlMultiply(row.quick_open_amount, factor) as never,
+      calories: sqlDivide(row.calories, factor),
+      tare_weight: sqlMultiply(row.tare_weight, factor) as never,
+    }));
+  },
+};

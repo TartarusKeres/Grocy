@@ -1,10 +1,12 @@
 // Owner WP: P2-04
 // Legacy view `product_barcodes_view` (final definition in migrations/0238.sql); exposed via /api/objects.
-// Stub created by P1-02: Not implemented (WP P2-04)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+
+import { computeProductBarcodesView } from "@/server/services/products";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -35,7 +37,14 @@ import { stubReadModel } from "@/server/contracts/stubs";
 //   NULL AS note
 // FROM products p
 
-export const product_barcodes_view: ReadModel<ViewRow<"product_barcodes_view">> = stubReadModel(
-  "product_barcodes_view",
-  "P2-04",
-);
+type Row = ViewRow<"product_barcodes_view">;
+
+/** Port of the view `product_barcodes_view` (barcodes, then one Grocycode per product). */
+export const product_barcodes_view: ReadModel<Row> = {
+  name: "product_barcodes_view",
+  columns: VIEW_SCHEMA.product_barcodes_view.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeProductBarcodesView(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>("product_barcodes_view", rows as Row[], options);
+  },
+};

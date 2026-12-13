@@ -1,10 +1,8 @@
 // Owner WP: P2-04
 // Legacy trigger `default_qu_id_price` on `products`: AFTER INSERT, fire order 4 (final definition in migrations/0219.sql).
-// Stub created by P1-02: Not implemented (WP P2-04)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -16,7 +14,17 @@ import { stubHook } from "@/server/contracts/stubs";
 //     AND IFNULL(qu_id_price, 0) = 0;
 // END
 
-export const default_qu_id_price: TriggerHook<"products", "INSERT"> = stubHook(
-  { name: "default_qu_id_price", table: "products", timing: "AFTER", event: "INSERT" },
-  "P2-04",
-);
+export const default_qu_id_price: TriggerHook<"products", "INSERT"> = {
+  name: "default_qu_id_price",
+  table: "products",
+  timing: "AFTER",
+  event: "INSERT",
+  async run(ctx, NEW) {
+    // IFNULL(qu_id_price, 0) = 0 (`''` is not 0)
+    await ctx.repository.update(
+      "products",
+      { id: NEW.id, qu_id_price: { $in: [null, 0] as never[] } },
+      (row) => ({ qu_id_price: row.qu_id_purchase }),
+    );
+  },
+};

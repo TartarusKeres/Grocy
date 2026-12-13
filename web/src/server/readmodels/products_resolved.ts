@@ -1,10 +1,12 @@
 // Owner WP: P2-04
 // Legacy view `products_resolved` (final definition in migrations/0106.sql).
-// Stub created by P1-02: Not implemented (WP P2-04)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+
+import { computeProductsResolved } from "@/server/services/products";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -21,7 +23,14 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // FROM products p
 // WHERE p.active = 1
 
-export const products_resolved: ReadModel<ViewRow<"products_resolved">> = stubReadModel(
-  "products_resolved",
-  "P2-04",
-);
+type Row = ViewRow<"products_resolved">;
+
+/** Port of the view `products_resolved` (active products → their parent, or themselves). */
+export const products_resolved: ReadModel<Row> = {
+  name: "products_resolved",
+  columns: VIEW_SCHEMA.products_resolved.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeProductsResolved(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>("products_resolved", rows as Row[], options);
+  },
+};
