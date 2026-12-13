@@ -61,7 +61,23 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/features/meal-plan/`)
+- Pages: `(app)/mealplan/page.tsx` (week/day grid), `(app)/mealplansections/page.tsx` (list, add/edit in a dialog, delete with confirm), `(app)/mealplansection/[sectionId]/page.tsx` (`new` = create; edit returns to the list).
+- `server/meal-plan.ts`: `loadMealPlanPage(ctx, { start, days })` on top of P2-12's `getMealPlanPageData`: entry views (recipe with its shadow recipe's resolved costs/calories/need_fulfilled, product details, notes), day summaries (mealplan-day recipes), week summary, recipes/products (products_view) for the pickers, format options, first day of week.
+- `server/sections.ts`: section loaders (`id > 0` list by sort_number, single row, `parseSectionId`).
+- `components/meal-plan-page.tsx` (grid, header, week costs, navigation, drag & drop), `entry-card.tsx`, `entry-dialogs.tsx` (recipe / note / product / copy day), `sections-list.tsx`, `section-form.tsx` (page + dialog).
+- `api.ts`: typed-client writes (objects meal_plan / meal_plan_sections / recipes, recipe consume + add-not-fulfilled, product consume, transaction undo, copyDay).
+- `week.ts` (pure week math, titles, hrefs), `sections.ts` (`bySortNumber`, `DEFAULT_SECTION_ID`), `types.ts`.
+- Tests: `meal-plan.test.ts` (week helpers, sort order); e2e `web/tests/e2e/meal-plan.spec.ts` (5 tests: week view + navigation, add note/done/delete, add recipe with base servings, add section in dialog, edit section). Run with `GROCY_DISABLE_AUTH=1` until P5-01's login page is merged.
+
+**Decisions**: `p5-15-meal-plan-pages` (custom grid instead of FullCalendar, drag & drop is new, recipe click goes to /recipes?recipe=id, shopping list item page instead of iframe dialog, product name not clickable until P4-07, Enter saves the section form, legacy quirks kept).
+
+**Deviations**: see the decision. Pictures use `/api/files/{recipepictures|productpictures}/…` (P3-11) and hide themselves while that 404s.
+
+**Tips for dependants**
+- P4-07 (product card): make the product name in `entry-card.tsx` open the card.
+- P5-13 (recipes): the meal plan links to `/recipes?recipe=<id>` after setting `desired_servings`.
+- Meal plan writes need P2-12's hooks (internal recipes); stub hooks reject every meal_plan write.
 
 ## Work log
 
