@@ -1,10 +1,9 @@
 // Owner WP: P2-09
 // Legacy trigger `shopping_list_defaults_UPD` on `shopping_list`: AFTER UPDATE, fire order 1 (final definition in migrations/0250.sql).
-// Stub created by P1-02: Not implemented (WP P2-09)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { applyShoppingListDefaults } from "@/server/services/shopping-list/defaults";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -21,7 +20,12 @@ import { stubHook } from "@/server/contracts/stubs";
 //     AND id = NEW.id;
 // END
 
-export const shopping_list_defaults_UPD: TriggerHook<"shopping_list", "UPDATE"> = stubHook(
-  { name: "shopping_list_defaults_UPD", table: "shopping_list", timing: "AFTER", event: "UPDATE" },
-  "P2-09",
-);
+export const shopping_list_defaults_UPD: TriggerHook<"shopping_list", "UPDATE"> = {
+  name: "shopping_list_defaults_UPD",
+  table: "shopping_list",
+  timing: "AFTER",
+  event: "UPDATE",
+  async run(ctx, NEW) {
+    await applyShoppingListDefaults(ctx.repository, NEW.id);
+  },
+};

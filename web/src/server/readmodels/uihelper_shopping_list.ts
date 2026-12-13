@@ -1,10 +1,12 @@
 // Owner WP: P2-09
 // Legacy view `uihelper_shopping_list` (final definition in migrations/0251.sql); exposed via /api/objects.
-// Stub created by P1-02: Not implemented (WP P2-09)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+
+import { computeUihelperShoppingList } from "@/server/services/shopping-list";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -40,7 +42,14 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // LEFT JOIN product_barcodes_comma_separated pbcs
 //   ON sl.product_id = pbcs.product_id
 
-export const uihelper_shopping_list: ReadModel<ViewRow<"uihelper_shopping_list">> = stubReadModel(
-  "uihelper_shopping_list",
-  "P2-09",
-);
+type Row = ViewRow<"uihelper_shopping_list">;
+
+/** Port of the view `uihelper_shopping_list`. */
+export const uihelper_shopping_list: ReadModel<Row> = {
+  name: "uihelper_shopping_list",
+  columns: VIEW_SCHEMA.uihelper_shopping_list.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeUihelperShoppingList(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>("uihelper_shopping_list", rows as Row[], options);
+  },
+};
