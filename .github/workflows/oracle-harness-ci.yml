@@ -1,0 +1,43 @@
+# CI for the contract test harness in oracle/harness/ (P0-03, wired up by FIX-002).
+name: oracle-harness-ci
+
+on:
+  pull_request:
+    paths:
+      - "oracle/harness/**"
+      - ".github/workflows/oracle-harness-ci.yml"
+  push:
+    branches:
+      - nextjs-migration
+    paths:
+      - "oracle/harness/**"
+      - ".github/workflows/oracle-harness-ci.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: oracle-harness-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: typecheck, format, test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          package_json_file: oracle/harness/package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+          cache-dependency-path: oracle/harness/pnpm-lock.yaml
+
+      - run: pnpm -C oracle/harness install --frozen-lockfile
+      - run: pnpm -C oracle/harness check

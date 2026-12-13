@@ -8,7 +8,9 @@
   },
   "packageManager": "pnpm@12.29.0",
   "scripts": {
+    "predev": "pnpm gen:api",
     "dev": "next dev",
+    "prebuild": "pnpm gen:api",
     "build": "next build",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
@@ -18,7 +20,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "check": "pnpm run typecheck && pnpm run lint && pnpm run test"
+    "check": "pnpm run typecheck && pnpm run lint && pnpm run test",
+    "gen:api": "tsx scripts/gen-api-types.ts"
   },
   "dependencies": {
     "@fontsource/roboto": "5.3.1",
