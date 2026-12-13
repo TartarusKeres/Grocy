@@ -48,7 +48,7 @@ export type EntryTarget =
 
 function DialogTitleText({ target, kind }: { target: EntryTarget; kind: string }) {
   return (
-    <span className="flex w-full items-baseline justify-between gap-4">
+    <span className="flex w-full items-baseline justify-between gap-4 pr-8">
       <span>{target.mode === "add" ? ADD_ENTRY_TITLE : EDIT_ENTRY_TITLE}</span>
       <span className="text-sm font-normal text-muted-foreground">{kind}</span>
     </span>
@@ -121,7 +121,7 @@ export function RecipeEntryDialog({
         form={form}
         initialFocus="recipe_id"
         className="grid gap-4"
-        aria-label="Recipe"
+        aria-label="Recipe entry"
         errorMessage={SAVE_ERROR}
         onSubmit={async (values) => {
           await saveObject("meal_plan", init.entry?.id ?? null, {
@@ -182,7 +182,7 @@ export function NoteEntryDialog({ target, sections, onClose }: DialogProps) {
         form={form}
         initialFocus="note"
         className="grid gap-4"
-        aria-label="Note"
+        aria-label="Note entry"
         errorMessage={SAVE_ERROR}
         onSubmit={async (values) => {
           await saveObject("meal_plan", init.entry?.id ?? null, {
@@ -274,7 +274,7 @@ export function ProductEntryDialog({
         form={form}
         initialFocus="product_id"
         className="grid gap-4"
-        aria-label="Product"
+        aria-label="Product entry"
         errorMessage={SAVE_ERROR}
         onSubmit={async (values) => {
           await saveObject("meal_plan", entry?.id ?? null, {

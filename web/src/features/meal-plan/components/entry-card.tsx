@@ -96,6 +96,10 @@ function Picture({ group, fileName }: { group: string; fileName: string | null }
       src={src}
       alt=""
       loading="lazy"
+      // An error before hydration fires no React event: check the loaded state on mount too.
+      ref={(img) => {
+        if (img?.complete && img.naturalWidth === 0) setFailed(true);
+      }}
       onError={() => setFailed(true)}
       className="mx-auto mb-1 aspect-square w-16 rounded-full object-cover print:hidden"
     />

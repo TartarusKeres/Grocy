@@ -38,8 +38,8 @@ test("/mealplan adds a note, marks it done and deletes it", async ({ page }) => 
   await page.getByRole("button", { name: "More actions for 2026-01-13" }).click();
   await page.getByRole("menuitem", { name: "Add note" }).click();
   const dialog = page.getByRole("dialog", { name: /Add meal plan entry/ });
-  await expect(dialog.getByLabel("Note")).toBeFocused();
-  await dialog.getByLabel("Note").fill("E2E leftovers");
+  await expect(dialog.getByRole("textbox", { name: "Note" })).toBeFocused();
+  await dialog.getByRole("textbox", { name: "Note" }).fill("E2E leftovers");
   await dialog.getByRole("button", { name: "Save" }).click();
   await expect(dialog).toBeHidden();
 
