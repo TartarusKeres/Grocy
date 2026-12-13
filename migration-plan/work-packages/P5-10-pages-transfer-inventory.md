@@ -73,3 +73,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-1b98 · Transfer and inventory pages (forms, prefills, undo, freezer hints, change preview), loaders, logic tests, e2e smoke
+- 2026-12-13 · agent-1b98 · Transfer and inventory pages (forms, prefills, undo, freezer hints, change preview), loaders, logic tests, e2e smoke
