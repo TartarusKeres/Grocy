@@ -140,7 +140,8 @@ export async function loadMealPlanPage(
       // Legacy renders nothing for an entry whose recipe is gone or not a normal recipe.
       const recipe = event.recipe as unknown as Row | null;
       if (!recipe) continue;
-      const shadow = findInternal(MEALPLAN_SHADOW, mealPlanShadowName(entry.day, entry.id));
+      const shadowName = mealPlanShadowName(entry.day, entry.id);
+      const shadow = shadowName === null ? null : findInternal(MEALPLAN_SHADOW, shadowName);
       const resolved = shadow ? resolvedById.get(num(shadow.id)) : undefined;
       entries.push({
         entry,

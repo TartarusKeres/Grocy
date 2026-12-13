@@ -55,7 +55,7 @@ import {
   undoTransaction,
 } from "../api";
 import type { MealPlanPageProps } from "../server/meal-plan";
-import type { MealPlanEntryView, MealPlanSummary } from "../types";
+import type { MealPlanSummary } from "../types";
 import { addDays, dayHeader, mealPlanHref, rangeTitle, visibleDays } from "../week";
 
 import {

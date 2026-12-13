@@ -65,14 +65,18 @@ export async function setDesiredServings(recipeId: number, servings: number): Pr
 /** `POST recipes/{id}/add-not-fulfilled-products-to-shoppinglist`. */
 export async function addMissingToShoppingList(recipeId: number): Promise<void> {
   await api.POST("/recipes/{recipeId}/add-not-fulfilled-products-to-shoppinglist", {
-    params: { path: { recipeId } },
+    params: { path: { recipeId: String(recipeId) } },
     body: {},
   });
 }
 
 /** `POST recipes/{id}/consume`. */
 export async function consumeRecipe(recipeId: number): Promise<void> {
-  await api.POST("/recipes/{recipeId}/consume", { params: { path: { recipeId } }, body: {} });
+  await api.POST("/recipes/{recipeId}/consume", {
+    params: { path: { recipeId: String(recipeId) } },
+    // P1-08 answers 400 "Bad Content-Type" to a POST without a JSON body.
+    body: {} as never,
+  });
 }
 
 /** `POST stock/products/{id}/consume` (not spoiled); answers the booking's transaction id. */
