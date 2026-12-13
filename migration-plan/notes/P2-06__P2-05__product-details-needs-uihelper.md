@@ -3,7 +3,7 @@
 - To: P2-06
 - From: P2-05
 - Date: 2026-12-13
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -15,3 +15,4 @@
 Once `uihelper_product_details` is implemented, the skipped test "getProductDetails: stock figures and units" in `web/src/server/services/stock/queries/service.int.test.ts` runs automatically (`it.skipIf(model.stub)`). Please run it after your read model lands; no change needed on your side otherwise.
 
 ## Resolution
+P2-06 implemented uihelper_product_details; the getProductDetails test in queries/service.int.test.ts now runs and passes.

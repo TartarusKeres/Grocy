@@ -33,6 +33,17 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/hooks/stock_log/stock_log_DEL.ts`
 - `web/src/server/hooks/stock_log/stock_log_INS.ts`
 - `web/src/server/hooks/stock_log/stock_log_UPD.ts`
+- `web/src/server/readmodels/products_average_price.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/readmodels/products_current_price.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/readmodels/products_last_purchased.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/readmodels/products_price_history.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/readmodels/stock_average_product_shelf_life.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/readmodels/stock_edited_entries.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/readmodels/uihelper_product_details.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/readmodels/uihelper_stock_journal.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/readmodels/uihelper_stock_journal_summary.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/hooks/stock_log/*.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/hooks/stock_log/testing.ts` (adopted from nobody: tests next to owned files)
 
 ## Read first
 
@@ -72,7 +83,22 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- `web/src/server/services/stock/history/` (barrel `@/server/services/stock/history`):
+  - `views.ts`: the 9 views in TS from raw values: `computeStockEditedEntries`, `computeProductsPriceHistory`, `computeProductsAveragePrice`, `computeProductsLastPurchased`, `computeStockAverageProductShelfLife`, `computeProductsCurrentPrice`, `computeUihelperProductDetails`, `computeUihelperStockJournal`, `computeUihelperStockJournalSummary`. Raw variants (`productsPriceHistoryRaw`, `productsAveragePriceRaw`, `productsLastPurchasedRaw`, `productsCurrentPriceRaw`, `stockAverageProductShelfLifeRaw`) take a `HistoryScope` from `historyScope(repo|StockData)` (whole stock_log) or `productHistoryScope(repo, productId)` (one product + rows sharing its stock_ids).
+  - `cache.ts`: `refreshProductHistoryCaches(repo, productId)` = the INSERT OR REPLACE part of stock_log_INS/UPD.
+  - `service.ts`: `getProductPriceHistory(ctx, productId)` (StockService::GetProductPriceHistory: `[{date, price, shopping_location}]`, NotFoundError "Product does not exist or is inactive"), `getStockJournal(ctx, { months = 6, productId })` (StockController::Journal query, newest first), `getStockJournalSummary(ctx, { productId, userId, transactionType })`, `getSpendingsReport(ctx, { startDate, endDate, groupBy: product|productgroup|store, productGroup: all|ungrouped|<id> })` (StockReportsController::Spendings SQL, default range = current month), `subtractMonths`.
+- Read models: all 9 with parity on empty/demo/edge. Hooks: `stock_log_INS/UPD/DEL`, `set_products_default_location_if_empty_stock_log` with trigger-parity tests (caches after purchase, consume, stock-edit-new, undo, price change, delete; '' vs NULL location and price). Shared test helpers `hooks/stock_log/testing.ts` (`logRow`, `sqlInsert`, `TABLES`).
+- P2-05's skipped getProductDetails test now runs and passes (note resolved).
+
+**Decisions**: `p2-06-history-sqlite-semantics` (integer division in average price, tie order of last-purchased price, stock_log_DEL legacy bug kept, per-product hook scope, journal month math).
+
+**Performance**: views load tables and join in memory; all 27 parity tests run in ~9 s. The cache hooks only read one product's stock_log rows.
+
+**Tips for dependants**
+- P2-07/P2-08 (bookings): write `stock_log` through the repository; the caches update via the hooks. Undo = update `undone`, which fires stock_log_UPD.
+- P5-11 pages: use the service functions above; journal months "All" = 9999 like legacy. The spendings rows are `{id, name, group_id?, group_name?, total}` sorted by name NOCASE.
+- P3 API: `/stock/products/{id}/price-history` → `getProductPriceHistory`.
 
 ## Work log
 
