@@ -52,27 +52,27 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Read models (next estimated execution per period type, rollover, track date only, due soon via `chores_due_soon_days`).
-- [ ] `trackChore` (skipped, done by, scheduled time, consumes product when configured), `undoChoreExecution`, `calculateNextExecutionAssignment` (no-assignment, who-least-did-first, random, in-alphabetical-order), `mergeChores`, `getChoreDetails`, `getCurrent`.
+- [x] Read models (next estimated execution per period type, rollover, track date only, due soon via `chores_due_soon_days`).
+- [ ] `trackChore` (skipped, done by, scheduled time, consumes product when configured), `undoChoreExecution`, `calculateNextExecutionAssignment` (no-assignment, who-least-did-first, random, in-alphabetical-order), `mergeChores`, `getChoreDetails`, `getCurrent`. _(not applicable: ADR-011)_
 
 ### Read models (one checkbox per legacy view - see [db-views.md](../reference/db-views.md))
 
-- [ ] `chores_assigned_users_resolved` (9 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `chores_current` (79 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `chores_execution_average_frequency` (8 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `chores_execution_timeline` (10 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `chores_execution_users_statistics` (11 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `chores_assigned_users_resolved` (9 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `chores_current` (79 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `chores_execution_average_frequency` (8 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `chores_execution_timeline` (10 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `chores_execution_users_statistics` (11 SQL lines) -> parity test on `empty`, `demo`, `edge`
 
 ### Hooks (one checkbox per legacy trigger - see [db-triggers.md](../reference/db-triggers.md))
 
-- [ ] `chores.cascade_chore_removal` (AFTER DELETE, fire order 1/1) -> trigger-parity test
-- [ ] `chores.default_start_date_when_empty_INS` (AFTER INSERT, fire order 1/1) -> trigger-parity test
-- [ ] `chores.default_start_date_when_empty_UPD` (AFTER UPDATE, fire order 1/1) -> trigger-parity test
+- [x] `chores.cascade_chore_removal` (AFTER DELETE, fire order 1/1) -> trigger-parity test
+- [x] `chores.default_start_date_when_empty_INS` (AFTER INSERT, fire order 1/1) -> trigger-parity test
+- [x] `chores.default_start_date_when_empty_UPD` (AFTER UPDATE, fire order 1/1) -> trigger-parity test
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Parity for every period type in `edge` at the frozen instant.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Parity for every period type in `edge` at the frozen instant.
 
 ## Notes & pitfalls
 
@@ -98,3 +98,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-ac71 · Chores: 5 read models (TS, SQLite date port), 3 hooks, ChoresService port (track/undo/assign/merge/details/current) with oracle-verified tests
