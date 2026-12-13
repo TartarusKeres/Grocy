@@ -43,7 +43,13 @@ export const NAV_ICONS: Readonly<Record<NavIconName, LucideIcon>> = {
   password: KeyRound, // fa-key
 };
 
-export function NavIcon({ name, className }: { name: NavIconName | undefined; className?: string }) {
+export function NavIcon({
+  name,
+  className,
+}: {
+  name: NavIconName | undefined;
+  className?: string;
+}) {
   if (!name) return null;
   const Icon = NAV_ICONS[name];
   return <Icon aria-hidden="true" className={className} />;

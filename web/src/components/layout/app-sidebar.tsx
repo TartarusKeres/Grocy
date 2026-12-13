@@ -62,88 +62,88 @@ export function AppSidebar({ navigation }: { navigation: Navigation }) {
   return (
     <Sidebar collapsible="icon">
       <nav aria-label="Main navigation" className="flex min-h-0 flex-1 flex-col">
-      <SidebarHeader>
-        <Link
-          href="/"
-          className="flex h-10 items-center rounded-md px-2 focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-none group-data-[collapsible=icon]:px-0"
-          aria-label="Grocy home"
-        >
-          <Image
-            src={logoSvg}
-            alt="Grocy"
-            width={114}
-            height={30}
-            priority
-            className="group-data-[collapsible=icon]:hidden dark:brightness-150"
-          />
-          <Image
-            src={iconSvg}
-            alt=""
-            width={24}
-            height={24}
-            className="hidden group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:block"
-          />
-        </Link>
-      </SidebarHeader>
-      <SidebarContent>
-        {navigation.sections.map((section) => (
-          <SidebarGroup key={section.id}>
-            <SidebarGroupLabel>{section.label}</SidebarGroupLabel>
+        <SidebarHeader>
+          <Link
+            href="/"
+            className="flex h-10 items-center rounded-md px-2 group-data-[collapsible=icon]:px-0 focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-none"
+            aria-label="Grocy home"
+          >
+            <Image
+              src={logoSvg}
+              alt="Grocy"
+              width={114}
+              height={30}
+              priority
+              className="group-data-[collapsible=icon]:hidden dark:brightness-150"
+            />
+            <Image
+              src={iconSvg}
+              alt=""
+              width={24}
+              height={24}
+              className="hidden group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:block"
+            />
+          </Link>
+        </SidebarHeader>
+        <SidebarContent>
+          {navigation.sections.map((section) => (
+            <SidebarGroup key={section.id}>
+              <SidebarGroupLabel>{section.label}</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {section.items.map((link) => (
+                    <SidebarLink key={link.href} link={link} pathname={pathname} />
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          ))}
+          <SidebarGroup>
             <SidebarGroupContent>
               <SidebarMenu>
-                {section.items.map((link) => (
-                  <SidebarLink key={link.href} link={link} pathname={pathname} />
-                ))}
+                <Collapsible
+                  asChild
+                  defaultOpen={masterActive}
+                  className="group/collapsible"
+                  key={masterActive ? "open" : "closed"}
+                >
+                  <SidebarMenuItem>
+                    <CollapsibleTrigger asChild>
+                      <SidebarMenuButton tooltip={masterData.label} isActive={masterActive}>
+                        <NavIcon name={masterData.icon} />
+                        <span>{masterData.label}</span>
+                        <ChevronRight
+                          aria-hidden="true"
+                          className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 rtl:rotate-180"
+                        />
+                      </SidebarMenuButton>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <SidebarMenuSub>
+                        {masterData.children.map((child) => {
+                          const active = isActiveLink(child, pathname);
+                          return (
+                            <SidebarMenuSubItem key={child.href}>
+                              <SidebarMenuSubButton asChild isActive={active}>
+                                <Link
+                                  href={child.href}
+                                  aria-current={active ? "page" : undefined}
+                                  onClick={() => setOpenMobile(false)}
+                                >
+                                  <span>{child.label}</span>
+                                </Link>
+                              </SidebarMenuSubButton>
+                            </SidebarMenuSubItem>
+                          );
+                        })}
+                      </SidebarMenuSub>
+                    </CollapsibleContent>
+                  </SidebarMenuItem>
+                </Collapsible>
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
-        ))}
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <Collapsible
-                asChild
-                defaultOpen={masterActive}
-                className="group/collapsible"
-                key={masterActive ? "open" : "closed"}
-              >
-                <SidebarMenuItem>
-                  <CollapsibleTrigger asChild>
-                    <SidebarMenuButton tooltip={masterData.label} isActive={masterActive}>
-                      <NavIcon name={masterData.icon} />
-                      <span>{masterData.label}</span>
-                      <ChevronRight
-                        aria-hidden="true"
-                        className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90 rtl:rotate-180"
-                      />
-                    </SidebarMenuButton>
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <SidebarMenuSub>
-                      {masterData.children.map((child) => {
-                        const active = isActiveLink(child, pathname);
-                        return (
-                          <SidebarMenuSubItem key={child.href}>
-                            <SidebarMenuSubButton asChild isActive={active}>
-                              <Link
-                                href={child.href}
-                                aria-current={active ? "page" : undefined}
-                                onClick={() => setOpenMobile(false)}
-                              >
-                                <span>{child.label}</span>
-                              </Link>
-                            </SidebarMenuSubButton>
-                          </SidebarMenuSubItem>
-                        );
-                      })}
-                    </SidebarMenuSub>
-                  </CollapsibleContent>
-                </SidebarMenuItem>
-              </Collapsible>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
+        </SidebarContent>
       </nav>
       <SidebarRail />
     </Sidebar>

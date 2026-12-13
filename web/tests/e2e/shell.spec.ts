@@ -7,9 +7,9 @@ import { expect, test } from "@playwright/test";
 test("/ redirects to the entry page inside the shell", async ({ page }) => {
   await page.goto("./");
   await expect(page).toHaveURL(/\/stockoverview$/);
-  const nav = page.getByRole("navigation", { name: "Main navigation" }).or(
-    page.locator('[data-slot="sidebar"]'),
-  );
+  const nav = page
+    .getByRole("navigation", { name: "Main navigation" })
+    .or(page.locator('[data-slot="sidebar"]'));
   await expect(nav.first()).toBeVisible();
   await expect(page.locator("[data-not-migrated]")).toBeVisible();
 });

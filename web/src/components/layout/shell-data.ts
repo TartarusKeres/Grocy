@@ -10,7 +10,12 @@ import {
   phpTruthy,
   serializeFeatureFlags,
 } from "@/server/config";
-import type { FeatureFlag, PermissionName, RequestUser, UserSettingValue } from "@/server/contracts";
+import type {
+  FeatureFlag,
+  PermissionName,
+  RequestUser,
+  UserSettingValue,
+} from "@/server/contracts";
 import { PERMISSION, tryGetRequestContext } from "@/server/contracts";
 
 /**

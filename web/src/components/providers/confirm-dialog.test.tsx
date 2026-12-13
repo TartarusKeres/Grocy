@@ -37,7 +37,9 @@ describe("ConfirmProvider", () => {
       </ConfirmProvider>,
     );
     await user.click(screen.getByRole("button", { name: "Delete" }));
-    expect((await screen.findByRole("alertdialog")).textContent).toContain("Delete product 'Milk'?");
+    expect((await screen.findByRole("alertdialog")).textContent).toContain(
+      "Delete product 'Milk'?",
+    );
     await user.click(screen.getByRole("button", { name: button }));
     await waitFor(() => expect(screen.getByRole("status").textContent).toBe(expected));
   });

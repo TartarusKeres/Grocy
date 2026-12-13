@@ -124,10 +124,7 @@ export function useUserSettingsStore(): UserSettingsStore {
 export function useUserSettings() {
   const store = useUserSettingsStore();
   const settings = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot);
-  return useMemo(
-    () => ({ settings, save: store.save, remove: store.remove }),
-    [settings, store],
-  );
+  return useMemo(() => ({ settings, save: store.save, remove: store.remove }), [settings, store]);
 }
 
 /** One setting and its setter: `const [value, setValue] = useUserSetting("night_mode")`. */

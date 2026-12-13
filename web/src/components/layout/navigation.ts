@@ -64,7 +64,9 @@ export interface Navigation {
 
 function has(input: NavigationInput, permission: PermissionName): boolean {
   const p = input.permissions;
-  return p instanceof Set ? p.has(permission) : (p as readonly PermissionName[]).includes(permission);
+  return p instanceof Set
+    ? p.has(permission)
+    : (p as readonly PermissionName[]).includes(permission);
 }
 
 function flag(input: NavigationInput, name: FeatureFlag): boolean {
@@ -126,9 +128,7 @@ export function buildNavigation(input: NavigationInput): Navigation {
   }
 
   // Manage master data: always shown (legacy has no permission class on it).
-  const masterChildren: NavLink[] = [
-    { label: "Products", href: "/products", match: ["/product"] },
-  ];
+  const masterChildren: NavLink[] = [{ label: "Products", href: "/products", match: ["/product"] }];
   if (stock && flag(input, "STOCK_LOCATION_TRACKING")) {
     masterChildren.push({ label: "Locations", href: "/locations", match: ["/location"] });
   }
@@ -230,6 +230,10 @@ export function buildUserMenu(options: {
     { label: "Logout", href: "/logout", icon: "logout" },
     options.externallyManagedAuth
       ? { label: "Edit user", href: `/user/${options.userId}`, icon: "password" }
-      : { label: "Change password", href: `/user/${options.userId}?changepw=true`, icon: "password" },
+      : {
+          label: "Change password",
+          href: `/user/${options.userId}?changepw=true`,
+          icon: "password",
+        },
   ];
 }
