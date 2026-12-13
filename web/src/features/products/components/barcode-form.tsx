@@ -2,8 +2,8 @@
 // Owner WP: P5-05
 /**
  * Product barcode form (legacy `productbarcodeform` view and JS, ADR-011: no userfields):
- * Barcode (required, camera scan button), Amount + Quantity unit (optional pair, units of the
- * product, default the purchase unit), Store (price tracking only, else `shopping_location_id` 1),
+ * Barcode (required, camera scan button), Amount (required like the legacy numberpicker) +
+ * Quantity unit (optional; the product's units, default the purchase unit), Store (price tracking only, else `shopping_location_id` 1),
  * Note, Save.
  *
  * Legacy saves the typed amount as is (`amount = display_amount`, in the selected unit), not
