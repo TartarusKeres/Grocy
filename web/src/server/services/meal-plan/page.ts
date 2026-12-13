@@ -5,11 +5,26 @@ import type { RequestContext, TableRow, ViewRow } from "@/server/contracts";
 import { createRepository } from "@/server/db/repository";
 import { getRecipesResolved } from "@/server/services/recipes/resolution";
 import { getProductDetails } from "@/server/services/stock/queries";
-import { isIsoDate } from "@/server/services/stock/api";
 
 import { MEALPLAN_WEEK } from "./internal-recipes";
 import { computeMealPlanInternalRecipeRelation } from "./relation";
 import { mealPlanWeekName } from "./sql";
+
+/**
+ * Port of `IsIsoDate` (helpers/extensions.php). A local copy of the one in
+ * `@/server/services/stock/api`: importing that module here would close an import cycle
+ * (readmodels → meal-plan → stock/api → objects → readmodels).
+ */
+function isIsoDate(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return false;
+  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day
+  );
+}
 
 /** The meal plan page's time span (`start` ± `days`, legacy defaults: today ± 6). */
 export interface MealPlanTimespan {

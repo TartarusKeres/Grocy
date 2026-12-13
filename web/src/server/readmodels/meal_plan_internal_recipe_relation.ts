@@ -5,7 +5,7 @@ import "server-only";
 import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
 import { applyReadModelOptions } from "@/server/auth/permission-views";
 import { createRepository } from "@/server/db/repository";
-import { computeMealPlanInternalRecipeRelation } from "@/server/services/meal-plan";
+import { computeMealPlanInternalRecipeRelation } from "@/server/services/meal-plan/relation";
 import { emptyToNull } from "@/server/services/quantity-units";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
