@@ -26,6 +26,7 @@ These override the tasks and acceptance criteria below. The global ADR-011 rules
 While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL section 5). Unit tests live next to the source files and are included.
 
 - `web/src/components/grocy/cards/product-card/**`
+- `web/src/lib/format/date.ts` (adopted from P1-10: export humanizeDuration (moment duration.humanize) for the product card's average shelf life)
 
 ## Read first
 

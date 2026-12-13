@@ -61,6 +61,11 @@ function relativeUnit(diffMs: number): string {
   return `${years} years`;
 }
 
+/** moment `duration(ms).humanize()` in English: `5 days`, `a month`, `2 years`. */
+export function humanizeDuration(ms: number): string {
+  return relativeUnit(ms);
+}
+
 /** moment `fromNow()` in English: `in 5 days`, `a month ago`, `a few seconds ago`. */
 export function formatRelativeTime(date: Date, now: Date): string {
   const diff = date.getTime() - now.getTime();
