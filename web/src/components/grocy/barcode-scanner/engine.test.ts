@@ -1,0 +1,112 @@
+// Owner WP: P4-10
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+import {
+  CameraUnavailableError,
+  NATIVE_FORMATS,
+  cameraConstraints,
+  hasTorch,
+  setTorch,
+  startCameraScan,
+} from "./engine";
+
+function fakeStream() {
+  const track = { stop: vi.fn(), getCapabilities: () => ({}) };
+  return {
+    track,
+    stream: { getVideoTracks: () => [track], getTracks: () => [track] } as unknown as MediaStream,
+  };
+}
+
+function fakeVideo() {
+  return {
+    srcObject: null as unknown,
+    muted: false,
+    playsInline: false,
+    readyState: 4,
+    play: vi.fn(() => Promise.resolve()),
+  } as unknown as HTMLVideoElement;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("camera engine", () => {
+  it("asks for the stored camera, else the back camera", () => {
+    expect(cameraConstraints("abc")).toEqual({
+      audio: false,
+      video: { deviceId: { exact: "abc" } },
+    });
+    expect(cameraConstraints(null)).toEqual({
+      audio: false,
+      video: { facingMode: "environment" },
+    });
+  });
+
+  it("detects torch support from the track capabilities", async () => {
+    expect(hasTorch(null)).toBe(false);
+    expect(hasTorch({ getCapabilities: () => ({}) } as unknown as MediaStreamTrack)).toBe(false);
+    const track = {
+      getCapabilities: () => ({ torch: true }),
+      applyConstraints: vi.fn(() => Promise.resolve()),
+    };
+    expect(hasTorch(track as unknown as MediaStreamTrack)).toBe(true);
+    await setTorch(track as unknown as MediaStreamTrack, true);
+    expect(track.applyConstraints).toHaveBeenCalledWith({ advanced: [{ torch: true }] });
+  });
+
+  it("rejects without camera support", async () => {
+    vi.stubGlobal("navigator", {});
+    await expect(startCameraScan(fakeVideo(), null, vi.fn())).rejects.toBeInstanceOf(
+      CameraUnavailableError,
+    );
+  });
+
+  it("uses the native BarcodeDetector with the legacy formats and stops after the first code", async () => {
+    const { stream, track } = fakeStream();
+    const getUserMedia = vi.fn(() => Promise.resolve(stream));
+    vi.stubGlobal("navigator", { mediaDevices: { getUserMedia } });
+    const created: { formats: string[] }[] = [];
+    const detect = vi
+      .fn()
+      .mockResolvedValueOnce([])
+      .mockResolvedValueOnce([{ rawValue: "4006381333931" }]);
+    class FakeDetector {
+      static getSupportedFormats = () => Promise.resolve(["qr_code", "ean_13", "ean_8", "upc_a"]);
+      constructor(options: { formats: string[] }) {
+        created.push(options);
+      }
+      detect = detect;
+    }
+    vi.stubGlobal("BarcodeDetector", FakeDetector);
+    const video = fakeVideo();
+    const onDetected = vi.fn();
+    const scan = await startCameraScan(video, "cam-1", onDetected);
+    expect(getUserMedia).toHaveBeenCalledWith(cameraConstraints("cam-1"));
+    expect(video.srcObject).toBe(stream);
+    expect(created).toEqual([{ formats: ["ean_8", "ean_13", "qr_code"] }]);
+    expect(NATIVE_FORMATS).toContain("code_128");
+    await vi.waitFor(() => expect(onDetected).toHaveBeenCalledWith("4006381333931"));
+    expect(onDetected).toHaveBeenCalledOnce();
+    expect(track.stop).toHaveBeenCalled();
+    expect(video.srcObject).toBeNull();
+    expect(scan.track).toBe(track);
+    scan.stop();
+    expect(track.stop).toHaveBeenCalledOnce();
+  });
+
+  it("stops the camera when starting the decoder fails", async () => {
+    const { stream, track } = fakeStream();
+    vi.stubGlobal("navigator", { mediaDevices: { getUserMedia: () => Promise.resolve(stream) } });
+    class FakeDetector {
+      static getSupportedFormats = () => Promise.resolve(["ean_13"]);
+      detect = vi.fn();
+    }
+    vi.stubGlobal("BarcodeDetector", FakeDetector);
+    const video = fakeVideo();
+    vi.mocked(video.play).mockRejectedValue(new Error("NotAllowedError"));
+    await expect(startCameraScan(video, null, vi.fn())).rejects.toThrow("NotAllowedError");
+    expect(track.stop).toHaveBeenCalled();
+  });
+});
