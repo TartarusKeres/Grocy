@@ -37,7 +37,9 @@ test("transfers stock into the freezer", async ({ page }) => {
   );
   await page.getByRole("button", { name: "OK" }).click();
   expect((await booked).status()).toBe(200);
-  await expect(page.getByText(/Transfered 2 .* of Bread from Pantry \(Default location\) to Freezer/)).toBeVisible();
+  await expect(
+    page.getByText(/Transfered 2 .* of Bread from Pantry \(Default location\) to Freezer/),
+  ).toBeVisible();
   await expect(page.getByText("Frozen", { exact: true })).toBeVisible();
   await expect(page.locator("#product_id")).toHaveValue("");
 
