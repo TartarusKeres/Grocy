@@ -51,7 +51,7 @@
 | [P2-10](work-packages/P2-10-recipes-resolution-read-models-integrity.md) | Recipes: resolution read models & integrity | L | opus | xhigh | B2 | GATE-1, P1-09, P1-10, P1-12, P2-03, P2-05, P2-06, P2-09 | in-progress | agent-4708 | wp/P2-10-recipes-resolution-read-models | 2026-12-13 |
 | [P2-11](work-packages/P2-11-recipes-operations.md) | Recipes: operations | M | opus | xhigh | B2 | GATE-1, P1-09, P1-10, P1-12, P2-08, P2-09, P2-10 | todo | — | — | — |
 | [P2-12](work-packages/P2-12-meal-plan.md) | Meal plan | M | opus | xhigh | B2 | GATE-1, P1-09, P1-10, P1-12, P2-10 | todo | — | — | — |
-| [P2-13](work-packages/P2-13-chores.md) | Chores | L | opus | xhigh | B3 | GATE-1, P1-09, P1-10, P1-12, P2-01, P2-08 | todo | — | — | — |
+| [P2-13](work-packages/P2-13-chores.md) | Chores | L | opus | xhigh | B3 | GATE-1, P1-09, P1-10, P1-12, P2-01, P2-08 | in-progress | agent-ac71 | wp/P2-13-chores | 2026-12-13 |
 | [P2-14](work-packages/P2-14-batteries.md) | Batteries | S | — | — | dropped | GATE-1, P1-09, P1-10, P1-12 | abandoned | — | — | 2026-12-12 |
 | [P2-15](work-packages/P2-15-tasks-equipment.md) | Tasks & equipment | S | — | — | dropped | GATE-1, P1-09, P1-10, P1-12 | abandoned | — | — | 2026-12-12 |
 | [P2-16](work-packages/P2-16-calendar-events-ical.md) | Calendar events & iCal | M | — | — | dropped | GATE-1, P1-09, P1-10, P1-12 | abandoned | — | — | 2026-12-12 |
