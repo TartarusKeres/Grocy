@@ -41,6 +41,17 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/api/stock/products/by-barcode/[barcode]/open/route.ts`
 - `web/src/app/api/stock/products/by-barcode/[barcode]/transfer/route.ts`
 - `web/src/app/api/stock/transactions/[transactionId]/undo/route.ts`
+- `web/src/server/services/stock/bookings-api.ts` (adopted from nobody: shared request handling of the P3-05 booking routes)
+- `web/src/app/api/stock/products/by-barcode/[barcode]/bookings.int.test.ts` (adopted from nobody: tests next to owned routes)
+- `web/src/app/api/stock/products/[productId]/add/route.int.test.ts` (adopted from P3-04: tests next to owned routes)
+- `web/src/app/api/stock/products/[productId]/consume/route.int.test.ts` (adopted from P3-04: tests next to owned routes)
+- `web/src/app/api/stock/products/[productId]/copy/route.int.test.ts` (adopted from P3-04: tests next to owned routes)
+- `web/src/app/api/stock/products/[productId]/inventory/route.int.test.ts` (adopted from P3-04: tests next to owned routes)
+- `web/src/app/api/stock/products/[productId]/open/route.int.test.ts` (adopted from P3-04: tests next to owned routes)
+- `web/src/app/api/stock/products/[productId]/transfer/route.int.test.ts` (adopted from P3-04: tests next to owned routes)
+- `web/src/app/api/stock/products/[productId]/merge/[productIdToRemove]/route.int.test.ts` (adopted from P3-04: tests next to owned routes)
+- `web/src/app/api/stock/bookings/[bookingId]/undo/route.int.test.ts` (adopted from P3-04: tests next to owned routes)
+- `web/src/app/api/stock/transactions/[transactionId]/undo/route.int.test.ts` (adopted from P3-04: tests next to owned routes)
 
 ## Read first
 
