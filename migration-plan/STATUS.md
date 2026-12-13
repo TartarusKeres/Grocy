@@ -93,7 +93,7 @@
 | [P4-06](work-packages/P4-06-product-amount-picker-qu-aware.md) | Product amount picker (QU aware) | M | opus | xhigh | base | P4-02, P3-02 | todo | — | — | — |
 | [P4-07](work-packages/P4-07-product-card.md) | Product card | M | opus | xhigh | base | P4-09, P3-04 | todo | — | — | — |
 | [P4-08](work-packages/P4-08-userfields-form-display-components.md) | Userfields form & display components | M | — | — | dropped | P4-02 | abandoned | — | — | 2026-12-12 |
-| [P4-09](work-packages/P4-09-charts-rich-text.md) | Charts & rich text | M | opus | xhigh | base | P1-13 | in-progress | agent-7b76 | wp/P4-09-charts-rich-text | 2026-12-13 |
+| [P4-09](work-packages/P4-09-charts-rich-text.md) | Charts & rich text | M | opus | xhigh | base | P1-13 | done | agent-7b76 | wp/P4-09-charts-rich-text | 2026-12-13 |
 | [P4-10](work-packages/P4-10-camera-barcode-scanner.md) | Camera barcode scanner & barcode extras in the product picker | M | opus | xhigh | B4 | P1-13, P4-04, P4-11, P3-06 | todo | — | — | — |
 | [P4-11](work-packages/P4-11-page-templates-ux-patterns.md) | Page templates & UX patterns | M | opus | xhigh | base | P4-01, P4-02 | todo | — | — | — |
 | [P4-12](work-packages/P4-12-chore-battery-calendar-cards.md) | Chore card | S | opus | xhigh | B3 | P1-13, P3-09 | todo | — | — | — |
