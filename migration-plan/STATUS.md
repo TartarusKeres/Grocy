@@ -88,7 +88,7 @@
 | [P4-01](work-packages/P4-01-datatable-component-replaces-datatables-net.md) | DataTable component (replaces DataTables.net) | L | opus | xhigh | base | P1-13, P1-11 | done | agent-c3bc | wp/P4-01-datatable-component | 2026-12-13 |
 | [P4-02](work-packages/P4-02-form-kit-number-input.md) | Form kit & number input | M | opus | xhigh | base | P1-13 | done | agent-de35 | wp/P4-02-form-kit-number-input | 2026-12-13 |
 | [P4-03](work-packages/P4-03-date-time-pickers-with-grocy-shortcuts.md) | Date/time pickers with Grocy shortcuts | M | opus | xhigh | base | P4-02 | done | agent-6dc4 | wp/P4-03-date-time-pickers-with | 2026-12-13 |
-| [P4-04](work-packages/P4-04-product-picker-barcode-workflows.md) | Product picker & barcode workflows | L | opus | xhigh | base | P4-02, P2-19a, P3-02, P3-04 | todo | — | — | — |
+| [P4-04](work-packages/P4-04-product-picker-barcode-workflows.md) | Product picker & barcode workflows | L | opus | xhigh | base | P4-02, P2-19a, P3-02, P3-04 | in-progress | agent-04a9 | wp/P4-04-product-picker-barcode-workflows | 2026-12-13 |
 | [P4-05](work-packages/P4-05-entity-pickers-location-shopping-location-recipe.md) | Entity pickers (location, shopping location, recipe, user) | S | opus | xhigh | base | P4-02, P3-02 | done | agent-4248 | wp/P4-05-entity-pickers | 2026-12-13 |
 | [P4-06](work-packages/P4-06-product-amount-picker-qu-aware.md) | Product amount picker (QU aware) | M | opus | xhigh | base | P4-02, P3-02 | done | agent-a8cf | wp/P4-06-product-amount-picker | 2026-12-13 |
 | [P4-07](work-packages/P4-07-product-card.md) | Product card | M | opus | xhigh | base | P4-09, P3-04 | todo | — | — | — |
