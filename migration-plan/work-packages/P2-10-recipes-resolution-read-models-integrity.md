@@ -40,6 +40,10 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/hooks/recipes_nestings/prevent_self_nested_recipes_INS.int.test.ts` (adopted from nobody: test next to owned file)
 - `web/src/server/hooks/recipes_nestings/prevent_self_nested_recipes_UPD.int.test.ts` (adopted from nobody: test next to owned file)
 - `web/src/server/hooks/recipes_pos/recipes_pos_qu_id_default.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/recipes_missing_product_counts.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/recipes_nestings_resolved.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/recipes_pos_resolved.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/recipes_resolved.int.test.ts` (adopted from nobody: test next to owned file)
 
 ## Read first
 
