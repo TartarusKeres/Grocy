@@ -48,24 +48,24 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Stock overview (status filter chips: due soon/overdue/expired/below min stock, location/group filters, row actions: consume 1/all, open, add to shopping list, product card), stock entries (per entry actions incl. print label), stock entry edit form, printable stock entry label, printable location content sheet, stock settings (user settings).
-- [ ] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/stock-overview/`.
-- [ ] Reads via server-side services/read models; writes via the typed `/api` client.
-- [ ] Playwright smoke test per page (`web/tests/e2e/stock-overview.spec.ts`) covering the primary action.
+- [x] Stock overview (status filter chips: due soon/overdue/expired/below min stock, location/group filters, row actions: consume 1/all, open, add to shopping list, product card), stock entries (per entry actions incl. print label), stock entry edit form, printable stock entry label, printable location content sheet, stock settings (user settings).
+- [x] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/stock-overview/`.
+- [x] Reads via server-side services/read models; writes via the typed `/api` client.
+- [x] Playwright smoke test per page (`web/tests/e2e/stock-overview.spec.ts`) covering the primary action.
 
 ### Routes (see [ui-routes.md](../reference/ui-routes.md))
 
-- [ ] `GET /stockoverview` -> `(app)/stockoverview/page.tsx` (legacy view `stockoverview`)
-- [ ] `GET /stockentries` -> `(app)/stockentries/page.tsx` (legacy view `stockentries`)
-- [ ] `GET /stockentry/{entryId}` -> `(app)/stockentry/[entryId]/page.tsx` (legacy view `stockentryform`)
-- [ ] `GET /stocksettings` -> `(app)/stocksettings/page.tsx` (legacy view `stocksettings`)
-- [ ] `GET /locationcontentsheet` -> `(app)/locationcontentsheet/page.tsx` (legacy view `locationcontentsheet`)
-- [ ] `GET /stockentry/{entryId}/label` -> `(app)/stockentry/[entryId]/label/page.tsx` (legacy view `stockentrylabel`)
+- [x] `GET /stockoverview` -> `(app)/stockoverview/page.tsx` (legacy view `stockoverview`)
+- [x] `GET /stockentries` -> `(app)/stockentries/page.tsx` (legacy view `stockentries`)
+- [x] `GET /stockentry/{entryId}` -> `(app)/stockentry/[entryId]/page.tsx` (legacy view `stockentryform`)
+- [x] `GET /stocksettings` -> `(app)/stocksettings/page.tsx` (legacy view `stocksettings`)
+- [x] `GET /locationcontentsheet` -> `(app)/locationcontentsheet/page.tsx` (legacy view `locationcontentsheet`)
+- [x] `GET /stockentry/{entryId}/label` -> `(app)/stockentry/[entryId]/label/page.tsx` (legacy view `stockentrylabel`)
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
 
 ## Handoff notes
 
@@ -91,3 +91,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-3d48 · Stock overview, stock entries, stock entry form, location content sheet and stock settings pages with loaders, int tests and e2e smoke tests
