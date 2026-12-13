@@ -1,10 +1,11 @@
 // Owner WP: P2-06
 // Legacy view `products_last_purchased` (final definition in migrations/0236.sql); exposed via /api/objects.
-// Stub created by P1-02: Not implemented (WP P2-06)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeProductsLastPurchased } from "@/server/services/stock/history";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -58,7 +59,14 @@ import { stubReadModel } from "@/server/contracts/stubs";
 //   ON sl.product_id = x.product_id
 //   AND sl.id = x.stock_log_id_of_last_purchase
 
-export const products_last_purchased: ReadModel<ViewRow<"products_last_purchased">> = stubReadModel(
-  "products_last_purchased",
-  "P2-06",
-);
+type Row = ViewRow<"products_last_purchased">;
+
+/** Port of the view `products_last_purchased` (computed in TypeScript, `@/server/services/stock/history`). */
+export const products_last_purchased: ReadModel<Row> = {
+  name: "products_last_purchased",
+  columns: VIEW_SCHEMA.products_last_purchased.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeProductsLastPurchased(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>("products_last_purchased", rows as unknown as Row[], options);
+  },
+};

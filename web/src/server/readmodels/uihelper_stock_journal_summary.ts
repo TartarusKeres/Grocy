@@ -1,10 +1,11 @@
 // Owner WP: P2-06
 // Legacy view `uihelper_stock_journal_summary` (final definition in migrations/0114.sql).
-// Stub created by P1-02: Not implemented (WP P2-06)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeUihelperStockJournalSummary } from "@/server/services/stock/history";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -29,5 +30,18 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // WHERE undone = 0
 // GROUP BY user_id, product_id, transaction_type
 
-export const uihelper_stock_journal_summary: ReadModel<ViewRow<"uihelper_stock_journal_summary">> =
-  stubReadModel("uihelper_stock_journal_summary", "P2-06");
+type Row = ViewRow<"uihelper_stock_journal_summary">;
+
+/** Port of the view `uihelper_stock_journal_summary` (computed in TypeScript, `@/server/services/stock/history`). */
+export const uihelper_stock_journal_summary: ReadModel<Row> = {
+  name: "uihelper_stock_journal_summary",
+  columns: VIEW_SCHEMA.uihelper_stock_journal_summary.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeUihelperStockJournalSummary(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>(
+      "uihelper_stock_journal_summary",
+      rows as unknown as Row[],
+      options,
+    );
+  },
+};

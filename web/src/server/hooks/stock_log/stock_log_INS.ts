@@ -1,10 +1,9 @@
 // Owner WP: P2-06
 // Legacy trigger `stock_log_INS` on `stock_log`: AFTER INSERT, fire order 1 (final definition in migrations/0226.sql).
-// Stub created by P1-02: Not implemented (WP P2-06)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { refreshProductHistoryCaches } from "@/server/services/stock/history";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -25,7 +24,12 @@ import { stubHook } from "@/server/contracts/stubs";
 //   WHERE product_id = NEW.product_id;
 // END
 
-export const stock_log_INS: TriggerHook<"stock_log", "INSERT"> = stubHook(
-  { name: "stock_log_INS", table: "stock_log", timing: "AFTER", event: "INSERT" },
-  "P2-06",
-);
+export const stock_log_INS: TriggerHook<"stock_log", "INSERT"> = {
+  name: "stock_log_INS",
+  table: "stock_log",
+  timing: "AFTER",
+  event: "INSERT",
+  async run(ctx, NEW) {
+    await refreshProductHistoryCaches(ctx.repository, NEW.product_id);
+  },
+};

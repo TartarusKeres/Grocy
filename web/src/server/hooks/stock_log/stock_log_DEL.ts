@@ -1,10 +1,8 @@
 // Owner WP: P2-06
 // Legacy trigger `stock_log_DEL` on `stock_log`: AFTER DELETE, fire order 1 (final definition in migrations/0226.sql).
-// Stub created by P1-02: Not implemented (WP P2-06)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -19,7 +17,15 @@ import { stubHook } from "@/server/contracts/stubs";
 //   WHERE product_id = OLD.id;
 // END
 
-export const stock_log_DEL: TriggerHook<"stock_log", "DELETE"> = stubHook(
-  { name: "stock_log_DEL", table: "stock_log", timing: "AFTER", event: "DELETE" },
-  "P2-06",
-);
+export const stock_log_DEL: TriggerHook<"stock_log", "DELETE"> = {
+  name: "stock_log_DEL",
+  table: "stock_log",
+  timing: "AFTER",
+  event: "DELETE",
+  async run(ctx, _NEW, OLD) {
+    // Legacy compares product_id with OLD.id (the stock_log row id), not OLD.product_id: kept.
+    const filter = { product_id: OLD.id } as never;
+    await ctx.repository.delete("cache__products_average_price", filter);
+    await ctx.repository.delete("cache__products_last_purchased", filter);
+  },
+};

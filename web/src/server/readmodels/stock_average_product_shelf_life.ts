@@ -1,10 +1,11 @@
 // Owner WP: P2-06
 // Legacy view `stock_average_product_shelf_life` (final definition in migrations/0194.sql).
-// Stub created by P1-02: Not implemented (WP P2-06)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeStockAverageProductShelfLife } from "@/server/services/stock/history";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -28,6 +29,18 @@ import { stubReadModel } from "@/server/contracts/stubs";
 //   ON p.id = x.product_id
 // GROUP BY p.id
 
-export const stock_average_product_shelf_life: ReadModel<
-  ViewRow<"stock_average_product_shelf_life">
-> = stubReadModel("stock_average_product_shelf_life", "P2-06");
+type Row = ViewRow<"stock_average_product_shelf_life">;
+
+/** Port of the view `stock_average_product_shelf_life` (computed in TypeScript, `@/server/services/stock/history`). */
+export const stock_average_product_shelf_life: ReadModel<Row> = {
+  name: "stock_average_product_shelf_life",
+  columns: VIEW_SCHEMA.stock_average_product_shelf_life.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeStockAverageProductShelfLife(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>(
+      "stock_average_product_shelf_life",
+      rows as unknown as Row[],
+      options,
+    );
+  },
+};

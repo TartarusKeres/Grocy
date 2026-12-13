@@ -1,10 +1,11 @@
 // Owner WP: P2-06
 // Legacy view `uihelper_product_details` (final definition in migrations/0234.sql).
-// Stub created by P1-02: Not implemented (WP P2-06)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeUihelperProductDetails } from "@/server/services/stock/history";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -73,5 +74,18 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // ) spoil_count
 //   ON p.id = spoil_count.product_id
 
-export const uihelper_product_details: ReadModel<ViewRow<"uihelper_product_details">> =
-  stubReadModel("uihelper_product_details", "P2-06");
+type Row = ViewRow<"uihelper_product_details">;
+
+/** Port of the view `uihelper_product_details` (computed in TypeScript, `@/server/services/stock/history`). */
+export const uihelper_product_details: ReadModel<Row> = {
+  name: "uihelper_product_details",
+  columns: VIEW_SCHEMA.uihelper_product_details.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeUihelperProductDetails(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>(
+      "uihelper_product_details",
+      rows as unknown as Row[],
+      options,
+    );
+  },
+};

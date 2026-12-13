@@ -1,10 +1,11 @@
 // Owner WP: P2-06
 // Legacy view `products_current_price` (final definition in migrations/0226.sql).
-// Stub created by P1-02: Not implemented (WP P2-06)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeProductsCurrentPrice } from "@/server/services/stock/history";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -35,7 +36,14 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // LEFT JOIN cache__products_last_purchased plp
 //   ON p.id = plp.product_id
 
-export const products_current_price: ReadModel<ViewRow<"products_current_price">> = stubReadModel(
-  "products_current_price",
-  "P2-06",
-);
+type Row = ViewRow<"products_current_price">;
+
+/** Port of the view `products_current_price` (computed in TypeScript, `@/server/services/stock/history`). */
+export const products_current_price: ReadModel<Row> = {
+  name: "products_current_price",
+  columns: VIEW_SCHEMA.products_current_price.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeProductsCurrentPrice(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>("products_current_price", rows as unknown as Row[], options);
+  },
+};
