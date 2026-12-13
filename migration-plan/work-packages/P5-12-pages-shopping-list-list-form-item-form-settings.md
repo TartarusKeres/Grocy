@@ -65,7 +65,22 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- Pages: `/shoppinglist` (`?list=`, default 1), `/shoppinglist/{id|new}` (list form), `/shoppinglistitem/{id|new}` (`?list`, `?amount`, `?product`, `?product-name`, `?updateexistingproduct`, picker barcode flow), `/shoppinglistsettings`.
+- Feature code `web/src/features/shopping-list/`: `server/loaders.ts` (`loadShoppingListPage`, `loadShoppingLists`, `loadShoppingList`, `loadItemFormData`, `parseSelectedListId`, `parseListArgument`), `api.ts` (typed client writes: objects, clear, copy, add-missing/overdue/expired, add-product), `view-model.ts` (Blade amount conversion + round-up, status filter, `purchaseUrl`), components `shopping-list-page.tsx`, `item-form.tsx` (`ShoppingListItemEditPage`, `ShoppingListItemDialog`), `shopping-list-form.tsx`, `print.tsx`, `stock-add-workflow.tsx` (`PurchaseStep` slot), `settings-form.tsx`.
+- Tests: `server/loaders.int.test.ts` (demo: 5 items, $15.82 total, 2 below min, like the runner), `view-model.test.ts`, e2e `web/tests/e2e/shopping-list.spec.ts` (5 smoke tests, demo fixture).
+
+**Behaviour**
+- Table grouped by product group by default (DataTable `defaultGroupBy`), hidden status column feeds the Status select; below-min rows `STATUS_ROW_CLASS.info`, done rows muted + struck through. Product name opens `ProductCardDialog`.
+- Row actions: done toggle, edit (dialog), delete (no confirm), add to stock (STOCK flag; disabled for note items). Clear list confirms, Clear done items does not. Notes = list description via `RichTextEditor` with Save/Clear.
+- Print dialog stores `shopping_list_print_*` user settings, prints a print-only view (table/list, grouping, header with timestamp, notes).
+
+**Decision**: `p5-12-shopping-list-pages` (purchase slot, barcode text, settings without header toggles/calendar, refresh instead of in-place restyle).
+
+**Tips for dependants**
+- P5-08: see note `shopping-list-to-stock`: handle `flow=shoppinglistitemtostock` + `listitemid` + `returnto`, or fill `PurchaseStep`.
+- P5-07 (stock overview "Add to shopping list"): reuse `ShoppingListItemDialog` with `loadItemFormData(ctx, "new")`, `query={{ productId, list }}` and `announce` for the legacy success toast.
+- e2e needs `GROCY_DISABLE_AUTH=1` until P5-01's login page is merged (or `useLogin` after).
 
 ## Work log
 
