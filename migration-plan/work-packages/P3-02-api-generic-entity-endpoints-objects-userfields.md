@@ -33,6 +33,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/api/userfields/[entity]/[objectId]/route.ts`
 - `web/src/lib/not-implemented.ts` (adopted from P1-02: Its doc example names 'Not implemented (WP P3-02)', which trips P3-02's stub-marker DoD grep; replace the example id with a placeholder)
 - `web/src/server/objects/**` (adopted from nobody: New generic /api/objects service (listing, get, add, edit, delete, per-entity permissions, query[] parsing) shared by the two P3-02 route files; route files cannot export helpers)
+- `web/src/app/api/objects/[entity]/route.int.test.ts` (adopted from nobody: Integration test next to the /api/objects route (conventions: route.int.test.ts))
 
 ## Read first
 
