@@ -22,6 +22,21 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/db/*.ts (all files directly in db/, not subfolders except below)`
 - `web/src/server/db/migrations/**`
 - `web/src/server/db/__tests__/**`
+- `web/src/server/db/changed-time.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/columns.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/connection.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/context.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/counters.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/errors.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/filters.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/migrate.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/model-for.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/repository.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/schema.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/startup.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/testing.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/transaction.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
+- `web/src/server/db/unique-constraints.ts` (adopted from nobody: Owns glob 'web/src/server/db/*.ts (all files directly in db/, ...)' carries prose, so the ownership check does not match the files the WP was meant to own)
 
 ## Read first
 
@@ -92,4 +107,5 @@ Tests: `__tests__/columns.test.ts` (unit), `repository.int.test.ts` (rollback on
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
+- 2026-12-13 · agent-c6e4 · MongoDB data layer core: HMR-safe connection with replica-set check, per-mode DB names, AUTOINCREMENT counters, SQLite affinity/defaults/NOT NULL/UNIQUE, withTransaction (ALS, nesting, afterCommit, changed-time bump once per commit), repository with per-row hook runner (BEFORE/AFTER/INSTEAD OF, non-recursive, REPLACE without delete hooks, legacy PDO error text), legacy schema helper, Mongo migrations + syncIndexes, MongoMemoryReplSet test helpers; 34 tests
 - 2026-12-13 · agent-c6e4 · MongoDB data layer core: HMR-safe connection with replica-set check, per-mode DB names, AUTOINCREMENT counters, SQLite affinity/defaults/NOT NULL/UNIQUE, withTransaction (ALS, nesting, afterCommit, changed-time bump once per commit), repository with per-row hook runner (BEFORE/AFTER/INSTEAD OF, non-recursive, REPLACE without delete hooks, legacy PDO error text), legacy schema helper, Mongo migrations + syncIndexes, MongoMemoryReplSet test helpers; 34 tests
