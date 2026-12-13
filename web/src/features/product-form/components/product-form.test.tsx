@@ -9,7 +9,7 @@ import { UserSettingsProvider } from "@/components/providers/user-settings";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { DEFAULT_FORMAT_OPTIONS } from "@/lib/format/number";
 
-import type { ProductFormData, ProductRow } from "../types";
+import type { ProductFormData, ProductFormQuery, ProductRow } from "../types";
 import { ProductForm } from "./product-form";
 
 // jsdom lacks what Radix uses.
@@ -89,7 +89,12 @@ function data(over: Partial<ProductFormData> = {}): ProductFormData {
   };
 }
 
-const QUERY = { flow: null, name: null, returnto: null, closeAfterCreation: false };
+const QUERY: ProductFormQuery = {
+  flow: null,
+  name: null,
+  returnto: null,
+  closeAfterCreation: false,
+};
 
 function Providers({ children }: { children: ReactNode }) {
   return (

@@ -1,5 +1,6 @@
 // Owner WP: P5-06
 // Smoke test of the product form: create a product (primary action), then edit it.
+/* eslint-disable react-hooks/rules-of-hooks -- useFixture/useLogin are Playwright helpers, not React hooks */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
