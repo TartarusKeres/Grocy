@@ -1,4 +1,5 @@
 <!-- Owner WP: P7-03 -->
+
 # Running Grocy with Docker
 
 The image runs the Next.js standalone server as the non-root user `node` (uid 1000) on port 8080.
@@ -14,15 +15,15 @@ docker compose up -d --build
 
 Open `http://<host>:8080`. The database and its collections are created on the first request.
 
-| Compose variable | Default | Meaning |
-|---|---|---|
-| `GROCY_PORT` | `8080` | Host port |
-| `GROCY_BASE_PATH` | empty | Sub-path (e.g. `/grocy`). **Build time**: rebuild after a change |
-| `GROCY_DATA` | volume `grocy-data` | Data directory (`config.json`, `settingoverrides/`, `storage/`, `backups/`). A host path such as `./data` works if `GROCY_UID` can write to it |
-| `GROCY_UID` / `GROCY_GID` | `1000` | User the app runs as |
-| `GROCY_MONGODB_URI` | bundled `mongo` service | Another MongoDB replica set |
-| `GROCY_IMAGE` | `grocy-web:latest` | Image name/tag |
-| `TZ` | `UTC` | Time zone of the app (dates such as best-before are local) |
+| Compose variable          | Default                 | Meaning                                                                                                                                        |
+| ------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GROCY_PORT`              | `8080`                  | Host port                                                                                                                                      |
+| `GROCY_BASE_PATH`         | empty                   | Sub-path (e.g. `/grocy`). **Build time**: rebuild after a change                                                                               |
+| `GROCY_DATA`              | volume `grocy-data`     | Data directory (`config.json`, `settingoverrides/`, `storage/`, `backups/`). A host path such as `./data` works if `GROCY_UID` can write to it |
+| `GROCY_UID` / `GROCY_GID` | `1000`                  | User the app runs as                                                                                                                           |
+| `GROCY_MONGODB_URI`       | bundled `mongo` service | Another MongoDB replica set                                                                                                                    |
+| `GROCY_IMAGE`             | `grocy-web:latest`      | Image name/tag                                                                                                                                 |
+| `TZ`                      | `UTC`                   | Time zone of the app (dates such as best-before are local)                                                                                     |
 
 Set them in the shell or in `web/.env`. Grocy settings (`GROCY_<NAME>`, ADR-009) go in
 `docker/.env`; `data/config.json` and `data/settingoverrides/<NAME>.txt` work as before.
