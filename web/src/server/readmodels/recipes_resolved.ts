@@ -30,7 +30,6 @@ import { computeRecipesResolved, volatileStatusInput } from "@/server/services/r
 //   ON r.id = rmpc.recipe_id
 // GROUP BY r.id
 
-
 type Row = ViewRow<"recipes_resolved">;
 
 /** Port of the view `recipes_resolved` (recipe totals: fulfillment, costs, calories). */
@@ -38,7 +37,10 @@ export const recipes_resolved: ReadModel<Row> = {
   name: "recipes_resolved",
   columns: VIEW_SCHEMA.recipes_resolved.map((c) => c.name),
   async query(ctx, options) {
-    const rows = await computeRecipesResolved(createRepository(ctx, { raw: true }), await volatileStatusInput(ctx));
+    const rows = await computeRecipesResolved(
+      createRepository(ctx, { raw: true }),
+      await volatileStatusInput(ctx),
+    );
     return applyReadModelOptions<Row>("recipes_resolved", rows as unknown as Row[], options);
   },
 };

@@ -32,6 +32,14 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/hooks/recipes_nestings/prevent_self_nested_recipes_INS.ts`
 - `web/src/server/hooks/recipes_nestings/prevent_self_nested_recipes_UPD.ts`
 - `web/src/server/hooks/recipes_pos/recipes_pos_qu_id_default.ts`
+- `web/src/server/hooks/recipes/cascade_recipe_removal.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/recipes/recipes_desired_servings_default.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/recipes/remove_recipe_from_meal_plans.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/recipes_nestings/prevent_infinite_nested_recipes_INS.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/recipes_nestings/prevent_infinite_nested_recipes_UPD.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/recipes_nestings/prevent_self_nested_recipes_INS.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/recipes_nestings/prevent_self_nested_recipes_UPD.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/recipes_pos/recipes_pos_qu_id_default.int.test.ts` (adopted from nobody: test next to owned file)
 
 ## Read first
 

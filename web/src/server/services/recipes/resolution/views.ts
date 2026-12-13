@@ -65,7 +65,7 @@ function byRowid(rows: readonly Raw[]): Raw[] {
 }
 
 /** A LEFT JOIN's matches: one `undefined` (all columns NULL) when nothing matches. */
-function left<R>(rows: readonly R[]): (R | undefined)[] {
+function left<R>(rows: readonly R[]): readonly (R | undefined)[] {
   return rows.length === 0 ? [undefined] : rows;
 }
 
@@ -95,7 +95,7 @@ export interface NestingResolved {
  *
  * Legacy recurses forever on a cycle (the nesting triggers prevent one, except the self-nesting
  * quirk on an empty table). Here a row deeper than the number of nestings can only come from a
- * cycle and is not expanded further (decision `p2-10-nesting-cycle-guard`).
+ * cycle and is not expanded further (decision `p2-10-recipe-resolution`).
  */
 export async function recipesNestingsResolvedRaw(
   source: Repository | StockData,
@@ -347,7 +347,10 @@ function resolvePosition(x: PositionInput): RecipePosResolved {
   const nested = sqlNotEquals(rnr.recipe_id, rnr.includes_recipe_id);
 
   // Resolved amount: rp.amount * (desired / base) [* (includes_servings / nested base)]
-  const servingsRatio = div(mul(col(r, "desired_servings"), 1.0), mul(col(r, "base_servings"), 1.0));
+  const servingsRatio = div(
+    mul(col(r, "desired_servings"), 1.0),
+    mul(col(r, "base_servings"), 1.0),
+  );
   const scaled = mul(amount, servingsRatio);
   const resolved = topLevel
     ? scaled
@@ -410,10 +413,7 @@ function resolvePosition(x: PositionInput): RecipePosResolved {
   // rp.amount * … / r.base_servings*1.0 * (…) * IFNULL(p_effective.calories, 0) * …
   const calories = mul(
     mul(
-      mul(
-        mul(div(mul(amount, singleUnitFactor), col(r, "base_servings")), 1.0),
-        nestingFactor,
-      ),
+      mul(mul(div(mul(amount, singleUnitFactor), col(r, "base_servings")), 1.0), nestingFactor),
       ifNull(col(x.pEffective, "calories"), 0),
     ),
     substitutionFactor,
@@ -532,7 +532,10 @@ export async function recipesResolvedRaw(
       id: 1,
       recipe_id: id,
       need_fulfilled: ifNull(min(values("need_fulfilled")), 1),
-      need_fulfilled_with_shopping_list: ifNull(min(values("need_fulfilled_with_shopping_list")), 1),
+      need_fulfilled_with_shopping_list: ifNull(
+        min(values("need_fulfilled_with_shopping_list")),
+        1,
+      ),
       missing_products_count: ifNull(missingOf(id)[0]?.missing_products_count ?? null, 0),
       costs: ifNull(costs, 0),
       costs_per_serving: ifNull(div(costs, sqlEquals(ifNull(desired, 0), 0) ? 1 : desired), 0),

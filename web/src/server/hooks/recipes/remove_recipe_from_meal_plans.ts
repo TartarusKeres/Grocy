@@ -1,10 +1,9 @@
 // Owner WP: P2-10
 // Legacy trigger `remove_recipe_from_meal_plans` on `recipes`: AFTER DELETE, fire order 2 (final definition in migrations/0089.sql).
-// Stub created by P1-02: Not implemented (WP P2-10)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { sqlFilterValue } from "@/server/services/quantity-units";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -14,7 +13,12 @@ import { stubHook } from "@/server/contracts/stubs";
 //   WHERE recipe_id = OLD.id;
 // END
 
-export const remove_recipe_from_meal_plans: TriggerHook<"recipes", "DELETE"> = stubHook(
-  { name: "remove_recipe_from_meal_plans", table: "recipes", timing: "AFTER", event: "DELETE" },
-  "P2-10",
-);
+export const remove_recipe_from_meal_plans: TriggerHook<"recipes", "DELETE"> = {
+  name: "remove_recipe_from_meal_plans",
+  table: "recipes",
+  timing: "AFTER",
+  event: "DELETE",
+  async run(ctx, _NEW, OLD) {
+    await ctx.repository.delete("meal_plan", { recipe_id: sqlFilterValue(OLD.id) });
+  },
+};

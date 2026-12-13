@@ -35,7 +35,6 @@ import { computeRecipesNestingsResolved } from "@/server/services/recipes/resolu
 //   1 AS id -- Dummy, LessQL needs an id column
 // FROM r1
 
-
 type Row = ViewRow<"recipes_nestings_resolved">;
 
 /** Port of the view `recipes_nestings_resolved` (recursive recipe nestings with servings). */
@@ -44,6 +43,10 @@ export const recipes_nestings_resolved: ReadModel<Row> = {
   columns: VIEW_SCHEMA.recipes_nestings_resolved.map((c) => c.name),
   async query(ctx, options) {
     const rows = await computeRecipesNestingsResolved(createRepository(ctx, { raw: true }));
-    return applyReadModelOptions<Row>("recipes_nestings_resolved", rows as unknown as Row[], options);
+    return applyReadModelOptions<Row>(
+      "recipes_nestings_resolved",
+      rows as unknown as Row[],
+      options,
+    );
   },
 };

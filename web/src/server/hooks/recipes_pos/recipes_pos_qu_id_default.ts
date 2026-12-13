@@ -1,10 +1,15 @@
 // Owner WP: P2-10
 // Legacy trigger `recipes_pos_qu_id_default` on `recipes_pos`: AFTER INSERT, fire order 1, RAISE(ABORT) (final definition in migrations/0254.sql).
-// Stub created by P1-02: Not implemented (WP P2-10)
 import "server-only";
 
-import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { ConstraintError, type TriggerHook } from "@/server/contracts";
+import { is } from "@/server/services/stock/queries/sql";
+import { stored } from "@/server/services/products";
+import {
+  computeResolvedConversions,
+  sqlEquals,
+  sqlFilterValue,
+} from "@/server/services/quantity-units";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -33,7 +38,41 @@ import { stubHook } from "@/server/contracts/stubs";
 //   ) ISNULL) THEN RAISE(ABORT, 'Provided qu_id doesn''t have a related conversion for that product') END;
 // END
 
-export const recipes_pos_qu_id_default: TriggerHook<"recipes_pos", "INSERT"> = stubHook(
-  { name: "recipes_pos_qu_id_default", table: "recipes_pos", timing: "AFTER", event: "INSERT" },
-  "P2-10",
-);
+export const recipes_pos_qu_id_default: TriggerHook<"recipes_pos", "INSERT"> = {
+  name: "recipes_pos_qu_id_default",
+  table: "recipes_pos",
+  timing: "AFTER",
+  event: "INSERT",
+  async run(ctx, NEW) {
+    const repo = ctx.repository;
+    const id = sqlFilterValue(NEW.id);
+    const before = await repo.findOne("recipes_pos", { id });
+    if (!before) return;
+    const quId = stored(before.qu_id);
+    if (quId === null || quId === "") {
+      const product = await repo.findOne("products", {
+        id: sqlFilterValue(stored(before.product_id)),
+      });
+      await repo.update(
+        "recipes_pos",
+        { id },
+        { qu_id: (product ? stored(product.qu_id_stock) : null) as never },
+      );
+    }
+
+    const rp = await repo.findOne("recipes_pos", { id });
+    if (!rp) return;
+    // only_check_single_unit_in_stock = 1 ingredients can have any QU
+    if (is(stored(rp.only_check_single_unit_in_stock ?? null) ?? 0, 1)) return;
+    const conversions = await computeResolvedConversions(repo);
+    const related = conversions.some(
+      (c) =>
+        sqlEquals(c.product_id, stored(rp.product_id)) && sqlEquals(c.to_qu_id, stored(rp.qu_id)),
+    );
+    if (!related) {
+      throw new ConstraintError(
+        "Provided qu_id doesn't have a related conversion for that product",
+      );
+    }
+  },
+};

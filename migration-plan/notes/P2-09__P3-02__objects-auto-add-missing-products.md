@@ -3,7 +3,7 @@
 - To: P2-09
 - From: P3-02
 - Date: 2026-12-13
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -23,3 +23,5 @@ is truthy (list id from `shopping_list_auto_add_below_min_stock_amount_list_id`)
 `addObject` points here. Add a case to `web/src/app/api/objects/[entity]/route.int.test.ts`.
 
 ## Resolution
+
+2026-12-13, P2-10 (housekeeping): done by P2-09, which adopted `web/src/server/objects/index.ts` and calls the auto-add in `addObject`/`editObject` (see P2-09's handoff; tests in `app/api/objects/[entity]/route.int.test.ts`). P2-09 could not mark this note resolved after its `mp done`.

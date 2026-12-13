@@ -1,10 +1,10 @@
 // Owner WP: P2-10
 // Legacy trigger `prevent_infinite_nested_recipes_INS` on `recipes_nestings`: BEFORE INSERT, fire order 1, RAISE(ABORT) (final definition in migrations/0254.sql).
-// Stub created by P1-02: Not implemented (WP P2-10)
 import "server-only";
 
-import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { ConstraintError, type TriggerHook } from "@/server/contracts";
+import { stored } from "@/server/services/products";
+import { nestingWouldRecurse } from "@/server/services/recipes/resolution";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -18,13 +18,20 @@ import { stubHook } from "@/server/contracts/stubs";
 //     ) NOTNULL) THEN RAISE(ABORT, 'Recursive nested recipe detected') END;
 // END
 
-export const prevent_infinite_nested_recipes_INS: TriggerHook<"recipes_nestings", "INSERT"> =
-  stubHook(
-    {
-      name: "prevent_infinite_nested_recipes_INS",
-      table: "recipes_nestings",
-      timing: "BEFORE",
-      event: "INSERT",
-    },
-    "P2-10",
-  );
+export const prevent_infinite_nested_recipes_INS: TriggerHook<"recipes_nestings", "INSERT"> = {
+  name: "prevent_infinite_nested_recipes_INS",
+  table: "recipes_nestings",
+  timing: "BEFORE",
+  event: "INSERT",
+  async run(ctx, NEW) {
+    if (
+      await nestingWouldRecurse(
+        ctx.repository,
+        stored(NEW.recipe_id),
+        stored(NEW.includes_recipe_id),
+      )
+    ) {
+      throw new ConstraintError("Recursive nested recipe detected");
+    }
+  },
+};

@@ -5,7 +5,10 @@ import "server-only";
 import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
 import { applyReadModelOptions } from "@/server/auth/permission-views";
 import { createRepository } from "@/server/db/repository";
-import { computeRecipesPosResolved, volatileStatusInput } from "@/server/services/recipes/resolution";
+import {
+  computeRecipesPosResolved,
+  volatileStatusInput,
+} from "@/server/services/recipes/resolution";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -147,7 +150,6 @@ import { computeRecipesPosResolved, volatileStatusInput } from "@/server/service
 //   AND IFNULL(p_effective.qu_id_stock, p.qu_id_stock) = qucr.to_qu_id
 // WHERE rp.not_check_stock_fulfillment = 1
 
-
 type Row = ViewRow<"recipes_pos_resolved">;
 
 /** Port of the view `recipes_pos_resolved` (recipe ingredients resolved against stock, prices and nesting). */
@@ -155,7 +157,10 @@ export const recipes_pos_resolved: ReadModel<Row> = {
   name: "recipes_pos_resolved",
   columns: VIEW_SCHEMA.recipes_pos_resolved.map((c) => c.name),
   async query(ctx, options) {
-    const rows = await computeRecipesPosResolved(createRepository(ctx, { raw: true }), await volatileStatusInput(ctx));
+    const rows = await computeRecipesPosResolved(
+      createRepository(ctx, { raw: true }),
+      await volatileStatusInput(ctx),
+    );
     return applyReadModelOptions<Row>("recipes_pos_resolved", rows as unknown as Row[], options);
   },
 };
