@@ -32,7 +32,6 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/(public)/login/page.tsx` (+ siblings per ui-routes rules)
 - `web/src/features/system/**`
 - `web/tests/e2e/system.spec.ts`
-- `web/src/app/(app)/barcodescannertesting/page.tsx`
 - `web/docs/deploy.md` (adopted from P7-04, P7-04a: P5-01: login page works; deploy guide first sign-in (note from P7-04a); useLogin re-logs in after a fixture reset; specs need a session since P1-09)
 - `web/tests/helpers/playwright.ts` (adopted from P1-12: P5-01: login page works; deploy guide first sign-in (note from P7-04a); useLogin re-logs in after a fixture reset; specs need a session since P1-09)
 - `web/tests/e2e/shell.spec.ts` (adopted from P1-13: P5-01: login page works; deploy guide first sign-in (note from P7-04a); useLogin re-logs in after a fixture reset; specs need a session since P1-09)
