@@ -257,6 +257,8 @@ export function DataTable<T>({
   const virtualizer = useVirtualizer({
     count: items.length,
     getScrollElement: () => scrollRef.current,
+    // Fixed estimates, no per-row measuring: rows flow normally between two spacer rows, so an
+    // estimate that is off only skews the scrollbar, never the layout.
     estimateSize: () => (cardMode ? CARD_HEIGHT_ESTIMATE : ROW_HEIGHT_ESTIMATE),
     overscan: 12,
     enabled: virtualOn,
@@ -269,7 +271,6 @@ export function DataTable<T>({
   const paddingBottom = virtualItems?.length
     ? virtualizer.getTotalSize() - virtualItems[virtualItems.length - 1]!.end
     : 0;
-  const measure = virtualOn ? virtualizer.measureElement : undefined;
 
   const labelOf = (row: T) =>
     rowLabel?.(row) ?? (valueToText(visibleColumns[0]?.accessor?.(row)) || "row");
@@ -359,14 +360,14 @@ export function DataTable<T>({
                 ))
               : rendered.map(({ item, index }) =>
                   item.kind === "group" ? (
-                    <li key={`g:${item.key}`} data-index={index} ref={measure}>
+                    <li key={`g:${item.key}`} data-index={index}>
                       {groupHeader(item)}
                     </li>
                   ) : (
                     <li
                       key={item.row.id}
                       data-index={index}
-                      ref={measure}
+
                       className={cn(
                         "flex gap-2 rounded-lg border bg-card p-3",
                         rowClassName?.(item.row.original),
@@ -496,7 +497,7 @@ export function DataTable<T>({
                     <tr
                       key={`g:${item.key}`}
                       data-index={index}
-                      ref={measure}
+
                       className="border-b bg-muted/50"
                     >
                       <td colSpan={colSpan} className="p-1">
@@ -507,7 +508,7 @@ export function DataTable<T>({
                     <tr
                       key={item.row.id}
                       data-index={index}
-                      ref={measure}
+
                       className={cn(
                         "border-b transition-colors hover:bg-muted/50",
                         rowClassName?.(item.row.original),

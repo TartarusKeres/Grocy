@@ -19,3 +19,4 @@ export {
   type DataTableLayout,
 } from "./state";
 export type { DataTableColumn, DataTableRowAction, DataTableSort, DataTableValue } from "./types";
+export { DataTableGalleryExample } from "./gallery";
