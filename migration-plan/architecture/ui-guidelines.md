@@ -34,6 +34,29 @@ Principles, in priority order:
 | **SettingsPage** | `*settings` pages, user settings | Grouped settings with labels and help text. **Auto-save** on change (debounced), with a small "Saved" indicator. No Save button. |
 | **DetailPage** (sub-variant of OverviewPage) | recipes, equipment | List on the left with selectable rows; detail panel on the right (≥ lg) or a separate route on mobile. Matches legacy "side by side". |
 
+## Using the templates (P4-11)
+
+Import from `@/components/grocy/page-templates`. The dev gallery `/ui-gallery` (served by `next dev`; production only with `GROCY_UI_GALLERY=1`) shows every template and shared component working with sample data; its source in `web/src/app/(dev)/ui-gallery/` is the reference implementation.
+
+| Template | Building blocks |
+|---|---|
+| ListPage | `<ListPage title primaryAction={{ label: "Add", href }} filters={<FilterBar onClear>…</FilterBar>}>` + `DataTable` with `emptyState={<EmptyState title action />}` and row actions "Edit this item" / "Delete this item" |
+| EditPage | `<EditPage title>` (or `mode="dialog" open onOpenChange`) → `GrocyForm` → `EditSection`s → `<EditFooter cancelHref><SubmitButton>Save</SubmitButton></EditFooter>` |
+| OverviewPage | `<OverviewPage summary={<StatusSummary items value onChange />} filters>` + DataTable with inline row actions as quick actions |
+| BookingPage | `<BookingPage sideCard sideCardTitle>` + `GrocyForm initialFocus="<picker>"`; in `onSubmit`: book, `showBookingToast({ message, onUndo })`, `form.reset(defaults)` |
+| JournalPage | `<JournalPage filters pager?>` + DataTable with `rowClassName={(r) => r.undone ? UNDONE_ROW_CLASS : undefined}` and an Undo row action calling `useJournalUndo()({ run, onDone })` |
+| SettingsPage | `<SettingsPage title>` → `SettingsGroup` → `SettingSwitch` / `SettingNumber` / `SettingSelect` / `SettingText` (`settingKey` = legacy key) |
+| DetailPage | `<DetailPage list detail onBack emptyDetail>`; keep the selection in the URL |
+
+Rules learnt while building them:
+
+- **Filters** are plain controlled inputs: filter `data` in the page (`useMemo`), pass only the text search to `DataTable search`. Labels: "Search", "Show disabled", "Clear filter", "All" (legacy wording).
+- **Stable props.** Memoise `data` and keep `columns`/`defaultSort` module-level or memoised: the DataTable derives its layout from them.
+- **Unique field ids.** GrocyForm fields default `id` to the field name. A form shown in a dialog over another page (EditPage `mode="dialog"`) must pass explicit `id`s (`id="product-dialog-name"`), or labels point at the page's field.
+- **Status tones**: `STATUS_ROW_CLASS[tone]` for row tints, `STATUS_DOT_CLASS[tone]` for dots, always next to a text label (`StatusSummary` chips read "3 due soon").
+- **Toasts**: `showBookingToast` (success + "Undo", then "Booking successfully undone"; a failed undo shows the API `error_message`). Save errors: `showGenericError` (P4-02).
+- **Settings** save like legacy `.user-setting-control`: switches/selects at once, text and numbers debounced (600 ms) and on blur, invalid numbers never; the header shows "Saving…" / "Saved".
+
 ## Interaction rules
 
 - **Primary action.** One per view, using the `default` button variant. Secondary actions use `outline` or `ghost`. Destructive actions use `destructive` and always ask for confirmation through the confirm service, naming the object ("Delete product 'Milk'?").
