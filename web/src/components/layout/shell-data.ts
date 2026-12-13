@@ -36,6 +36,20 @@ export interface ShellData {
   readonly showUserMenu: boolean;
   /** `reverse-proxy` auth (legacy `GROCY_EXTERNALLY_MANAGED_AUTHENTICATION`): "Edit user" instead of "Change password". */
   readonly externallyManagedAuth: boolean;
+  /** Legacy `Grocy.CalendarFirstDayOfWeek` / `Grocy.CalendarShowWeekNumbers` (date pickers, calendars). */
+  readonly calendar: CalendarSettings;
+}
+
+export interface CalendarSettings {
+  /** 0 = Sunday … 6 = Saturday; the `en` locale default (Sunday) when the setting is empty. */
+  readonly firstDayOfWeek: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  readonly showWeekNumbers: boolean;
+}
+
+/** `CALENDAR_FIRST_DAY_OF_WEEK` as moment's `dow` (legacy `Number.parseInt`, empty = locale default). */
+export function calendarFirstDayOfWeek(value: unknown): CalendarSettings["firstDayOfWeek"] {
+  const day = Number.parseInt(String(value ?? ""), 10);
+  return day >= 0 && day <= 6 ? (day as CalendarSettings["firstDayOfWeek"]) : 0;
 }
 
 /**
@@ -89,5 +103,9 @@ export const loadShellData = cache(async (): Promise<ShellData> => {
     entryPage: settings.ENTRY_PAGE,
     showUserMenu: authenticated && !config.isEmbeddedInstall && !disableAuth,
     externallyManagedAuth: authProviderName(settings.AUTH_CLASS) === "reverse-proxy",
+    calendar: {
+      firstDayOfWeek: calendarFirstDayOfWeek(settings.CALENDAR_FIRST_DAY_OF_WEEK),
+      showWeekNumbers: phpTruthy(settings.CALENDAR_SHOW_WEEK_OF_YEAR),
+    },
   };
 });

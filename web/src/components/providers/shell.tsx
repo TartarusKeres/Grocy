@@ -33,6 +33,11 @@ export function useShell(): ShellValue {
   return value;
 }
 
+/** The shell data, or `null` outside `<ShellProvider>` (shared components with fallbacks). */
+export function useOptionalShell(): ShellValue | null {
+  return useContext(ShellContext);
+}
+
 /** Legacy `Grocy.FeatureFlags.GROCY_FEATURE_FLAG_<flag>`. */
 export function useFeatureFlag(flag: FeatureFlag): boolean {
   return useShell().featureFlags[flag] === true;

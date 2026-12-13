@@ -20,6 +20,8 @@ Keyboard-first date entry exactly as fast as legacy.
 While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL section 5). Unit tests live next to the source files and are included.
 
 - `web/src/components/grocy/date-picker/**`
+- `web/src/components/layout/shell-data.ts` (adopted from P1-13: P4-03 needs CALENDAR_FIRST_DAY_OF_WEEK and CALENDAR_SHOW_WEEK_OF_YEAR on the client (legacy Grocy.CalendarFirstDayOfWeek / CalendarShowWeekNumbers); additive field)
+- `web/src/components/providers/shell.tsx` (adopted from P1-13: P4-03 adds useOptionalShell() so date pickers render outside ShellProvider (component tests) with locale defaults)
 
 ## Read first
 
