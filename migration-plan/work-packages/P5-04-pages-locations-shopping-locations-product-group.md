@@ -103,3 +103,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-8708 · P5-04: 11 master data pages (locations, stores, product groups, quantity units + default conversions, QU conversion form, resolved conversions, plural testing) on P4-11 templates; loaders, unit/int tests, 10 Playwright smoke tests; decision p5-04-master-data-page-flows
+- 2026-12-13 · agent-8708 · P5-04: 11 master data pages (locations, stores, product groups, quantity units + default conversions, QU conversion form, resolved conversions, plural testing) on P4-11 templates; loaders, unit/int tests, 10 Playwright smoke tests; decision p5-04-master-data-page-flows
