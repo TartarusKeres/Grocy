@@ -5,7 +5,10 @@ import "server-only";
  * Server-side reads of the purchase page: port of `StockController::Purchase` (ADR-011: no
  * userfields). Reads go through the repository (`''` returned as `null`) and read models.
  */
-import type { QuantityUnitLike, ResolvedConversion } from "@/components/grocy/product-amount-picker";
+import type {
+  QuantityUnitLike,
+  ResolvedConversion,
+} from "@/components/grocy/product-amount-picker";
 import type { PickerProduct } from "@/components/grocy/product-picker";
 import type { RequestContext, TableName } from "@/server/contracts";
 import { createRepository } from "@/server/db/repository";
@@ -86,7 +89,11 @@ export async function loadPurchasePage(
     .map((r) => ({ id: num(r.id), name: String(r.name ?? ""), is_freezer: num(r.is_freezer) }))
     .sort(byNameNoCase);
   const quantityUnits: QuantityUnitLike[] = (await rows(ctx, "quantity_units", active))
-    .map((r) => ({ id: num(r.id), name: String(r.name ?? ""), name_plural: strOrNull(r.name_plural) }))
+    .map((r) => ({
+      id: num(r.id),
+      name: String(r.name ?? ""),
+      name_plural: strOrNull(r.name_plural),
+    }))
     .sort(byNameNoCase);
 
   const conversionRows = (await getReadModel("quantity_unit_conversions_resolved").query(

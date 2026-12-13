@@ -1,5 +1,8 @@
 // Owner WP: P5-08
-import type { QuantityUnitLike, ResolvedConversion } from "@/components/grocy/product-amount-picker";
+import type {
+  QuantityUnitLike,
+  ResolvedConversion,
+} from "@/components/grocy/product-amount-picker";
 import type { PickerProduct } from "@/components/grocy/product-picker";
 import type { FormatOptions } from "@/lib/format";
 

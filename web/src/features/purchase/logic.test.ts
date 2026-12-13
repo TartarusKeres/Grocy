@@ -28,22 +28,28 @@ describe("postedUnitPrice", () => {
 
   it("divides a total price by the amount", () => {
     expect(postedUnitPrice({ ...base, price: 3, priceType: "total-price" })).toBe(1.5);
-    expect(postedUnitPrice({ ...base, price: 10, priceType: "total-price", displayAmount: 3 })).toBe(
-      3.33,
-    );
+    expect(
+      postedUnitPrice({ ...base, price: 10, priceType: "total-price", displayAmount: 3 }),
+    ).toBe(3.33);
   });
 
   it("subtracts the tare weight for a total price", () => {
     expect(
-      postedUnitPrice({ ...base, price: 10, priceType: "total-price", displayAmount: 700, tareWeight: 200 }),
+      postedUnitPrice({
+        ...base,
+        price: 10,
+        priceType: "total-price",
+        displayAmount: 700,
+        tareWeight: 200,
+      }),
     ).toBe(0.02);
   });
 
   it("posts 0 without a price", () => {
     expect(postedUnitPrice({ ...base, price: null, priceType: "unit-price" })).toBe(0);
-    expect(postedUnitPrice({ ...base, price: null, priceType: "total-price", displayAmount: 0 })).toBe(
-      0,
-    );
+    expect(
+      postedUnitPrice({ ...base, price: null, priceType: "total-price", displayAmount: 0 }),
+    ).toBe(0);
   });
 });
 
@@ -92,11 +98,15 @@ describe("prefillDueDate", () => {
   const input = { isFreezer: false, freezing: true, current: "", today } as const;
 
   it("adds the default due days when no date is set", () => {
-    expect(prefillDueDate({ ...input, product: { default_best_before_days: 5 } })).toBe("2026-12-18");
+    expect(prefillDueDate({ ...input, product: { default_best_before_days: 5 } })).toBe(
+      "2026-12-18",
+    );
   });
 
   it("uses Never overdue for -1 and keeps nothing for 0", () => {
-    expect(prefillDueDate({ ...input, product: { default_best_before_days: -1 } })).toBe("2999-12-31");
+    expect(prefillDueDate({ ...input, product: { default_best_before_days: -1 } })).toBe(
+      "2999-12-31",
+    );
     expect(prefillDueDate({ ...input, product: { default_best_before_days: 0 } })).toBeNull();
   });
 
@@ -113,7 +123,13 @@ describe("prefillDueDate", () => {
       "2027-02-11",
     );
     expect(
-      prefillDueDate({ ...input, isFreezer: true, freezing: false, current: "2026-12-18", product }),
+      prefillDueDate({
+        ...input,
+        isFreezer: true,
+        freezing: false,
+        current: "2026-12-18",
+        product,
+      }),
     ).toBeNull();
   });
 });

@@ -206,7 +206,9 @@ export function PurchaseForm({ data, picker, scanMode, onBooked }: PurchaseFormP
       const factor = (id: number | null) => options.find((o) => o.id === id)?.factor ?? 1;
       const isTare = Number(p.enable_tare_weight_handling ?? 0) === 1;
 
-      let unit = isTare ? stockQuId : Number(details.default_quantity_unit_purchase?.id ?? stockQuId);
+      let unit = isTare
+        ? stockQuId
+        : Number(details.default_quantity_unit_purchase?.id ?? stockQuId);
       let display: number | null = defaultAmount;
       const decimals = formatOptions.decimalPlacesAmounts;
       if (query.flow === SHOPPING_LIST_FLOW && query.quId !== null) {
@@ -231,7 +233,8 @@ export function PurchaseForm({ data, picker, scanMode, onBooked }: PurchaseFormP
       if (flags.locationTracking) setValue("location_id", location?.id ?? null);
 
       if (flags.bestBeforeTracking) {
-        const isFreezer = Number(data.locations.find((l) => l.id === location?.id)?.is_freezer ?? 0) === 1;
+        const isFreezer =
+          Number(data.locations.find((l) => l.id === location?.id)?.is_freezer ?? 0) === 1;
         const next = prefillDueDate({
           product: p,
           isFreezer,
@@ -312,7 +315,8 @@ export function PurchaseForm({ data, picker, scanMode, onBooked }: PurchaseFormP
     if (lastLocation.current === locationId) return;
     lastLocation.current = locationId;
     if (!current || !flags.bestBeforeTracking || !flags.freezing) return;
-    const isFreezer = Number(data.locations.find((l) => l.id === locationId)?.is_freezer ?? 0) === 1;
+    const isFreezer =
+      Number(data.locations.find((l) => l.id === locationId)?.is_freezer ?? 0) === 1;
     const next = prefillDueDate({
       product: productOf(current.details),
       isFreezer,

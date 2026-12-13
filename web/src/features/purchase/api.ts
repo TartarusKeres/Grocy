@@ -55,7 +55,10 @@ const numOrNull = (value: unknown): number | null =>
 /** `GET objects/product_barcodes_view?query[]=barcode=<code>`: the first match, or null. */
 export async function fetchBarcodeDefaults(barcode: string): Promise<BarcodeDefaults | null> {
   const { data } = await api.GET("/objects/{entity}", {
-    params: { path: { entity: "product_barcodes_view" }, query: { "query[]": [`barcode=${barcode}`] } },
+    params: {
+      path: { entity: "product_barcodes_view" },
+      query: { "query[]": [`barcode=${barcode}`] },
+    },
   });
   const row = (Array.isArray(data) ? data[0] : undefined) as Record<string, unknown> | undefined;
   if (!row) return null;
@@ -70,7 +73,10 @@ export async function fetchBarcodeDefaults(barcode: string): Promise<BarcodeDefa
 }
 
 /** `PUT objects/product_barcodes/<id>` with the entered price (legacy ignores errors). */
-export async function updateBarcodeLastPrice(barcodeId: number, price: number | null): Promise<void> {
+export async function updateBarcodeLastPrice(
+  barcodeId: number,
+  price: number | null,
+): Promise<void> {
   await api
     .PUT("/objects/{entity}/{objectId}", {
       params: { path: { entity: "product_barcodes", objectId: barcodeId } },
