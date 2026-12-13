@@ -46,10 +46,10 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] One model per table, field names and order identical to the final SQLite schema; SQLite type affinity -> Mongoose type (INTEGER/REAL -> Number, TEXT/DATE/DATETIME -> String, booleans stay numeric 0/1).
-- [ ] Defaults identical to SQLite `DEFAULT` clauses; `NOT NULL` -> required; `UNIQUE` (incl. composite and `COLLATE NOCASE`) -> unique indexes (case-insensitive via collation); `CHECK` constraints -> validators producing the same error text where the legacy API surfaces it.
-- [ ] Indexes equivalent to legacy `CREATE INDEX` statements.
-- [ ] Unit tests per model: defaults, required, uniqueness.
+- [ ] One model per table, field names and order identical to the final SQLite schema; SQLite type affinity -> Mongoose type (INTEGER/REAL -> Number, TEXT/DATE/DATETIME -> String, booleans stay numeric 0/1). _(not applicable: ADR-011)_
+- [ ] Defaults identical to SQLite `DEFAULT` clauses; `NOT NULL` -> required; `UNIQUE` (incl. composite and `COLLATE NOCASE`) -> unique indexes (case-insensitive via collation); `CHECK` constraints -> validators producing the same error text where the legacy API surfaces it. _(not applicable: ADR-011)_
+- [x] Indexes equivalent to legacy `CREATE INDEX` statements.
+- [x] Unit tests per model: defaults, required, uniqueness.
 
 ## Out of scope
 
@@ -58,8 +58,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every table in this list maps 1:1 (checked by a test comparing model paths against `reference/legacy-schema.sql` columns).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every table in this list maps 1:1 (checked by a test comparing model paths against `reference/legacy-schema.sql` columns).
 
 ## Notes & pitfalls
 
@@ -67,8 +67,20 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**: real Mongoose models (built with P1-04's `legacySchema`/`legacyModel`) in `web/src/server/db/models/` for `locations`, `shopping_locations`, `product_groups`, `quantity_units`, `quantity_unit_conversions`, `products`, `product_barcodes`, `stock`, `stock_log`, `shopping_list`, `shopping_lists`, `cache__products_average_price`, `cache__products_last_purchased`, `cache__quantity_unit_conversions_resolved`. Exported under the table name, typed `LegacyModel<"<table>">`, already in the registry.
+
+**Mapping**: paths in legacy column order; TEXT/DATE/DATETIME -> String, numeric types -> Number; NOT NULL -> required; defaults from TABLE_SCHEMA (P1-04); CHECK IN -> enum validator with the SQLite message (`CHECK constraint failed: due_type IN (1, 2)`).
+
+**Indexes**: unique `ux_<table>_<cols>` (partial: NULL never conflicts, '' does; BINARY/case-sensitive like the final schema); legacy `ix_products_performance1/2`, `ix_stock_performance1`, `ix_stock_log_performance1/2`, `ix_cache__quantity_unit_conversions_resolved_performance1`. `syncModelIndexes` creates them.
+
+**Adopted**: `db/schema.ts` (+ `checkIn()`, `addUniqueIndexes()`, for P1-06 too), `db/__tests__/startup.int.test.ts` (stub assertion moved from `products` to `batteries`), new `db/models/models-a.int.test.ts` (columns 1:1 vs TABLE_SCHEMA, types, required, defaults, indexes, CHECK, UNIQUE incl. NULL/'' semantics).
+
+**Decision**: `p1-05-model-mapping` (types, partial unique indexes, `ix_products_performance2` expression index -> (parent_product_id, active)).
+
+**Tips**: Mongoose casts '' to null for Number paths when hydrating; read models that must see '' in numeric columns (e.g. `quantity_unit_conversions.product_id`) should use `createRepository(ctx, { raw: true })`. The repository writes raw documents and only runs validators, so the Mongoose types never reject a write.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-b72d · 14 Mongoose models (master data, stock, shopping list, caches) with defaults, CHECK validators, partial unique and legacy indexes; schema helpers checkIn/addUniqueIndexes; per-model integration tests
