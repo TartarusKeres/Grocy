@@ -84,3 +84,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-f6cd · Chores API: six routes (current, details, execute, undo, calculate-next-assignments, merge) on P2-13's service, 25 integration tests checked against the oracle; decision p3-09-chores-api
+- 2026-12-13 · agent-f6cd · Chores API: six routes (current, details, execute, undo, calculate-next-assignments, merge) on P2-13's service, 25 integration tests checked against the oracle; decision p3-09-chores-api
