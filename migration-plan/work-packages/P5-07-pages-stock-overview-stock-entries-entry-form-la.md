@@ -69,7 +69,24 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (feature code in `web/src/features/stock-overview/`):
+- Pages: `/stockoverview`, `/stockentries`, `/stockentry/[entryId]`, `/locationcontentsheet`, `/stocksettings` (server pages call `server/loaders.ts`, render client components in `components/`).
+- `server/loaders.ts`: `loadStockOverview(ctx)`, `loadStockEntries(ctx, sp)`, `loadStockEntryForm(ctx, id, sp)` (null for unknown ids), `loadLocationContentSheet(ctx, sp)`, `loadStockSettings(ctx)`; types in `types.ts`. Tests: `server/loaders.int.test.ts` (edge, against the SQLite oracle).
+- `api.ts`: typed client wrappers `consumeProduct`, `openProduct`, `undoTransaction`, `undoBooking`, `movedOnOpenLocation`, `saveStockEntry`.
+- e2e `web/tests/e2e/stock-overview.spec.ts` (6 tests: consume + undo, status chip filter, entries product filter + consume, entry form save, content sheet checkbox, settings save + quick-consume disables default amount).
+
+**Behaviour**
+- Overview: status chips (expired/overdue/due soon/below min) = legacy messages, set the Status filter; Location/Product group/Status filters client side; 13 hidden-by-default columns in the table options; row tones from the Blade conditions; inline Consume quick amount / Consume all / Open; menu as legacy (plain links), product name opens ProductCardDialog.
+- Entries: consume/open/spoiled per entry with Undo (`stock/bookings/{id}/undo`), `?product=` filter, `?embedded` hides filters, Timestamp hidden by default.
+- Content sheet: checkbox ticked = in stock only (legacy quirk kept), print all / one location via print CSS.
+
+**Decision**: `p5-07-stock-overview-pages` (server-side statistics, router.refresh after bookings, plain links instead of embedded dialogs, entry form as a page with `?returnto=`, product select filter, preset "None" = -1).
+
+**Dropped (ADR-011)**: userfields, label printing, stock entry label link, product picture column (comment marks the P2-18 slot in `components/stock-overview.tsx`).
+
+**Tips**
+- Booking pages (P5-08/09/10) can link back with `/stockentries?product=<id>`; the entry form accepts `?returnto=`.
+- e2e with real login timed out in this sandbox for every spec (stock-journal too: `/login` never rendered within 30 s); the spec passes with `GROCY_DISABLE_AUTH=1`.
 
 ## Work log
 
