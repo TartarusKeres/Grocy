@@ -23,10 +23,7 @@ const now = () => NOW;
 
 afterEach(cleanup);
 
-function Harness({
-  initial = "",
-  ...props
-}: Partial<DatePickerProps> & { initial?: string }) {
+function Harness({ initial = "", ...props }: Partial<DatePickerProps> & { initial?: string }) {
   const [value, setValue] = useState(initial);
   return (
     <form>
@@ -144,7 +141,9 @@ describe("DatePicker shortcut checkbox and earlier-than info", () => {
     render(<Harness shortcut={shortcut} />);
     await user.click(dateInput());
     await user.keyboard("x");
-    expect(screen.getByRole("checkbox", { name: "Never overdue" }).getAttribute("aria-checked")).toBe("true");
+    expect(
+      screen.getByRole("checkbox", { name: "Never overdue" }).getAttribute("aria-checked"),
+    ).toBe("true");
     expect(dateInput().hasAttribute("readonly")).toBe(true);
   });
 
@@ -152,7 +151,10 @@ describe("DatePicker shortcut checkbox and earlier-than info", () => {
     const user = userEvent.setup();
     render(
       <Harness
-        earlierThan={{ limit: "2026-06-15", text: "The given date is earlier than today, are you sure?" }}
+        earlierThan={{
+          limit: "2026-06-15",
+          text: "The given date is earlier than today, are you sure?",
+        }}
       />,
     );
     await user.click(dateInput());
@@ -183,7 +185,9 @@ describe("DatePicker calendar popover", () => {
     render(<Harness limitEndToNow />);
     await user.click(screen.getByRole("button", { name: "Show calendar" }));
     expect(screen.queryByRole("button", { name: "Today" })).toBeNull();
-    expect(screen.getByRole("button", { name: /June 16th, 2026/ }).hasAttribute("disabled")).toBe(true);
+    expect(screen.getByRole("button", { name: /June 16th, 2026/ }).hasAttribute("disabled")).toBe(
+      true,
+    );
   });
 });
 

@@ -101,9 +101,9 @@ describe("applyArrowKey", () => {
   });
 
   it("keeps the time in datetime format; ignores invalid text", () => {
-    expect(applyArrowKey("2026-03-01 08:00:00", "ArrowDown", false, DATETIME_FORMAT, NOW)?.value).toBe(
-      "2026-03-02 08:00:00",
-    );
+    expect(
+      applyArrowKey("2026-03-01 08:00:00", "ArrowDown", false, DATETIME_FORMAT, NOW)?.value,
+    ).toBe("2026-03-02 08:00:00");
     expect(arrow("2026-03-0", "ArrowDown")).toBeNull();
   });
 });

@@ -71,7 +71,16 @@ export function DateField<T extends FieldValues>({
           ? null
           : invalidFeedback,
       ),
-    [registerValidator, name, format, required, limitEndToNow, limitStartToNow, now, invalidFeedback],
+    [
+      registerValidator,
+      name,
+      format,
+      required,
+      limitEndToNow,
+      limitStartToNow,
+      now,
+      invalidFeedback,
+    ],
   );
 
   const describedBy = [hint ? `${id}-hint` : null, error ? `${id}-error` : null]

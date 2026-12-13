@@ -109,7 +109,10 @@ export function applyTypedShorthand(
   now: Date,
 ): PickerStep | null {
   if (value === "x" || value === "X") {
-    return { value: formatValue(parseStrict(NEVER_DATETIME, DATETIME_FORMAT)!, format), focusNext: true };
+    return {
+      value: formatValue(parseStrict(NEVER_DATETIME, DATETIME_FORMAT)!, format),
+      focusNext: true,
+    };
   }
   if (value.startsWith("+") || value.startsWith("-")) {
     const unit = value.slice(-1).toLowerCase();
