@@ -121,3 +121,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-3fc6 · Ported the QU conversion resolver (graph search replaying SQLite semantics), 3 read models and 11 hooks with parity tests; getConversionFactor service API
+- 2026-12-13 · agent-3fc6 · Ported the QU conversion resolver (graph search replaying SQLite semantics), 3 read models and 11 hooks with parity tests; getConversionFactor service API
