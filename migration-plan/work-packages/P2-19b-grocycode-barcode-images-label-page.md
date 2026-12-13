@@ -35,13 +35,13 @@ Barcode PNG rendering for grocycodes and the printable stock entry label page.
 
 ## Tasks
 
-- [ ] PNG rendering with `bwip-js` (Code128 for `1D`, DataMatrix for `2D` per `GROCYCODE_TYPE`, `size` query param) for the 4 image routes. The battery route is dropped.
-- [ ] `/stockentry/{entryId}/label` page (browser print), with a Playwright smoke test.
+- [ ] PNG rendering with `bwip-js` (Code128 for `1D`, DataMatrix for `2D` per `GROCYCODE_TYPE`, `size` query param) for the 4 image routes. The battery route is dropped. _(not applicable: ADR-011)_
+- [x] `/stockentry/{entryId}/label` page (browser print), with a Playwright smoke test.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Decoding a rendered PNG yields the grocycode payload.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Decoding a rendered PNG yields the grocycode payload.
 
 ## Notes & pitfalls
 
@@ -63,3 +63,5 @@ Barcode PNG rendering for grocycodes and the printable stock entry label page.
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-55d4 · Grocycode PNG rendering (DataMatrix/Code128, legacy sizing) for product/stockentry/recipe/chore routes; printable stock entry label page with e2e smoke test
