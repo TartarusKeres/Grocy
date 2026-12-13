@@ -102,7 +102,7 @@
 
 | WP | Title | Size | Model | Effort | Release | Depends on | Status | Owner | Branch | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [P5-01](work-packages/P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) | Pages: login, about | S | opus | xhigh | base | P4-11, P1-09, P2-21, FIX-001 | todo | — | — | — |
+| [P5-01](work-packages/P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) | Pages: login, about | S | opus | xhigh | base | P4-11, P1-09, P2-21, FIX-001 | in-progress | agent-4ef8 | wp/P5-01-pages-login-about | 2026-12-13 |
 | [P5-02](work-packages/P5-02-pages-users-permissions-sessions-user-settings.md) | Pages: users, permissions, sessions, user settings | M | opus | xhigh | base | P4-11, P2-01, P4-01, FIX-001 | todo | — | — | — |
 | [P5-03](work-packages/P5-03-pages-userfields-user-entities-user-objects.md) | Pages: userfields, user entities, user objects | M | — | — | dropped | P4-11 | abandoned | — | — | 2026-12-12 |
 | [P5-04](work-packages/P5-04-pages-locations-shopping-locations-product-group.md) | Pages: locations, shopping locations, product groups, quantity units, conversions | M | opus | xhigh | base | P4-11, P3-02, P4-01, FIX-001 | in-progress | agent-8708 | wp/P5-04-pages-locations-shopping-locations | 2026-12-13 |
