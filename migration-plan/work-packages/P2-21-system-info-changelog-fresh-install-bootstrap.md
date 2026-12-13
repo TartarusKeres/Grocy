@@ -38,6 +38,10 @@ Merged from [P3-01](P3-01-api-system-openapi.md) (ADR-011):
 - `web/src/app/api/system/log-missing-localization/route.ts`
 - `web/src/app/api/system/time/route.ts`
 - `web/src/instrumentation.ts` (adopted from nobody: Server start hook for the fresh-install bootstrap and 8888 always-run check (P2-21 task); P1-04 left it unowned)
+- `web/src/app/api/system/config/route.int.test.ts` (adopted from nobody: Route integration tests next to the owned route files (conventions: route.int.test.ts per API route))
+- `web/src/app/api/system/db-changed-time/route.int.test.ts` (adopted from nobody: Route integration tests next to the owned route files (conventions: route.int.test.ts per API route))
+- `web/src/app/api/system/info/route.int.test.ts` (adopted from nobody: Route integration tests next to the owned route files (conventions: route.int.test.ts per API route))
+- `web/src/app/api/system/time/route.int.test.ts` (adopted from nobody: Route integration tests next to the owned route files (conventions: route.int.test.ts per API route))
 
 ## Read first
 
