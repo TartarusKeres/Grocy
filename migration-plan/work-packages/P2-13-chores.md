@@ -34,6 +34,13 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/hooks/chores/cascade_chore_removal.ts`
 - `web/src/server/hooks/chores/default_start_date_when_empty_INS.ts`
 - `web/src/server/hooks/chores/default_start_date_when_empty_UPD.ts`
+- `web/src/server/hooks/chores/cascade_chore_removal.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/chores/default_start_date.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/chores_assigned_users_resolved.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/chores_current.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/chores_execution_average_frequency.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/chores_execution_timeline.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/chores_execution_users_statistics.int.test.ts` (adopted from nobody: test next to owned file)
 
 ## Read first
 
