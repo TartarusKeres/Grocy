@@ -41,16 +41,36 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] `@zxing/browser` (or native BarcodeDetector when available), camera selection persisted, torch auto-on (`FEATURE_FLAG_AUTO_TORCH_ON_WITH_CAMERA`), disabled via `FEATURE_FLAG_DISABLE_BROWSER_BARCODE_CAMERA_SCANNING`, dialog UI, sound on scan (uses P6-01 sound API if present).
+- [x] `@zxing/browser` (or native BarcodeDetector when available), camera selection persisted, torch auto-on (`FEATURE_FLAG_AUTO_TORCH_ON_WITH_CAMERA`), disabled via `FEATURE_FLAG_DISABLE_BROWSER_BARCODE_CAMERA_SCANNING`, dialog UI, sound on scan (uses P6-01 sound API if present).
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/components/grocy/barcode-scanner/`, import from `@/components/grocy/barcode-scanner`)
+- `CameraScanButton({ onScan, disabled, target?, open?, onOpenChange? })`: camera button + "Scan a barcode" dialog; renders nothing with `FEATURE_FLAG_DISABLE_BROWSER_BARCODE_CAMERA_SCANNING` (`useCameraScanningEnabled()`).
+- `CameraScannerDialog({ open, onOpenChange, onScan })`: live video, camera select (localStorage `cameraId`, legacy key), torch toggle when the track has one (auto-on after 250 ms with `FEATURE_FLAG_AUTO_TORCH_ON_WITH_CAMERA`), beeps (P6-01 `uiSound.barcodeScannerBeep`) and closes on the first code. Start errors: legacy toast "Error while initializing the barcode scanning library" + info `CAMERA_ACCESS_HINT`, stored camera forgotten.
+- `engine.ts`: `startCameraScan(video, deviceId|null, onDetected) → { track, stop }` (native BarcodeDetector if it reads EAN-13, else ZXing; legacy formats), `listCameras`, `hasTorch`, `setTorch`, `cameraConstraints`.
+- `createCameraBarcodeSource()`: a product-picker `BarcodeSource` (button + "C" retry). `externalBarcodeLookup(pluginName)` / `lookupAndAddBarcode(barcode)`: GET `stock/barcodes/external-lookup/{barcode}?add=true` → `{id}|null`.
+- `/barcodescannertesting` page (`app/(app)/barcodescannertesting/page.tsx` + `barcode-scanner-testing.tsx`): expected barcode, scan field + camera (enabled from 2 chars), Enter/blur/camera checks, Hit // Miss counters, newest-first list, `?barcode=` prefill.
+- `ShellData.externalBarcodeLookupPluginName` (adopted `components/layout/shell-data.ts`): plugin display name, `''` when none.
+- Tests: `engine.test.ts`, `barcode-scanner.test.tsx` (dialog, camera choice, torch, errors, retry, picker defaults), `barcode-scanner-testing.test.tsx`, e2e `tests/e2e/barcode-scanner.spec.ts` (keyboard + real ZXing decode from Chromium's fake camera fed `tests/e2e/fixtures/camera-ean13-4006381333931.mjpeg`).
+
+**Picker change**: `ProductPicker` now defaults `barcodeSources` to the camera and `externalLookup` to the configured plugin ("E" with its name badge). Pages need no wiring; pass `barcodeSources={[]}` / `externalLookup={null}` to opt out.
+
+**Decision**: `p4-10-camera-scanner` (engine choice, beep on camera scan, picker defaults, plugin name in shell data, button beside input, labelled torch, list instead of multi-select).
+
+**Notes**: `P5-01__P4-10__barcodescannertesting-stub-replaced` (the moved stub's P5-01 marker is gone).
+
+**Tips**
+- Any barcode input outside the picker: `<CameraScanButton target="my_input" disabled={…} onScan={(code) => …} />` next to it.
+- E2E with a camera: `test.use({ launchOptions: { args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--use-file-for-fake-video-capture=<mjpeg>"] } })` (keep `executablePath` from `PLAYWRIGHT_CHROMIUM_EXECUTABLE`). Linux Chromium has no BarcodeDetector, so ZXing runs.
+- Component tests: mock `./engine` (or `@/components/grocy/barcode-scanner`) and capture `onDetected`; radix Select needs `Element.prototype.scrollIntoView ??= () => {}`.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-b097 · Camera barcode scanner (native BarcodeDetector/ZXing, camera choice, torch, beep), picker camera + external lookup defaults, /barcodescannertesting page, e2e with fake camera
