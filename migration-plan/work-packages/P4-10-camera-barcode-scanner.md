@@ -30,6 +30,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/(app)/barcodescannertesting/page.tsx` (+ siblings per ui-routes rules) (moved from P5-01, ADR-011)
 - `web/src/components/grocy/product-picker/**` (handover after P4-04, ADR-011)
 - `web/src/components/layout/shell-data.ts` (adopted from P1-09, P1-13, P4-03: P4-10: add externalBarcodeLookupPluginName to the shell data (legacy Grocy.ExternalBarcodeLookupPluginName) for the product picker's E workflow)
+- `web/tests/e2e/barcode-scanner.spec.ts` (adopted from nobody: P4-10 page smoke test and its fake-camera video)
+- `web/tests/e2e/fixtures/camera-ean13-4006381333931.mjpeg` (adopted from nobody: P4-10 page smoke test and its fake-camera video)
 
 ## Read first
 
