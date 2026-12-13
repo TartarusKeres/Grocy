@@ -60,33 +60,46 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Add/consume/transfer/inventory/open by product id and by barcode (incl. grocycode stock entry targeting), undo booking/transaction, merge, copy; request validation messages identical to legacy.
+- [ ] Add/consume/transfer/inventory/open by product id and by barcode (incl. grocycode stock entry targeting), undo booking/transaction, merge, copy; request validation messages identical to legacy. _(not applicable: ADR-011)_
 
 ### Operations (see [api-endpoints.md](../reference/api-endpoints.md))
 
-- [ ] `POST /api/stock/products/{productId}/add` (STOCK_PURCHASE) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/{productId}/consume` (STOCK_CONSUME) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/{productId}/transfer` (STOCK_TRANSFER) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/{productId}/inventory` (STOCK_INVENTORY) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/{productId}/open` (STOCK_OPEN) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/{productIdToKeep}/merge/{productIdToRemove}` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/{productId}/copy` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/by-barcode/{barcode}/add` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/by-barcode/{barcode}/consume` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/by-barcode/{barcode}/transfer` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/by-barcode/{barcode}/inventory` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/products/by-barcode/{barcode}/open` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/bookings/{bookingId}/undo` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/stock/transactions/{transactionId}/undo` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/stock/products/{productId}/add` (STOCK_PURCHASE) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/{productId}/consume` (STOCK_CONSUME) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/{productId}/transfer` (STOCK_TRANSFER) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/{productId}/inventory` (STOCK_INVENTORY) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/{productId}/open` (STOCK_OPEN) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/{productIdToKeep}/merge/{productIdToRemove}` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/{productId}/copy` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/by-barcode/{barcode}/add` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/by-barcode/{barcode}/consume` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/by-barcode/{barcode}/transfer` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/by-barcode/{barcode}/inventory` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/products/by-barcode/{barcode}/open` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/bookings/{bookingId}/undo` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/stock/transactions/{transactionId}/undo` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- 14 routes under `web/src/app/api/stock/`: `products/{id}/add|consume|transfer|inventory|open`, `products/by-barcode/{barcode}/…` (same five), `products/{id}/merge/{idToRemove}`, `products/{id}/copy`, `bookings/{id}/undo`, `transactions/{id}/undo`.
+- `web/src/server/services/stock/bookings-api.ts`: `bookingByIdRoute(op)` / `bookingByBarcodeRoute(op)` (route definitions), `bookFromRequest(ctx, op, productId, body)` → the transaction's stock_log rows, `validIntPathIds(values, message)` (FILTER_VALIDATE_INT), `phpEmpty`, `phpBoolArg`, `phpFilterInt`. Body handling is a verbatim port of the StockApiController actions.
+- Responses: booking actions answer the stock_log rows of the new transaction (legacy StockTransactions); undo/merge 204; copy `{"created_object_id": n}`; domain errors 400 `{"error_message"}`.
+- Tests: `route.int.test.ts` next to each by-id/undo/merge/copy route, `products/by-barcode/[barcode]/bookings.int.test.ts` for all five by-barcode routes (grocycode stock-entry targeting, case-insensitive barcodes, 403 after resolution). Error messages spot-checked against the live oracle.
+
+**Decision**: `p3-05-stock-booking-api` (kept quirks: consume `transactiontype` typo, 'An new amount is required'; deviations: non-numeric amount 400 instead of PHP TypeError 500, by-barcode permission 403 instead of 400, P1-08 body-parse messages).
+
+**Tips for dependants**
+- UI (P4/P5 stock pages): the POST response is an array of stock_log rows; use `rows[0].transaction_id` for the "Undo" toast → `POST /api/stock/transactions/{id}/undo`.
+- Legacy OpenProduct has no amount <= 0 check (a negative amount books a negative product-opened row); kept as in P2-08.
+- Consume ignores `transaction_type` unless `transactiontype` is also sent (legacy typo). The UI should not rely on it.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-8305 · 14 stock write API routes (bookings by id/barcode, undo, merge, copy) over P2-07/P2-08/P2-04 services, shared bookings-api module, integration tests, oracle spot check
