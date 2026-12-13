@@ -46,6 +46,18 @@ Wire up two small things the done WPs could not do inside their Owns: the `gen:a
 
 ## Handoff notes
 
+**What exists**
+- `web/package.json` scripts: `gen:api` (`tsx scripts/gen-api-types.ts`), `predev` and `prebuild` (both `pnpm gen:api`). `pnpm dev`/`pnpm build` now regenerate `web/src/generated/openapi.d.ts` first; the output is byte-identical to the committed file (no network needed, `tsx` is a dev dependency).
+- `.github/workflows/oracle-harness-ci.yml`: on PRs and pushes to `nextjs-migration` touching `oracle/harness/**` or the workflow, plus `workflow_dispatch`. Node 26, pnpm from `oracle/harness/package.json` (`packageManager: pnpm@12.29.0`, via `pnpm/action-setup@v6` `package_json_file`), `pnpm -C oracle/harness install --frozen-lockfile`, `pnpm -C oracle/harness check`. Permissions `contents: read`, concurrency group per ref.
+
+**Deviations / decisions**
+- `pnpm/action-setup` reads the version from `package_json_file` instead of `version: 12.29.0`: same pin, mirrors web-ci.yml, avoids the action's version/packageManager conflict check.
+- `web-ci.yml` unchanged: its `pnpm run build` triggers `prebuild`, verified locally with `mp pnpm build`.
+
+**Tips for dependants**
+- Never edit `src/generated/openapi.d.ts` by hand; `pnpm gen:api` (or any build) overwrites it.
+- Do not edit `grocy.openapi.json`; the generator fills the dangling ExposedEntity_* refs in memory.
+
 ## What exists
 - `web/package.json` scripts: `gen:api` (`tsx scripts/gen-api-types.ts`), `predev` and `prebuild` (both `pnpm gen:api`). `pnpm dev`/`pnpm build` now regenerate `web/src/generated/openapi.d.ts` first; the output is byte-identical to the committed file (no network needed, `tsx` is a dev dependency).
 - `.github/workflows/oracle-harness-ci.yml`: on PRs and pushes to `nextjs-migration` touching `oracle/harness/**` or the workflow, plus `workflow_dispatch`. Node 26, pnpm from `oracle/harness/package.json` (`packageManager: pnpm@12.29.0`, via `pnpm/action-setup@v6` `package_json_file`), `pnpm -C oracle/harness install --frozen-lockfile`, `pnpm -C oracle/harness check`. Permissions `contents: read`, concurrency group per ref.
