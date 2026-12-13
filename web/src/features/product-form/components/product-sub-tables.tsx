@@ -6,12 +6,17 @@
  * conversions". Add/edit open the barcode form (P5-05) and the conversion form (P5-04) as pages
  * with `?product=<id>`; they return to this page (decision `p5-06-subforms-as-pages`).
  */
+import { PencilIcon, Trash2Icon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo } from "react";
 import Link from "next/link";
 
 import { api } from "@/client/api";
-import { DataTable, type DataTableColumn, type DataTableRowAction } from "@/components/grocy/data-table";
+import {
+  DataTable,
+  type DataTableColumn,
+  type DataTableRowAction,
+} from "@/components/grocy/data-table";
 import { showGenericError } from "@/components/grocy/form";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -69,7 +74,10 @@ export function ProductSubTables({
   const router = useRouter();
   const confirm = useConfirm();
   const opts = data.formatOptions;
-  const units = useMemo(() => new Map(data.quantityUnits.map((u) => [u.id, u])), [data.quantityUnits]);
+  const units = useMemo(
+    () => new Map(data.quantityUnits.map((u) => [u.id, u])),
+    [data.quantityUnits],
+  );
   const stores = useMemo(
     () => new Map(data.shoppingLocations.map((s) => [s.id, s.name])),
     [data.shoppingLocations],
@@ -95,7 +103,8 @@ export function ProductSubTables({
       {
         id: "store",
         header: "Store",
-        accessor: (r) => (r.shopping_location_id === null ? "" : (stores.get(r.shopping_location_id) ?? "")),
+        accessor: (r) =>
+          r.shopping_location_id === null ? "" : (stores.get(r.shopping_location_id) ?? ""),
         allowGrouping: true,
         disabled: !data.flags.priceTracking,
       },
@@ -150,7 +159,8 @@ export function ProductSubTables({
         id: "meaning",
         header: "Meaning",
         sortable: false,
-        accessor: (r) => conversionMeaning(units.get(r.from_qu_id), units.get(r.to_qu_id), r.factor, opts),
+        accessor: (r) =>
+          conversionMeaning(units.get(r.from_qu_id), units.get(r.to_qu_id), r.factor, opts),
         cellClassName: "italic",
       },
     ],
@@ -160,11 +170,13 @@ export function ProductSubTables({
   const barcodeActions = (row: ProductBarcodeRow): DataTableRowAction[] => [
     {
       label: "Edit this item",
+      icon: <PencilIcon />,
       href: `/productbarcodes/${row.id}?product=${product.id}${returnTo}`,
       inline: true,
     },
     {
       label: "Delete this item",
+      icon: <Trash2Icon />,
       destructive: true,
       inline: true,
       onSelect: () =>
@@ -174,11 +186,13 @@ export function ProductSubTables({
   const conversionActions = (row: ProductQuConversionRow): DataTableRowAction[] => [
     {
       label: "Edit this item",
+      icon: <PencilIcon />,
       href: `/quantityunitconversion/${row.id}?product=${product.id}${returnTo}`,
       inline: true,
     },
     {
       label: "Delete this item",
+      icon: <Trash2Icon />,
       destructive: true,
       inline: true,
       onSelect: () =>

@@ -157,7 +157,8 @@ async function referencedUnits(
   activeUnits: readonly QuantityUnitRef[],
 ): Promise<QuantityUnitRef[]> {
   const all = (await rows(ctx, "quantity_units")).map(quantityUnit);
-  const hasJournal = (await createRepository(ctx).count("stock_log", { product_id: productId })) > 0;
+  const hasJournal =
+    (await createRepository(ctx).count("stock_log", { product_id: productId })) > 0;
   if (!hasJournal) return all.sort(byNameNoCase);
   const model = getReadModel("quantity_unit_conversions_resolved");
   if (model.stub) return [...activeUnits];

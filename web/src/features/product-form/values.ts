@@ -174,7 +174,10 @@ export interface BodyState {
  * disabled feature hides are replaced by the Blade's hidden fallback values; unchecked boxes are
  * `0` (`checkboxUncheckedValue`). Empty values are sent as `null` (the API stores `''` either way).
  */
-export function toRequestBody(values: ProductFormValues, state: BodyState): Record<string, unknown> {
+export function toRequestBody(
+  values: ProductFormValues,
+  state: BodyState,
+): Record<string, unknown> {
   const { flags } = state;
   const body: Record<string, unknown> = {
     name: values.name,

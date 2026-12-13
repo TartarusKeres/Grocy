@@ -22,7 +22,11 @@ import {
   useGrocyForm,
 } from "@/components/grocy/form";
 import { EditFooter, EditPage, EditSection } from "@/components/grocy/page-templates";
-import { EntityPickerField, ShoppingLocationPicker, namedOptions } from "@/components/grocy/pickers";
+import {
+  EntityPickerField,
+  ShoppingLocationPicker,
+  namedOptions,
+} from "@/components/grocy/pickers";
 import { defaultMinAmount } from "@/components/grocy/product-amount-picker";
 import { Button } from "@/components/ui/button";
 import type { paths } from "@/generated/openapi";
@@ -61,9 +65,18 @@ function buildSchema(requireLocation: boolean) {
     .passthrough()
     .superRefine((v, issues) => {
       if (requireLocation && (v.location_id === null || v.location_id === undefined)) {
-        issues.addIssue({ code: "custom", path: ["location_id"], message: "A location is required" });
+        issues.addIssue({
+          code: "custom",
+          path: ["location_id"],
+          message: "A location is required",
+        });
       }
-      for (const field of ["qu_id_stock", "qu_id_purchase", "qu_id_consume", "qu_id_price"] as const) {
+      for (const field of [
+        "qu_id_stock",
+        "qu_id_purchase",
+        "qu_id_consume",
+        "qu_id_price",
+      ] as const) {
         if (v[field] === null || v[field] === undefined) {
           issues.addIssue({ code: "custom", path: [field], message: QU_REQUIRED });
         }
@@ -106,8 +119,8 @@ export function ProductForm({ data, query }: ProductFormProps) {
   const minStockDisabled = useMemo(
     () =>
       parentId !== null &&
-      data.parentProducts.find((p) => p.id === parentId)?.cumulate_min_stock_amount_of_sub_products ===
-        1,
+      data.parentProducts.find((p) => p.id === parentId)
+        ?.cumulate_min_stock_amount_of_sub_products === 1,
     [parentId, data.parentProducts],
   );
 
@@ -184,7 +197,11 @@ export function ProductForm({ data, query }: ProductFormProps) {
                 : undefined
             }
           />
-          <RichTextField<ProductFormValues> name="description" label="Description" id="description" />
+          <RichTextField<ProductFormValues>
+            name="description"
+            label="Description"
+            id="description"
+          />
         </EditSection>
 
         <EditSection>
@@ -418,11 +435,7 @@ export function ProductForm({ data, query }: ProductFormProps) {
             />
           ) : null}
           {flags.openedTracking ? (
-            <CheckboxField<ProductFormValues>
-              name="disable_open"
-              label="Can't be opened"
-              numeric
-            />
+            <CheckboxField<ProductFormValues> name="disable_open" label="Can't be opened" numeric />
           ) : null}
           <CheckboxField<ProductFormValues>
             name="hide_on_stock_overview"
