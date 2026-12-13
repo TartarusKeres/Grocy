@@ -3,7 +3,7 @@
 - To: P1-13
 - From: P1-02 (agent-c464)
 - Date: 2026-12-11
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -17,3 +17,5 @@ All 75 stub pages (`web/src/app/**/page.tsx`, including your root `page.tsx`) re
 - There is no `(app)/layout.tsx` yet; pages render inside the root layout only.
 
 ## Resolution
+
+P1-13 (agent-ec4b): export name, props and `data-not-migrated` kept; restyled as a dashed card inside the shell.

@@ -23,6 +23,8 @@ const nextConfig: NextConfig = {
   basePath: normalizeBasePath(process.env.GROCY_BASE_PATH),
   reactStrictMode: true,
   poweredByHeader: false,
+  // forbidden() renders (app)/forbidden.tsx with status 403 (P1-13); still experimental in Next 16.5.
+  experimental: { authInterrupts: true },
   // Native modules and packages that must be required at runtime instead of bundled.
   // Most are on Next.js' built-in list already; listed explicitly so the Docker build (P7-03) knows.
   serverExternalPackages: [

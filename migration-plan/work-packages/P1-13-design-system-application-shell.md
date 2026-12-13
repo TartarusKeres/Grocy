@@ -38,6 +38,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/global-error.tsx`
 - `web/src/app/(app)/forbidden.tsx`
 - `web/public/**`
+- `web/next.config.ts` (adopted from P1-01: enable experimental.authInterrupts so forbidden() and (app)/forbidden.tsx work (P1-13 403 page))
+- `web/tests/e2e/shell.spec.ts` (adopted from nobody: Playwright smoke test of the app shell (P1-13 DoD))
 
 ## Read first
 

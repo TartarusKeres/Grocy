@@ -3,7 +3,7 @@
 - To: P1-13
 - From: P1-01 (agent-4094)
 - Date: 2026-12-11
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -18,3 +18,5 @@ P1-01 created `web/src/app/layout.tsx` and, through `shadcn init`, an initial `w
 - There is no `src/app/page.tsx` yet, so `/` returns 404 until you add the redirect. Playwright's web server therefore waits on the port, not on a URL.
 
 ## Resolution
+
+P1-13 (agent-ec4b): root layout sets `lang`, `dir` and the `dark` class (inline no-flash script); globals.css restyled with Grocy blue and status tokens; next-themes not used (custom night mode per legacy settings).
