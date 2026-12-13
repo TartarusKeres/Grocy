@@ -68,3 +68,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-89a4 · Product card component (details, aggregated amounts, prices, price history chart, dialog variant) with view-model and component tests
+- 2026-12-13 · agent-89a4 · Product card component (details, aggregated amounts, prices, price history chart, dialog variant) with view-model and component tests
