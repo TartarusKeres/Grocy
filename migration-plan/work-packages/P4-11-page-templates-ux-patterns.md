@@ -22,6 +22,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/components/grocy/page-templates/**`
 - `web/src/app/(dev)/ui-gallery/**`
 - `migration-plan/architecture/ui-guidelines.md (may refine)`
+- `web/tests/e2e/ui-gallery.spec.ts` (adopted from nobody: Playwright smoke test of the P4-11 UI gallery (DoD: one smoke test per page); unowned, like P1-13's shell.spec.ts)
+- `web/src/components/grocy/data-table/data-table.tsx` (adopted from P4-01: Fix render loop: defaultSort defaulted to a new [] each render, so tables without defaultSort re-rendered synchronously forever once the virtualizer fired (froze the page on first mousedown). Stable NO_SORT constant.)
 
 ## Read first
 

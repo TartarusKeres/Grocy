@@ -98,7 +98,10 @@ function LocationForm({
   initial,
   onSaved,
   cancelHref,
+  idPrefix,
 }: {
+  /** Field ids must be unique in the document: a dialog form sits on top of another page. */
+  idPrefix: string;
   initial?: Location;
   onSaved: (values: LocationValues) => void;
   cancelHref?: string;
@@ -123,9 +126,14 @@ function LocationForm({
       className="grid gap-4"
     >
       <EditSection>
-        <TextField<LocationValues> name="name" label="Name" required />
-        <TextareaField<LocationValues> name="description" label="Description" />
+        <TextField<LocationValues> id={`${idPrefix}-name`} name="name" label="Name" required />
+        <TextareaField<LocationValues>
+          id={`${idPrefix}-description`}
+          name="description"
+          label="Description"
+        />
         <CheckboxField<LocationValues>
+          id={`${idPrefix}-is_freezer`}
           name="is_freezer"
           label="Is freezer"
           numeric
@@ -162,7 +170,10 @@ function ListPageExample() {
   const [search, setSearch] = useState("");
   const [showDisabled, setShowDisabled] = useState(false);
   const [editing, setEditing] = useState<Location | "new" | null>(null);
-  const data = showDisabled ? rows : rows.filter((row) => row.active === 1);
+  const data = useMemo(
+    () => (showDisabled ? rows : rows.filter((row) => row.active === 1)),
+    [rows, showDisabled],
+  );
   return (
     <>
       <ListPage
@@ -229,6 +240,7 @@ function ListPageExample() {
       >
         {editing !== null ? (
           <LocationForm
+            idPrefix="location-dialog"
             key={editing === "new" ? "new" : editing.id}
             initial={editing === "new" ? undefined : editing}
             onSaved={(values) => {
@@ -254,6 +266,7 @@ function EditPageExample() {
   return (
     <EditPage title="Edit location">
       <LocationForm
+        idPrefix="location-page"
         initial={LOCATIONS[0]}
         cancelHref="#edit-page"
         onSaved={(values) => setSaved(values.name)}
@@ -380,8 +393,13 @@ function OverviewPageExample() {
   const [search, setSearch] = useState("");
   const [group, setGroup] = useState("");
   const count = (s: StockRow["status"]) => STOCK.filter((row) => row.status === s).length;
-  const data = STOCK.filter(
-    (row) => (status === null || row.status === status) && (group === "" || row.group === group),
+  const data = useMemo(
+    () =>
+      STOCK.filter(
+        (row) =>
+          (status === null || row.status === status) && (group === "" || row.group === group),
+      ),
+    [status, group],
   );
   return (
     <OverviewPage
@@ -638,7 +656,10 @@ function JournalPageExample() {
   );
   const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pageCount);
-  const data = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
+  const data = useMemo(
+    () => filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE),
+    [filtered, current],
+  );
   return (
     <JournalPage
       title="Stock journal"

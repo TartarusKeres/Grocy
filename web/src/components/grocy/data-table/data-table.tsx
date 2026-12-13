@@ -86,6 +86,8 @@ export interface DataTableProps<T> {
 
 const AUTO_VIRTUALIZE_THRESHOLD = 200;
 const DEFAULT_MAX_HEIGHT = "calc(100dvh - 12rem)";
+/** Stable default: a fresh `[]` per render changed the layout on every render (render loop). */
+const NO_SORT: readonly DataTableSort[] = [];
 const ROW_HEIGHT_ESTIMATE = 41;
 const CARD_HEIGHT_ESTIMATE = 112;
 
@@ -109,7 +111,7 @@ export function DataTable<T>({
   getRowId,
   label,
   search = "",
-  defaultSort = [],
+  defaultSort = NO_SORT,
   defaultGroupBy = null,
   rowActions,
   rowLabel,

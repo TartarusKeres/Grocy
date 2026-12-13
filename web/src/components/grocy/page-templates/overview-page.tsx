@@ -98,6 +98,7 @@ export function StatusSummary({
             key={item.id}
             type="button"
             aria-pressed={active}
+            aria-label={`${item.count} ${item.label}`}
             onClick={() => onChange(active ? null : item.id)}
             className={cn(
               "inline-flex min-h-10 items-center gap-2 rounded-full border px-3 text-sm transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",

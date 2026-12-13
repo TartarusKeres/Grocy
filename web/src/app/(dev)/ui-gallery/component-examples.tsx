@@ -74,9 +74,10 @@ function FormKitExample() {
         toast.success("Saved (gallery only)");
       }}
     >
-      <TextField<FormValues> name="name" label="Name" required />
-      <TextareaField<FormValues> name="description" label="Description" />
+      <TextField<FormValues> id="kit-name" name="name" label="Name" required />
+      <TextareaField<FormValues> id="kit-description" name="description" label="Description" />
       <NumberField<FormValues>
+        id="kit-amount"
         name="amount"
         label="Amount"
         kind="amount"
@@ -84,6 +85,7 @@ function FormKitExample() {
         notEqual={0}
       />
       <SelectField<FormValues>
+        id="kit-location_id"
         name="location_id"
         label="Default location"
         emptyOption=" "
@@ -92,9 +94,9 @@ function FormKitExample() {
           { value: 2, label: "Pantry" },
         ]}
       />
-      <CheckboxField<FormValues> name="active" label="Active" numeric />
-      <SwitchField<FormValues> name="cumulate" label="Cumulate amounts" />
-      <ColorField<FormValues> name="color" label="Color" />
+      <CheckboxField<FormValues> id="kit-active" name="active" label="Active" numeric />
+      <SwitchField<FormValues> id="kit-cumulate" name="cumulate" label="Cumulate amounts" />
+      <ColorField<FormValues> id="kit-color" name="color" label="Color" />
       <div className="flex flex-wrap gap-2">
         <SubmitButton>Save</SubmitButton>
         <SubmitButton action="fail" variant="outline">
