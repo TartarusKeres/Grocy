@@ -37,6 +37,7 @@ Merged from [P3-01](P3-01-api-system-openapi.md) (ADR-011):
 - `web/src/app/api/system/localization-strings/route.ts`
 - `web/src/app/api/system/log-missing-localization/route.ts`
 - `web/src/app/api/system/time/route.ts`
+- `web/src/instrumentation.ts` (adopted from nobody: Server start hook for the fresh-install bootstrap and 8888 always-run check (P2-21 task); P1-04 left it unowned)
 
 ## Read first
 

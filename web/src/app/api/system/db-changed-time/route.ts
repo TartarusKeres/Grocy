@@ -1,7 +1,13 @@
 // Owner WP: P3-01
 // Legacy operations (reference/api-endpoints.md):
 //   GET /api/system/db-changed-time -> SystemApiController::GetDbChangedTime (permissions: —)
-// Stub created by P1-02: Not implemented (WP P3-01)
-import { stubApiRoute } from "@/server/contracts/stubs";
+import { apiResponse, apiRoute } from "@/server/api";
+import { getDbChangedTime } from "@/server/db/changed-time";
 
-export const { GET, OPTIONS } = stubApiRoute("P3-01", ["GET"]);
+export const { GET, OPTIONS } = apiRoute({
+  GET: {
+    handler: async ({ ctx }) => {
+      return apiResponse({ changed_time: await getDbChangedTime(ctx.database, ctx.clock) });
+    },
+  },
+});
