@@ -103,3 +103,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-8305 · 14 stock write API routes (bookings by id/barcode, undo, merge, copy) over P2-07/P2-08/P2-04 services, shared bookings-api module, integration tests, oracle spot check
+- 2026-12-13 · agent-8305 · 14 stock write API routes (bookings by id/barcode, undo, merge, copy) over P2-07/P2-08/P2-04 services, shared bookings-api module, integration tests, oracle spot check
