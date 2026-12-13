@@ -29,16 +29,31 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] `consumeRecipe` (incl. nested recipes, `not_check_stock_fulfillment`, produces product when recipe has `product_id`), `copyRecipe` (positions, nestings, userfields), `addNotFulfilledProductsToShoppingList(excludedProductIds)`, fulfillment for one/all recipes.
+- [ ] `consumeRecipe` (incl. nested recipes, `not_check_stock_fulfillment`, produces product when recipe has `product_id`), `copyRecipe` (positions, nestings, userfields), `addNotFulfilledProductsToShoppingList(excludedProductIds)`, fulfillment for one/all recipes. _(not applicable: ADR-011)_
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/server/services/recipes/operations/`, barrel `@/server/services/recipes/operations`)
+- `consumeRecipe(ctx, recipeId, { newId? })` → consume transaction id. Port of ConsumeRecipe: positions of `recipes_pos_resolved` (nested included) with stock > 0 and not only-check-single-unit, amount = min(recipe, stock), `consumeProduct` with substitution + exact amount, one transaction id, all in one transaction. Then (own transaction) "produces product": `addProduct` self-production of `desired_servings`, price = costs_per_serving read after consuming, note = recipe name; mealplan-shadow recipes use the original recipe's product and the meal plan entry's servings.
+- `copyRecipe(ctx, recipeId)` → new id ("Copy of %s"; positions, nestings; no userfields).
+- `addNotFulfilledProductsToShoppingList(ctx, recipeId, excludedProductIds?)` (ids compared loosely, strings ok).
+- `getRecipeFulfillment(ctx, recipeId)` (one `recipes_resolved` row) and `getRecipesFulfillment(ctx, options?)` (= getRecipesResolved with where/query/order).
+- `RECIPE_NOT_FOUND`, `RECIPE_TYPE`.
+
+**Tests**: `operations.int.test.ts` (edge, 14 tests). Consume and shopping list expectations were captured from the live oracle (consume recipe 1 with product 18, shadow -5, the recipe 3 failure, add-not-fulfilled for 3, excluded, a Saffron only-check recipe, not_check_shoppinglist). Copy is SQL-replay parity.
+
+**Decisions**: `mp decide p2-11-recipe-operations` (transactions, NotFoundError, kept AddNotFulfilled quirks).
+
+**Tips for dependants**
+- P3-08 API: `/recipes/{id}/consume` → consumeRecipe (204), `/copy` → `{ created_object_id }`, `/add-not-fulfilled-products-to-shoppinglist` body `excludedProductIds`, `/recipes/fulfillment` → getRecipesFulfillment with the parsed query, `/recipes/{id}/fulfillment` → getRecipeFulfillment.
+- Consuming edge recipe 3 fails in legacy too ("Amount to be consumed cannot be > current unopened stock amount …"): use recipe 1/5 for happy paths.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-b126 · consumeRecipe, copyRecipe, addNotFulfilledProductsToShoppingList, fulfillment queries; 14 edge tests checked against the live oracle
