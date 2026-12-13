@@ -45,19 +45,19 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Fulfillment (single/all, with query filtering), consume, copy, add not fulfilled products to shopping list.
+- [x] Fulfillment (single/all, with query filtering), consume, copy, add not fulfilled products to shopping list.
 
 ### Operations (see [api-endpoints.md](../reference/api-endpoints.md))
 
-- [ ] `POST /api/recipes/{recipeId}/add-not-fulfilled-products-to-shoppinglist` (SHOPPINGLIST_ITEMS_ADD) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/recipes/{recipeId}/fulfillment` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/recipes/{recipeId}/consume` (STOCK_CONSUME) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/recipes/fulfillment` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/recipes/{recipeId}/copy` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `POST /api/recipes/{recipeId}/add-not-fulfilled-products-to-shoppinglist` (SHOPPINGLIST_ITEMS_ADD) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/recipes/{recipeId}/fulfillment` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/recipes/{recipeId}/consume` (STOCK_CONSUME) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/recipes/fulfillment` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/recipes/{recipeId}/copy` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
@@ -81,3 +81,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-dca5 · Recipes API: fulfillment (list/single), consume, copy, add-not-fulfilled-products-to-shoppinglist routes over P2-11 services, integration tests, oracle-checked errors; decision p3-08-recipes-api
