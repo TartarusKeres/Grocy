@@ -7,6 +7,7 @@ import { clock as processClock } from "@/server/clock";
 import { tryGetRequestContext, type TableDocument, type TableName } from "@/server/contracts";
 
 import { documentToRow, parseDefaultSql, tableColumns } from "./columns";
+import { UNIQUE_CONSTRAINTS } from "./unique-constraints";
 
 /**
  * The base schema of every legacy-table model (ADR-002, data-model.md), for P1-05/P1-06:
@@ -91,4 +92,40 @@ export function legacyModel<T extends TableName>(
       ? (schemaOrDefinition as Schema<TableDocument<T>>)
       : legacySchema(table, schemaOrDefinition);
   return mongoose.model<TableDocument<T>>(table, schema, table);
+}
+
+/**
+ * A `CHECK(column IN (…))` column as a Mongoose path: `Number` with an `enum` validator whose
+ * message is the SQLite text (`CHECK constraint failed: active IN (0, 1)`). Added by P1-05.
+ */
+export function checkIn(
+  column: string,
+  values: readonly number[],
+  spec: Record<string, unknown> = {},
+): Record<string, unknown> {
+  return {
+    type: Number,
+    ...spec,
+    enum: {
+      values: [...values],
+      message: `CHECK constraint failed: ${column} IN (${values.join(", ")})`,
+    },
+  };
+}
+
+/**
+ * Declares the unique indexes of `UNIQUE_CONSTRAINTS[table]` on `schema` (named
+ * `ux_<table>_<columns>`). They are partial on non-null values, because SQLite UNIQUE ignores rows
+ * with a NULL column (`''` is a value). Added by P1-05.
+ */
+export function addUniqueIndexes(schema: Schema, table: TableName): void {
+  for (const columns of UNIQUE_CONSTRAINTS[table]) {
+    schema.index(Object.fromEntries(columns.map((c) => [c, 1])), {
+      unique: true,
+      name: `ux_${table}_${columns.join("_")}`,
+      partialFilterExpression: {
+        $and: columns.map((c) => ({ [c]: { $type: ["string", "number"] } })),
+      },
+    });
+  }
 }

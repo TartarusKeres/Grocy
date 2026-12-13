@@ -33,6 +33,9 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/db/models/cache__products_average_price.ts`
 - `web/src/server/db/models/cache__products_last_purchased.ts`
 - `web/src/server/db/models/cache__quantity_unit_conversions_resolved.ts`
+- `web/src/server/db/schema.ts` (adopted from P1-04: add shared helpers checkIn() and addUniqueIndexes() for the P1-05/P1-06 models)
+- `web/src/server/db/models/models-a.int.test.ts` (adopted from nobody: per-model tests (columns, defaults, required, CHECK, unique, indexes) for the P1-05 models)
+- `web/src/server/db/__tests__/startup.int.test.ts` (adopted from P1-04: the index-sync test assumed products is a stub; P1-05 implements it, so use the dropped (ADR-011) batteries stub instead)
 
 ## Read first
 

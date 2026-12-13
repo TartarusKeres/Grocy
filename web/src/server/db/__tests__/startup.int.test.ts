@@ -94,9 +94,13 @@ describe("database startup", () => {
   });
 
   it("syncs indexes of real models only and binds models to a database", async () => {
-    expect(isStubModel(models.products)).toBe(true);
+    expect(isStubModel(models.batteries)).toBe(true);
+    expect(isStubModel(models.products)).toBe(false);
     await expect(syncModelIndexes(database)).resolves.toBeUndefined();
-    expect(await modelFor(database, "products")).toBe(models.products);
+    expect(await modelFor(database, "batteries")).toBe(models.batteries);
+    const bound = await modelFor(database, "products");
+    expect(bound).not.toBe(models.products);
+    expect(bound.db.name).toBe(database);
   });
 });
 
