@@ -112,3 +112,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-ec4b · P1-13: shadcn set + Grocy tokens, app shell (sidebar/drawer, top bar menus), night mode (no flash), user-settings store, confirm service, providers, error pages, ENTRY_PAGE redirect, static assets; unit/component/e2e+axe tests
+- 2026-12-13 · agent-ec4b · P1-13: shadcn set + Grocy tokens, app shell (sidebar/drawer, top bar menus), night mode (no flash), user-settings store, confirm service, providers, error pages, ENTRY_PAGE redirect, static assets; unit/component/e2e+axe tests
