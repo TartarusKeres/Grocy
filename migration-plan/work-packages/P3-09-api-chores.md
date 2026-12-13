@@ -61,7 +61,23 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/app/api/chores/**`, helpers in `web/src/server/services/chores/api.ts`)
+- `GET /api/chores` → `getCurrent` (chores_current rows + `next_execution_assigned_user`), legacy `query[]`/`order`/`limit`/`offset` via `filterRows(…, { view: "chores_current" })`. Inactive chores are not listed (view behaviour).
+- `GET /api/chores/{choreId}` → `getChoreDetails` (legacy keys).
+- `POST /api/chores/{choreId}/execute` (CHORE_TRACK_EXECUTION) → `trackChore`, returns the new `chores_log` row. Body: `tracked_time` (ISO date or date-time, else now), `done_by` (non-empty, else current user), `skipped` (PHP boolean filter).
+- `POST /api/chores/executions/{executionId}/undo` (CHORE_UNDO_EXECUTION) → `undoChoreExecution`, 204.
+- `POST /api/chores/executions/calculate-next-assignments` → one chore (`chore_id`) or all, 204.
+- `POST /api/chores/{choreIdToKeep}/merge/{choreIdToRemove}` (MASTER_DATA_EDIT) → `mergeChores`, 204; ids validated like PHP `FILTER_VALIDATE_INT`.
+- `services/chores/api.ts`: `isIsoDateTime`, `trackChoreInput`, `calculateAssignmentsChoreId`, `phpValidateInt`, `getChoreExecution`, `allChoreIds`. Reuses `asGenericError`/`requirePathId`/`filterRows` from `@/server/services/stock/api`.
+
+**Tests**: one `route.int.test.ts` per route on `edge` (25 tests): happy paths, body parsing, every legacy error message, 403s. Expected values checked against the live oracle.
+
+**Decision** `p3-09-chores-api`: missing permission on execute/undo answers 403 (legacy 400, check inside try); non-integer path ids answer 400 with the not-found message (legacy 500 TypeError).
+
+**Tips for dependants**
+- Pages: the merge route works on the oracle (204, chore removed); P2-13's "did not merge" was a wrong path.
+- Chore 4 (`random`) in `edge` makes assignment results non-deterministic: exclude it in assertions.
+- POST tests need a `{}` body (P1-08 rejects an empty body with 400).
 
 ## Work log
 
