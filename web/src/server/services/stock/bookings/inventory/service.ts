@@ -1,12 +1,7 @@
 // Owner WP: P2-07
 import "server-only";
 
-import {
-  NotFoundError,
-  NotImplementedError,
-  ValidationError,
-  type RequestContext,
-} from "@/server/contracts";
+import { NotFoundError, ValidationError, type RequestContext } from "@/server/contracts";
 import { createRepository } from "@/server/db/repository";
 import { withTransaction } from "@/server/db/transaction";
 import { getProductDetails } from "@/server/services/stock/queries";
@@ -19,6 +14,7 @@ import {
   type BookingOptions,
   type BookingValue,
 } from "../common";
+import { consumeProduct } from "../consume";
 
 /** The parameters of StockService::InventoryProduct after `$productId`. */
 export interface InventoryProductInput {
@@ -35,26 +31,6 @@ export interface InventoryProductInput {
   stockLabelType?: number | string;
   note?: BookingValue;
 }
-
-/**
- * Books the decrease of an inventory: legacy
- * `ConsumeProduct($productId, $amount, false, TRANSACTION_TYPE_INVENTORY_CORRECTION)`.
- * Returns the transaction id.
- */
-export type InventoryConsume = (
-  ctx: RequestContext,
-  productId: number,
-  amount: number,
-  options: BookingOptions,
-) => Promise<string>;
-
-/**
- * `consumeProduct` is built by P2-08 (bookings/consume). Until it lands, a decrease throws.
- * Not implemented (WP P2-08): replace this with a call to P2-08's `consumeProduct` (spoiled false,
- * transaction type inventory-correction, all other parameters default) and drop the `consume` option.
- */
-const consumeNotYetPorted: InventoryConsume = () =>
-  Promise.reject(new NotImplementedError("P2-08", "inventory decrease needs consumeProduct"));
 
 type Details = {
   product: { enable_tare_weight_handling: unknown; tare_weight: unknown };
@@ -74,7 +50,7 @@ export async function inventoryProduct(
   ctx: RequestContext,
   productId: number,
   input: InventoryProductInput,
-  options: BookingOptions & { consume?: InventoryConsume } = {},
+  options: BookingOptions = {},
 ): Promise<string> {
   return withTransaction(async () => {
     if (!(await productExists(createRepository(ctx), productId))) {
@@ -124,6 +100,16 @@ export async function inventoryProduct(
       );
     }
     const bookingAmount = tare ? newAmount : stockAmount - newAmount;
-    return (options.consume ?? consumeNotYetPorted)(ctx, productId, bookingAmount, options);
+    // services/StockService.php:1004 (tare weight: ConsumeProduct takes the new gross amount)
+    return consumeProduct(
+      ctx,
+      productId,
+      {
+        amount: bookingAmount,
+        spoiled: false,
+        transactionType: TRANSACTION_TYPE.INVENTORY_CORRECTION,
+      },
+      options,
+    );
   });
 }

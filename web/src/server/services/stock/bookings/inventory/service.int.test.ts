@@ -1,7 +1,6 @@
 // Owner WP: P2-07
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 
-import { NotImplementedError } from "@/server/contracts";
 import { createRepository } from "@/server/db/repository";
 
 import { expectTriggerParity, setupFixtureDatabase } from "../../../../../../tests/helpers";
@@ -96,27 +95,27 @@ describe("inventoryProduct: behaviour (edge)", () => {
     await expect(inventoryProduct(fx.context(), productId, { newAmount })).rejects.toThrow(message);
   });
 
-  it("less than in stock: consumes the difference (inventory-correction)", async () => {
-    const consume = vi.fn(() => Promise.resolve("tx-consume"));
+  it("less than in stock: consumes the difference as inventory-correction", async () => {
+    // Product 10 (24 in stock): next use is entry 12 (opened, 1) then entry 24 (5)
     const ctx = fx.context();
-    await expect(inventoryProduct(ctx, 10, { newAmount: 20 }, { consume })).resolves.toBe(
-      "tx-consume",
-    );
-    expect(consume).toHaveBeenCalledWith(ctx, 10, 4, expect.anything());
+    const id = await inventoryProduct(ctx, 10, { newAmount: 20 }, { newId: sequentialIds() });
+    expect(id).toBe("id0001");
+    const repo = createRepository(ctx);
+    const rows = await repo.find("stock_log", { transaction_id: id });
+    expect(rows.map((r) => [r.stock_id, r.amount, r.transaction_type])).toEqual([
+      ["6968d6c008959", -1, "inventory-correction"],
+      ["6968d6c009642", -3, "inventory-correction"],
+    ]);
+    expect(await repo.findById("stock", 12)).toBeNull();
+    expect((await repo.findById("stock", 24))?.amount).toBe(2);
   });
 
-  it("tare weight, less: consumes with the new gross amount (ConsumeProduct handles tare)", async () => {
-    const consume = vi.fn(() => Promise.resolve("tx"));
-    await inventoryProduct(fx.context(), 9, { newAmount: 1000 }, { consume });
-    expect(consume).toHaveBeenCalledWith(expect.anything(), 9, 1000, expect.anything());
-  });
-
-  it("less than in stock without consumeProduct (P2-08): not implemented, nothing written", async () => {
-    const before = await createRepository(fx.context()).count("stock_log");
-    await expect(inventoryProduct(fx.context(), 10, { newAmount: 20 })).rejects.toThrow(
-      NotImplementedError,
-    );
-    expect(await createRepository(fx.context()).count("stock_log")).toBe(before);
+  it("tare weight, less: ConsumeProduct gets the new gross amount", async () => {
+    // Product 9: 900 net + 350 tare; new gross 1000 consumes 250
+    const ctx = fx.context();
+    const id = await inventoryProduct(ctx, 9, { newAmount: 1000 });
+    const [row] = await createRepository(ctx).find("stock_log", { transaction_id: id });
+    expect(row).toMatchObject({ amount: -250, transaction_type: "inventory-correction" });
   });
 
   it("explicit price, store and purchased date override the defaults", async () => {
