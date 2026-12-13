@@ -30,12 +30,12 @@ Admin and developer documentation for the full app.
 
 ## Tasks
 
-- [ ] Configuration reference, auth modes, barcode lookup plugin authoring guide (P2-17), developer guide (repo layout, `mp`, tests).
+- [x] Configuration reference, auth modes, barcode lookup plugin authoring guide (P2-17), developer guide (repo layout, `mp`, tests).
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Docs index links every page; no references to dropped features.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Docs index links every page; no references to dropped features.
 
 ## Notes & pitfalls
 
@@ -62,3 +62,5 @@ Admin and developer documentation for the full app.
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-38fc · Admin docs (configuration, authentication, barcode plugins, install without Docker) and developer docs (guide, testing, mp workflow); bare-Node install verified; note to P5-01 on version.json
