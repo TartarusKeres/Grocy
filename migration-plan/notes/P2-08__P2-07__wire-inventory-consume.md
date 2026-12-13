@@ -3,7 +3,7 @@
 - To: P2-08
 - From: P2-07
 - Date: 2026-12-13
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -15,3 +15,5 @@ Legacy InventoryProduct books a decrease with `ConsumeProduct($productId, $amoun
 `mp adopt web/src/server/services/stock/bookings/inventory/service.ts` and replace `consumeNotYetPorted` with a call to your `consumeProduct(ctx, productId, amount, spoiled=false, transactionType=inventory-correction, defaults otherwise)`, returning its transaction id; drop the `consume` option and its two tests in `inventory/service.int.test.ts` (replace them with a real decrease test). Shared helpers for you in `bookings/common`: `TRANSACTION_TYPE`, `bookingIds(ctx, options)` (uniqid), `stockLogRow`, `stockRow`, `productExists`, `locationExists`, `bookingUserId`, `addDays`, `isLooseNull`, `phpFloat`; `compactStockEntries` in `bookings/compact`; test helpers in `common/testing.ts` (`legacyBooking`, `legacyCompact`, `sqlInsert`, `BOOKING_TABLES`).
 
 ## Resolution
+
+Done by P2-08: inventoryProduct calls consumeProduct(amount, spoiled false, inventory-correction); the `consume` option and `InventoryConsume` type are gone; the decrease tests now book a real consumption.

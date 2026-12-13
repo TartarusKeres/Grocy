@@ -25,7 +25,12 @@ export function legacyConsumeEntry(
   oracle: SqliteOracle,
   id: number,
   take: number,
-  log: { transaction_id: string; transaction_type?: string; spoiled?: number; recipe_id?: number | null },
+  log: {
+    transaction_id: string;
+    transaction_type?: string;
+    spoiled?: number;
+    recipe_id?: number | null;
+  },
 ): void {
   const e = nextUseRow(oracle, id);
   oracle.exec(
@@ -49,7 +54,10 @@ export function legacyConsumeEntry(
     }),
   );
   if (take >= Number(e.amount)) oracle.exec(`DELETE FROM stock_next_use WHERE id = ${id}`);
-  else oracle.exec(`UPDATE stock_next_use SET ${set({ amount: Number(e.amount) - take })} WHERE id = ${id}`);
+  else
+    oracle.exec(
+      `UPDATE stock_next_use SET ${set({ amount: Number(e.amount) - take })} WHERE id = ${id}`,
+    );
 }
 
 /** One OpenProduct round on entry `id` (split: `restStockId` for the new unopened entry). */
@@ -104,7 +112,12 @@ export function legacyTransferEntry(
   oracle: SqliteOracle,
   id: number,
   move: number,
-  opts: { transaction_id: string; correlation_id: string; to: number; best_before_date: string | null },
+  opts: {
+    transaction_id: string;
+    correlation_id: string;
+    to: number;
+    best_before_date: string | null;
+  },
 ): void {
   const e = nextUseRow(oracle, id);
   const whole = move >= Number(e.amount);
@@ -135,7 +148,9 @@ export function legacyTransferEntry(
       `UPDATE stock_next_use SET ${set({ location_id: opts.to, best_before_date: opts.best_before_date })} WHERE id = ${id}`,
     );
   } else {
-    oracle.exec(`UPDATE stock_next_use SET ${set({ amount: Number(e.amount) - move })} WHERE id = ${id}`);
+    oracle.exec(
+      `UPDATE stock_next_use SET ${set({ amount: Number(e.amount) - move })} WHERE id = ${id}`,
+    );
     oracle.exec(
       sqlInsert("stock", {
         product_id: e.product_id!,

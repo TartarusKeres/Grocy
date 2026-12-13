@@ -23,6 +23,9 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/services/stock/bookings/open/**`
 - `web/src/server/services/stock/bookings/transfer/**`
 - `web/src/server/services/stock/bookings/undo/**`
+- `web/src/server/services/stock/bookings/inventory/service.ts` (adopted from P2-07: wire consumeProduct into inventoryProduct (note wire-inventory-consume from P2-07))
+- `web/src/server/services/stock/bookings/inventory/service.int.test.ts` (adopted from P2-07: wire consumeProduct into inventoryProduct (note wire-inventory-consume from P2-07))
+- `web/src/server/services/stock/bookings/inventory/index.ts` (adopted from P2-07: drop InventoryConsume export (note wire-inventory-consume))
 
 ## Read first
 

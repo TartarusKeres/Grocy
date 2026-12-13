@@ -43,7 +43,11 @@ describe("consumeProduct: legacy parity (edge)", () => {
   it("specific stock entry, inventory-correction, given transaction id", () =>
     parity(
       "edge",
-      (oracle) => legacyConsumeEntry(oracle, 3, 400, { transaction_id: "tx", transaction_type: "inventory-correction" }),
+      (oracle) =>
+        legacyConsumeEntry(oracle, 3, 400, {
+          transaction_id: "tx",
+          transaction_type: "inventory-correction",
+        }),
       (_repo, ctx) =>
         consumeProduct(
           ctx,
@@ -78,7 +82,8 @@ describe("consumeProduct: legacy parity (edge)", () => {
 
   it("sub-product substitution: a child's entry is used first when it is next in line", () => {
     // Pasta (5): own entry 6 made later than Spaghetti (6) entry 7 (3); Penne entries removed
-    const setup = "UPDATE stock SET amount = 3, best_before_date = '2999-12-31', purchased_date = '2026-01-16' WHERE id = 6";
+    const setup =
+      "UPDATE stock SET amount = 3, best_before_date = '2999-12-31', purchased_date = '2026-01-16' WHERE id = 6";
     return parity(
       "edge",
       (oracle) => {
@@ -87,11 +92,15 @@ describe("consumeProduct: legacy parity (edge)", () => {
         legacyConsumeEntry(oracle, 7, 3, { transaction_id: "id0001" });
       },
       async (repo, ctx) => {
-        await repo.update("stock", { id: 6 }, {
-          amount: 3,
-          best_before_date: "2999-12-31",
-          purchased_date: "2026-01-16",
-        });
+        await repo.update(
+          "stock",
+          { id: 6 },
+          {
+            amount: 3,
+            best_before_date: "2999-12-31",
+            purchased_date: "2026-01-16",
+          },
+        );
         await repo.delete("stock", { id: { $in: [28, 29] } });
         return consumeProduct(ctx, 5, { amount: 3, allowSubproductSubstitution: true }, ids());
       },
