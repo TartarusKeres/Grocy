@@ -42,16 +42,28 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Chore card (last tracked, next estimated, tracked count, last done by, average frequency), battery card (last charged, next estimated, charge cycles), inline month calendar card (used on the shopping list page).
+- [ ] Chore card (last tracked, next estimated, tracked count, last done by, average frequency), battery card (last charged, next estimated, charge cycles), inline month calendar card (used on the shopping list page). _(not applicable: ADR-011)_
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/components/grocy/cards/chore-card/`, client components):
+- `ChoreCard({ choreId, now?, className? })`: port of chorecard.blade.php/js. Header "Chore overview" with "Chore journal" (→ `/choresjournal?chore=<id>`) and edit (→ `/chore/<id>`) buttons, disabled while `choreId` is null or loading. Body: name, description (nl2br, sanitised via RichTextContent), Tracked count, Average execution frequency (humanized), Last tracked (+ "Today"/"x days ago"; date cut for track_date_only), Last done by (hidden when CHORES_ASSIGNMENTS is off).
+- `ChoreCardDialog({ choreId, onClose, now? })`: the legacy `asModal` variant (open while choreId is not null, Close button). Use it for the chores overview's `.chorecard-trigger` links.
+- `useChoreDetails(choreId)` + `choreDetailsQueryKey(choreId)` (`["chores", id, "details"]`): invalidate after track/undo so the card refreshes (legacy called `ChoreCard.Refresh` after tracking).
+- `fetchChoreDetails`, `ChoreDetails` (typed with the real `tracked_count` key; OpenAPI says `track_count`), pure `choreCardView(details, now)` and `nl2br`.
+- `formatDuration(ms)` added to `@/lib/format` (moment `duration().humanize()`).
+- `battery-card/`, `calendar-card/`: dropped markers only (ADR-011).
+
+**Decision** `p4-12-chore-card`: legacy fields only (no "next estimated" despite the task text); journal is a plain link, not an embedded dialog.
+
+**Tips**: the card reads the feature flag via `useOptionalShell` (defaults on outside the shell). Wrap tests in `QueryProvider` + `TooltipProvider`; stable test ids `chore-card-name|tracked-count|average-frequency|last-tracked|last-done-by`.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-59db · Chore card (ChoreCard + ChoreCardDialog, useChoreDetails, formatDuration); battery/calendar cards dropped by ADR-011
