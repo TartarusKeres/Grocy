@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  formatDuration,
   formatPrintTimestamp,
   formatRelativeTime,
   formatTimeago,
@@ -45,5 +46,17 @@ describe("formatTimeago", () => {
   it("parses local legacy timestamps", () => {
     expect(parseLocalDateTime("2026-12-13 12:00:00")?.getTime()).toBe(now.getTime());
     expect(formatPrintTimestamp(now)).toBe("12/13/2026 12:00 PM");
+  });
+});
+
+describe("formatDuration", () => {
+  it("matches moment duration().humanize()", () => {
+    const h = 36e5;
+    expect(formatDuration(0)).toBe("a few seconds");
+    expect(formatDuration(1.4 * h)).toBe("an hour");
+    expect(formatDuration(30 * h)).toBe("a day");
+    expect(formatDuration(16 * h * 24)).toBe("16 days");
+    expect(formatDuration(30 * h * 24)).toBe("a month");
+    expect(formatDuration(400 * h * 24)).toBe("a year");
   });
 });

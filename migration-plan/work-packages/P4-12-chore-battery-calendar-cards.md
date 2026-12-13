@@ -28,6 +28,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/components/grocy/cards/chore-card/**`
 - `web/src/components/grocy/cards/battery-card/**`
 - `web/src/components/grocy/cards/calendar-card/**`
+- `web/src/lib/format/date.ts` (adopted from P1-10: export moment humanize (duration without suffix) for the chore card's average frequency)
 
 ## Read first
 
