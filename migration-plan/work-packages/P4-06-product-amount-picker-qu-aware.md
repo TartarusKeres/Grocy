@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
 | Size | M |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P4-02](P4-02-form-kit-number-input.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md) |
 | Unblocks | [P5-05](P5-05-pages-products-list-product-barcode-form.md), [P5-06](P5-06-page-product-form.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md), [P5-14](P5-14-pages-recipe-form-ingredient-form-recipe-setting.md) |

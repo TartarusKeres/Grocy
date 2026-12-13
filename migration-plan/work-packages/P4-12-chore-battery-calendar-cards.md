@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
 | Size | S |
-| Model | sonnet |
-| Effort | low |
+| Model | opus |
+| Effort | xhigh |
 | Release | B3 |
 | Depends on | [P1-13](P1-13-design-system-application-shell.md), [P3-09](P3-09-api-chores.md) |
 | Unblocks | [P5-16](P5-16-pages-chores-overview-tracking-journal-list-form.md) |

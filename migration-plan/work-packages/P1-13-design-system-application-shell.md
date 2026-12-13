@@ -5,7 +5,7 @@
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
 | Size | L |
 | Model | opus |
-| Effort | medium |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P1-02](P1-02-shared-contracts-registries-full-stub-skeleton.md), [P1-03](P1-03-configuration-feature-flags-clock-logging.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md) |
 | Unblocks | [P4-01](P4-01-datatable-component-replaces-datatables-net.md), [P4-02](P4-02-form-kit-number-input.md), [P4-09](P4-09-charts-rich-text.md), [P4-10](P4-10-camera-barcode-scanner.md), [P4-12](P4-12-chore-battery-calendar-cards.md), [P6-01](P6-01-client-runtime-behaviours-web-manifest.md) |

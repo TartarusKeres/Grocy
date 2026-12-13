@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [3 – REST API (compatibility layer)](../phases/phase-3-rest-api.md) |
 | Size | S |
-| Model | sonnet |
-| Effort | low |
+| Model | opus |
+| Effort | xhigh |
 | Release | B4 |
 | Depends on | [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-17](P2-17-external-barcode-lookup-plugins.md) |
 | Unblocks | [P4-10](P4-10-camera-barcode-scanner.md), [P8-03](P8-03-performance-large-datasets.md), [P8-04b](P8-04b-security-review-full.md) |

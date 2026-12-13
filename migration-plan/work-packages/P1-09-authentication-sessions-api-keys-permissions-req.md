@@ -5,7 +5,7 @@
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
 | Size | M |
 | Model | opus |
-| Effort | medium |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P1-03](P1-03-configuration-feature-flags-clock-logging.md), [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md), [P1-06](P1-06-mongoose-models-b-users-auth-recipes-meal-plan-c.md) |
 | Unblocks | [P2-01](P2-01-users-user-settings-permission-administration.md), [P2-03](P2-03-quantity-units-conversion-engine.md), [P2-04](P2-04-products-barcodes-integrity-rules-merge-copy.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md), [P2-06](P2-06-stock-history-prices-journals-caches.md), [P2-07](P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-08](P2-08-stock-bookings-ii-consume-open-transfer-undo.md), [P2-09](P2-09-shopping-lists.md), [P2-10](P2-10-recipes-resolution-read-models-integrity.md), [P2-11](P2-11-recipes-operations.md), [P2-12](P2-12-meal-plan.md), [P2-13](P2-13-chores.md), [P2-17](P2-17-external-barcode-lookup-plugins.md), [P2-18](P2-18-files-image-processing.md), [P2-19](P2-19-grocycode-barcode-images.md), [P2-19a](P2-19a-grocycode-parse-format.md), [P2-21](P2-21-system-info-changelog-fresh-install-bootstrap.md), [P5-01](P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) |

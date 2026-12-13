@@ -5,7 +5,7 @@
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
 | Size | L |
 | Model | opus |
-| Effort | medium |
+| Effort | xhigh |
 | Release | B3 |
 | Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-01](P2-01-users-user-settings-permission-administration.md), [P2-08](P2-08-stock-bookings-ii-consume-open-transfer-undo.md) |
 | Unblocks | [P3-09](P3-09-api-chores.md) |

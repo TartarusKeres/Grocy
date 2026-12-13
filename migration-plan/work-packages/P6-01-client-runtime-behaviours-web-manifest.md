@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [6 – Cross-cutting features](../phases/phase-6-cross-cutting.md) |
 | Size | M |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | B5 |
 | Depends on | [P1-13](P1-13-design-system-application-shell.md), [P2-21](P2-21-system-info-changelog-fresh-install-bootstrap.md) |
 | Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |

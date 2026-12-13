@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [5 – UI pages](../phases/phase-5-ui-pages.md) |
 | Size | L |
-| Model | sonnet |
-| Effort | high |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P3-02](P3-02-api-generic-entity-endpoints-objects-userfields.md), [P4-05](P4-05-entity-pickers-location-shopping-location-recipe.md), [P4-06](P4-06-product-amount-picker-qu-aware.md), [P4-09](P4-09-charts-rich-text.md), [FIX-001](FIX-001-verify-base-ui-capture-notes.md) |
 | Unblocks | [P2-18](P2-18-files-image-processing.md), [P8-02a](P8-02a-e2e-journeys-base.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |

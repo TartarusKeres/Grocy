@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [7 – Data migration & operations](../phases/phase-7-data-migration-ops.md) |
 | Size | M |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P1-01](P1-01-scaffold-web-next-js-typescript-tooling-ci.md), [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md) |
 | Unblocks | [GATE-BASE](GATE-BASE-human-go-no-go-base-version.md), [P7-04](P7-04-documentation-admin-developer.md), [P7-04a](P7-04a-deployment-guide-base.md) |

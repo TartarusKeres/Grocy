@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
 | Size | M |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P1-13](P1-13-design-system-application-shell.md) |
 | Unblocks | [P4-07](P4-07-product-card.md), [P5-06](P5-06-page-product-form.md), [P5-11](P5-11-pages-stock-journal-journal-summary-spendings-re.md), [P5-13](P5-13-page-recipes-overview.md), [P5-14](P5-14-pages-recipe-form-ingredient-form-recipe-setting.md) |

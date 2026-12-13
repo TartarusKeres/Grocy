@@ -3,7 +3,7 @@
 - To: HUMAN
 - From: P1-01 (agent-4094)
 - Date: 2026-12-11
-- Status: open
+- Status: decided
 - Urgency: soon
 
 ## Context
@@ -29,3 +29,5 @@ P1-01 scaffolded `web/` with the latest stable releases on 2026-12-11. Some choi
 12. **Proposal: make `web/pnpm-workspace.yaml` shared-append** (PROTOCOL section 6, like `package.json`). pnpm 12 refuses to install a dependency with build scripts until it is listed in `allowBuilds`, so any WP that adds such a dependency has to edit this file. Suggested rule: *append `allowBuilds` entries only; on conflict, keep both sides*.
 
 ## Resolution
+
+2026-12-13 (plan update, decide-and-log): all defaults stand: Node 26 + pnpm 12.29.0 (now installed by `mp setup`), TypeScript 6.0, held majors, Cache Components off, Tailwind via PostCSS, the ownership changes in item 9, `node .next/standalone/server.js` for P7-03. Item 12 adopted: `allowBuilds` entries in `web/pnpm-workspace.yaml` are shared-append (PROTOCOL 6). Item 11 (first CI run) is for the human to glance at.

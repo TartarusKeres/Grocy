@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
 | Size | L |
-| Model | sonnet |
-| Effort | high |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-03](P2-03-quantity-units-conversion-engine.md) |
 | Unblocks | [P2-05](P2-05-stock-current-stock-read-models-queries.md), [P2-17](P2-17-external-barcode-lookup-plugins.md), [P3-05](P3-05-api-stock-bookings-undo-merge-copy.md) |

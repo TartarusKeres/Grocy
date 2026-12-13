@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
 | Size | M |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P5-01](P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md), [P5-02](P5-02-pages-users-permissions-sessions-user-settings.md), [P5-04](P5-04-pages-locations-shopping-locations-product-group.md), [P5-05](P5-05-pages-products-list-product-barcode-form.md), [P5-06](P5-06-page-product-form.md), [P5-07](P5-07-pages-stock-overview-stock-entries-entry-form-la.md), [P5-08](P5-08-page-purchase.md), [P5-09](P5-09-page-consume.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-11](P5-11-pages-stock-journal-journal-summary-spendings-re.md), [P5-12](P5-12-pages-shopping-list-list-form-item-form-settings.md) |
 | Unblocks | [GATE-BASE](GATE-BASE-human-go-no-go-base-version.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md) |

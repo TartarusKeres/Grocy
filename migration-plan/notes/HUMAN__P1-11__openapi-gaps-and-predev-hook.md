@@ -3,7 +3,7 @@
 - To: HUMAN
 - From: P1-11
 - Date: 2026-12-12
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -16,3 +16,5 @@ P1-11 generator (`web/scripts/gen-api-types.ts`).
 2. Please add to `web/package.json` (P1-01's file): `"gen:api": "tsx scripts/gen-api-types.ts"`, `"predev": "pnpm gen:api"`, `"prebuild": "pnpm gen:api"`. `src/generated/openapi.d.ts` is committed, so it works without it.
 
 ## Resolution
+
+2026-12-13 (plan update): 1. accepted as is (the spec stays untouched). 2. scheduled as FIX-002, which adds the three scripts; adding scripts to `web/package.json` is now shared-append for every WP (PROTOCOL 6).

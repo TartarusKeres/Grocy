@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
 | Size | M |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P4-02](P4-02-form-kit-number-input.md) |
 | Unblocks | [P5-08](P5-08-page-purchase.md), [P5-10](P5-10-pages-transfer-inventory.md), [P5-16](P5-16-pages-chores-overview-tracking-journal-list-form.md) |

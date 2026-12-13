@@ -5,7 +5,7 @@
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
 | Size | L |
 | Model | opus |
-| Effort | high |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-03](P2-03-quantity-units-conversion-engine.md), [P2-04](P2-04-products-barcodes-integrity-rules-merge-copy.md) |
 | Unblocks | [P2-06](P2-06-stock-history-prices-journals-caches.md), [P2-07](P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-09](P2-09-shopping-lists.md), [P2-10](P2-10-recipes-resolution-read-models-integrity.md), [P2-19b](P2-19b-grocycode-barcode-images-label-page.md), [P3-04](P3-04-api-stock-reads-stock-entry.md) |

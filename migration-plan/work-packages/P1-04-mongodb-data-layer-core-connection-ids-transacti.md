@@ -5,7 +5,7 @@
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
 | Size | L |
 | Model | opus |
-| Effort | high |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P1-02](P1-02-shared-contracts-registries-full-stub-skeleton.md), [P1-03](P1-03-configuration-feature-flags-clock-logging.md) |
 | Unblocks | [P1-05](P1-05-mongoose-models-a-master-data-stock-shopping-lis.md), [P1-06](P1-06-mongoose-models-b-users-auth-recipes-meal-plan-c.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P7-03](P7-03-docker-compose-backups-upgrades.md) |

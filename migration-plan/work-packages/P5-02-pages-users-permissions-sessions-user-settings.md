@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [5 – UI pages](../phases/phase-5-ui-pages.md) |
 | Size | M |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P2-01](P2-01-users-user-settings-permission-administration.md), [P4-01](P4-01-datatable-component-replaces-datatables-net.md), [FIX-001](FIX-001-verify-base-ui-capture-notes.md) |
 | Unblocks | [P8-02a](P8-02a-e2e-journeys-base.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04a](P8-04a-security-smoke-review-base.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |

@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
 | Size | M |
-| Model | sonnet |
-| Effort | low |
+| Model | opus |
+| Effort | xhigh |
 | Release | B4 |
 | Depends on | [P2-19a](P2-19a-grocycode-parse-format.md), [P4-11](P4-11-page-templates-ux-patterns.md), [P2-05](P2-05-stock-current-stock-read-models-queries.md) |
 | Unblocks | — |

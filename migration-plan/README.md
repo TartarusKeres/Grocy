@@ -2,7 +2,7 @@
 
 This directory is the plan, the task board and the shared memory for moving Grocy from PHP (Slim 4, Blade, LessQL/SQLite, jQuery) to a **Next.js + TypeScript** web app on **MongoDB/Mongoose**. Several AI agents work through it in parallel, in small work packages (WPs). Each WP owns its files exclusively, so no two agents ever do the same work or edit the same file.
 
-> **New here?** If you are an agent, follow the repo-root `CLAUDE.md` (auto-loaded) and start with `node migration-plan/tools/mp ready`. If you are the human orchestrator, read the "For the human" section below.
+> **New here?** If you are an agent, follow the repo-root `CLAUDE.md` and start with `node migration-plan/tools/mp next`. If you are the human orchestrator, read the "For the human" section below.
 >
 > **Scope and order changed in [ADR-011](decisions/ADR-011-scope-reduction.md):** English only, several features dropped, no third-party API compatibility, fresh installs only, and work ordered by [release](RELEASES.md) so a base version works first.
 
@@ -14,9 +14,11 @@ The human may change these. Agents must follow the current values.
 |---|---|---|
 | Integration branch | `nextjs-migration` | Holds the plan, the status board and all merged work. Create it from the commit that adds this directory. |
 | Merge mode | `direct` | `direct`: an agent merges its own WP branch into the integration branch once all checks pass. `pr`: the agent opens a PR, sets status `review`, and the human merges. |
+| Agent tier | `opus/xhigh` | The one model/effort every remaining WP is sized for (2026-12-13: per-WP model routing retired). `mp lint` holds every live row to it. |
+| Human decisions | `decide-and-log` | Agents never wait for the human: they decide by the rule in PROTOCOL 9, record it with `mp decide`, and continue. `mp review` lists what to look at. Only GATE-BASE, GATE-2 and `--stuck` WPs wait for the human. |
 | WP branch pattern | `wp/<WP-ID>-<short-slug>` | One branch per WP, cut from the integration branch. |
-| Max WPs per agent at once | 1 | An agent holds at most one `in-progress` WP. |
-| Stale claim after | 24 h without a STATUS update | Only the human may reassign a stale claim. |
+| Max WPs per agent at once | 1 | An agent holds at most one `in-progress` WP; it chains WPs one after another (`mp next`) while its context allows. |
+| Stale claim after | claimed ≥ 2 days ago and no push to the WP branch for 24 h | `mp next` takes it over automatically and continues from the branch. |
 
 ## Fixed decisions (summary)
 
@@ -33,16 +35,16 @@ The human may change these. Agents must follow the current values.
 | Config | Same setting names, defaults and override precedence as `config-dist.php` | [ADR-009](decisions/ADR-009-configuration.md) |
 | Data flow | Server Components read through services. The client writes through the public `/api` | [ADR-010](decisions/ADR-010-read-write-paths.md) |
 | Scope | Base version first, then upgrade releases; dropped features listed in ADR-011 | [ADR-011](decisions/ADR-011-scope-reduction.md), [RELEASES.md](RELEASES.md) |
-| Sizing | Every WP has a Model and Effort; agents claim only matching WPs | [PROTOCOL 4a](PROTOCOL.md) |
+| Agents | One tier for every WP (`opus/xhigh`); agents chain WPs and never wait for the human (decide and log) | [PROTOCOL 4a, 9](PROTOCOL.md) |
 
 ## Map of this directory
 
 | Path | What it is | Who edits it |
 |---|---|---|
 | [README.md](README.md) | This index, project settings, phase overview | human |
-| [AGENT_PROMPT.md](AGENT_PROMPT.md) | Prompt for each new agent session (`mp launch <ID>` prints a targeted one) | human |
+| [AGENT_PROMPT.md](AGENT_PROMPT.md) | The one prompt for every agent session | human |
 | [RELEASES.md](RELEASES.md) | Delivery order: base version, upgrades B1–B5, hardening C | human (tables generated) |
-| [tools/](tools/mp) | `mp`: picking, claiming, briefs, targeted extraction, checks, merging, graph generation, lint | human |
+| [tools/](tools/mp) | `mp`: the agent loop (`next`, `handoff`, `done`), toolchain (`setup`, `check`, `test`, `pnpm`), legacy answers (`page`, `php`, `sql`, `fixture`, `sqlite`, `oracle`, `nextdoc`), autonomy (`decide`, `adopt`, `review`), plan generation and lint. `mp help` | human |
 | `../CLAUDE.md` | Short agent rules, auto-loaded by Claude Code | human |
 | [PROTOCOL.md](PROTOCOL.md) | Rules for claiming, ownership, git, Definition of Done and plan changes | human |
 | [STATUS.md](STATUS.md) | **Live board and source of truth.** One row per WP: size, model, effort, release, dependencies, status, owner, branch, date | each agent, own row only, through `mp` |
@@ -56,7 +58,7 @@ The human may change these. Agents must follow the current values.
 
 ## Phases and releases at a glance
 
-Phases group WPs by kind of work. **Releases decide the order** ([RELEASES.md](RELEASES.md)): `base` → `B1` files & pictures → `B2` recipes & meal plan → `B3` chores → `B4` barcode extras → `B5` runtime behaviours → `C` hardening & cutover. Only dependencies decide when a WP can start; `mp ready` ranks by release first. Counts, critical path and waves are generated by `mp graph` into [phases/README.md](phases/README.md) and [RELEASES.md](RELEASES.md).
+Phases group WPs by kind of work. **Releases decide the order** ([RELEASES.md](RELEASES.md)): `base` → `B1` files & pictures → `B2` recipes & meal plan → `B3` chores → `B4` barcode extras → `B5` runtime behaviours → `C` hardening & cutover. Only dependencies decide when a WP can start; `mp next` / `mp ready` rank by release first. Counts, critical path and waves are generated by `mp graph` into [phases/README.md](phases/README.md) and [RELEASES.md](RELEASES.md).
 
 | # | Phase | Purpose |
 |---|---|---|
@@ -81,13 +83,13 @@ Phases group WPs by kind of work. **Releases decide the order** ([RELEASES.md](R
 
 ## For the human
 
-1. Accept or reject [ADR-011](decisions/ADR-011-scope-reduction.md), then review **GATE-1** (contracts, stubs and ADRs; dropped scope does not need review).
-2. Start agents per WP: `node migration-plan/tools/mp ready --all` shows what is ready, `mp launch <ID>` prints the exact model, effort and prompt (CLI: `claude --model … --effort …`; cloud: `create_session` with model and effort).
+1. ADR-011 and GATE-1 are done. Agents now work without you until **GATE-BASE**.
+2. Start agents with the prompt in [AGENT_PROMPT.md](AGENT_PROMPT.md), on `opus` at `xhigh` effort (`mp launch` prints the CLI line). Preferably start the session on the `nextjs-migration` branch. Each agent claims the next ready WP, finishes it, and chains to the next while its context allows. Several agents may run at once: claims are locked through git. `mp ready` shows how much work is ready in parallel.
 3. Your duties:
-   - GATE-1 now; **GATE-BASE** when the base version runs on your server; GATE-2 before PHP removal.
-   - Answer `notes/HUMAN__*.md` (including escalation notes from `mp release --escalate`).
-   - Reassign stale claims (`mp status --status in-progress`).
-   - Accept or reject Proposed ADRs.
+   - **GATE-BASE** when the base version runs on your server; GATE-2 before PHP removal. `mp review` and `mp next` (exit 5) tell you when a gate is the only thing left.
+   - When convenient, run `mp review`: decisions agents took (`Status: decided`; overrule with a FIX WP), open questions, and **parked** WPs (`--stuck`, the only agent state that waits for you: resolve the note to unpark).
+   - Nothing for stale claims: `mp next` takes over a claim whose branch has not moved for 24 h (PROTOCOL 11).
+   - Accept or reject Proposed ADRs (they are listed in `mp review` as decisions).
 4. Progress: `mp status --release base`, [RELEASES.md](RELEASES.md), `notes/`. CI runs `mp lint` and the `mp` tests on every plan change.
 
 ## Plan maintenance

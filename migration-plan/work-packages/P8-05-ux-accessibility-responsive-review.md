@@ -5,7 +5,7 @@
 | Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
 | Size | M |
 | Model | opus |
-| Effort | medium |
+| Effort | xhigh |
 | Release | C |
 | Depends on | all P5 |
 | Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |

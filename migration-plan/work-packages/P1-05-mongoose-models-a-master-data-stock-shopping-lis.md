@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [1 – Foundation](../phases/phase-1-foundation.md) |
 | Size | M |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P1-04](P1-04-mongodb-data-layer-core-connection-ids-transacti.md) |
 | Unblocks | [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) |

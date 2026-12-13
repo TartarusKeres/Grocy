@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
 | Size | M |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | B4 |
 | Depends on | [P1-13](P1-13-design-system-application-shell.md), [P4-04](P4-04-product-picker-barcode-workflows.md), [P4-11](P4-11-page-templates-ux-patterns.md), [P3-06](P3-06-api-printing-external-barcode-lookup.md) |
 | Unblocks | — |

@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [2 – Domain core (server)](../phases/phase-2-domain-core.md) |
 | Size | L |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [GATE-1](GATE-1-human-review-contracts-stubs-and-adrs.md), [P1-09](P1-09-authentication-sessions-api-keys-permissions-req.md), [P1-10](P1-10-localization-gettext-po-locale-resolution-format.md), [P1-12](P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P1-08](P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
 | Unblocks | [P5-01](P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md), [P6-01](P6-01-client-runtime-behaviours-web-manifest.md), [P8-04a](P8-04a-security-smoke-review-base.md) |

@@ -72,5 +72,5 @@ These conventions apply to all code under `web/` and `oracle/`. Lint enforces th
 
 ## Git
 
-- WP branches are named `wp/<ID>-<slug>` (`mp claim` creates them). Commit messages are `<ID>: <imperative summary>` with the trailer `Agent: <agent>`. Plan-only commits use `plan: …`.
+- WP branches are named `wp/<ID>-<slug>` (`mp next` creates them). Commit messages are `<ID>: <imperative summary>` with the trailer `Agent: <agent>`. Plan-only commits use `plan: …`.
 - Keep commits focused. Never mix plan edits with code (PROTOCOL section 8).

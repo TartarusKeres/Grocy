@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [5 – UI pages](../phases/phase-5-ui-pages.md) |
 | Size | L |
-| Model | sonnet |
-| Effort | high |
+| Model | opus |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P4-11](P4-11-page-templates-ux-patterns.md), [P4-03](P4-03-date-time-pickers-with-grocy-shortcuts.md), [P4-04](P4-04-product-picker-barcode-workflows.md), [P4-06](P4-06-product-amount-picker-qu-aware.md), [P4-07](P4-07-product-card.md), [P3-05](P3-05-api-stock-bookings-undo-merge-copy.md), [FIX-001](FIX-001-verify-base-ui-capture-notes.md) |
 | Unblocks | [P8-02a](P8-02a-e2e-journeys-base.md), [P8-02b](P8-02b-e2e-journeys-upgrades.md), [P8-04b](P8-04b-security-review-full.md), [P8-05](P8-05-ux-accessibility-responsive-review.md) |

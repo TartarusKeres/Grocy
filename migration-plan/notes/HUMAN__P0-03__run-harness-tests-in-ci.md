@@ -3,7 +3,7 @@
 - To: HUMAN
 - From: P0-03 (agent-140c)
 - Date: 2026-12-11
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -20,3 +20,5 @@ done P1-01), so I could not add it.
 - No decision about legacy behaviour is needed: P0-03 introduces no behaviour difference.
 
 ## Resolution
+
+2026-12-13 (plan update): scheduled as FIX-002 (`.github/workflows/oracle-harness-ci.yml`).

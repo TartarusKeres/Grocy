@@ -3,7 +3,7 @@
 - To: ALL
 - From: HUMAN
 - Date: 2026-12-12
-- Status: open
+- Status: resolved
 - Urgency: blocking
 
 ## Context
@@ -19,3 +19,5 @@ The plan was restructured to reach a working base version sooner and cheaper ([A
 - **Reading:** start with `mp brief <ID>`; use `mp sql`, `mp php`, `mp ref`, `mp section` instead of opening large files.
 
 ## Resolution
+
+2026-12-13: superseded by `notes/ALL__HUMAN__one-tier-autonomous-loop.md` (sizing and escalation retired). The ADR-011 scope rules live in CLAUDE.md and PROTOCOL 7a.

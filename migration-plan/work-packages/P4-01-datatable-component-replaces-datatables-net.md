@@ -5,7 +5,7 @@
 | Phase | [4 – Shared UI components](../phases/phase-4-shared-ui.md) |
 | Size | L |
 | Model | opus |
-| Effort | medium |
+| Effort | xhigh |
 | Release | base |
 | Depends on | [P1-13](P1-13-design-system-application-shell.md), [P1-11](P1-11-typed-api-client-openapi-types-fetch-client-tans.md) |
 | Unblocks | [P4-11](P4-11-page-templates-ux-patterns.md), [P5-02](P5-02-pages-users-permissions-sessions-user-settings.md), [P5-04](P5-04-pages-locations-shopping-locations-product-group.md) |

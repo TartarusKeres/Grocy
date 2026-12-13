@@ -24,7 +24,7 @@ The owner of this migration runs Grocy for their own household on a home server.
 5. **Fresh installs only.** No SQLite importer, no config.php conversion, no upgrade path from the PHP app.
 6. **Releases.** Work is ordered by release (`base`, `B1`…`B5`, `C`) in [RELEASES.md](../RELEASES.md). The base version ends with a new human gate, GATE-BASE.
 7. **Merges and splits.** P3-01, P3-03, P3-07 and P3-11 are merged into P2-21, P2-01, P2-09 and P2-18. P0-04, P2-19, P7-04, P8-02 and P8-04 are split into base and later parts. P4-09 (charts & rich text) moves into the base version because the product card, product form and spendings report need it.
-8. **Sized WPs.** Every WP carries a Model (haiku/sonnet/opus) and Effort (low/medium/high/xhigh). `mp claim` refuses a session whose model or effort does not match; escalation moves a WP one tier up (PROTOCOL 4a).
+8. **Sized WPs.** Every WP carries a Model (haiku/sonnet/opus) and Effort (low/medium/high/xhigh). `mp claim` refuses a session whose model or effort does not match; escalation moves a WP one tier up (PROTOCOL 4a). _Superseded 2026-12-13 (human decision): one agent tier, `opus/xhigh`, for every remaining WP; no tier matching or escalation. See README "Agent tier" and PROTOCOL 4a._
 9. **Tooling.** `migration-plan/tools/mp` replaces whole-file reading of the plan and the legacy sources (`mp brief`, `mp sql`, `mp php`, `mp ref`, `mp section`) and performs the git steps of the protocol. A Claude Code hook blocks whole-file reads of the largest files.
 
 Not changed: integer ids that mirror legacy tables (ADR-002) and writes through `/api` (ADR-010); both are frozen in the P1-02 contracts.

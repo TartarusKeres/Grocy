@@ -4,8 +4,8 @@
 |---|---|
 | Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
 | Size | S |
-| Model | sonnet |
-| Effort | medium |
+| Model | opus |
+| Effort | xhigh |
 | Release | C |
 | Depends on | all P3 |
 | Unblocks | [GATE-2](GATE-2-human-go-no-go-for-cutover.md) |
