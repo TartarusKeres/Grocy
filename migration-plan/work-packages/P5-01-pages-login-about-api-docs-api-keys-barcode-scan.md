@@ -36,6 +36,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/tests/helpers/playwright.ts` (adopted from P1-12: P5-01: login page works; deploy guide first sign-in (note from P7-04a); useLogin re-logs in after a fixture reset; specs need a session since P1-09)
 - `web/tests/e2e/shell.spec.ts` (adopted from P1-13: P5-01: login page works; deploy guide first sign-in (note from P7-04a); useLogin re-logs in after a fixture reset; specs need a session since P1-09)
 - `web/tests/e2e/ui-gallery.spec.ts` (adopted from P4-11: P5-01: login page works; deploy guide first sign-in (note from P7-04a); useLogin re-logs in after a fixture reset; specs need a session since P1-09)
+- `web/eslint.config.mjs` (adopted from P1-01: P5-01: Playwright helpers useFixture/useLogin are not React hooks; turn rules-of-hooks off for e2e specs)
 
 ## Read first
 

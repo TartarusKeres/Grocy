@@ -301,6 +301,15 @@ const eslintConfig = defineConfig([
       "no-console": "off",
     },
   },
+  {
+    // Playwright specs are not React: `useFixture` / `useLogin` (tests/helpers/playwright.ts) follow
+    // Playwright's `test.use` naming, not the rules of hooks (P5-01).
+    name: "grocy/e2e",
+    files: ["tests/e2e/**", "tests/helpers/playwright.ts"],
+    rules: {
+      "react-hooks/rules-of-hooks": "off",
+    },
+  },
   prettier,
 ]);
 
