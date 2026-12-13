@@ -45,26 +45,39 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] 5 `printlabel` routes, `/api/print/shoppinglist/thermal`, `/api/stock/barcodes/external-lookup/{barcode}` (`add` query param).
+- [ ] 5 `printlabel` routes, `/api/print/shoppinglist/thermal`, `/api/stock/barcodes/external-lookup/{barcode}` (`add` query param). _(not applicable: ADR-011)_
 
 ### Operations (see [api-endpoints.md](../reference/api-endpoints.md))
 
-- [ ] `GET /api/stock/barcodes/external-lookup/{barcode}` (MASTER_DATA_EDIT) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/products/{productId}/printlabel` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/entry/{entryId}/printlabel` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/recipes/{recipeId}/printlabel` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/chores/{choreId}/printlabel` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/print/shoppinglist/thermal` (SHOPPINGLIST) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/batteries/{batteryId}/printlabel` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `GET /api/stock/barcodes/external-lookup/{barcode}` (MASTER_DATA_EDIT) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/products/{productId}/printlabel` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/entry/{entryId}/printlabel` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/recipes/{recipeId}/printlabel` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/chores/{choreId}/printlabel` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/print/shoppinglist/thermal` (SHOPPINGLIST) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/batteries/{batteryId}/printlabel` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- `web/src/app/api/stock/barcodes/external-lookup/[barcode]/route.ts`: `GET` (MASTER_DATA_EDIT) = port of `StockApiController::ExternalBarcodeLookup`. Calls `externalBarcodeLookup(ctx, barcode, add)` from `@/server/services/barcode-lookup` and returns its output as JSON (`null` when nothing was found; with add, the output carries the new product `id`).
+- `route.int.test.ts` next to it (edge fixture, a user `.mjs` plugin in a temp data path, Demo plugin): output, add=true, add=1, null, duplicate name, plugin errors, missing plugin, 403.
+- The 5 `printlabel` routes and `/api/print/shoppinglist/thermal` keep their stubs with `// Dropped by ADR-011`.
+
+**Decisions**: `p3-06-lookup-errors-and-add`.
+
+**Deviations**: none from legacy. Note `add=1` does NOT add (legacy compares the string query value with int 1); only `add=true` adds. Every thrown Error (plugin, network, constraint) answers 400 `{error_message}` like legacy's catch-all; HttpErrors keep their status.
+
+**Tips for dependants**
+- Stock pages (product form "lookup" flow): call `GET /api/stock/barcodes/external-lookup/{barcode}?add=true`, then open the product edit page with the returned `id`; a `null` body means nothing found.
+- Route tests that need a plugin: write a `.mjs` file into `<tmp>/plugins/` and set `ctx.config.dataPath` plus `settings.STOCK_BARCODE_LOOKUP_PLUGIN` (see this route's test).
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-911c · External barcode lookup API route with integration tests; print routes marked dropped (ADR-011)
