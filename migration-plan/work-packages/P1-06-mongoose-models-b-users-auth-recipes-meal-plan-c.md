@@ -58,8 +58,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Same rules as P1-05.
-- [ ] `permission_hierarchy` and the internal meal plan section (id -1) are seed data, see P2-21; the model only defines structure.
+- [x] Same rules as P1-05.
+- [x] `permission_hierarchy` and the internal meal plan section (id -1) are seed data, see P2-21; the model only defines structure.
 
 ## Out of scope
 
@@ -67,8 +67,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Same as P1-05 for this table list.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Same as P1-05 for this table list.
 
 ## Notes & pitfalls
 
@@ -76,8 +76,29 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/server/db/models/`, all built with `legacySchema`/`legacyModel` from `../schema`):
+- Implemented: `users`, `sessions`, `user_permissions`, `permission_hierarchy`, `user_settings`, `recipes`, `recipes_pos`, `recipes_nestings`, `meal_plan`, `meal_plan_sections`, `chores`, `chores_log`. Every legacy column 1:1 in legacy order; TEXT/DATE/DATETIME -> String, numeric -> Number; NOT NULL -> required ('' accepted); TABLE_SCHEMA defaults (e.g. `meal_plan.section_id` -1, `type` 'recipe', `chores.period_interval` 1, `active` 1).
+- Dropped by ADR-011 (stubModel body kept, `// Dropped by ADR-011`): `api_keys`, `batteries`, `battery_charge_cycles`, `equipment`, `task_categories`, `tasks`, `userentities`, `userfield_values`, `userfields`, `userobjects`.
+- Tests: `models-b.int.test.ts` (adopted): columns/affinity/NOT NULL, defaults, unique + legacy indexes, CHECK texts, UNIQUE/NOT NULL via repository, partial unique index on `sessions.token_hash`, dropped tables stay stubs.
+
+**Indexes**
+- Unique (partial on non-null, `ux_<table>_<cols>`): `users.username`, `sessions.token_hash`, `user_permissions(user_id, permission_id)`, `permission_hierarchy.name`, `user_settings(user_id, key)`, `recipes_nestings(recipe_id, includes_recipe_id)`, `meal_plan_sections.name`, `chores.name`.
+- Legacy: `ix_chores_performance1` (_id, active), `ix_chores_log_performance1` (chore_id, undone, tracked_time), `ix_recipes` (name, type), `ix_sessions_performance1` (token_type, token_hash).
+
+**CHECK constraints**: `checkIn` for active/undone/skipped/done/round_up; `chores.period_interval > 0` is a custom validator with message `CHECK constraint failed: period_interval > 0` (NULL passes).
+
+**Decisions**: `p1-06-model-mapping` (period_interval validator, `id` -> `_id` in legacy indexes, dropped stubs). Adopted `models-b.int.test.ts`.
+
+**Deviations**: none beyond P1-05's (no expression indexes needed here).
+
+**Tips for dependants**
+- **P2-21** seeds `permission_hierarchy` rows and the internal `meal_plan_sections` row id -1 (name stored as `''`); the models define structure only. `''` in `meal_plan_sections.name` is a UNIQUE value (a second `''` conflicts), NULL is not.
+- **P1-09**: `sessions.token_hash` is unique; look sessions up by (token_type, token_hash) to use `ix_sessions_performance1`.
+- `user_settings.row_updated_timestamp` is only defaulted on insert; updating it is a hook/service concern.
+- Query with `modelFor(ctx.database, "<table>")` in read models; write via the repository.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-ee6e · Implemented 12 Mongoose models (users/auth, recipes, meal plan, chores) with unique/legacy indexes and CHECK validators; marked 10 ADR-011 dropped stubs; added models-b.int.test.ts
