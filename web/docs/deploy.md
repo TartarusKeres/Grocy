@@ -38,12 +38,11 @@ Compose variables go in the shell or in `web/.env` (not `docker/.env`):
 
 ## 2. First sign-in
 
-The login page and the first-run setup are not finished yet (work packages P5-01 and
-P2-21). When they are, a fresh database gets the user `admin` with password `admin`, like
-legacy Grocy: sign in, then change the password under **Manage users**.
+On first start, a fresh database gets the user `admin` with password `admin`, like legacy
+Grocy. Open the app, sign in on the login page, then change the password under
+**Manage users**.
 
-Until then, pick one of the authentication modes from section 4 that needs no login form:
-reverse-proxy authentication (recommended), or `GROCY_DISABLE_AUTH=true` on a trusted network.
+Reverse-proxy authentication and `GROCY_DISABLE_AUTH=true` (section 4) skip the login page.
 
 ## 3. Configuration
 

@@ -37,7 +37,10 @@ export type E2ETest = TestType<
 const WEB_DIR = fileURLToPath(new URL("../..", import.meta.url));
 const SEED_CLI = path.join(WEB_DIR, "tests/helpers/cli/seed-fixture.ts");
 
-/** Fixture logins (oracle/fixtures/README.md): `admin`/`admin` everywhere; `edge` users: `test`. */
+/**
+ * Fixture logins (oracle/fixtures/README.md): user 1 has password `admin` everywhere, but its name is
+ * `admin` only in `empty` and `edge` (`demo`: "Demo User"); `edge` users alice/bob/carol: `test`.
+ */
 export const FIXTURE_LOGINS = {
   admin: { username: "admin", password: "admin" },
   alice: { username: "alice", password: "test" },
@@ -51,6 +54,7 @@ export type FixtureLogin = keyof typeof FIXTURE_LOGINS;
  * seeding in a child Node process with the `react-server` condition, so the server modules load.
  */
 export async function resetFixture(fixture: FixtureName): Promise<void> {
+  fixtureGeneration++;
   // Asynchronous on purpose: a blocked event loop would stall an in-process MongoMemoryReplSet.
   await promisify(execFile)(
     process.execPath,
@@ -58,6 +62,9 @@ export async function resetFixture(fixture: FixtureName): Promise<void> {
     { cwd: WEB_DIR, env: process.env },
   );
 }
+
+/** Counts fixture resets in this worker: a reset deletes the sessions of earlier logins. */
+let fixtureGeneration = 0;
 
 /** Resets the database to `fixture` once before the tests of this spec file. */
 export function useFixture(test: E2ETest, fixture: FixtureName): void {
@@ -107,11 +114,15 @@ export async function authStorageState(
 
 /** Runs the tests of this spec file logged in as `login` (default `admin`). */
 export function useLogin(test: E2ETest, login: FixtureLogin = "admin"): void {
-  let state: Promise<string> | undefined;
+  // Playwright sets up this fixture once before the `beforeAll` hooks (useFixture) too, so a login
+  // cached before a fixture reset would carry a deleted session: log in again after each reset.
+  let state: { generation: number; file: Promise<string> } | undefined;
   test.use({
     storageState: async ({ browser, baseURL }, provide) => {
-      state ??= authStorageState(browser, baseURL, login);
-      await provide(await state);
+      if (state?.generation !== fixtureGeneration) {
+        state = { generation: fixtureGeneration, file: authStorageState(browser, baseURL, login) };
+      }
+      await provide(await state.file);
     },
   });
 }

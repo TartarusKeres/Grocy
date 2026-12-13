@@ -1,9 +1,9 @@
 // Owner WP: P5-01
 // Legacy route (reference/ui-routes.md):
 //   GET /manageapikeys -> OpenApiController::ApiKeysList (views/manageapikeys.blade.php, public/viewjs/manageapikeys.js)
-// Stub created by P1-02: Not implemented (WP P5-01)
-import { NotMigrated } from "@/components/placeholder/not-migrated";
+// Dropped by ADR-011: no API docs page and no API keys; the route answers 404.
+import { notFound } from "next/navigation";
 
-export default function Page() {
-  return <NotMigrated wp="P5-01" legacyRoute="/manageapikeys" />;
+export default function Page(): never {
+  notFound();
 }

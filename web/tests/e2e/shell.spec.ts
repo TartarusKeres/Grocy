@@ -4,6 +4,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+import { useFixture, useLogin } from "../helpers/playwright";
+
+// Pages need a session since P1-09: seed `edge` (user admin/admin) and log in (P5-01).
+test.describe.configure({ mode: "default", timeout: 90_000 });
+useFixture(test, "edge");
+useLogin(test);
+
 test("/ redirects to the entry page inside the shell", async ({ page }) => {
   await page.goto("./");
   await expect(page).toHaveURL(/\/stockoverview$/);

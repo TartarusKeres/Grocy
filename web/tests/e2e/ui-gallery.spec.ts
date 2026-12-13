@@ -5,6 +5,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+import { useFixture, useLogin } from "../helpers/playwright";
+
+// Pages need a session since P1-09: seed `edge` (user admin/admin) and log in (P5-01).
+test.describe.configure({ mode: "default", timeout: 90_000 });
+useFixture(test, "edge");
+useLogin(test);
+
 const galleryEnabled = !process.env.CI || process.env.GROCY_UI_GALLERY === "1";
 
 test.describe("UI gallery", () => {

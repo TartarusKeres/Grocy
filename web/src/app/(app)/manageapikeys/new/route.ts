@@ -1,9 +1,7 @@
 // Owner WP: P5-01
 // Legacy route (reference/ui-routes.md):
 //   GET /manageapikeys/new -> OpenApiController::CreateNewApiKey
-// Stub created by P1-02: Not implemented (WP P5-01)
-import { notImplementedResponse } from "@/lib/not-implemented";
-
+// Dropped by ADR-011: no API keys; the route answers 404.
 export function GET(): Response {
-  return notImplementedResponse("P5-01");
+  return new Response("Not Found", { status: 404 });
 }
