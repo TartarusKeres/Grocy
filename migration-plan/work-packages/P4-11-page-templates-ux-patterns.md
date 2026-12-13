@@ -33,19 +33,47 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Templates: ListPage (title, primary action, filters, DataTable), EditPage (form, works as page and as dialog), OverviewPage (status summary chips/filters + table/cards), BookingPage (form + side card, scanner-first focus order), JournalPage (filters + paging + undo), SettingsPage (grouped user settings with auto-save).
-- [ ] Dev-only UI gallery page showing every shared component and template.
-- [ ] Refine ui-guidelines.md with concrete examples.
+- [x] Templates: ListPage (title, primary action, filters, DataTable), EditPage (form, works as page and as dialog), OverviewPage (status summary chips/filters + table/cards), BookingPage (form + side card, scanner-first focus order), JournalPage (filters + paging + undo), SettingsPage (grouped user settings with auto-save).
+- [x] Dev-only UI gallery page showing every shared component and template.
+- [x] Refine ui-guidelines.md with concrete examples.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Gallery renders all templates with sample data.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Gallery renders all templates with sample data.
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/components/grocy/page-templates/`, import from `@/components/grocy/page-templates`):
+- `PageHeader`, `PageActionButton` (`PageAction` = `{label, icon?, href? | onSelect?, disabled?}`), `EmptyState`.
+- `FilterBar` (`onClear` → "Clear filter"), `SearchFilter`, `SelectFilter` (`""` = "All"), `SwitchFilter` ("Show disabled").
+- `ListPage` (title, `primaryAction`, `actions`, `filters`, children = DataTable). Server-compatible.
+- `EditPage` (page: max 720 px; `mode="dialog" open onOpenChange` renders in a Dialog), `EditSection` (Card / plain in dialog), `EditFooter` (Save first, Cancel via `cancelHref`/`onCancel`/closes dialog; sticky on mobile), `useEditPageMode()`.
+- `OverviewPage` + `StatusSummary` (chips `{id,label,count,tone,hideWhenZero?}`, single select, `aria-pressed`).
+- `BookingPage` (`sideCard` aside on ≥ lg, collapsible below), `showBookingToast({message, onUndo?, afterUndo?})`.
+- `JournalPage` (`filters`, `pager`), `JournalPager`, `useJournalUndo()({run, onDone, confirm?})`.
+- `SettingsPage`, `SettingsGroup`, `SettingSwitch|Number|Select|Text` (`settingKey`), `useAutoSaveSetting(key, debounceMs)`, `SavedIndicator`.
+- `DetailPage` (list + detail side by side on ≥ lg, one at a time with "Back" below).
+- `STATUS_ROW_CLASS`, `STATUS_DOT_CLASS`, `UNDONE_ROW_CLASS`, `StatusTone`.
+- Dev gallery `web/src/app/(dev)/ui-gallery/` (`/ui-gallery`): every template with sample data plus DataTable (P4-01 entry), form kit, NumberInput, DatePicker, rich text, charts, buttons/tones/toasts/confirm/skeleton. In-memory user settings.
+- Tests: `page-templates.test.tsx` (15), `ui-gallery/enabled.test.ts`, e2e `web/tests/e2e/ui-gallery.spec.ts` (adopted from nobody): renders all templates, dialog, chips, booking Undo + refocus, settings Saved, axe.
+- `ui-guidelines.md`: new section "Using the templates (P4-11)".
+
+**Decisions**: `p4-11-journal-undo-confirm`, `p4-11-ui-gallery-dev-only`, `p4-11-settings-autosave`, `p4-11-data-table-stable-default-sort`.
+
+**Deviations**: journal undo confirms (legacy did not); settings show a "Saved" indicator; gallery 404 in production unless `GROCY_UI_GALLERY=1`.
+
+**Fix outside Owns**: adopted `data-table/data-table.tsx` from P4-01: `defaultSort` defaulted to a fresh `[]` per render → infinite sync render loop (page froze on first mousedown) for any DataTable without `defaultSort`.
+
+**Tips**:
+- Memoise `data`; keep `columns` and `defaultSort` module-level or memoised.
+- Forms in an EditPage dialog over another page need explicit field `id`s (GrocyForm ids default to the field name).
+- Booking pages: `GrocyForm initialFocus="<picker>"`, then in `onSubmit` call `showBookingToast` and `form.reset(...)`: focus returns to the picker.
+- Undo of a booking/journal row: pass the API call as `onUndo`/`run`; errors show the API `error_message`.
+- Settings pages need no Save button; use legacy setting keys and legacy labels.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-5732 · Page templates (List/Edit/Overview/Booking/Journal/Settings/Detail), dev UI gallery with all shared components, ui-guidelines examples; fixed DataTable defaultSort render loop
