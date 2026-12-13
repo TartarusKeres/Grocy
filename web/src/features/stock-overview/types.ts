@@ -169,6 +169,8 @@ export interface StockEntryFormData {
   readonly locations: readonly NamedOption[];
   readonly shoppingLocations: readonly NamedOption[];
   readonly today: string;
+  /** Where saving or cancelling goes (`?returnto=`, default `/stockentries`). */
+  readonly returnTo: string;
 }
 
 /** One table of `/locationcontentsheet`. */

@@ -122,8 +122,7 @@ export function LocationContentSheet({ data }: { readonly data: LocationContentS
                 <TableRow key={`${row.product_id}`}>
                   <TableCell className="whitespace-nowrap">{row.product_name}</TableCell>
                   <TableCell className="whitespace-nowrap">
-                    {row.amount_text}{" "}
-                    <span className="text-xs italic">{row.opened_text}</span>
+                    {row.amount_text} <span className="text-xs italic">{row.opened_text}</span>
                   </TableCell>
                   <TableCell />
                 </TableRow>

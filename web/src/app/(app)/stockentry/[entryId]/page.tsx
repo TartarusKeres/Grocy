@@ -10,9 +10,9 @@ import { getPageRequestContext } from "@/server/auth";
 
 export const metadata: Metadata = { title: "Edit stock entry" };
 
-export default async function Page({ params }: PageProps<"/stockentry/[entryId]">) {
+export default async function Page({ params, searchParams }: PageProps<"/stockentry/[entryId]">) {
   const ctx = await getPageRequestContext();
-  const data = await loadStockEntryForm(ctx, (await params).entryId);
+  const data = await loadStockEntryForm(ctx, (await params).entryId, await searchParams);
   if (!data) notFound();
   return <StockEntryEditPage data={data} />;
 }

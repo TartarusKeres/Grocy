@@ -50,7 +50,13 @@ function DateWithTimeago({ date, relative }: { readonly date: string; readonly r
   );
 }
 
-function PriceCell({ text, title }: { readonly text: string | null; readonly title: string | null }) {
+function PriceCell({
+  text,
+  title,
+}: {
+  readonly text: string | null;
+  readonly title: string | null;
+}) {
   return text ? <span title={title ?? undefined}>{text}</span> : null;
 }
 
@@ -94,9 +100,7 @@ function buildColumns(
           {row.no_own_stock ? null : (
             <span>
               {row.amount_text}{" "}
-              {row.opened_text ? (
-                <span className="text-xs italic">{row.opened_text}</span>
-              ) : null}
+              {row.opened_text ? <span className="text-xs italic">{row.opened_text}</span> : null}
             </span>
           )}
           {row.aggregated_text !== null ? (
@@ -511,7 +515,12 @@ export function StockOverview({ data, formatOptions }: StockOverviewProps) {
             onChange={setGroup}
             options={data.productGroups.map((g) => ({ value: g.name, label: g.name }))}
           />
-          <SelectFilter label="Status" value={status} onChange={setStatus} options={statusOptions} />
+          <SelectFilter
+            label="Status"
+            value={status}
+            onChange={setStatus}
+            options={statusOptions}
+          />
         </FilterBar>
       }
     >

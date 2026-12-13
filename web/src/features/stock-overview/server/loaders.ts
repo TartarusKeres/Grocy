@@ -394,10 +394,18 @@ export async function loadStockEntries(
   };
 }
 
+/** A local path to return to (open redirects are refused). */
+function returnTo(value: string | undefined): string {
+  return value !== undefined && value.startsWith("/") && !value.startsWith("//")
+    ? value
+    : "/stockentries";
+}
+
 /** Port of StockController::StockEntryEditForm; `null` for an unknown entry id. */
 export async function loadStockEntryForm(
   ctx: RequestContext,
   entryId: string,
+  sp: SearchParams = {},
 ): Promise<StockEntryFormData | null> {
   if (!phpIsNumeric(entryId)) return null;
   const repo = createRepository(ctx);
@@ -409,7 +417,9 @@ export async function loadStockEntryForm(
     activeOptions(ctx, "shopping_locations"),
   ]);
   const unit = product
-    ? ((await repo.findOne("quantity_units", { id: num(product.qu_id_stock) })) as unknown as Raw | null)
+    ? ((await repo.findOne("quantity_units", {
+        id: num(product.qu_id_stock),
+      })) as unknown as Raw | null)
     : null;
   return {
     entry: {
@@ -429,6 +439,7 @@ export async function loadStockEntryForm(
     locations,
     shoppingLocations,
     today: ctx.clock.today(),
+    returnTo: returnTo(param(sp, "returnto")),
   };
 }
 

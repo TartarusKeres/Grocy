@@ -2,7 +2,7 @@
 // Owner WP: P5-07
 // Legacy: views/stockentries.blade.php, public/viewjs/stockentries.js
 import { PackageOpenIcon, PencilIcon, UtensilsIcon } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 
@@ -67,8 +67,7 @@ function buildColumns(
       mobilePriority: 2,
       cell: (row) => (
         <span>
-          {row.amount_text}{" "}
-          {row.opened ? <span className="text-xs italic">Opened</span> : null}
+          {row.amount_text} {row.opened ? <span className="text-xs italic">Opened</span> : null}
         </span>
       ),
     },
@@ -128,6 +127,7 @@ export interface StockEntriesProps {
 
 export function StockEntries({ data, formatOptions }: StockEntriesProps) {
   const router = useRouter();
+  const here = `${usePathname()}?${useSearchParams().toString()}`.replace(/\?$/, "");
   const [productId, setProductId] = useState(data.productId);
   const [location, setLocation] = useState("");
   const [cardProductId, setCardProductId] = useState<number | null>(null);
@@ -225,7 +225,7 @@ export function StockEntries({ data, formatOptions }: StockEntriesProps) {
       label: "Edit stock entry",
       icon: <PencilIcon />,
       inline: true,
-      href: `/stockentry/${row.id}`,
+      href: `/stockentry/${row.id}?returnto=${encodeURIComponent(here)}`,
     });
     if (f.shoppingList) {
       actions.push({

@@ -13,7 +13,12 @@ import {
   TextField,
   useGrocyForm,
 } from "@/components/grocy/form";
-import { EditFooter, EditPage, EditSection, showBookingToast } from "@/components/grocy/page-templates";
+import {
+  EditFooter,
+  EditPage,
+  EditSection,
+  showBookingToast,
+} from "@/components/grocy/page-templates";
 import { LocationPicker, ShoppingLocationPicker } from "@/components/grocy/pickers";
 import { useFeatureFlag } from "@/components/providers/shell";
 import { useUserSetting } from "@/components/providers/user-settings";
@@ -63,10 +68,8 @@ export function StockEntryEditPage({ data }: { readonly data: StockEntryFormData
     },
   });
 
-  const back = () => {
-    if (window.history.length > 1) router.back();
-    else router.push("/stockentries");
-  };
+  // A fresh navigation (not history back) so the list shows the saved values.
+  const back = () => router.push(data.returnTo);
 
   return (
     <EditPage title="Edit stock entry">

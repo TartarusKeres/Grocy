@@ -63,7 +63,12 @@ export function StockSettingsForm({ data }: { readonly data: StockSettingsData }
       </SettingsGroup>
 
       <SettingsGroup title="Stock overview">
-        <SettingNumber settingKey="stock_due_soon_days" label="Due soon days" min={1} decimals={0} />
+        <SettingNumber
+          settingKey="stock_due_soon_days"
+          label="Due soon days"
+          min={1}
+          decimals={0}
+        />
         <SettingSwitch
           settingKey="show_icon_on_stock_overview_page_when_product_is_on_shopping_list"
           label="Show an icon if the product is already on the shopping list"
