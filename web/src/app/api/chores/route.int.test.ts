@@ -17,7 +17,8 @@ const as = (permissions: string[] = Object.values(PERMISSION)) => {
 };
 
 const { GET } = await import("./route");
-const current = async (query = "") => read(await GET(apiRequest("GET", `/chores${query}`), routeContext()));
+const current = async (query = "") =>
+  read(await GET(apiRequest("GET", `/chores${query}`), routeContext()));
 
 describe("GET /api/chores", () => {
   it("returns chores_current rows with the assigned user", async () => {
