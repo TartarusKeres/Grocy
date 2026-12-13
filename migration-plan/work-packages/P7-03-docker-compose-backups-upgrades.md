@@ -30,6 +30,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/docker/**`
 - `web/scripts/backup.ts`
 - `web/.dockerignore` (adopted from nobody: Docker build context for web/Dockerfile (P7-03): excludes node_modules, .next, env files and tests)
+- `web/scripts/backup.test.ts` (adopted from nobody: Unit tests of web/scripts/backup.ts (P7-03), next to the source per conventions)
 
 ## Read first
 
