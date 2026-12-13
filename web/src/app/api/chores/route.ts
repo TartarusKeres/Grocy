@@ -1,7 +1,14 @@
 // Owner WP: P3-09
 // Legacy operations (reference/api-endpoints.md):
 //   GET /api/chores -> ChoresApiController::Current (permissions: —)
-// Stub created by P1-02: Not implemented (WP P3-09)
-import { stubApiRoute } from "@/server/contracts/stubs";
+import { apiResponse, apiRoute } from "@/server/api";
+import { getCurrent } from "@/server/services/chores";
+import { filterRows } from "@/server/services/stock/api";
 
-export const { GET, OPTIONS } = stubApiRoute("P3-09", ["GET"]);
+/** Port of `ChoresApiController::Current` (filterable). */
+export const { GET, OPTIONS } = apiRoute({
+  GET: {
+    handler: async ({ ctx, searchParams }) =>
+      apiResponse(filterRows(await getCurrent(ctx), searchParams, { view: "chores_current" })),
+  },
+});

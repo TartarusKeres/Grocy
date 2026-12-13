@@ -33,6 +33,9 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/api/chores/executions/[executionId]/undo/route.ts`
 - `web/src/app/api/chores/executions/calculate-next-assignments/route.ts`
 - `web/src/app/api/chores/route.ts`
+- `web/src/server/services/chores/api.ts` (adopted from P2-13: chores API request helpers and route tests next to owned routes)
+- `web/src/app/api/chores/**/route.int.test.ts` (adopted from nobody: chores API request helpers and route tests next to owned routes)
+- `web/src/app/api/chores/route.int.test.ts` (adopted from nobody: chores API request helpers and route tests next to owned routes)
 
 ## Read first
 

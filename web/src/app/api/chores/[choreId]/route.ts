@@ -1,7 +1,16 @@
 // Owner WP: P3-09
 // Legacy operations (reference/api-endpoints.md):
 //   GET /api/chores/{choreId} -> ChoresApiController::ChoreDetails (permissions: —)
-// Stub created by P1-02: Not implemented (WP P3-09)
-import { stubApiRoute } from "@/server/contracts/stubs";
+import { apiResponse, apiRoute } from "@/server/api";
+import { getChoreDetails } from "@/server/services/chores";
+import { asGenericError, requirePathId } from "@/server/services/stock/api";
 
-export const { GET, OPTIONS } = stubApiRoute("P3-09", ["GET"]);
+/** Port of `ChoresApiController::ChoreDetails`. */
+export const { GET, OPTIONS } = apiRoute({
+  GET: {
+    handler: async ({ ctx, params }) => {
+      const choreId = requirePathId(params.choreId, "Chore does not exist");
+      return apiResponse(await asGenericError(() => getChoreDetails(ctx, choreId)));
+    },
+  },
+});
