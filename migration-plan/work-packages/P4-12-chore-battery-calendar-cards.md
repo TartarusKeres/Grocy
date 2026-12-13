@@ -68,3 +68,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-59db · Chore card (ChoreCard + ChoreCardDialog, useChoreDetails, formatDuration); battery/calendar cards dropped by ADR-011
+- 2026-12-13 · agent-59db · Chore card (ChoreCard + ChoreCardDialog, useChoreDetails, formatDuration); battery/calendar cards dropped by ADR-011
