@@ -34,6 +34,20 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/hooks/quantity_unit_conversions/quantity_unit_conversions_INS.ts`
 - `web/src/server/hooks/quantity_unit_conversions/quantity_unit_conversions_UPD.ts`
 - `web/src/server/hooks/quantity_units/remove_conversions.ts`
+- `web/src/server/hooks/products/products_DELETE.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/hooks/products/products_INS.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/hooks/products/products_UPD.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/hooks/products/products_default_qu_conversions_INS.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/hooks/products/products_default_qu_conversions_UPD.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/hooks/quantity_unit_conversions/qu_conversions_custom_constraint_INS.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/hooks/quantity_unit_conversions/qu_conversions_custom_constraint_UPD.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/hooks/quantity_unit_conversions/quantity_unit_conversions_DEL.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/hooks/quantity_unit_conversions/quantity_unit_conversions_INS.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/hooks/quantity_unit_conversions/quantity_unit_conversions_UPD.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/hooks/quantity_units/remove_conversions.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/readmodels/product_qu_relations.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/readmodels/quantity_unit_conversions_resolved.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
+- `web/src/server/readmodels/quantity_units_resolved.int.test.ts` (adopted from nobody: parity tests of P2-03's own read models and hooks (convention: next to the source))
 
 ## Read first
 
