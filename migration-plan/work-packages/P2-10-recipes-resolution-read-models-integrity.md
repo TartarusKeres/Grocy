@@ -49,25 +49,25 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Recursive nesting resolution with servings scaling, ingredient resolution (stock amounts, QU conversion, substitutions, shopping list amounts, price factor, rounding, variable amounts), missing counts, recipe totals (costs, calories, `need_fulfilled`).
+- [x] Recursive nesting resolution with servings scaling, ingredient resolution (stock amounts, QU conversion, substitutions, shopping list amounts, price factor, rounding, variable amounts), missing counts, recipe totals (costs, calories, `need_fulfilled`).
 
 ### Read models (one checkbox per legacy view - see [db-views.md](../reference/db-views.md))
 
-- [ ] `recipes_missing_product_counts` (8 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `recipes_nestings_resolved` (25 SQL lines, recursive) -> parity test on `empty`, `demo`, `edge`
-- [ ] `recipes_pos_resolved` (137 SQL lines, exposed via /api/objects) -> parity test on `empty`, `demo`, `edge`
-- [ ] `recipes_resolved` (20 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `recipes_missing_product_counts` (8 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `recipes_nestings_resolved` (25 SQL lines, recursive) -> parity test on `empty`, `demo`, `edge`
+- [x] `recipes_pos_resolved` (137 SQL lines, exposed via /api/objects) -> parity test on `empty`, `demo`, `edge`
+- [x] `recipes_resolved` (20 SQL lines) -> parity test on `empty`, `demo`, `edge`
 
 ### Hooks (one checkbox per legacy trigger - see [db-triggers.md](../reference/db-triggers.md))
 
-- [ ] `recipes.cascade_recipe_removal` (AFTER DELETE, fire order 1/2) -> trigger-parity test
-- [ ] `recipes.recipes_desired_servings_default` (AFTER INSERT, fire order 1/1) -> trigger-parity test
-- [ ] `recipes.remove_recipe_from_meal_plans` (AFTER DELETE, fire order 2/2) -> trigger-parity test
-- [ ] `recipes_nestings.prevent_infinite_nested_recipes_INS` (BEFORE INSERT, fire order 1/2, RAISE) -> trigger-parity test
-- [ ] `recipes_nestings.prevent_infinite_nested_recipes_UPD` (BEFORE UPDATE, fire order 1/2, RAISE) -> trigger-parity test
-- [ ] `recipes_nestings.prevent_self_nested_recipes_INS` (BEFORE INSERT, fire order 2/2, RAISE) -> trigger-parity test
-- [ ] `recipes_nestings.prevent_self_nested_recipes_UPD` (BEFORE UPDATE, fire order 2/2, RAISE) -> trigger-parity test
-- [ ] `recipes_pos.recipes_pos_qu_id_default` (AFTER INSERT, fire order 1/1, RAISE) -> trigger-parity test
+- [x] `recipes.cascade_recipe_removal` (AFTER DELETE, fire order 1/2) -> trigger-parity test
+- [x] `recipes.recipes_desired_servings_default` (AFTER INSERT, fire order 1/1) -> trigger-parity test
+- [x] `recipes.remove_recipe_from_meal_plans` (AFTER DELETE, fire order 2/2) -> trigger-parity test
+- [x] `recipes_nestings.prevent_infinite_nested_recipes_INS` (BEFORE INSERT, fire order 1/2, RAISE) -> trigger-parity test
+- [x] `recipes_nestings.prevent_infinite_nested_recipes_UPD` (BEFORE UPDATE, fire order 1/2, RAISE) -> trigger-parity test
+- [x] `recipes_nestings.prevent_self_nested_recipes_INS` (BEFORE INSERT, fire order 2/2, RAISE) -> trigger-parity test
+- [x] `recipes_nestings.prevent_self_nested_recipes_UPD` (BEFORE UPDATE, fire order 2/2, RAISE) -> trigger-parity test
+- [x] `recipes_pos.recipes_pos_qu_id_default` (AFTER INSERT, fire order 1/1, RAISE) -> trigger-parity test
 
 ## Out of scope
 
@@ -75,8 +75,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Parity on `edge` fixture with 3-level nesting.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Parity on `edge` fixture with 3-level nesting.
 
 ## Notes & pitfalls
 
@@ -84,8 +84,27 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- `web/src/server/services/recipes/resolution/` (barrel `@/server/services/recipes/resolution`):
+  - `views.ts`: the 4 views in TS from raw values (SQLite semantics): `recipesNestingsResolvedRaw` / `computeRecipesNestingsResolved(repo|StockData)`, `recipesPosResolvedRaw` / `computeRecipesPosResolved(repo|StockData, volatileInput)`, `computeRecipesMissingProductCounts`, `recipesResolvedRaw` / `computeRecipesResolved`, `nestingWouldRecurse(repo, recipeId, includesRecipeId)`, `RECIPES_POS_RESOLVED_COLUMNS`, types `NestingResolved`, `RecipePosResolved`.
+  - `service.ts`: `getRecipesPosResolved(ctx)` (RecipesService::GetRecipesPosResolved), `getRecipesResolved(ctx, options?)` (GetRecipesResolved; customWhere = `options.where`/`query`), `volatileStatusInput(ctx)` (now + user's `stock_due_soon_days`).
+- Read models `recipes_nestings_resolved`, `recipes_pos_resolved`, `recipes_missing_product_counts`, `recipes_resolved`: row parity on empty/demo/edge (edge has 3-level nesting and mealplan-* internal recipes).
+- Hooks: `cascade_recipe_removal`, `recipes_desired_servings_default`, `remove_recipe_from_meal_plans`, `prevent_infinite_nested_recipes_INS/UPD`, `prevent_self_nested_recipes_INS/UPD`, `recipes_pos_qu_id_default`, each with a trigger-parity test (accept and RAISE cases, '' qu_id).
+
+**Decisions** (`mp decide p2-10-recipe-resolution`): FIFO replay of the recursive CTE with a cycle guard (legacy hangs on a cycle); GROUP_CONCAT order of `product_names_comma_separated` follows SQLite's automatic covering index (sorted by need_fulfilled, need_fulfilled_with_shopping_list, costs, calories, due_score, product_name); self-nesting quirk kept (accepted while recipes_nestings is empty); userfield cleanup dropped (ADR-011).
+
+**Gaps**
+- `remove_recipe_from_meal_plans` parity compares only `meal_plan`: legacy's meal_plan DELETE triggers (P2-12, stubs) rebuild mealplan-* recipes. Note sent to P2-12 (`recipe-delete-parity`).
+
+**Performance**: every view loads its tables and joins in memory (reuses P2-05/P2-06 stock views); the 12 parity tests run in ~10 s total.
+
+**Tips for dependants**
+- P2-11 (recipe operations: consume, add missing to shopping list): read `recipesPosResolvedRaw(createRepository(ctx, { raw: true }), await volatileStatusInput(ctx))` and filter by `recipe_id`; pass one `StockData` to share table reads.
+- Recipes pages/API: `recipes_resolved` and `recipes_pos_resolved` read models (via /api/objects too).
+- Housekeeping: resolved P3-02's note to P2-09 (already done by P2-09).
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-4708 · Recipe resolution: 4 read models (parity empty/demo/edge) and 8 recipe hooks with trigger-parity tests
