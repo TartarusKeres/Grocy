@@ -1,0 +1,10 @@
+{
+"name": "user_settings",
+"type": "table",
+"columns": ["id","user_id","key","value","row_created_timestamp","row_updated_timestamp"],
+"empty_strings": {},
+"rows": [
+{"id":1,"user_id":1,"key":"product_presets_location_id","value":"3","row_created_timestamp":"2026-01-15 12:00:00","row_updated_timestamp":"2026-01-15 12:00:00"},
+{"id":2,"user_id":1,"key":"product_presets_qu_id","value":"3","row_created_timestamp":"2026-01-15 12:00:00","row_updated_timestamp":"2026-01-15 12:00:00"}
+]
+}

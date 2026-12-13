@@ -1,0 +1,31 @@
+{
+"name": "cache__products_average_price",
+"type": "table",
+"columns": ["id","product_id","price"],
+"empty_strings": {},
+"rows": [
+{"id":70,"product_id":9,"price":4.678},
+{"id":80,"product_id":10,"price":3.1345},
+{"id":100,"product_id":12,"price":3.5119999999999996},
+{"id":110,"product_id":13,"price":2.6405000000000003},
+{"id":120,"product_id":14,"price":3.5645000000000002},
+{"id":130,"product_id":15,"price":2.8314999999999997},
+{"id":132,"product_id":20,"price":4.5025},
+{"id":142,"product_id":24,"price":1.1025},
+{"id":144,"product_id":25,"price":6.185},
+{"id":150,"product_id":23,"price":2.3633333333333333},
+{"id":154,"product_id":27,"price":4.495},
+{"id":156,"product_id":28,"price":2.875},
+{"id":158,"product_id":29,"price":1.7525000000000002},
+{"id":162,"product_id":1,"price":0.5375},
+{"id":164,"product_id":2,"price":0.92},
+{"id":167,"product_id":22,"price":3.5725},
+{"id":168,"product_id":11,"price":3.1725000000000003},
+{"id":2638,"product_id":3,"price":3.4125735294117647},
+{"id":2644,"product_id":4,"price":3.7339010989010992},
+{"id":2652,"product_id":7,"price":3.404103260869565},
+{"id":2660,"product_id":5,"price":3.2962666666666665},
+{"id":2664,"product_id":6,"price":3.352387640449438},
+{"id":2668,"product_id":8,"price":3.548506097560976}
+]
+}

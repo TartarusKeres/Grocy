@@ -1,0 +1,12 @@
+{
+"name": "batteries",
+"type": "table",
+"columns": ["id","name","description","used_in","charge_interval_days","row_created_timestamp","active"],
+"empty_strings": {},
+"rows": [
+{"id":1,"name":"Battery1","description":"Warranty ends 2023","used_in":"TV remote control","charge_interval_days":180,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":2,"name":"Battery2","description":"Warranty ends 2022","used_in":"Alarm clock","charge_interval_days":0,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":3,"name":"Battery3","description":"Warranty ends 2022","used_in":"Heat remote control","charge_interval_days":60,"row_created_timestamp":"2026-01-15 12:00:00","active":1},
+{"id":4,"name":"Battery4","description":"Warranty ends 2028","used_in":"Heat remote control","charge_interval_days":60,"row_created_timestamp":"2026-01-15 12:00:00","active":1}
+]
+}

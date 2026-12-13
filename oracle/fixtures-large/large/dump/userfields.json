@@ -1,0 +1,10 @@
+{
+"name": "userfields",
+"type": "table",
+"columns": ["id","entity","name","caption","type","show_as_column_in_tables","row_created_timestamp","config","sort_number","input_required","default_value"],
+"empty_strings": {},
+"rows": [
+{"id":1,"entity":"userentity-exampleuserentity","name":"customfield1","caption":"Custom field 1","type":"text-single-line","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":null,"input_required":0,"default_value":null},
+{"id":2,"entity":"userentity-exampleuserentity","name":"customfield2","caption":"Custom field 2","type":"text-single-line","show_as_column_in_tables":1,"row_created_timestamp":"2026-01-15 12:00:00","config":null,"sort_number":null,"input_required":0,"default_value":null}
+]
+}

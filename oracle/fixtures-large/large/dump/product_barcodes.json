@@ -1,0 +1,11 @@
+{
+"name": "product_barcodes",
+"type": "table",
+"columns": ["id","product_id","barcode","qu_id","amount","shopping_location_id","last_price","row_created_timestamp","note"],
+"empty_strings": {},
+"rows": [
+{"id":1,"product_id":8,"barcode":"22111968","qu_id":5,"amount":null,"shopping_location_id":null,"last_price":null,"row_created_timestamp":"2026-01-15 12:00:00","note":null},
+{"id":2,"product_id":8,"barcode":"22114358","qu_id":5,"amount":null,"shopping_location_id":null,"last_price":null,"row_created_timestamp":"2026-01-15 12:00:00","note":null},
+{"id":3,"product_id":4,"barcode":"42141099","qu_id":3,"amount":null,"shopping_location_id":null,"last_price":null,"row_created_timestamp":"2026-01-15 12:00:00","note":null}
+]
+}
