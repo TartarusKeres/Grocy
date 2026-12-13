@@ -45,6 +45,12 @@ Merged from [P3-07](P3-07-api-shopping-list.md) (ADR-011):
 - `web/src/server/objects/index.ts` (adopted from P3-02: P3-02 note: wire the products auto-add to the shopping list (AddMissingProductsToShoppingList))
 - `web/src/app/api/objects/[entity]/route.int.test.ts` (adopted from P3-02: P3-02 note: wire the products auto-add to the shopping list (AddMissingProductsToShoppingList))
 - `web/src/app/api/objects/[entity]/[objectId]/route.int.test.ts` (adopted from nobody: P3-02 note: wire the products auto-add to the shopping list (AddMissingProductsToShoppingList))
+- `web/src/app/api/stock/shoppinglist/**/route.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/hooks/shopping_list/shopping_list_defaults_INS.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/hooks/shopping_list/shopping_list_defaults_UPD.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/hooks/shopping_lists/remove_items_from_deleted_shopping_list.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/readmodels/shopping_lists_view.int.test.ts` (adopted from nobody: tests next to owned files)
+- `web/src/server/readmodels/uihelper_shopping_list.int.test.ts` (adopted from nobody: tests next to owned files)
 
 ## Read first
 
