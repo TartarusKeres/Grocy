@@ -8,7 +8,12 @@ import {
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 
-import { choreGrocycode, productGrocycode, recipeGrocycode, stockEntryGrocycode } from "@/lib/grocycode";
+import {
+  choreGrocycode,
+  productGrocycode,
+  recipeGrocycode,
+  stockEntryGrocycode,
+} from "@/lib/grocycode";
 import { createTestRequestContext } from "@/server/contracts/testing";
 
 import { parseSize, renderGrocycodePng, serveGrocycodeImage } from "./index";

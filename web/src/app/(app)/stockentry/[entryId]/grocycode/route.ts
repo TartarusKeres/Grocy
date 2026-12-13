@@ -1,4 +1,4 @@
-// Owner WP: P2-19
+// Owner WP: P2-19b
 // Legacy route (reference/ui-routes.md):
 //   GET /stockentry/{entryId}/grocycode -> StockController::StockEntryGrocycodeImage
 import { getPageRequestContext } from "@/server/auth";

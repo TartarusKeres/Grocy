@@ -4,7 +4,7 @@ import "server-only";
 import { crc32, deflateSync } from "node:zlib";
 
 // Default import: the ESM build's named `raw` export is the BWIPP "raw" symbology, not ToRaw.
-import bwipjs from "bwip-js";
+import bwipjs from "bwip-js/node";
 
 import { stockEntryGrocycode } from "@/lib/grocycode";
 import { clock } from "@/server/clock";
@@ -70,17 +70,17 @@ function renderDatamatrix(code: string, size: number): GreyImage {
   const frame = size - 2;
   const margin = Math.round(size * 0.01);
   const area = frame - margin * 2;
-  const module = Math.floor(area / symbol.pixx);
-  if (module < 1) {
+  const modulePx = Math.floor(area / symbol.pixx);
+  if (modulePx < 1) {
     // Legacy failed with a GD error (HTTP 500) when the symbol does not fit.
     throw new ValidationError(`The size ${size} is too small for this grocycode`);
   }
-  const pos = margin + Math.floor((area - symbol.pixx * module) / 2);
+  const pos = margin + Math.floor((area - symbol.pixx * modulePx) / 2);
   const img = blankImage(size, size);
   for (let y = 0; y < symbol.pixy; y++) {
     for (let x = 0; x < symbol.pixx; x++) {
       if (symbol.pixs[y * symbol.pixx + x]) {
-        fillRect(img, pos + x * module, pos + y * module, module, module);
+        fillRect(img, pos + x * modulePx, pos + y * modulePx, modulePx, modulePx);
       }
     }
   }
@@ -184,9 +184,7 @@ export async function getStockEntryGrocycode(
   entryId: string,
 ): Promise<string> {
   const id = Number(entryId);
-  const entry = Number.isInteger(id)
-    ? await createRepository(ctx).findOne("stock", { id })
-    : null;
+  const entry = Number.isInteger(id) ? await createRepository(ctx).findOne("stock", { id }) : null;
   if (!entry) throw new NotFoundError("Stock entry does not exist");
   return stockEntryGrocycode({ product_id: entry.product_id, stock_id: entry.stock_id });
 }
