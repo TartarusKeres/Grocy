@@ -1,7 +1,21 @@
 // Owner WP: P3-08
 // Legacy operations (reference/api-endpoints.md):
 //   GET /api/recipes/fulfillment -> RecipesApiController::GetRecipeFulfillment (permissions: —)
-// Stub created by P1-02: Not implemented (WP P3-08)
-import { stubApiRoute } from "@/server/contracts/stubs";
+import { apiResponse, apiRoute } from "@/server/api";
+import { getRecipesFulfillment } from "@/server/services/recipes/operations";
+import { asGenericError, filterRows } from "@/server/services/stock/api";
 
-export const { GET, OPTIONS } = stubApiRoute("P3-08", ["GET"]);
+/**
+ * Port of `RecipesApiController::GetRecipeFulfillment` without `recipeId`: every `recipes_resolved`
+ * row, filterable with the generic `query[]`/`order`/`limit`/`offset` parameters.
+ */
+export const { GET, OPTIONS } = apiRoute({
+  GET: {
+    handler: async ({ ctx, searchParams }) =>
+      apiResponse(
+        await asGenericError(async () =>
+          filterRows(await getRecipesFulfillment(ctx), searchParams, { view: "recipes_resolved" }),
+        ),
+      ),
+  },
+});
