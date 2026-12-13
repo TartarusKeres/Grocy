@@ -32,15 +32,15 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] TypeScript plugin interface equivalent to `BaseBarcodeLookupPlugin` (same output validation, same `__qu_factor_purchase_to_stock`, `__barcode`, `__image_url` handling).
-- [ ] Built-ins: OpenFoodFacts (HTTP via fetch, user agent generic, image download into product pictures), Demo.
-- [ ] User plugins: load ES modules from `data/plugins/*.mjs` (document the security implications); keep accepting `STOCK_BARCODE_LOOKUP_PLUGIN` names.
-- [ ] `externalBarcodeLookup(barcode, addFoundProduct)` creating product + barcode via the repository.
+- [x] TypeScript plugin interface equivalent to `BaseBarcodeLookupPlugin` (same output validation, same `__qu_factor_purchase_to_stock`, `__barcode`, `__image_url` handling).
+- [x] Built-ins: OpenFoodFacts (HTTP via fetch, user agent generic, image download into product pictures), Demo.
+- [x] User plugins: load ES modules from `data/plugins/*.mjs` (document the security implications); keep accepting `STOCK_BARCODE_LOOKUP_PLUGIN` names.
+- [x] `externalBarcodeLookup(barcode, addFoundProduct)` creating product + barcode via the repository.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] OpenFoodFacts plugin tested against recorded HTTP fixtures (no live network in CI).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] OpenFoodFacts plugin tested against recorded HTTP fixtures (no live network in CI).
 
 ## Notes & pitfalls
 
@@ -48,8 +48,25 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- `web/src/server/plugins/barcode-lookup/` (barrel `@/server/plugins/barcode-lookup`): `BarcodeLookupPlugin` `{ name, lookup(barcode, ctx) }` with `BarcodeLookupContext` `{ locations, quantityUnits, userSettings, fetch }` (types.ts); `lookupWithPlugin(plugin, barcode, ctx)` = port of `BaseBarcodeLookupPlugin::Lookup` (same validation and messages, `null` passthrough); `BarcodeLookupError` (GrocyError); built-ins `openFoodFactsBarcodeLookupPlugin` ("Open Food Facts", v2 API, legacy User-Agent, `product_name_en`) and `demoBarcodeLookupPlugin` ("Demo"); `loadBarcodeLookupPlugin(ctx)` = port of `LoadExternalBarcodeLookupPlugin`; PHP helpers `phpLooseEquals`, `isPhpNumeric`, `isPhpEmpty`.
+- User plugins: `<GROCY_DATAPATH>/plugins/<name>.mjs` (default export or `plugin`), preferred over built-ins, `STOCK_BARCODE_LOOKUP_PLUGIN` keeps legacy names. README.md next to the code: authoring, security, PHP to JS migration guide.
+- `web/src/server/services/barcode-lookup/` (barrel `@/server/services/barcode-lookup`): `externalBarcodeLookup(ctx, barcode, addFoundProduct, { fetch? })` → validated output or `null`; with add: name check, picture download (`downloadProductPicture`), product + barcode + conversion in one transaction, output gets `id`. `getExternalBarcodeLookupPluginName(ctx)`.
+- Tests: `plugins.test.ts` (validation, Demo, OFF against recorded HTTP in `__fixtures__/off-*.json`, loader incl. .mjs), `external-lookup.int.test.ts` (edge fixture, trigger parity of the created rows, pictures from data URI and recorded HTTP). `testing.ts`: `recordedExchange(name)`, `replayFetch(exchanges)` (fails any unrecorded request).
+
+**Decisions**: `p2-17-atomic-product-creation`, `p2-17-picture-file-name`, `p2-17-user-plugins-esm`.
+
+**Deviations**: atomic creation (legacy left product + barcode behind when the conversion insert failed); picture skipped when `IsValidFileName` rejects `<barcode>.<ext>`; English name field only; no demo/prerelease storage suffix.
+
+**Tips for dependants**
+- P3-06 (route): `add` is true only for `?add=true` or `add=1`; call `externalBarcodeLookup(ctx, barcode, add)` and answer 400 `{error_message}` for any `GrocyError` (BarcodeLookupError, ConstraintError from hooks). Permission MASTER_DATA_EDIT. Return `null` output as JSON `null`.
+- Stock pages (legacy `StockController::__construct`): `getExternalBarcodeLookupPluginName(ctx)` and use `''` on error.
+- P2-18 may swap the local `<dataPath>/storage/productpictures` write in `services/barcode-lookup/picture.ts` for its files service.
+- P7-04 (docs/deploy): mount `data/plugins/`; legacy PHP plugins must be ported to `.mjs` (see README.md migration table).
+- Tests that need HTTP: inject `fetch` via options; never let the global fetch run.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-b520 · Barcode lookup plugin interface, OpenFoodFacts and Demo built-ins, .mjs user plugins, externalBarcodeLookup service with recorded-HTTP tests
