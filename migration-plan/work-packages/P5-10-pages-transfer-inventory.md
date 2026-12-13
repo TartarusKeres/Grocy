@@ -37,20 +37,20 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Transfer (from/to location, specific entry, freezer handling hints), inventory (new amount, due date/price/location for added stock, difference preview).
-- [ ] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/transfer-inventory/`.
-- [ ] Reads via server-side services/read models; writes via the typed `/api` client.
-- [ ] Playwright smoke test per page (`web/tests/e2e/transfer-inventory.spec.ts`) covering the primary action.
+- [x] Transfer (from/to location, specific entry, freezer handling hints), inventory (new amount, due date/price/location for added stock, difference preview).
+- [x] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/transfer-inventory/`.
+- [x] Reads via server-side services/read models; writes via the typed `/api` client.
+- [x] Playwright smoke test per page (`web/tests/e2e/transfer-inventory.spec.ts`) covering the primary action.
 
 ### Routes (see [ui-routes.md](../reference/ui-routes.md))
 
-- [ ] `GET /transfer` -> `(app)/transfer/page.tsx` (legacy view `transfer`)
-- [ ] `GET /inventory` -> `(app)/inventory/page.tsx` (legacy view `inventory`)
+- [x] `GET /transfer` -> `(app)/transfer/page.tsx` (legacy view `transfer`)
+- [x] `GET /inventory` -> `(app)/inventory/page.tsx` (legacy view `inventory`)
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
 
 ## Handoff notes
 
@@ -71,3 +71,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-1b98 · Transfer and inventory pages (forms, prefills, undo, freezer hints, change preview), loaders, logic tests, e2e smoke
