@@ -48,31 +48,44 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Current stock, volatile stock (due soon days param), product details (incl. by barcode and grocycode), entries, locations, price history, location entries, booking/transaction lookup, stock entry GET/PUT.
+- [x] Current stock, volatile stock (due soon days param), product details (incl. by barcode and grocycode), entries, locations, price history, location entries, booking/transaction lookup, stock entry GET/PUT.
 
 ### Operations (see [api-endpoints.md](../reference/api-endpoints.md))
 
-- [ ] `GET /api/stock` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/entry/{entryId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `PUT /api/stock/entry/{entryId}` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/volatile` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/products/{productId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/products/{productId}/entries` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/products/{productId}/locations` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/products/{productId}/price-history` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/products/by-barcode/{barcode}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/locations/{locationId}/entries` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/bookings/{bookingId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/stock/transactions/{transactionId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `GET /api/stock` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/entry/{entryId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `PUT /api/stock/entry/{entryId}` (STOCK_EDIT) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/volatile` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/products/{productId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/products/{productId}/entries` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/products/{productId}/locations` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/products/{productId}/price-history` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/products/by-barcode/{barcode}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/locations/{locationId}/entries` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/bookings/{bookingId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/stock/transactions/{transactionId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- 11 route files under `web/src/app/api/stock/` (current stock, volatile, product details, by-barcode, product entries/locations/price-history, location entries, bookings/{id}, transactions/{id}, entry/{id} GET+PUT), each with `route.int.test.ts` (edge fixture, 41 tests).
+- `web/src/server/services/stock/api.ts` (shared, reusable by other stock routes): `asGenericError(fn)` (GrocyError → 400 `{"error_message"}`), `pathId`/`requirePathId(value, message)`, `phpFilterTrue` (FILTER_VALIDATE_BOOLEAN), `phpIsNumeric`, `isIsoDate` (port of IsIsoDate), `filterRows(rows, searchParams, { view | table })` (port of FilteredApiResponse: query[]/order/limit/offset), `getStockBooking(ctx, id)`, `getStockTransaction(ctx, transactionId)` (stock_log rows by transaction id, id order; NotFoundError with the legacy text).
+- PUT /stock/entry/{id} answers the transaction rows like legacy (`getStockTransaction`).
+
+**Parity**: all 10 GET outputs compared field by field with the live oracle (edge): identical. PUT checked against the oracle's answer for the same body.
+
+**Decision**: `p3-04-stock-read-api` (non-integer path ids → 400 with the service's not-found text instead of legacy 500 TypeErrors; unknown location → 400 instead of 500; missing `open` = false, missing `purchased_date` = null on PUT).
+
+**Tips for dependants**
+- P3-05 (stock writes): reuse `asGenericError`, `requirePathId`, `isIsoDate`, `phpIsNumeric` and return `getStockTransaction(ctx, transactionId)` for the legacy `StockTransactions` response.
+- Route test pattern: `vi.mock("@/server/api/context")` + `apiRequest/read/routeContext` from `@/server/services/users/testing`.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-cb8f · Stock read API (current, volatile, product details incl. barcode/grocycode, entries, locations, price history, location entries, booking/transaction lookup) and stock entry GET/PUT; oracle parity on edge
