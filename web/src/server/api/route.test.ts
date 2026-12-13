@@ -69,6 +69,17 @@ describe("apiRoute", () => {
     expect(await res.json()).toEqual({ entity: "products", path: "a/b" });
   });
 
+  it("accepts a context whose params resolve to undefined (non-dynamic routes, Next 16.5)", async () => {
+    const r = route({
+      POST: { handler: ({ params }) => Promise.resolve(apiResponse(params)) },
+    });
+    const res = await r.POST(new Request("http://localhost/api/x", { method: "POST" }), {
+      params: Promise.resolve(undefined as never),
+    });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toEqual({});
+  });
+
   it("answers 403 when the static permission is missing", async () => {
     const r = route({
       DELETE: { permission: "ADMIN", handler: () => Promise.resolve(emptyResponse()) },

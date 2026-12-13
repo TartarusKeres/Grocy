@@ -32,6 +32,9 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/(app)/usersettings/page.tsx` (+ siblings per ui-routes rules)
 - `web/src/features/users/**`
 - `web/tests/e2e/users.spec.ts`
+- `web/src/server/api/route.ts` (adopted from P1-08: Fix: non-dynamic routes get context.params undefined in Next 16.5 (POST /api/users 500))
+- `web/src/server/api/route.test.ts` (adopted from P1-08, P1-09: regression test for undefined params)
+- `web/tests/helpers/cli/seed-rows.ts` (adopted from P1-12: tests and e2e seeding helper for P5-02)
 
 ## Read first
 

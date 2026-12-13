@@ -28,7 +28,8 @@ export interface ApiRouteDependencies {
 
 /** Next.js route params → plain strings (catch-all segments joined with `/`). */
 async function routeParams(context: NextRouteContext | undefined): Promise<RouteParams> {
-  const raw = context ? await context.params : {};
+  // Next 16.5 passes a context whose `params` resolves to undefined on non-dynamic routes.
+  const raw = (context ? await context.params : undefined) ?? {};
   const params: RouteParams = {};
   for (const [name, value] of Object.entries(raw)) {
     if (value !== undefined) params[name] = Array.isArray(value) ? value.join("/") : value;
