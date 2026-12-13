@@ -69,3 +69,4 @@ _Append-only, owner only. One line per session: date, agent id, what happened, n
 
 - 2026-12-13 · agent-89a4 · Product card component (details, aggregated amounts, prices, price history chart, dialog variant) with view-model and component tests
 - 2026-12-13 · agent-89a4 · Product card component (details, aggregated amounts, prices, price history chart, dialog variant) with view-model and component tests
+- 2026-12-13 · agent-89a4 · Product card component (details, aggregated amounts, prices, price history chart, dialog variant) with view-model and component tests
