@@ -1,10 +1,11 @@
 // Owner WP: P2-10
 // Legacy view `recipes_pos_resolved` (final definition in migrations/0258.sql); exposed via /api/objects.
-// Stub created by P1-02: Not implemented (WP P2-10)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeRecipesPosResolved, volatileStatusInput } from "@/server/services/recipes/resolution";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -146,7 +147,15 @@ import { stubReadModel } from "@/server/contracts/stubs";
 //   AND IFNULL(p_effective.qu_id_stock, p.qu_id_stock) = qucr.to_qu_id
 // WHERE rp.not_check_stock_fulfillment = 1
 
-export const recipes_pos_resolved: ReadModel<ViewRow<"recipes_pos_resolved">> = stubReadModel(
-  "recipes_pos_resolved",
-  "P2-10",
-);
+
+type Row = ViewRow<"recipes_pos_resolved">;
+
+/** Port of the view `recipes_pos_resolved` (recipe ingredients resolved against stock, prices and nesting). */
+export const recipes_pos_resolved: ReadModel<Row> = {
+  name: "recipes_pos_resolved",
+  columns: VIEW_SCHEMA.recipes_pos_resolved.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeRecipesPosResolved(createRepository(ctx, { raw: true }), await volatileStatusInput(ctx));
+    return applyReadModelOptions<Row>("recipes_pos_resolved", rows as unknown as Row[], options);
+  },
+};

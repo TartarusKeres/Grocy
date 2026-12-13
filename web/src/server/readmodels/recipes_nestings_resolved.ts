@@ -1,10 +1,11 @@
 // Owner WP: P2-10
 // Legacy view `recipes_nestings_resolved` (final definition in migrations/0243.sql).
-// Stub created by P1-02: Not implemented (WP P2-10)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeRecipesNestingsResolved } from "@/server/services/recipes/resolution";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -34,5 +35,15 @@ import { stubReadModel } from "@/server/contracts/stubs";
 //   1 AS id -- Dummy, LessQL needs an id column
 // FROM r1
 
-export const recipes_nestings_resolved: ReadModel<ViewRow<"recipes_nestings_resolved">> =
-  stubReadModel("recipes_nestings_resolved", "P2-10");
+
+type Row = ViewRow<"recipes_nestings_resolved">;
+
+/** Port of the view `recipes_nestings_resolved` (recursive recipe nestings with servings). */
+export const recipes_nestings_resolved: ReadModel<Row> = {
+  name: "recipes_nestings_resolved",
+  columns: VIEW_SCHEMA.recipes_nestings_resolved.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeRecipesNestingsResolved(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>("recipes_nestings_resolved", rows as unknown as Row[], options);
+  },
+};
