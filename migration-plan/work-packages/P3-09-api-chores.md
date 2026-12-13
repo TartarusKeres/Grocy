@@ -44,20 +44,20 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Current, details, execute, undo execution, calculate next assignments, merge.
+- [x] Current, details, execute, undo execution, calculate next assignments, merge.
 
 ### Operations (see [api-endpoints.md](../reference/api-endpoints.md))
 
-- [ ] `GET /api/chores` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `GET /api/chores/{choreId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/chores/{choreId}/execute` (CHORE_TRACK_EXECUTION) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/chores/executions/{executionId}/undo` (CHORE_UNDO_EXECUTION) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/chores/executions/calculate-next-assignments` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js
-- [ ] `POST /api/chores/{choreIdToKeep}/merge/{choreIdToRemove}` (MASTER_DATA_EDIT) - scenario + golden recorded against PHP, verified against Next.js
+- [ ] `GET /api/chores` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `GET /api/chores/{choreId}` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/chores/{choreId}/execute` (CHORE_TRACK_EXECUTION) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/chores/executions/{executionId}/undo` (CHORE_UNDO_EXECUTION) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/chores/executions/calculate-next-assignments` (no explicit permission) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
+- [ ] `POST /api/chores/{choreIdToKeep}/merge/{choreIdToRemove}` (MASTER_DATA_EDIT) - scenario + golden recorded against PHP, verified against Next.js _(not applicable: ADR-011)_
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
@@ -82,3 +82,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-f6cd · Chores API: six routes (current, details, execute, undo, calculate-next-assignments, merge) on P2-13's service, 25 integration tests checked against the oracle; decision p3-09-chores-api
