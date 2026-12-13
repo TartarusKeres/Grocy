@@ -1,10 +1,18 @@
 // Owner WP: P2-12
 // Legacy trigger `update_internal_recipe` on `meal_plan`: AFTER UPDATE, fire order 1 (final definition in migrations/0260.sql).
-// Stub created by P1-02: Not implemented (WP P2-12)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import {
+  MEALPLAN_SHADOW,
+  castText,
+  createShadowRecipe,
+  enforceEmptyAsNull,
+  mealPlanShadowName,
+  rebuildDayAndWeekRecipes,
+} from "@/server/services/meal-plan";
+import { stored } from "@/server/services/products";
+import { sqlEquals } from "@/server/services/quantity-units";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -118,7 +126,29 @@ import { stubHook } from "@/server/contracts/stubs";
 //     AND product_qu_id = '';
 // END
 
-export const update_internal_recipe: TriggerHook<"meal_plan", "UPDATE"> = stubHook(
-  { name: "update_internal_recipe", table: "meal_plan", timing: "AFTER", event: "UPDATE" },
-  "P2-12",
-);
+export const update_internal_recipe: TriggerHook<"meal_plan", "UPDATE"> = {
+  name: "update_internal_recipe",
+  table: "meal_plan",
+  timing: "AFTER",
+  event: "UPDATE",
+  async run(ctx, NEW) {
+    const repo = ctx.repository;
+    await rebuildDayAndWeekRecipes(repo, NEW.day);
+
+    // -- Create a shadow recipe per meal plan recipe
+    const name = mealPlanShadowName(NEW.day, NEW.id);
+    const day = stored(NEW.day);
+    const dayHasEntries = (await repo.find("meal_plan")).some((r) => sqlEquals(stored(r.day), day));
+    if (name !== null && dayHasEntries) {
+      const shadows = await repo.find("recipes", { name, type: MEALPLAN_SHADOW });
+      await repo.delete("recipes_nestings", {
+        recipe_id: { $in: shadows.map((r) => r.id) },
+      } as never);
+    }
+    if (name !== null && castText(NEW.day) !== null) {
+      await repo.delete("recipes", { type: MEALPLAN_SHADOW, name });
+    }
+    await createShadowRecipe(repo, NEW.id);
+    await enforceEmptyAsNull(repo, NEW.id);
+  },
+};

@@ -1,10 +1,12 @@
 // Owner WP: P2-12
 // Legacy view `meal_plan_internal_recipe_relation` (final definition in migrations/0217.sql).
-// Stub created by P1-02: Not implemented (WP P2-12)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeMealPlanInternalRecipeRelation } from "@/server/services/meal-plan";
+import { emptyToNull } from "@/server/services/quantity-units";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -35,6 +37,18 @@ import { stubReadModel } from "@/server/contracts/stubs";
 //   ON r.name = CAST(mp.day AS TEXT) || '#' || CAST(mp.id AS TEXT)
 //   AND r.type = 'mealplan-shadow'
 
-export const meal_plan_internal_recipe_relation: ReadModel<
-  ViewRow<"meal_plan_internal_recipe_relation">
-> = stubReadModel("meal_plan_internal_recipe_relation", "P2-12");
+type Row = ViewRow<"meal_plan_internal_recipe_relation">;
+
+/** Port of the view `meal_plan_internal_recipe_relation` (meal plan day → internal recipes). */
+export const meal_plan_internal_recipe_relation: ReadModel<Row> = {
+  name: "meal_plan_internal_recipe_relation",
+  columns: VIEW_SCHEMA.meal_plan_internal_recipe_relation.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeMealPlanInternalRecipeRelation(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>(
+      "meal_plan_internal_recipe_relation",
+      rows.map((r) => ({ day: emptyToNull(r.day), recipe_id: r.recipe_id })) as unknown as Row[],
+      options,
+    );
+  },
+};

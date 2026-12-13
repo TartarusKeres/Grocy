@@ -1,10 +1,13 @@
 // Owner WP: P2-12
 // Legacy trigger `remove_internal_recipe` on `meal_plan`: AFTER DELETE, fire order 1 (final definition in migrations/0139.sql).
-// Stub created by P1-02: Not implemented (WP P2-12)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import {
+  MEALPLAN_SHADOW,
+  mealPlanShadowName,
+  rebuildDayAndWeekRecipes,
+} from "@/server/services/meal-plan";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -83,7 +86,24 @@ import { stubHook } from "@/server/contracts/stubs";
 //     AND name NOT IN (SELECT CAST(day AS TEXT) || '#' || CAST(id AS TEXT) FROM meal_plan WHERE type = 'recipe');
 // END
 
-export const remove_internal_recipe: TriggerHook<"meal_plan", "DELETE"> = stubHook(
-  { name: "remove_internal_recipe", table: "meal_plan", timing: "AFTER", event: "DELETE" },
-  "P2-12",
-);
+export const remove_internal_recipe: TriggerHook<"meal_plan", "DELETE"> = {
+  name: "remove_internal_recipe",
+  table: "meal_plan",
+  timing: "AFTER",
+  event: "DELETE",
+  async run(ctx, _NEW, OLD) {
+    const repo = ctx.repository;
+    await rebuildDayAndWeekRecipes(repo, OLD.day);
+
+    // -- Remove shadow recipes per meal plan recipe
+    const names = (await repo.find("meal_plan", { type: "recipe" })).map((r) =>
+      mealPlanShadowName(r.day, r.id),
+    );
+    // `name NOT IN (…)` is NULL (no row) as soon as the list holds a NULL.
+    if (names.some((n) => n === null)) return;
+    await repo.delete("recipes", {
+      type: MEALPLAN_SHADOW,
+      name: { $nin: names },
+    } as never);
+  },
+};

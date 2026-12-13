@@ -1,10 +1,13 @@
 // Owner WP: P2-12
 // Legacy trigger `create_internal_recipe` on `meal_plan`: AFTER INSERT, fire order 1 (final definition in migrations/0260.sql).
-// Stub created by P1-02: Not implemented (WP P2-12)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import {
+  createShadowRecipe,
+  enforceEmptyAsNull,
+  rebuildDayAndWeekRecipes,
+} from "@/server/services/meal-plan";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -111,7 +114,14 @@ import { stubHook } from "@/server/contracts/stubs";
 //     AND product_qu_id = '';
 // END
 
-export const create_internal_recipe: TriggerHook<"meal_plan", "INSERT"> = stubHook(
-  { name: "create_internal_recipe", table: "meal_plan", timing: "AFTER", event: "INSERT" },
-  "P2-12",
-);
+export const create_internal_recipe: TriggerHook<"meal_plan", "INSERT"> = {
+  name: "create_internal_recipe",
+  table: "meal_plan",
+  timing: "AFTER",
+  event: "INSERT",
+  async run(ctx, NEW) {
+    await rebuildDayAndWeekRecipes(ctx.repository, NEW.day);
+    await createShadowRecipe(ctx.repository, NEW.id);
+    await enforceEmptyAsNull(ctx.repository, NEW.id);
+  },
+};

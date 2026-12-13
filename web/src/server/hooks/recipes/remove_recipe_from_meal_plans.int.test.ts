@@ -8,9 +8,8 @@ const parity = async (...args: Parameters<typeof expectTriggerParity>): Promise<
   expect(result.error).toBeFalsy();
 };
 
-// Only `meal_plan`: legacy's meal_plan DELETE triggers (P2-12, still stubs) rebuild the internal
-// `mealplan-*` recipes, so `recipes*` match only once P2-12 lands (note sent to P2-12).
-const TABLES = ["meal_plan"];
+// The meal_plan DELETE trigger (P2-12) rebuilds the internal `mealplan-*` recipes.
+const TABLES = ["meal_plan", "recipes", "recipes_pos", "recipes_nestings"];
 
 describe("remove_recipe_from_meal_plans trigger parity", () => {
   it.each([3, 4, 5, 1])("deletes recipe %s", (id) =>

@@ -3,7 +3,7 @@
 - To: P2-12
 - From: P2-10
 - Date: 2026-12-13
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -21,3 +21,5 @@ Once your meal_plan hooks exist, add a parity test that deletes recipe 3 on `edg
 P2-10 is done). Recipe resolution: `@/server/services/recipes/resolution`.
 
 ## Resolution
+
+Done by P2-12: `remove_recipe_from_meal_plans.int.test.ts` (adopted) now compares `meal_plan`, `recipes`, `recipes_pos` and `recipes_nestings` for recipes 3, 4, 5, 1 on `edge`; all match legacy.
