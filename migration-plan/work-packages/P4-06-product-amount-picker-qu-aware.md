@@ -29,16 +29,31 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] QU dropdown from `quantity_unit_conversions_resolved`, conversion hint text ("This equals X Pieces"), tare weight mode, min amount rules, integer-only units.
+- [x] QU dropdown from `quantity_unit_conversions_resolved`, conversion hint text ("This equals X Pieces"), tare weight mode, min amount rules, integer-only units.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/components/grocy/product-amount-picker/`, import from `@/components/grocy/product-amount-picker`):
+- `ProductAmountPicker<T>` (client, inside `<GrocyForm>`): amount `NumberField` (kind amount) + "Quantity unit" select + "This equals X Pieces" hint. Props: `productId`, `destinationQuId` (stock unit), `conversions` (rows of `quantity_unit_conversions_resolved`), `quantityUnits`, field names `displayAmountName`="display_amount", `quIdName`="qu_id", `amountName`="amount", `defaultQuId`, `allowAnyQu`, `label`="Amount", `required`=true, `allowZero`, `min`, `max`, `tareWeightHandling`, `contextHelp`, `children`, `disabled`, `onAmountKeyDown`.
+- It writes the destination-unit amount into `amountName` (legacy hidden `#amount`) on every change, registers the "A quantity unit is required" validator, locks the unit select when there is one option or tare weight handling (value still submitted).
+- Pure helpers (`conversions.ts`): `buildQuOptions`, `anyQuOptions`, `toDestinationAmount`, `toDisplayAmount`, `conversionHint`, `defaultMinAmount` (legacy DEFAULT_MIN_AMOUNT), `tareWeightLimits(flow, tare, stock, decimals)`, `TARE_WEIGHT_INFO`, `QU_REQUIRED_MESSAGE`.
+- Data hooks: `useProductConversions(productId)` and `useQuantityUnits()` (TanStack Query over `/api/objects`).
+
+**Deviations / decisions**: `p4-06-amount-picker` (declarative props instead of Reload/SetQuantityUnit/AllowAnyQu; no automatic initial-value conversion; auto-selects defaultQuId/only option; integer-only = decimals 0; hint formatted with user decimals; tare text typo fixed).
+
+**Tips for dependants**
+- Add `display_amount`, `qu_id`, `amount` to your form schema (all `number | null`); post `amount` (stock unit) and `qu_id` like legacy.
+- Purchase: `defaultQuId={product.qu_id_purchase}`; with tare weight pass `tareWeightHandling` plus `min`/`max` from `tareWeightLimits("purchase"|"consume"|"inventory", ...)`.
+- Prefilling an amount given in stock units: `setValue("display_amount", toDisplayAmount(amount, option.factor, decimals))`.
+- Recipe ingredient / shopping list "any unit" checkbox: `allowAnyQu`.
+- `useProductConversions` returns 501 until P2-03's read model is done; tests pass rows directly.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-a8cf · Product amount picker: QU options from resolved conversions, stock-unit conversion + hint, min/tare/any-unit modes, data hooks, 16 tests
