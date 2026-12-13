@@ -100,3 +100,4 @@ Merged from [P3-01](P3-01-api-system-openapi.md) (ADR-011):
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-267a · Fresh-install bootstrap (empty-fixture parity, 8888 rule, instrumentation hook), system info/time/config/changelog services, 4 system API routes; 3 dropped routes marked
+- 2026-12-13 · agent-267a · Fresh-install bootstrap (empty-fixture parity, 8888 rule, instrumentation hook), system info/time/config/changelog services, 4 system API routes; 3 dropped routes marked
