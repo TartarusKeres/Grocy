@@ -127,7 +127,7 @@
 
 | WP | Title | Size | Model | Effort | Release | Depends on | Status | Owner | Branch | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|
-| [P6-01](work-packages/P6-01-client-runtime-behaviours-web-manifest.md) | Client runtime behaviours & web manifest | M | opus | xhigh | B5 | P1-13, P2-21 | in-progress | agent-8251 | wp/P6-01-client-runtime-behaviours-web | 2026-12-13 |
+| [P6-01](work-packages/P6-01-client-runtime-behaviours-web-manifest.md) | Client runtime behaviours & web manifest | M | opus | xhigh | B5 | P1-13, P2-21 | done | agent-8251 | wp/P6-01-client-runtime-behaviours-web | 2026-12-13 |
 | [P6-02](work-packages/P6-02-ldap-authentication-provider.md) | LDAP authentication provider | S | — | — | dropped | P1-09 | abandoned | — | — | 2026-12-12 |
 | [P6-03](work-packages/P6-03-demo-mode-demo-data-generator.md) | Demo mode & demo data generator | M | — | — | dropped | P1-10 | abandoned | — | — | 2026-12-12 |
 
