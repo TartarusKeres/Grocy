@@ -1,10 +1,11 @@
 // Owner WP: P2-05
 // Legacy view `products_current_substitutions` (final definition in migrations/0200.sql).
-// Stub created by P1-02: Not implemented (WP P2-05)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeProductsCurrentSubstitutions } from "@/server/services/stock/queries";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -47,5 +48,21 @@ import { stubReadModel } from "@/server/contracts/stubs";
 //   ON p_sub.id = sc.product_id
 // WHERE p_sub.has_sub_products = 1
 
-export const products_current_substitutions: ReadModel<ViewRow<"products_current_substitutions">> =
-  stubReadModel("products_current_substitutions", "P2-05");
+type Row = ViewRow<"products_current_substitutions">;
+
+const columns = VIEW_SCHEMA.products_current_substitutions.map((c) => c.name);
+
+/** Port of the view `products_current_substitutions` (parent product → product to use). */
+export const products_current_substitutions: ReadModel<Row> = {
+  name: "products_current_substitutions",
+  columns,
+  async query(ctx, options) {
+    const repo = createRepository(ctx, { raw: true });
+    const rows = await computeProductsCurrentSubstitutions(repo);
+    return applyReadModelOptions<Row>(
+      "products_current_substitutions",
+      rows as unknown as Row[],
+      options,
+    );
+  },
+};

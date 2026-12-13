@@ -1,10 +1,11 @@
 // Owner WP: P2-05
 // Legacy view `stock_next_use` (final definition in migrations/0200.sql).
-// Stub created by P1-02: Not implemented (WP P2-05)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeStockNextUse } from "@/server/services/stock/queries";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -29,7 +30,17 @@ import { stubReadModel } from "@/server/contracts/stubs";
 //   ON p.id = s.product_id
 // ORDER BY CASE WHEN IFNULL(p.default_consume_location_id, -1) = s.location_id THEN 0 ELSE 1 END ASC, s.open DESC, s.best_before_date ASC, s.purchased_date ASC
 
-export const stock_next_use: ReadModel<ViewRow<"stock_next_use">> = stubReadModel(
-  "stock_next_use",
-  "P2-05",
-);
+type Row = ViewRow<"stock_next_use">;
+
+const columns = VIEW_SCHEMA.stock_next_use.map((c) => c.name);
+
+/** Port of the view `stock_next_use` (stock entries in default consume order). */
+export const stock_next_use: ReadModel<Row> = {
+  name: "stock_next_use",
+  columns,
+  async query(ctx, options) {
+    const repo = createRepository(ctx, { raw: true });
+    const rows = await computeStockNextUse(repo);
+    return applyReadModelOptions<Row>("stock_next_use", rows as unknown as Row[], options);
+  },
+};

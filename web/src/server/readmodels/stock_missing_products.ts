@@ -1,10 +1,11 @@
 // Owner WP: P2-05
 // Legacy view `stock_missing_products` (final definition in migrations/0215.sql).
-// Stub created by P1-02: Not implemented (WP P2-05)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeStockMissingProducts } from "@/server/services/stock/queries";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -72,7 +73,17 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // ) x
 // WHERE x.amount_missing > 0
 
-export const stock_missing_products: ReadModel<ViewRow<"stock_missing_products">> = stubReadModel(
-  "stock_missing_products",
-  "P2-05",
-);
+type Row = ViewRow<"stock_missing_products">;
+
+const columns = VIEW_SCHEMA.stock_missing_products.map((c) => c.name);
+
+/** Port of the view `stock_missing_products` (products below their min. stock amount). */
+export const stock_missing_products: ReadModel<Row> = {
+  name: "stock_missing_products",
+  columns,
+  async query(ctx, options) {
+    const repo = createRepository(ctx, { raw: true });
+    const rows = await computeStockMissingProducts(repo);
+    return applyReadModelOptions<Row>("stock_missing_products", rows as unknown as Row[], options);
+  },
+};

@@ -1,10 +1,10 @@
 // Owner WP: P2-05
 // Legacy trigger `stock_next_use_INS` on `stock_next_use`: INSTEAD OF INSERT, fire order 1 (final definition in migrations/0200.sql).
-// Stub created by P1-02: Not implemented (WP P2-05)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+
+import { stockValues } from "./write-columns";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -18,7 +18,12 @@ import { stubHook } from "@/server/contracts/stubs";
 //     NEW.price, NEW.open, NEW.opened_date, NEW.location_id, NEW.shopping_location_id, NEW.note);
 // END
 
-export const stock_next_use_INS: TriggerHook<"stock_next_use", "INSERT"> = stubHook(
-  { name: "stock_next_use_INS", table: "stock_next_use", timing: "INSTEAD OF", event: "INSERT" },
-  "P2-05",
-);
+export const stock_next_use_INS: TriggerHook<"stock_next_use", "INSERT"> = {
+  name: "stock_next_use_INS",
+  table: "stock_next_use",
+  timing: "INSTEAD OF",
+  event: "INSERT",
+  async run(ctx, NEW) {
+    await ctx.repository.insert("stock", stockValues(NEW) as never);
+  },
+};

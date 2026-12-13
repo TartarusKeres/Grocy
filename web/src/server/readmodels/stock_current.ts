@@ -1,10 +1,11 @@
 // Owner WP: P2-05
 // Legacy view `stock_current` (final definition in migrations/0233.sql).
-// Stub created by P1-02: Not implemented (WP P2-05)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeStockCurrent } from "@/server/services/stock/queries";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -59,7 +60,17 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // GROUP BY pr.sub_product_id
 // HAVING SUM(s.amount) > 0
 
-export const stock_current: ReadModel<ViewRow<"stock_current">> = stubReadModel(
-  "stock_current",
-  "P2-05",
-);
+type Row = ViewRow<"stock_current">;
+
+const columns = VIEW_SCHEMA.stock_current.map((c) => c.name);
+
+/** Port of the view `stock_current` (current stock per product, sub products rolled up into parents). */
+export const stock_current: ReadModel<Row> = {
+  name: "stock_current",
+  columns,
+  async query(ctx, options) {
+    const repo = createRepository(ctx, { raw: true });
+    const rows = await computeStockCurrent(repo);
+    return applyReadModelOptions<Row>("stock_current", rows as unknown as Row[], options);
+  },
+};

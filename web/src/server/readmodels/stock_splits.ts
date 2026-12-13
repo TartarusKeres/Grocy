@@ -1,10 +1,11 @@
 // Owner WP: P2-05
 // Legacy view `stock_splits` (final definition in migrations/0178.sql).
-// Stub created by P1-02: Not implemented (WP P2-05)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeStockSplits } from "@/server/services/stock/queries";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -37,7 +38,17 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // GROUP BY s.product_id, s.best_before_date, s.purchased_date, s.price, s.open, s.opened_date, s.location_id, s.shopping_location_id, IFNULL(s.note, '')
 // HAVING COUNT(*) > 1
 
-export const stock_splits: ReadModel<ViewRow<"stock_splits">> = stubReadModel(
-  "stock_splits",
-  "P2-05",
-);
+type Row = ViewRow<"stock_splits">;
+
+const columns = VIEW_SCHEMA.stock_splits.map((c) => c.name);
+
+/** Port of the view `stock_splits` (stock entries that could be compacted). */
+export const stock_splits: ReadModel<Row> = {
+  name: "stock_splits",
+  columns,
+  async query(ctx, options) {
+    const repo = createRepository(ctx, { raw: true });
+    const rows = await computeStockSplits(repo);
+    return applyReadModelOptions<Row>("stock_splits", rows as unknown as Row[], options);
+  },
+};

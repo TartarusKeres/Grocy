@@ -1,10 +1,11 @@
 // Owner WP: P2-05
 // Legacy view `products_volatile_status` (final definition in migrations/0177.sql).
-// Stub created by P1-02: Not implemented (WP P2-05)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { computeProductsVolatileStatus } from "@/server/services/stock/queries";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -30,5 +31,24 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // LEFT JOIN stock_missing_products smp
 //   ON p.id = smp.id
 
-export const products_volatile_status: ReadModel<ViewRow<"products_volatile_status">> =
-  stubReadModel("products_volatile_status", "P2-05");
+type Row = ViewRow<"products_volatile_status">;
+
+const columns = VIEW_SCHEMA.products_volatile_status.map((c) => c.name);
+
+/** Port of the view `products_volatile_status` (due status and below-min flag per product). */
+export const products_volatile_status: ReadModel<Row> = {
+  name: "products_volatile_status",
+  columns,
+  async query(ctx, options) {
+    const repo = createRepository(ctx, { raw: true });
+    const rows = await computeProductsVolatileStatus(repo, {
+      now: ctx.clock.nowLocalString(),
+      dueSoonDays: await ctx.userSettings.get("stock_due_soon_days"),
+    });
+    return applyReadModelOptions<Row>(
+      "products_volatile_status",
+      rows as unknown as Row[],
+      options,
+    );
+  },
+};
