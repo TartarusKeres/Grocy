@@ -46,12 +46,12 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Load `.po` files for all 9 domains of a locale from the legacy `localization/` directory (path configurable; moved into `web/` at cutover) with `gettext-parser`; cache per locale.
-- [ ] Translator with `Plural-Forms` evaluation (no `eval`), `__t(text, ...placeholders)` (sprintf-style `%s`, `%1$s`), `__n(count, singular, plural, isQu)`; quantity-unit plurals use `quantity_units.plural_forms` like `TranslatorQu`.
-- [ ] Locale resolution identical to `LocaleMiddleware`: demo/prerelease fixed; user setting `locale`; `Accept-Language` with q-values and `xx_YY`/`xx` fallback; `DEFAULT_LOCALE`.
-- [ ] Server API (`getTranslator(ctx)`), React client provider + `useT()` hook, serialisation of the catalogue for the client (same JSON as `/api/system/localization-strings`).
-- [ ] Missing-translation logging in dev mode (port of `CheckAndAddMissingTranslationToPot`) writing to `web/i18n-pending/` instead of `strings.pot`.
-- [ ] Formatting helpers (`src/lib/format`): locale-aware numbers with user-configured decimal places, currency (`CURRENCY`), energy unit, dates (relative "in 5 days" texts used across Grocy), using date-fns.
+- [ ] Load `.po` files for all 9 domains of a locale from the legacy `localization/` directory (path configurable; moved into `web/` at cutover) with `gettext-parser`; cache per locale. _(not applicable: ADR-011)_
+- [ ] Translator with `Plural-Forms` evaluation (no `eval`), `__t(text, ...placeholders)` (sprintf-style `%s`, `%1$s`), `__n(count, singular, plural, isQu)`; quantity-unit plurals use `quantity_units.plural_forms` like `TranslatorQu`. _(not applicable: ADR-011)_
+- [ ] Locale resolution identical to `LocaleMiddleware`: demo/prerelease fixed; user setting `locale`; `Accept-Language` with q-values and `xx_YY`/`xx` fallback; `DEFAULT_LOCALE`. _(not applicable: ADR-011)_
+- [x] Server API (`getTranslator(ctx)`), React client provider + `useT()` hook, serialisation of the catalogue for the client (same JSON as `/api/system/localization-strings`).
+- [ ] Missing-translation logging in dev mode (port of `CheckAndAddMissingTranslationToPot`) writing to `web/i18n-pending/` instead of `strings.pot`. _(not applicable: ADR-011)_
+- [ ] Formatting helpers (`src/lib/format`): locale-aware numbers with user-configured decimal places, currency (`CURRENCY`), energy unit, dates (relative "in 5 days" texts used across Grocy), using date-fns. _(not applicable: ADR-011)_
 
 ## Out of scope
 
@@ -59,9 +59,9 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Plural rules verified for en, de, pl, ru, cs, ar-like edge (use existing locales).
-- [ ] Snapshot test: serialised catalogue for `de` equals the legacy endpoint output for the same locale (golden from oracle).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [ ] Plural rules verified for en, de, pl, ru, cs, ar-like edge (use existing locales). _(not applicable: ADR-011)_
+- [ ] Snapshot test: serialised catalogue for `de` equals the legacy endpoint output for the same locale (golden from oracle). _(not applicable: ADR-011)_
 
 ## Notes & pitfalls
 
@@ -69,8 +69,25 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (English only, ADR-011; no `.po` loading, locale resolution or catalogue endpoint):
+
+- `src/i18n/` (isomorphic): `__t`, `__n` (client semantics, port of grocy.js), `useT()` (returns the shared translator, no provider needed), `sprintf` (`%s`, `%d`, `%f`, `%.Nf`, `%1$s`, `%%`), `phpNumberToString`, `selectPluralForm`, `createEnglishTranslator`, `clientTranslator`, `serverTranslator`, `LOCALE = "en"`.
+- `src/server/i18n/`: `getTranslator(ctx?)` (contract `Translator`, port of `LocalizationService`), `getFormatOptions(ctx)` → `FormatOptions` from `CURRENCY`, `ENERGY_UNIT` and user settings `stock_decimal_places_amounts|prices_display|prices_input`.
+- `src/lib/format/` (isomorphic): `formatQuantityAmount`, `formatCurrency`, `formatGenericNumber`, `formatEnergy` (display, ports of `RefreshLocaleNumberDisplay`), `formatQuantityAmountInput`, `formatCurrencyInput`, `formatGenericNumberInput` (inputs, no grouping), `createFormatter(options)`, `DEFAULT_FORMAT_OPTIONS`, `toNumberOrNull`; dates: `parseLocalDateTime`, `formatDate`, `formatDateTime`, `formatPrintTimestamp` (moment `l LT`), `formatRelativeTime(date, now)` (moment `fromNow`), `formatTimeago(ts, now, { dateOnly })` (port of `RefreshContextualTimeago`: Never / Unknown / Today / relative), `NEVER_DATE`, `UNKNOWN_DATE`.
+- `web/i18n-pending/README.md`: one line, folder unused.
+
+**Decisions**: `p1-10-english-translator` (all placeholders used, missing args render empty; server vs client count rendering in `__n`; `isQu` ignores `plural_forms`; no provider; fromNow on millisecond diff).
+
+**Deviations**: non-numeric values passed to number formatters are returned unchanged (legacy showed `NaN`); an invalid `CURRENCY` code renders `1.00 XYZ` instead of throwing.
+
+**Tips for dependants**:
+- UI strings: plain literals with legacy wording; use `__t`/`__n` only for placeholders/plurals. QU names: `__n(amount, qu.name, qu.name_plural, true)`.
+- Date helpers are pure: pass `now` (server: `clock.now()`; client: a `Date` from the page loader or `new Date()` in client code).
+- Pages: build `FormatOptions` in the server loader with `getFormatOptions(ctx)`, pass the plain object to client components and call `createFormatter(options)` there.
+- `/api/system/localization-strings` (P3-01) is dropped by ADR-011; nothing to serialise.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-b72d · English pass-through __t/__n (server + client), useT, en number/currency/energy/date formatting helpers with tests
