@@ -1,40 +1,53 @@
 // Command-line entry for `mp`.
-import { parseStatus, rankedReady, isReady, isGate, depsOf, isDone, modelFamily, releaseIdx, MODEL_IDS, metrics } from './plan.mjs';
-import { sql, php, ref, sectionCmd } from './extract.mjs';
+import { parseStatus, rankedReady, isReady, isGate, depsOf, isDone, modelFamily, releaseIdx, MODEL_IDS, metrics, settings, stuckNotes } from './plan.mjs';
+import { sql, php, ref, sectionCmd, nextdoc } from './extract.mjs';
 import { brief } from './brief.mjs';
 import { generate } from './generate.mjs';
 import { lint, digest, note } from './lint.mjs';
-import { claim, done, release, setStatus, ownsCheck, check, MpError } from './workflow.mjs';
+import { claim, next, done, release, setStatus, ownsCheck, check, fmt, handoff, log, tick, adopt, decide, MpError } from './workflow.mjs';
+import { setup, setupBackground, ensureSetup, setupStatus, exec } from './env.mjs';
+import { fixture, sqlite, oracle, page } from './legacy.mjs';
+import { review } from './lint.mjs';
 
-const HELP = `mp — migration-plan helper (zero dependencies). Run from anywhere in the repo:
+const HELP = `mp — migration-plan helper (zero dependencies). Run from the repo root:
   node migration-plan/tools/mp <command> [...]
 
-Picking and claiming (PROTOCOL 3–4)
-  ready [--model M] [--effort E] [--all]   ready WPs, ranked; only those sized for M/E unless --all
-  status [--release R] [--status S] [--model M] [ID...]   compact rows (instead of reading STATUS.md)
-  launch <ID>                               exact model/effort/prompt to start an agent for a WP (human)
-  claim <ID> --model M --effort E [--agent A] [--slug S] [--dry-run]
-                                            refuses unless M/E match the WP's Model/Effort
+Start / finish (the whole agent loop is: mp next → work → mp handoff → mp done)
+  next [ID]                                 sync, resume your WP or claim the top ready one, print its brief
+  handoff [--file F]                        set the Handoff notes from stdin (heredoc) or a file
+  done [--log "..."] [--tick] [--no-check]  tick boxes, add the work-log line, commit plan files, rebase,
+                                            ownership + full checks, merge into the integration branch, row done
+  release <ID> [--stuck --reason "..."]     back to todo (WIP branch kept); --stuck parks it for the human
 
-Working (PROTOCOL 5–7)
-  brief <ID> [--budget N]                   everything you need to start; replaces reading plan files
-  sql <name...> | sql --list [table|view|trigger] | sql --on <table>
-  php <Class|path>[::method] ...            one PHP method (or the method list of a class)
-  ref <api|routes|tables|views|triggers|perm|settings|...> [terms...]   matching reference rows
+Working
+  brief <ID>                                the brief again (mp next already printed it)
+  check [--related]                         typecheck, lint, tests, prettier on changed files; condensed output
+  fmt                                       prettier --write on the web files you changed
+  test <file...>                            vitest run for some files (dot reporter, condensed)
+  e2e [spec...]                             Playwright (preinstalled Chromium), --trace off
+  pnpm <args...>                            pnpm in web/ with the right Node; exec -- <cmd...> [--cwd repo|web|harness]
+  setup [--wait|--status|--harness|--force] Node/pnpm/deps/mongod (started in the background at session start)
+  log "<text>" · tick                       work-log line · tick open boxes (done --log/--tick do both)
+  adopt <path...> --reason "..."            take over files of a done WP (or unowned) into your Owns; logged
+  decide <slug> --title "..." (stdin text)  record a decision instead of asking the human (never blocks)
+  note <TO> <slug> --from <ID> [--title T]  message to another WP (or ALL)
+  owns-check [ID]                           ownership diff check (mp done runs it)
+
+Legacy answers (never read big files whole)
+  sql <name...> | sql --on <table> | sql --list [table|view|trigger]   legacy schema objects
+  php <Class>[::method]                     a PHP method (or a class's method list)
+  page </route | WP>  [--no-outline]        UI capture notes + Blade controls/strings + view-JS API calls/events
+  fixture <fx> [name] [col=val|col~x ...] [--cols a,b] [--limit N]   fixture snapshot rows (empty|demo|edge)
+  sqlite <fx> "<SQL>"                       SQL on a copy of a fixture DB (legacy SQL functions registered)
+  oracle up [fx|_fresh] | api <M> <path> [json] | down | status   the running legacy PHP app (Docker)
+  ref <api|routes|tables|views|triggers|perm|settings|...> [terms]  reference rows
   section <file> [heading]                  one markdown section (or the heading list)
-  check [--related]                         web checks with condensed output (full log in .mp/logs)
-  owns-check [ID]                           PROTOCOL 5.7 ownership diff check
-  note <TO> <slug> --from <ID> [--urgency U] [--title T]
+  nextdoc <terms...> | nextdoc <doc.md> [heading]   docs of the installed Next.js (web/AGENTS.md): search, then one section
 
-Finishing (PROTOCOL 9–11)
-  done [ID] [--no-check] [--force]          rebase, checks, ownership, merge (or PR), STATUS done
-  release <ID> [--escalate --reason "..."]  back to todo; --escalate moves the WP up one tier
-  block <ID> --note <path>  |  touch <ID>   block, or refresh the claim date / unblock
-
-Plan maintenance (human or plan: commits)
-  graph [--check]                           regenerate WP headers, phase tables/graphs, waves, RELEASES.md
-  digest [--check]                          regenerate notes/DIGEST.md from notes/ALL__*.md
-  lint [--commits <range>]                  consistency checks (CI)
+Plan
+  ready [--all] · status [--release R] [--status S] [ID...] · review (decisions and questions for the human)
+  claim <ID> [--dry-run] · block <ID> --note <path> · touch <ID> · launch
+  graph [--check] · digest [--check] · lint [--commits <range>]
 `;
 
 function parseArgs(argv) {
@@ -43,7 +56,7 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a.startsWith('--')) {
       const k = a.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-      if (i + 1 < argv.length && !argv[i + 1].startsWith('--') && !['all', 'check', 'dryRun', 'related', 'noCheck', 'force', 'escalate', 'allowLarge'].includes(k)) o[k] = argv[++i];
+      if (i + 1 < argv.length && !argv[i + 1].startsWith('--') && !['all', 'check', 'dryRun', 'related', 'noCheck', 'force', 'escalate', 'allowLarge', 'tick', 'stuck', 'wait', 'background', 'quiet', 'harness', 'full', 'noOutline'].includes(k)) o[k] = argv[++i];
       else o[k] = true;
     } else pos.push(a);
   }
@@ -54,15 +67,10 @@ const row = (r, extra = '') => `${r.id.padEnd(9)} ${r.status.padEnd(11)} ${`${r.
 
 function readyCmd(o) {
   const st = parseStatus();
-  const model = o.model ? modelFamily(o.model) : null;
   const ranked = rankedReady(st);
   const human = ranked.filter((x) => isGate(x.r));
-  let agents = ranked.filter((x) => !isGate(x.r));
-  const fits = (r) => (!model || r.model === model) && (!o.effort || r.effort === o.effort);
-  const shown = o.all ? agents : agents.filter((x) => fits(x.r));
-  const out = [];
-  if (shown.length) out.push(...shown.map((x) => row(x.r, `${x.crit ? '  [critical path]' : ''}${x.unblocks ? `  (unblocks ${x.unblocks})` : ''}`)));
-  else out.push(model ? `No ready WP is sized for ${model}${o.effort ? '/' + o.effort : ''}. Stop and report this (PROTOCOL 3). Ready for other tiers: ${agents.map((x) => `${x.r.id} (${x.r.model}/${x.r.effort})`).join(', ') || 'none'}` : 'No WP is ready.');
+  const agents = ranked.filter((x) => !isGate(x.r));
+  const out = agents.length ? agents.map((x) => row(x.r, `${x.crit ? '  [critical path]' : ''}${x.unblocks ? `  (unblocks ${x.unblocks})` : ''}${stuckNotes(x.r.id).length ? `  PARKED: notes/${stuckNotes(x.r.id)[0]}` : ''}`)) : ['No WP is ready.'];
   if (human.length) out.push('', `Waiting on the human: ${human.map((x) => x.r.id).join(', ')}`);
   return out.join('\n');
 }
@@ -77,17 +85,11 @@ function statusCmd(pos, o) {
   return rows.map((r) => row(r, r.owner !== '—' ? `  @${r.owner}` : '') + (pos.length ? `\n          deps: ${depsOf(st, r).map((d) => `${d}${isDone(st, d) ? '✓' : ''}`).join(', ') || '—'}${isReady(st, r) ? '  → ready' : ''}` : '')).join('\n') || 'no rows';
 }
 
-function launchCmd(id) {
-  const st = parseStatus();
-  const r = st.byId[id];
-  if (!r) throw new MpError(`unknown WP ${id}`);
-  if (isGate(r)) return `${id} is a human gate.`;
-  const prompt = `You are a migration agent on the Grocy migration. Follow CLAUDE.md. Claim WP ${id} if it is ready (node migration-plan/tools/mp claim ${id} --model ${r.model} --effort ${r.effort}); otherwise stop and report. Then run mp brief ${id} and do the work.`;
-  return [
-    `${id} · ${r.title}`, `Sized for: ${r.model} / ${r.effort} (model id ${MODEL_IDS[r.model]})`, isReady(st, r) ? 'Ready now.' : `Not ready yet (status ${r.status}; waiting on ${depsOf(st, r).filter((d) => !isDone(st, d)).join(', ')}).`, '',
-    'Claude Code CLI:', `  claude --model ${r.model} --effort ${r.effort} "${prompt}"`, '',
-    'Cloud session (create_session): ', `  model=${MODEL_IDS[r.model]} effort=${r.effort}`, `  prompt: ${prompt}`,
-  ].join('\n');
+function launchCmd() {
+  const { tier } = settings();
+  return [`Every WP is sized for ${tier.model}/${tier.effort} (model id ${MODEL_IDS[tier.model] || tier.model}).`, 'Start an agent with the prompt in migration-plan/AGENT_PROMPT.md (byte-identical every time), e.g.:',
+    `  claude --model ${tier.model} --effort ${tier.effort} "$(sed -n '/^\`\`\`text$/,/^\`\`\`$/p' migration-plan/AGENT_PROMPT.md | sed '1d;$d')"`,
+    'Cloud session: create_session with that model, effort and prompt.'].join('\n');
 }
 
 export async function main(argv) {
@@ -98,13 +100,36 @@ export async function main(argv) {
     switch (cmd) {
       case 'ready': print(readyCmd(o)); break;
       case 'status': print(statusCmd(pos, o)); break;
-      case 'launch': print(launchCmd(pos[0])); break;
+      case 'launch': print(launchCmd()); break;
+      case 'next': print(next(pos[0], o).message); break;
+      case 'handoff': print(handoff(pos[0], o).message); break;
+      case 'log': print(log(pos.join(' '), o).message); break;
+      case 'tick': print(tick(pos[0]).message); break;
+      case 'adopt': print(adopt(pos, o).message); break;
+      case 'decide': print(decide(pos[0], o).message); break;
+      case 'review': print(review()); break;
+      case 'fmt': print(fmt().message); break;
+      case 'setup':
+        if (o.status) print(setupStatus());
+        else if (o.background) print(setupBackground());
+        else if (o.wait) print(ensureSetup({ quiet: false }) || 'setup ok');
+        else { const m = setup({ harness: !!o.harness, force: !!o.force }); if (!o.quiet) print(m); }
+        break;
+      case 'pnpm': print(exec('pnpm', rest, { name: 'pnpm' }).message); break;
+      case 'exec': { const i = rest.indexOf('--'); const cmd = i >= 0 ? rest.slice(i + 1) : pos; if (!cmd.length) throw new MpError('usage: mp exec [--cwd repo|web|harness] [--tail N] -- <cmd> [args...]'); print(exec(cmd[0], cmd.slice(1), { cwd: o.cwd || 'web', tail: o.tail ? Number(o.tail) : 15 }).message); break; }
+      case 'test': print(exec('pnpm', ['exec', 'vitest', 'run', '--reporter=dot', ...pos.map((f) => f.replace(/^web\//, ''))], { name: 'test', tail: 6, env: { CI: '1' } }).message); break;
+      case 'e2e': print(exec('pnpm', ['exec', 'playwright', 'test', '--trace', 'off', '--reporter=line', ...pos.map((f) => f.replace(/^web\//, ''))], { name: 'e2e', tail: 8 }).message); break;
+      case 'fixture': print(fixture(pos, o)); break;
+      case 'sqlite': print(sqlite(pos, o)); break;
+      case 'oracle': print(oracle(pos, o)); break;
+      case 'page': print(page(pos, o)); break;
+      case 'nextdoc': print(nextdoc(rest)); break;
       case 'brief': { const b = brief(pos[0], o.budget ? { budget: Number(o.budget) } : {}); print(b.text); break; }
       case 'sql': print(sql(rest)); break;
       case 'php': print(php(rest)); break;
       case 'ref': print(ref(rest)); break;
       case 'section': print(sectionCmd(rest)); break;
-      case 'claim': print(claim(pos[0], o).message); break;
+      case 'claim': print(claim(pos[0], o).message + `\nNext: mp brief ${pos[0]}`); break;
       case 'done': print(done(pos[0], o).message); break;
       case 'release': print(release(pos[0], o).message); break;
       case 'block': print(setStatus(pos[0], 'blocked', o).message); break;

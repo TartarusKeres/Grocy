@@ -1,16 +1,17 @@
 #!/usr/bin/env node
-// Claude Code SessionStart hook: record the session's model (if the hook input carries it) for `mp claim`,
-// so a claim cannot be made with a model the session does not run.
-import fs from 'node:fs';
+// Claude Code SessionStart hook: start the web toolchain setup (Node from web/.nvmrc, pnpm, web deps, mongod)
+// in the background so it is ready by the time the agent first runs `mp check`. mp commands wait for it.
+// Prints one line (it enters the agent's context). Set MP_SETUP=off to skip.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-let input = {};
-try { input = JSON.parse(fs.readFileSync(0, 'utf8')); } catch { /* no input */ }
-const model = typeof input.model === 'string' ? input.model : input.model && (input.model.id || input.model.name);
-const dir = path.join(repo, '.mp');
-fs.mkdirSync(dir, { recursive: true });
-if (model) fs.writeFileSync(path.join(dir, 'session-model'), String(model) + '\n');
-else fs.rmSync(path.join(dir, 'session-model'), { force: true });
+if (process.env.MP_SETUP === 'off') process.exit(0);
+const here = path.dirname(fileURLToPath(import.meta.url));
+try {
+  const { setupBackground, setupStatus } = await import(path.join(here, '..', 'lib', 'env.mjs'));
+  const st = setupStatus();
+  process.stdout.write(`mp: ${st.startsWith('setup ok') ? 'toolchain ready' : setupBackground()}\n`);
+} catch (e) {
+  process.stdout.write(`mp: background setup not started (${e.message}); run node migration-plan/tools/mp setup\n`);
+}
 process.exit(0);

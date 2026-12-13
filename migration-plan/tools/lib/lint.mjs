@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { REPO, PLAN, STATUSES, MODELS, EFFORTS, RELEASES, parseStatus, depsOf, metrics, isGate, releaseIdx, readText, headerValue, owns, modelFamily, today, globToRe } from './plan.mjs';
+import { REPO, PLAN, STATUSES, RELEASES, settings, parseStatus, depsOf, metrics, isGate, releaseIdx, readText, headerValue, owns, modelFamily, today, globToRe } from './plan.mjs';
 import { generate } from './generate.mjs';
 
 export function lint({ commits = null } = {}) {
@@ -10,6 +10,7 @@ export function lint({ commits = null } = {}) {
   const st = parseStatus();
   const E = (m) => errors.push(m), W = (m) => warnings.push(m);
   const seen = new Set();
+  const { tier } = settings();
   for (const r of st.rows) {
     if (r.bad) { E(`${r.id}: ${r.bad}`); continue; }
     if (seen.has(r.id)) E(`${r.id}: duplicate row`);
@@ -18,8 +19,7 @@ export function lint({ commits = null } = {}) {
     if (!['S', 'M', 'L'].includes(r.size)) E(`${r.id}: size must be S, M or L`);
     const live = !['done', 'abandoned', 'split'].includes(r.status);
     if (live && !isGate(r)) {
-      if (!MODELS.includes(r.model)) E(`${r.id}: model must be one of ${MODELS.join('/')} (is "${r.model}")`);
-      if (!EFFORTS.includes(r.effort)) E(`${r.id}: effort must be one of ${EFFORTS.join('/')} (is "${r.effort}")`);
+      if (r.model !== tier.model || r.effort !== tier.effort) E(`${r.id}: every live WP is sized ${tier.model}/${tier.effort} (README "Agent tier"); is ${r.model}/${r.effort}`);
     }
     if (live && !RELEASES.includes(r.release)) E(`${r.id}: release must be one of ${RELEASES.join('/')}`);
     if (['in-progress', 'review', 'blocked'].includes(r.status) && (r.owner === '—' || r.branch === '—')) E(`${r.id}: ${r.status} needs owner and branch`);
@@ -113,4 +113,32 @@ export function note(to, slug, { from, urgency = 'fyi', title } = {}) {
   if (fs.existsSync(file)) throw new Error(`${path.relative(REPO, file)} exists`);
   fs.writeFileSync(file, `# ${title || slug.replace(/-/g, ' ')}\n\n- To: ${to}\n- From: ${from}\n- Date: ${today()}\n- Status: open\n- Urgency: ${urgency}\n\n## Context\n\n## Request / information\n\n## Resolution\n`);
   return path.relative(REPO, file);
+}
+
+/** `mp review`: what the human may want to look at: open questions (blocking first) and agent decisions. */
+export function review() {
+  const dir = path.join(PLAN, 'notes');
+  const items = [];
+  for (const f of fs.readdirSync(dir).filter((x) => x.startsWith('HUMAN__')).sort()) {
+    const t = readText(path.join(dir, f));
+    const status = (t.match(/^- Status: (\S+)/m) || [, 'open'])[1];
+    if (status === 'resolved') continue;
+    const urgency = (t.match(/^- Urgency: (\S+)/m) || [, 'fyi'])[1];
+    const title = (t.match(/^# (.*)$/m) || [, f])[1];
+    const date = (t.match(/^- Date: (.*)$/m) || [, '?'])[1];
+    items.push({ f, status, urgency, title, date });
+  }
+  const st = parseStatus();
+  const gates = st.rows.filter((r) => isGate(r) && r.status === 'todo' && depsOf(st, r).every((d) => st.byId[d]?.status === 'done' || (st.byId[d]?.status === 'split')));
+  const fmt = (x) => `- [${x.date}] ${x.title}  (notes/${x.f})`;
+  const blocking = items.filter((x) => x.status !== 'decided' && x.urgency === 'blocking');
+  const open = items.filter((x) => x.status !== 'decided' && x.urgency !== 'blocking');
+  const decided = items.filter((x) => x.status === 'decided');
+  return [
+    `Gates ready for you: ${gates.map((g) => g.id).join(', ') || 'none'}`,
+    `\nBlocking (WPs parked until resolved): ${blocking.length}`, ...blocking.map(fmt),
+    `\nOpen questions / requests (non-blocking): ${open.length}`, ...open.map(fmt),
+    `\nDecisions agents took (review when convenient; overrule with a FIX WP): ${decided.length}`, ...decided.map(fmt),
+    '\nResolve a note: set "- Status: resolved" and add a Resolution section, in a plan: commit.',
+  ].join('\n');
 }

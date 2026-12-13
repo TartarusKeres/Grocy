@@ -200,3 +200,47 @@ export function ref(args) {
 }
 
 export { sections };
+
+// ---------- Next.js docs bundled with the installed version (web/AGENTS.md asks agents to consult them) ----------
+const NEXT_DOCS = path.join(REPO, 'web', 'node_modules', 'next', 'dist', 'docs');
+
+/**
+ * `mp nextdoc <terms...>`: the 8 best-matching doc files (path, title, size, matching headings).
+ * `mp nextdoc <file.md> [heading]`: one section of a doc file (or its heading list).
+ */
+export function nextdoc(args) {
+  if (!fs.existsSync(NEXT_DOCS)) return 'Next.js docs not installed yet: run mp setup';
+  if (!args.length) return 'usage: mp nextdoc <terms...> | mp nextdoc <path/from/list.md> [heading]';
+  if (/\.mdx?$/.test(args[0])) {
+    const f = path.join(NEXT_DOCS, args[0].replace(/^.*?dist\/docs\//, ''));
+    if (!fs.existsSync(f)) return `no such doc: ${args[0]}`;
+    const lines = readText(f).split('\n');
+    if (args.length === 1 && lines.length <= 150) return lines.join('\n');
+    return sectionCmd([f, ...args.slice(1)]) + (args.length === 1 ? `\n(${lines.length} lines; print a section: mp nextdoc ${args[0]} <heading>)` : '');
+  }
+  const terms = args.map((t) => t.toLowerCase());
+  const files = [];
+  const walk = (d) => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (/\.mdx?$/.test(e.name)) files.push(p); } };
+  walk(NEXT_DOCS);
+  const scored = [];
+  for (const f of files) {
+    const rel = path.relative(NEXT_DOCS, f).toLowerCase();
+    const text = readText(f);
+    const low = text.toLowerCase();
+    const heads = text.split('\n').filter((l) => /^#{1,3} /.test(l));
+    const title = (text.match(/^title: (.*)$/m) || text.match(/^# (.*)$/m) || [, rel])[1].replace(/^["']|["']$/g, '');
+    let score = 0;
+    for (const t of terms) {
+      if (rel.includes(t)) score += 6;
+      if (title.toLowerCase().includes(t)) score += 4;
+      score += Math.min(3, heads.filter((h) => h.toLowerCase().includes(t)).length);
+      score += Math.min(3, (low.match(new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')) || []).length / 5);
+    }
+    if (terms.every((t) => low.includes(t) || rel.includes(t))) score += 5;
+    if (/^(messages|community)\//.test(rel)) score -= 3;
+    if (/^pages\//.test(rel)) score -= 4; // the app uses the App Router
+    if (score > 0) scored.push({ rel: path.relative(NEXT_DOCS, f), title, score, lines: text.split('\n').length, heads: heads.filter((h) => terms.some((t) => h.toLowerCase().includes(t))).slice(0, 4) });
+  }
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 8).map((x) => `${x.rel}  — ${x.title} (${x.lines} lines)${x.heads.length ? `\n    ${x.heads.join(' · ')}` : ''}`).join('\n') + '\nRead one: mp nextdoc <path> [heading]' || 'no match';
+}

@@ -11,8 +11,8 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const MP = path.resolve(here, '../mp');
 const GIT_ENV = { GIT_AUTHOR_NAME: 'mp-test', GIT_AUTHOR_EMAIL: 'mp@test', GIT_COMMITTER_NAME: 'mp-test', GIT_COMMITTER_EMAIL: 'mp@test' };
 
-const mp = (args, env = {}) => {
-  const r = spawnSync('node', [MP, ...args], { encoding: 'utf8', env: { ...process.env, ...GIT_ENV, ...env } });
+const mp = (args, env = {}, input) => {
+  const r = spawnSync('node', [MP, ...args], { encoding: 'utf8', input, env: { ...process.env, ...GIT_ENV, MP_SETUP: 'off', ...env } });
   return { code: r.status, out: r.stdout, err: r.stderr };
 };
 
@@ -54,9 +54,36 @@ test('briefs of live WPs stay under budget', () => {
   }
 });
 
-test('ready lists only WPs sized for the given model', () => {
-  const r = mp(['ready', '--model', 'claude-haiku-5-5']).out;
-  for (const l of r.split('\n').filter((x) => /^P\d/.test(x))) assert.match(l, /haiku\//);
+test('ready lists ready WPs, all sized for the single agent tier', () => {
+  const r = mp(['ready']).out;
+  const lines = r.split('\n').filter((x) => /^(P\d|FIX|ADD)/.test(x));
+  assert.ok(lines.length > 0, r);
+  for (const l of lines) assert.match(l, /opus\/xhigh/);
+});
+
+test('fixture, sqlite and page answer legacy questions compactly', () => {
+  const f = mp(['fixture', 'edge', 'stock_current', 'product_id=1']).out;
+  assert.match(f, /1\/\d+ rows/);
+  assert.match(f, /"amount_aggregated":3750\.0/, 'floats keep their .0');
+  assert.match(mp(['fixture', 'edge', 'meal_plan_sections']).out, /'' in: name/);
+  const p = mp(['page', '/consume']).out;
+  assert.match(p, /UI capture: oracle\/ui-capture\/base\/consume\.md/);
+  assert.match(p, /#location_id <select>/);
+  assert.match(p, /API calls: .*stock\/products/);
+  if (spawnSync('php', ['-m'], { encoding: 'utf8' }).stdout?.includes('pdo_sqlite')) {
+    assert.match(mp(['sqlite', 'edge', 'SELECT count(*) AS n FROM products']).out, /\{"n":20\}/);
+  }
+});
+
+test('read guard blocks whole reads of big legacy files and fixture JSON, not heredoc data', () => {
+  const guard = path.resolve(here, '../hooks/guard-read.mjs');
+  const run = (input) => spawnSync('node', [guard], { input: JSON.stringify(input), encoding: 'utf8', cwd: path.resolve(here, '../../..') });
+  assert.equal(run({ tool_name: 'Read', tool_input: { file_path: 'views/productform.blade.php' } }).status, 2);
+  assert.equal(run({ tool_name: 'Read', tool_input: { file_path: 'views/productform.blade.php', limit: 50 } }).status, 0);
+  assert.equal(run({ tool_name: 'Read', tool_input: { file_path: 'views/login.blade.php' } }).status, 0);
+  const fx = 'oracle/fixtures/edge/dump/products.json';
+  assert.equal(run({ tool_name: 'Bash', tool_input: { command: `cat ${fx}` } }).status, 2);
+  assert.equal(run({ tool_name: 'Bash', tool_input: { command: `python3 - <<'EOF'\nprint("cat ${fx}")\nEOF` } }).status, 0);
 });
 
 test('glob matching', async () => {
@@ -91,7 +118,7 @@ Test.
 
 ## Tasks
 
-- [x] Do it.
+- [ ] Do it.
 
 ## Acceptance criteria
 
@@ -115,10 +142,10 @@ function setupRepo() {
   g(tmp, 'init', '-q', '--bare', '-b', 'nextjs-migration', origin);
   fs.mkdirSync(path.join(seed, 'migration-plan/work-packages'), { recursive: true });
   for (const d of ['notes', 'architecture', 'reference', 'phases']) fs.mkdirSync(path.join(seed, 'migration-plan', d), { recursive: true });
-  fs.writeFileSync(path.join(seed, 'migration-plan/README.md'), '| Setting | Value |\n|---|---|\n| Integration branch | `nextjs-migration` | x |\n| Merge mode | `direct` | x |\n');
+  fs.writeFileSync(path.join(seed, 'migration-plan/README.md'), '| Setting | Value |\n|---|---|\n| Integration branch | `nextjs-migration` | x |\n| Merge mode | `direct` | x |\n| Agent tier | `opus/xhigh` | x |\n');
   fs.writeFileSync(path.join(seed, 'migration-plan/architecture/conventions.md'), '# C\n\n## General\n\nBe nice.\n\n## Testing\n\nTest.\n');
   fs.writeFileSync(path.join(seed, 'migration-plan/reference/legacy-schema.sql'), 'CREATE TABLE t (id INTEGER);\n');
-  const rows = [['P9-01', 'sonnet', 'medium', '—', 'src/p901/**'], ['P9-02', 'haiku', 'medium', '—', 'src/p902/**'], ['P9-03', 'sonnet', 'medium', 'P9-01', 'src/p903/**']];
+  const rows = [['P9-01', 'opus', 'xhigh', '—', 'src/p901/**'], ['P9-02', 'opus', 'xhigh', '—', 'src/p902/**'], ['P9-03', 'opus', 'xhigh', 'P9-01', 'src/p903/**']];
   let st = '# Status\n\n## Phase 9 – Test\n\n| WP | Title | Size | Model | Effort | Release | Depends on | Status | Owner | Branch | Updated |\n|---|---|---|---|---|---|---|---|---|---|---|\n';
   for (const [id, m, e, d, o] of rows) {
     fs.writeFileSync(path.join(seed, `migration-plan/work-packages/${id}-test.md`), wpFile(id, m, e, o));
@@ -136,60 +163,102 @@ function setupRepo() {
   return { tmp, a: clone('a'), b: clone('b'), g };
 }
 
-test('claim enforces sizing, wins races once, done merges, release escalates', () => {
+test('next claims the top WP, races resolve, handoff + done --tick --log merge, stuck WPs are parked, adopt and decide log', () => {
   const { a, b, g, tmp } = setupRepo();
   try {
-    const A = (args) => mp([...args], { MP_ROOT: a });
-    const B = (args) => mp([...args], { MP_ROOT: b });
+    const A = (args, input) => mp([...args, '--agent', 'agent-aaaa'], { MP_ROOT: a }, input);
+    const B = (args, input) => mp([...args, '--agent', 'agent-bbbb'], { MP_ROOT: b }, input);
 
-    let r = A(['claim', 'P9-01', '--model', 'opus', '--effort', 'high', '--agent', 'agent-aaaa']);
-    assert.equal(r.code, 3, 'wrong tier refused');
-    assert.match(r.err, /sized for sonnet\/medium/);
-
-    r = A(['claim', 'P9-03', '--model', 'sonnet', '--effort', 'medium', '--agent', 'agent-aaaa']);
+    let r = A(['next', 'P9-03']);
     assert.equal(r.code, 4, 'not ready refused: ' + r.err);
 
-    r = A(['claim', 'P9-01', '--model', 'claude-sonnet-5-5', '--effort', 'medium', '--agent', 'agent-aaaa']);
+    r = A(['next']);
     assert.equal(r.code, 0, r.err);
+    assert.match(r.out, /claimed P9-01 as agent-aaaa/, 'top-ranked WP (unblocks P9-03) first');
+    assert.match(r.out, /# Brief P9-01/);
     assert.match(g(a, 'rev-parse', '--abbrev-ref', 'HEAD'), /^wp\/P9-01-/);
-    assert.match(g(a, 'log', '-1', '--format=%B', 'origin/nextjs-migration'), /Model: sonnet\nEffort: medium/);
+    assert.match(g(a, 'log', '-1', '--format=%B', 'origin/nextjs-migration'), /Model: opus\nEffort: xhigh/);
 
-    r = B(['claim', 'P9-01', '--model', 'sonnet', '--effort', 'medium', '--agent', 'agent-bbbb']);
+    r = A(['next']);
+    assert.equal(r.code, 0, r.err);
+    assert.match(r.out, /resuming P9-01/, 'an agent holding a WP resumes it');
+
+    r = B(['claim', 'P9-01']);
     assert.equal(r.code, 4, 'second claim loses');
-    assert.match(r.err, /in-progress/);
+    r = B(['next']);
+    assert.equal(r.code, 0, r.err);
+    assert.match(r.out, /claimed P9-02 as agent-bbbb/, 'the other agent gets the next WP');
 
-    // ownership violation blocks done
+    // done needs handoff notes, ticks boxes, writes the log line, refuses files outside Owns
     fs.mkdirSync(path.join(a, 'src/p901'), { recursive: true });
     fs.writeFileSync(path.join(a, 'src/p901/x.txt'), 'x');
     fs.writeFileSync(path.join(a, 'outside.txt'), 'x');
-    const wp = path.join(a, 'migration-plan/work-packages/P9-01-test.md');
-    fs.writeFileSync(wp, fs.readFileSync(wp, 'utf8').replace('_Filled in by the owner when the WP is done._', 'Built x.').replace('_Append-only._', '_Append-only._\n\n- 2026-12-12 · agent-aaaa · done'));
     g(a, 'add', '-A'); g(a, 'commit', '-q', '-m', 'P9-01: work');
     r = A(['done', '--no-check']);
     assert.notEqual(r.code, 0);
+    assert.match(r.err, /Handoff notes/);
+    r = A(['handoff'], 'Built x in src/p901.\nNo deviations.\n');
+    assert.equal(r.code, 0, r.err);
+    r = A(['done', '--no-check', '--tick', '--log', 'built x; next: none']);
+    assert.notEqual(r.code, 0);
     assert.match(r.err, /outside\.txt/);
     g(a, 'rm', '-q', 'outside.txt'); g(a, 'commit', '-q', '-m', 'P9-01: fix');
-
     r = A(['done', '--no-check']);
     assert.equal(r.code, 0, r.err);
+    assert.match(r.out, /merged into nextjs-migration/);
     g(b, 'fetch', '-q', 'origin');
     const st = g(b, 'show', 'origin/nextjs-migration:migration-plan/STATUS.md');
     assert.match(st, /\| \[P9-01\].*\| done \| agent-aaaa \|/);
-    assert.ok(g(b, 'show', 'origin/nextjs-migration:src/p901/x.txt') === 'x');
+    assert.equal(g(b, 'show', 'origin/nextjs-migration:src/p901/x.txt'), 'x');
+    const wpDone = g(b, 'show', 'origin/nextjs-migration:migration-plan/work-packages/P9-01-test.md');
+    assert.match(wpDone, /Built x in src\/p901\./);
+    assert.match(wpDone, /- \[x\] Do it\./);
+    assert.match(wpDone, /- \d{4}-\d\d-\d\d · agent-aaaa · built x; next: none/);
 
-    // P9-03 is now ready for B; escalation path on P9-02
-    r = B(['claim', 'P9-02', '--model', 'haiku', '--effort', 'medium', '--agent', 'agent-bbbb']);
+    // adopt a done WP's file into P9-02; refuse a live WP's file; decide logs without blocking
+    r = B(['adopt', 'src/p901/x.txt', '--reason', 'needs a second line']);
     assert.equal(r.code, 0, r.err);
-    r = B(['release', 'P9-02', '--escalate', '--reason', 'parity tests kept failing']);
+    assert.match(r.out, /adopted into P9-02's Owns: src\/p901\/x\.txt \(from P9-01\)/);
+    r = B(['adopt', 'src/p903/y.txt', '--reason', 'want it']);
+    assert.equal(r.code, 7);
+    assert.match(r.err, /owned by P9-03 \(todo\)/);
+    r = B(['decide', 'keep-legacy-rounding', '--title', 'Keep legacy rounding'], 'Rounded like legacy (oracle).');
+    assert.equal(r.code, 0, r.err);
+    const rv = mp(['review'], { MP_ROOT: b }).out;
+    assert.match(rv, /Decisions agents took .*: 2/);
+    assert.match(rv, /Keep legacy rounding/);
+
+    // stuck: P9-02 is parked and skipped by next
+    g(b, 'add', '-A'); g(b, 'commit', '-q', '-m', 'P9-02: wip');
+    r = B(['release', 'P9-02', '--stuck', '--reason', 'parity kept failing']);
     assert.equal(r.code, 0, r.err);
     g(a, 'fetch', '-q', 'origin');
-    const st2 = g(a, 'show', 'origin/nextjs-migration:migration-plan/STATUS.md');
-    assert.match(st2, /\| \[P9-02\].*\| sonnet \| medium \|.*\| todo \| — \|/);
-    assert.match(g(a, 'ls-tree', '--name-only', '-r', 'origin/nextjs-migration', 'migration-plan/notes'), /HUMAN__P9-02__escalated/);
+    assert.match(g(a, 'ls-tree', '--name-only', '-r', 'origin/nextjs-migration', 'migration-plan/notes'), /HUMAN__P9-02__stuck/);
+    r = A(['next']);
+    assert.equal(r.code, 0, r.err);
+    assert.match(r.out, /claimed P9-03/, 'P9-03 is ready now; P9-02 is parked');
+    r = A(['release', 'P9-03']);
+    assert.equal(r.code, 0, r.err);
+    r = B(['next']);
+    assert.equal(r.code, 0, r.err);
+    assert.match(r.out, /claimed P9-03/);
+    r = A(['next']);
+    assert.equal(r.code, 5, 'nothing left: ' + r.out + r.err);
+    assert.match(r.err, /NOTHING TO DO/);
+    assert.match(r.err, /P9-02 \(notes\/HUMAN__P9-02__stuck/);
 
-    // lint flags a claim commit that bypassed mp
+    // a dead session's claim (old claim date, no push for 24 h) is taken over by the next agent
+    const later = String(Date.now() + 3 * 86400000);
+    const C = (args) => mp([...args, '--agent', 'agent-cccc'], { MP_ROOT: a, MP_NOW: later });
+    g(b, 'fetch', '-q', 'origin');
+    r = C(['next']);
+    assert.equal(r.code, 0, r.err);
+    assert.match(r.out, /took over stale P9-03 from agent-bbbb/);
+    g(b, 'fetch', '-q', 'origin');
+    assert.match(g(b, 'show', 'origin/nextjs-migration:migration-plan/STATUS.md'), /\| \[P9-03\].*\| in-progress \| agent-cccc \|/);
+
     r = mp(['lint', '--commits', 'origin/nextjs-migration'], { MP_ROOT: a });
-    assert.doesNotMatch(r.out, /claim P9-0\d: missing Model/);
+    assert.doesNotMatch(r.out, /missing Model/);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }

@@ -36,7 +36,15 @@ export function settings() {
     const m = s.match(new RegExp(`^\\| ${name} \\| \`?([^|\`]+)\`? \\|`, 'm'));
     return m ? m[1].trim() : dflt;
   };
-  return { int: get('Integration branch', 'nextjs-migration'), mode: get('Merge mode', 'direct') };
+  const [model, effort] = get('Agent tier', 'opus/xhigh').split('/').map((x) => x.trim());
+  return { int: get('Integration branch', 'nextjs-migration'), mode: get('Merge mode', 'direct'), tier: { model, effort } };
+}
+
+/** Open `notes/HUMAN__<ID>__stuck-*.md` notes: a WP with one is skipped by `mp next` until the human resolves it. */
+export function stuckNotes(id) {
+  const dir = path.join(PLAN, 'notes');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.startsWith(`HUMAN__${id}__stuck`) && !/^- Status: (resolved|decided)/m.test(readText(path.join(dir, f))));
 }
 
 // ---------- STATUS.md ----------
@@ -117,6 +125,9 @@ export const isLive = (r) => !['abandoned', 'split', 'done'].includes(r.status);
 export function isReady(st, r) {
   return r.status === 'todo' && depsOf(st, r).every((d) => isDone(st, d));
 }
+
+/** Ready and not parked by an open stuck note. */
+export const isPickable = (st, r) => isReady(st, r) && !isGate(r) && stuckNotes(r.id).length === 0;
 
 export const releaseIdx = (r) => {
   const i = RELEASES.indexOf(r.release);

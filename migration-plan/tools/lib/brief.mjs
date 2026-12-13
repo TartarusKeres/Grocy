@@ -1,8 +1,31 @@
 // `mp brief <ID>`: everything an agent needs to start a WP, and nothing else.
 import fs from 'node:fs';
 import path from 'node:path';
-import { PLAN, parseStatus, depsOf, isDone, wpText, section, owns, readText, estTokens, mergedInto, subsOf } from './plan.mjs';
+import { spawnSync } from 'node:child_process';
+import { REPO, PLAN, parseStatus, depsOf, isDone, wpText, section, owns, readText, estTokens, mergedInto, subsOf } from './plan.mjs';
 import { schema } from './extract.mjs';
+import { routesOfWp, captureNote } from './legacy.mjs';
+
+const LOOP = [
+  '**Loop:** implement on this branch → `mp check --related` while working (`mp test <file>` for one test) → `mp handoff <<\'EOF\' … EOF` → `mp done --tick --log "<what was done>"` → `mp next` if your context is under ~40 %, else report and stop.',
+  '**Legacy answers:** `mp page`, `mp php Class::method`, `mp sql`, `mp fixture`, `mp sqlite`, `mp oracle` (never read big legacy files whole). **Never wait for the human:** `mp decide`; files of done WPs: `mp adopt`; other WPs: `mp note`. Rules: CLAUDE.md, `mp section PROTOCOL.md <n>`.',
+];
+
+/** Read-first bullets without the boilerplate the brief already contains; big legacy files get their mp command. */
+function readFirst(s, id) {
+  const out = [];
+  for (const l of s.lines.slice(1)) {
+    if (/PROTOCOL\.md\]|conventions\.md\]|handoff notes of every dependency/.test(l)) continue;
+    let m;
+    let x = l;
+    if ((m = l.match(/`services\/(\w+)\.php`/))) x = `${l} → \`mp php ${m[1]}\``;
+    else if ((m = l.match(/`(?:controllers|helpers|middleware)\/(?:\w+\/)*(\w+)\.php`/))) x = `${l} → \`mp php ${m[1]}\``;
+    else if (/`views\/|`public\/viewjs\/|oracle\/ui-capture/.test(l)) x = `${l} → \`mp page ${id}\``;
+    else if ((m = l.match(/`?migration-plan\/reference\/([\w-]+)\.md`?/)) && m[1] !== 'legacy-schema') x = `${l} → \`mp ref ${m[1]} <terms>\``;
+    out.push(x);
+  }
+  return out.join('\n').trim();
+}
 
 export const BRIEF_BUDGET = 12000; // tokens
 const HANDOFF_MAX_LINES = 60;
@@ -58,16 +81,20 @@ export function brief(id, { budget = BRIEF_BUDGET } = {}) {
 
   const deps = depsOf(st, r);
   push(`# Brief ${id} · ${r.title}`, '');
-  push(`Status ${r.status} · Size ${r.size} · Model ${r.model} · Effort ${r.effort} · Release ${r.release}`);
+  push(`Status ${r.status} · Size ${r.size} · Release ${r.release} · Branch ${r.branch}`);
   push(`Depends on: ${deps.length ? deps.map((d) => `${d} (${isDone(st, d) ? 'done' : st.byId[d]?.status || '?'})`).join(', ') : '—'}`);
-  push('Rules: CLAUDE.md (auto-loaded) + PROTOCOL sections on demand (`mp section PROTOCOL.md 7`). Do not read STATUS.md, PROTOCOL.md, legacy-schema.sql or large PHP files whole: use `mp`.', '');
+  push(...LOOP, '');
 
   // own WP file
   const keep = ['Goal', 'Scope changes', 'Owns', 'Read first', 'Tasks', 'Out of scope', 'Acceptance criteria', 'Notes & pitfalls'];
   for (const k of keep) {
     const s = section(text, k);
-    if (s && s.lines.slice(1).some((l) => l.trim())) push(s.body.replace(/^While this WP[^\n]*\n\n?/m, '').trimEnd(), '');
+    if (!s || !s.lines.slice(1).some((l) => l.trim())) continue;
+    if (k === 'Read first') { const b = readFirst(s, id); if (b) push('## Read first (only if needed)', b, ''); continue; }
+    push(s.body.replace(/^While this WP[^\n]*\n\n?/m, '').trimEnd(), '');
   }
+  const stubs = spawnSync('git', ['grep', '-l', `Not implemented (WP ${id})`, '--', 'web'], { cwd: REPO, encoding: 'utf8' }).stdout.split('\n').filter(Boolean);
+  if (stubs.length) push(`## Stub files to replace (${stubs.length}; keep the \`Owner WP:\` header line, remove the stub marker)`, stubs.length > 60 ? `${stubs.slice(0, 60).join('\n')}\n… (${stubs.length - 60} more: git grep -l "Not implemented (WP ${id})" -- web)` : stubs.join('\n'), '');
   for (const k of ['Handoff notes', 'Work log']) {
     const s = section(text, k);
     if (nonEmpty(s)) push(`## Your own ${k.toLowerCase()} (resuming)`, content(s), '');
@@ -115,6 +142,16 @@ export function brief(id, { budget = BRIEF_BUDGET } = {}) {
   push('');
   const digest = path.join(notesDir, 'DIGEST.md');
   if (fs.existsSync(digest)) push('## Notes to ALL (digest)', readText(digest).replace(/^# .*\n/, '').trim(), '');
+
+  // legacy pages owned by this WP: UI capture notes inline (outlines on demand)
+  const routes = routesOfWp(id);
+  if (routes.length) {
+    push(`## Legacy pages (UI capture notes; Blade controls and view-JS API calls/events: \`mp page ${id}\`)`);
+    for (const rt of routes) {
+      const note = captureNote(rt['Legacy path']);
+      push(`### ${rt['Legacy path']} → web/src/app/${rt['Target file']}`, note ? cap(readText(note).replace(/^# .*\n/, '').trim(), 45, `mp page ${rt['Legacy path']}`) : '_(no capture note)_', '');
+    }
+  }
 
   // conventions + recipe cards
   const ownList = owns(text);
