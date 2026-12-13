@@ -40,19 +40,19 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] List and gallery views, side-by-side detail, fulfillment indicators, servings scaling, ingredients (grouped, checkboxes option), consume, add missing to shopping list, add to meal plan, copy, print, nested recipes display, costs/calories.
-- [ ] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/recipes/`.
-- [ ] Reads via server-side services/read models; writes via the typed `/api` client.
-- [ ] Playwright smoke test per page (`web/tests/e2e/recipes.spec.ts`) covering the primary action.
+- [x] List and gallery views, side-by-side detail, fulfillment indicators, servings scaling, ingredients (grouped, checkboxes option), consume, add missing to shopping list, add to meal plan, copy, print, nested recipes display, costs/calories.
+- [x] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/recipes/`.
+- [x] Reads via server-side services/read models; writes via the typed `/api` client.
+- [x] Playwright smoke test per page (`web/tests/e2e/recipes.spec.ts`) covering the primary action.
 
 ### Routes (see [ui-routes.md](../reference/ui-routes.md))
 
-- [ ] `GET /recipes` -> `(app)/recipes/page.tsx` (legacy view `recipes`)
+- [x] `GET /recipes` -> `(app)/recipes/page.tsx` (legacy view `recipes`)
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
 
 ## Handoff notes
 
@@ -72,3 +72,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-7f5c · Recipes overview page: list/gallery, side-by-side panel with included recipes, consume, missing to shopping list, meal plan dialog, copy/delete, servings, fullscreen/print; loader int tests and e2e smoke
