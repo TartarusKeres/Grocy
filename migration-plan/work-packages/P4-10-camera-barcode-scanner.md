@@ -74,3 +74,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-b097 · Camera barcode scanner (native BarcodeDetector/ZXing, camera choice, torch, beep), picker camera + external lookup defaults, /barcodescannertesting page, e2e with fake camera
+- 2026-12-13 · agent-b097 · Camera barcode scanner (native BarcodeDetector/ZXing, camera choice, torch, beep), picker camera + external lookup defaults, /barcodescannertesting page, e2e with fake camera
