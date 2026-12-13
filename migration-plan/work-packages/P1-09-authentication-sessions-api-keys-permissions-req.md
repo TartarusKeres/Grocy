@@ -31,6 +31,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/auth/** (except providers/ldap/**)`
 - `web/src/proxy.ts`
 - `web/src/app/logout/route.ts`
+- `web/src/server/api/context.ts` (handover from P1-08, PROTOCOL 5.5)
 - `web/src/server/readmodels/permission_tree.ts`
 - `web/src/server/readmodels/user_permissions_resolved.ts`
 - `web/src/server/readmodels/uihelper_user_permissions.ts`
@@ -57,6 +58,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - [ ] Auth providers behind the `AuthProvider` contract: `default` (session cookie for pages; session or API key for `/api`), `reverse-proxy` (`REVERSE_PROXY_AUTH_HEADER` / env variant, auto-create user), `ldap` stub delegating to P6-02. Provider chosen by `AUTH_CLASS` (accept legacy PHP class names and map them).
 - [ ] Modes: `DISABLE_AUTH`, `dev`/`demo`/`prerelease` and embedded mode use the default (first) user without authentication.
 - [ ] Request context: current user id/username/picture, permissions, locale (via P1-10), stored in AsyncLocalStorage; helpers `getCurrentUser()`, `requirePermission(PERMISSION.X)`, `hasPermission()`.
+- [ ] API request context: implement the `ApiContextResolver` and export it from `web/src/server/api/context.ts` in place of the 501 stub, so `apiRoute()` authenticates (notes/P1-09__P1-08__api-context-resolver.md).
 - [ ] Permission read models `permission_tree`, `user_permissions_resolved`, `uihelper_user_permissions` (recursive hierarchy).
 - [ ] `proxy.ts` (Next.js middleware): cheap cookie-presence redirect of pages to `/login` (real validation happens server-side in layouts/route wrapper); public routes `/`, `/login`, static assets.
 - [ ] `/logout` route (delete tokens + cookies, redirect to `/login` or to the reverse-proxy logout target).
