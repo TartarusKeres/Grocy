@@ -66,3 +66,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-6dc4 · Date/time pickers: DatePicker, DateField, DateTimeago with every legacy keyboard shorthand, calendar popover (first day of week/week numbers from config), never-overdue shortcut, earlier-than info, number pad flag; 50 tests
+- 2026-12-13 · agent-6dc4 · Date/time pickers: DatePicker, DateField, DateTimeago with every legacy keyboard shorthand, calendar popover (first day of week/week numbers from config), never-overdue shortcut, earlier-than info, number pad flag; 50 tests
