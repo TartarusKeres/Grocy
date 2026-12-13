@@ -42,6 +42,9 @@ Merged from [P3-07](P3-07-api-shopping-list.md) (ADR-011):
 - `web/src/app/api/stock/shoppinglist/clear/route.ts`
 - `web/src/app/api/stock/shoppinglist/copy/route.ts`
 - `web/src/app/api/stock/shoppinglist/remove-product/route.ts`
+- `web/src/server/objects/index.ts` (adopted from P3-02: P3-02 note: wire the products auto-add to the shopping list (AddMissingProductsToShoppingList))
+- `web/src/app/api/objects/[entity]/route.int.test.ts` (adopted from P3-02: P3-02 note: wire the products auto-add to the shopping list (AddMissingProductsToShoppingList))
+- `web/src/app/api/objects/[entity]/[objectId]/route.int.test.ts` (adopted from nobody: P3-02 note: wire the products auto-add to the shopping list (AddMissingProductsToShoppingList))
 
 ## Read first
 

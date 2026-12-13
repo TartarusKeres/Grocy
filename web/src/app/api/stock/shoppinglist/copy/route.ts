@@ -1,7 +1,20 @@
-// Owner WP: P3-07
+// Owner WP: P3-07 (merged into P2-09, ADR-011)
 // Legacy operations (reference/api-endpoints.md):
 //   POST /api/stock/shoppinglist/copy -> StockApiController::CopyShoppingList (permissions: SHOPPINGLIST_ITEMS_ADD)
-// Stub created by P1-02: Not implemented (WP P3-07)
-import { stubApiRoute } from "@/server/contracts/stubs";
+import { apiResponse, apiRoute, genericError } from "@/server/api";
+import { PERMISSION } from "@/server/contracts";
+import { copyShoppingList } from "@/server/services/shopping-list";
+import { NO_VALID_LIST_ID, asGenericError, numericField } from "@/server/services/shopping-list/api";
 
-export const { POST, OPTIONS } = stubApiRoute("P3-07", ["POST"]);
+/** Port of `StockApiController::CopyShoppingList`. */
+export const { POST, OPTIONS } = apiRoute({
+  POST: {
+    permission: PERMISSION.SHOPPINGLIST_ITEMS_ADD,
+    handler: async ({ ctx, body }) => {
+      const listId = numericField(await body(), "list_id");
+      if (listId === undefined) return genericError(NO_VALID_LIST_ID);
+      const id = await asGenericError(() => copyShoppingList(ctx, listId));
+      return apiResponse({ created_object_id: id });
+    },
+  },
+});

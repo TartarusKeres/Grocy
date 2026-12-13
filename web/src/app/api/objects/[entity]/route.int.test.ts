@@ -3,12 +3,19 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { applyInMemory, fromLegacyAst } from "@/server/query";
 import type * as ReadModels from "@/server/readmodels";
-import type { PermissionName, ReadModel, RequestContext } from "@/server/contracts";
-import { setupFixtureDatabase } from "../../../../../tests/helpers";
+import type {
+  PermissionName,
+  ReadModel,
+  RequestContext,
+  UserSettingValue,
+} from "@/server/contracts";
+import { fixtureUserSettings, setupFixtureDatabase } from "../../../../../tests/helpers";
 
 const fx = setupFixtureDatabase("edge");
 let permissions: PermissionName[] = ["ADMIN"];
-const context = (): RequestContext => fx.context({ permissions });
+let userSettings: Record<string, UserSettingValue> | undefined;
+const context = (): RequestContext =>
+  fx.context({ permissions, ...(userSettings ? { userSettings } : {}) });
 
 vi.mock("@/server/auth/api-context", () => ({
   resolveApiRequestContext: () => Promise.resolve(context()),
@@ -77,6 +84,7 @@ beforeEach(() => {
 afterEach(async () => {
   if (writes) await fx.reseed();
   writes = false;
+  userSettings = undefined;
 });
 let writes = false;
 
@@ -260,5 +268,60 @@ describe("/api/userfields (dropped by ADR-011)", () => {
       params: Promise.resolve({ entity: "products", objectId: "1" }),
     });
     expect(res.status).toBe(404);
+  });
+});
+
+describe("products auto-add to the shopping list (P2-09)", () => {
+  const post = (body: unknown) =>
+    call(list.POST, "products", { entity: "products" }, { method: "POST", ...json(body) });
+  const put = (objectId: string, body: unknown) =>
+    call(item.PUT, `products/${objectId}`, { entity: "products", objectId }, {
+      method: "PUT",
+      ...json(body),
+    });
+  const listItems = async () =>
+    ((await (await get("shopping_list")).json()) as Record<string, unknown>[]).map((r) => [
+      r.product_id,
+      r.amount,
+      r.shopping_list_id,
+    ]);
+  const autoAdd = (on: string, listId: string) => {
+    userSettings = {
+      ...fixtureUserSettings("edge"),
+      shopping_list_auto_add_below_min_stock_amount: on,
+      shopping_list_auto_add_below_min_stock_amount_list_id: listId,
+    };
+  };
+
+  it("adds products below their minimum after a create and an edit", async () => {
+    writes = true;
+    autoAdd("1", "3");
+    const res = await post({
+      name: "Auto",
+      location_id: 1,
+      qu_id_purchase: 2,
+      qu_id_stock: 2,
+      min_stock_amount: 4,
+    });
+    expect(res.status).toBe(200);
+    const { created_object_id: id } = (await res.json()) as { created_object_id: number };
+    expect((await listItems()).at(-1)).toEqual([id, 4, 3]);
+    // Raising Gouda's minimum (stock 150) puts it on the list as well.
+    expect((await put("3", { min_stock_amount: 200 })).status).toBe(204);
+    expect((await listItems()).at(-1)).toEqual([3, 50, 3]);
+  });
+
+  it("does nothing when the setting is off", async () => {
+    writes = true;
+    autoAdd("0", "3");
+    expect((await put("3", { min_stock_amount: 200 })).status).toBe(204);
+    expect((await listItems()).length).toBe(11);
+  });
+
+  it("fails like legacy for an unknown list (the write is rolled back)", async () => {
+    autoAdd("1", "99");
+    const res = await put("3", { min_stock_amount: 200 });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toEqual({ error_message: "Shopping list does not exist" });
   });
 });

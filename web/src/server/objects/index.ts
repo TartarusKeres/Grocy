@@ -39,6 +39,7 @@ import { createRepository } from "@/server/db/repository";
 import { withTransaction } from "@/server/db/transaction";
 import { applyInMemory, fromLegacyAst, parseOrder, schemaInfoForTable } from "@/server/query";
 import { getReadModel } from "@/server/readmodels";
+import { addMissingProductsToShoppingList, phpBool } from "@/server/services/shopping-list";
 
 type Row = Record<string, unknown>;
 
@@ -234,15 +235,29 @@ async function asGenericError<T>(fn: () => Promise<T>): Promise<T> {
  * Port of `AddObject`: inserts `body` (already parsed and filtered) into the entity's table and
  * returns the new id.
  *
- * Legacy then runs `StockService::AddMissingProductsToShoppingList` for `products` when the user
- * setting `shopping_list_auto_add_below_min_stock_amount` is on; that service belongs to P2-09
- * (notes/P2-09__P3-02__objects-auto-add-missing-products.md), which wires it in here.
+ * Like legacy, it then runs `StockService::AddMissingProductsToShoppingList` for `products` when
+ * the user setting `shopping_list_auto_add_below_min_stock_amount` is on (P2-09).
  */
 export async function addObject(ctx: RequestContext, entity: string, body: Row): Promise<number> {
   const table = writableTable(checkWriteAccess(ctx, entity, "add"));
   return asGenericError(() =>
-    withTransaction(() => createRepository(ctx).insert(table, body as never)),
+    withTransaction(async () => {
+      const id = await createRepository(ctx).insert(table, body as never);
+      await autoAddMissingProducts(ctx, table);
+      return id;
+    }),
   );
+}
+
+/**
+ * The products auto-add of `AddObject`/`EditObject` (GenericEntityApiController.php): after a
+ * `products` write, add the products below their minimum stock amount to the user's list.
+ */
+async function autoAddMissingProducts(ctx: RequestContext, table: TableName): Promise<void> {
+  if (table !== "products") return;
+  if (!phpBool(await ctx.userSettings.get("shopping_list_auto_add_below_min_stock_amount"))) return;
+  const listId = await ctx.userSettings.get("shopping_list_auto_add_below_min_stock_amount_list_id");
+  await addMissingProductsToShoppingList(ctx, Number(listId));
 }
 
 /** Port of `EditObject` (see {@link addObject} for the products auto-add). */
@@ -261,6 +276,7 @@ export async function editObject(
         throw new ObjectsError(400, OBJECT_NOT_FOUND);
       }
       await repo.update(table, { id } as never, body as never);
+      await autoAddMissingProducts(ctx, table);
     }),
   );
 }
