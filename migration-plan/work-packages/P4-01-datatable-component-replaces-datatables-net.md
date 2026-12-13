@@ -36,15 +36,15 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] TanStack Table based: global search, column sorting (incl. hidden sort keys), column visibility & reordering, row grouping (rowGroup) with selectable group column, row actions menu, responsive/mobile card mode, sticky header, empty/loading states, optional virtualization.
-- [ ] Per-user persisted state in user settings (`datatables_state_<tableId>`, `datatables_rowGroup_<tableId>`; define the new JSON format, ignore legacy-format values gracefully).
-- [ ] Userfield columns support (dynamic columns per entity).
-- [ ] Table options dialog (columns, grouping, reset).
+- [x] TanStack Table based: global search, column sorting (incl. hidden sort keys), column visibility & reordering, row grouping (rowGroup) with selectable group column, row actions menu, responsive/mobile card mode, sticky header, empty/loading states, optional virtualization.
+- [x] Per-user persisted state in user settings (`datatables_state_<tableId>`, `datatables_rowGroup_<tableId>`; define the new JSON format, ignore legacy-format values gracefully).
+- [ ] Userfield columns support (dynamic columns per entity). _(not applicable: ADR-011)_
+- [x] Table options dialog (columns, grouping, reset).
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Component tests; gallery entry; performance with 2 000 rows acceptable.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Component tests; gallery entry; performance with 2 000 rows acceptable.
 
 ## Handoff notes
 
@@ -72,3 +72,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-c3bc · DataTable component (TanStack Table + virtual): search, sort, visibility/order, grouping, row actions, mobile cards, sticky header, persisted v1 state, options dialog, tests, gallery entry
