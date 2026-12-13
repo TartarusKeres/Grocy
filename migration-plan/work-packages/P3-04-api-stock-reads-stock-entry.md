@@ -38,6 +38,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/api/stock/route.ts`
 - `web/src/app/api/stock/transactions/[transactionId]/route.ts`
 - `web/src/app/api/stock/volatile/route.ts`
+- `web/src/server/services/stock/api.ts` (adopted from nobody: shared helpers of the P3-04 stock API routes)
+- `web/src/app/api/stock/**/route.int.test.ts` (adopted from nobody: tests next to owned routes)
 
 ## Read first
 

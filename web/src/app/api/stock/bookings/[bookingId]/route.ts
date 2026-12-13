@@ -1,7 +1,13 @@
 // Owner WP: P3-04
 // Legacy operations (reference/api-endpoints.md):
 //   GET /api/stock/bookings/{bookingId} -> StockApiController::StockBooking (permissions: —)
-// Stub created by P1-02: Not implemented (WP P3-04)
-import { stubApiRoute } from "@/server/contracts/stubs";
+import { apiResponse, apiRoute } from "@/server/api";
+import { asGenericError, getStockBooking } from "@/server/services/stock/api";
 
-export const { GET, OPTIONS } = stubApiRoute("P3-04", ["GET"]);
+/** Port of `StockApiController::StockBooking`. */
+export const { GET, OPTIONS } = apiRoute({
+  GET: {
+    handler: async ({ ctx, params }) =>
+      apiResponse(await asGenericError(() => getStockBooking(ctx, params.bookingId))),
+  },
+});
