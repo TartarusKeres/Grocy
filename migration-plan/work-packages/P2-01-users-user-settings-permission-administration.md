@@ -37,6 +37,13 @@ Merged from [P3-03](P3-03-api-users-user-settings.md) (ADR-011):
 - `web/src/app/api/users/[userId]/permissions/route.ts`
 - `web/src/app/api/users/[userId]/route.ts`
 - `web/src/app/api/users/route.ts`
+- `web/src/app/api/user/route.int.test.ts` (adopted from nobody: Test next to an owned file (conventions: route.int.test.ts / readmodels/<view>.int.test.ts))
+- `web/src/app/api/user/settings/[settingKey]/route.int.test.ts` (adopted from nobody: Test next to an owned file (conventions: route.int.test.ts / readmodels/<view>.int.test.ts))
+- `web/src/app/api/user/settings/route.int.test.ts` (adopted from nobody: Test next to an owned file (conventions: route.int.test.ts / readmodels/<view>.int.test.ts))
+- `web/src/app/api/users/[userId]/permissions/route.int.test.ts` (adopted from nobody: Test next to an owned file (conventions: route.int.test.ts / readmodels/<view>.int.test.ts))
+- `web/src/app/api/users/[userId]/route.int.test.ts` (adopted from nobody: Test next to an owned file (conventions: route.int.test.ts / readmodels/<view>.int.test.ts))
+- `web/src/app/api/users/route.int.test.ts` (adopted from nobody: Test next to an owned file (conventions: route.int.test.ts / readmodels/<view>.int.test.ts))
+- `web/src/server/readmodels/users_dto.int.test.ts` (adopted from nobody: Test next to an owned file (conventions: route.int.test.ts / readmodels/<view>.int.test.ts))
 
 ## Read first
 
@@ -88,4 +95,5 @@ Merged from [P3-03](P3-03-api-users-user-settings.md) (ADR-011):
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
+- 2026-12-13 · agent-7b01 · agent-7b01: users_dto read model, users/settings/permissions services and all /api/users*, /api/user* routes with integration tests; oracle-checked settings typing and response shapes
 - 2026-12-13 · agent-7b01 · agent-7b01: users_dto read model, users/settings/permissions services and all /api/users*, /api/user* routes with integration tests; oracle-checked settings typing and response shapes
