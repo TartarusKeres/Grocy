@@ -167,7 +167,10 @@ function firstPerGroup(rows: readonly ClosureRow[]): ClosureRow[] {
     if (!groups.has(key)) groups.set(key, r);
   }
   return [...groups.values()].sort((a, b) =>
-    compareTuples([a.product_id, a.from_qu_id, a.to_qu_id], [b.product_id, b.from_qu_id, b.to_qu_id]),
+    compareTuples(
+      [a.product_id, a.from_qu_id, a.to_qu_id],
+      [b.product_id, b.from_qu_id, b.to_qu_id],
+    ),
   );
 }
 
@@ -218,7 +221,9 @@ export function resolveConversions(input: ResolveInput): ResolvedConversion[] {
       if (key === NULL_KEY) return [];
       return (defaultsByFrom.get(key) ?? [])
         .filter(
-          (s) => pathLacks(c.path, s.to_qu_id) && !defaultPairs.has(`${k(c.from_qu_id)}|${k(s.to_qu_id)}`),
+          (s) =>
+            pathLacks(c.path, s.to_qu_id) &&
+            !defaultPairs.has(`${k(c.from_qu_id)}|${k(s.to_qu_id)}`),
         )
         .map((s) => ({
           depth: c.depth + 1,
@@ -302,9 +307,7 @@ export function resolveConversions(input: ResolveInput): ResolvedConversion[] {
       });
     }
   }
-  const reachableDistinct = firstPerGroup(
-    dedupeSorted(reachable.map((r) => ({ ...r, depth: 0 }))),
-  );
+  const reachableDistinct = firstPerGroup(dedupeSorted(reachable.map((r) => ({ ...r, depth: 0 }))));
   const reachableTriples = new Set(
     reachableDistinct.map((c) => `${k(c.product_id)}|${k(c.from_qu_id)}|${k(c.to_qu_id)}`),
   );

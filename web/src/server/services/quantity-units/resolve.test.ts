@@ -35,7 +35,7 @@ function rng(seed: number): () => number {
 /** A random conversion graph (cycles, product overrides, `''` products, unknown units). */
 function randomGraph(seed: number, viewSql: string) {
   const r = rng(seed);
-  const pick = <T,>(list: readonly T[]): T => list[Math.floor(r() * list.length)]!;
+  const pick = <T>(list: readonly T[]): T => list[Math.floor(r() * list.length)]!;
   const db = new Database(":memory:");
   db.exec(`
     CREATE TABLE quantity_units (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT, name_plural TEXT);
@@ -122,9 +122,30 @@ describe("sqliteRealToText", () => {
     const db = new Database(":memory:");
     try {
       const values = [
-        1000, 0.001, 1 / 3, 2 / 3, 0.1 + 0.2, 0.1 + 0.7, 1e-5, 5e-5, 1.5e-7, 1e15, 1e16, 1e17,
-        1.2345678901234568e20, 0.0042267570629110525, 1e-4, 9.999999999999999e-5, -0.5, -1234.5,
-        100, 1e300, 1.1829399999999999, 236.588, 0, 12.680271188733158,
+        1000,
+        0.001,
+        1 / 3,
+        2 / 3,
+        0.1 + 0.2,
+        0.1 + 0.7,
+        1e-5,
+        5e-5,
+        1.5e-7,
+        1e15,
+        1e16,
+        1e17,
+        1.2345678901234568e20,
+        0.0042267570629110525,
+        1e-4,
+        9.999999999999999e-5,
+        -0.5,
+        -1234.5,
+        100,
+        1e300,
+        1.1829399999999999,
+        236.588,
+        0,
+        12.680271188733158,
       ];
       for (const v of values) {
         const { t } = db.prepare("SELECT CAST(CAST(? AS REAL) AS TEXT) AS t").get(v) as {

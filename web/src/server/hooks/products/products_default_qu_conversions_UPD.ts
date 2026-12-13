@@ -1,10 +1,9 @@
 // Owner WP: P2-03
 // Legacy trigger `products_default_qu_conversions_UPD` on `products`: AFTER UPDATE, fire order 2 (final definition in migrations/0255.sql).
-// Stub created by P1-02: Not implemented (WP P2-03)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { createDefaultProductConversions } from "@/server/services/quantity-units";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -41,12 +40,12 @@ import { stubHook } from "@/server/contracts/stubs";
 //     AND NOT EXISTS(SELECT 1 FROM quantity_unit_conversions_resolved WHERE product_id = p.id AND from_qu_id = p.qu_id_stock AND to_qu_id = p.qu_id_price);
 // END
 
-export const products_default_qu_conversions_UPD: TriggerHook<"products", "UPDATE"> = stubHook(
-  {
-    name: "products_default_qu_conversions_UPD",
-    table: "products",
-    timing: "AFTER",
-    event: "UPDATE",
+export const products_default_qu_conversions_UPD: TriggerHook<"products", "UPDATE"> = {
+  name: "products_default_qu_conversions_UPD",
+  table: "products",
+  timing: "AFTER",
+  event: "UPDATE",
+  async run(ctx, NEW) {
+    await createDefaultProductConversions(ctx.repository, NEW.id);
   },
-  "P2-03",
-);
+};

@@ -1,10 +1,9 @@
 // Owner WP: P2-03
 // Legacy trigger `products_UPD` on `products`: AFTER UPDATE, fire order 3 (final definition in migrations/0225.sql).
-// Stub created by P1-02: Not implemented (WP P2-03)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { refreshProductConversionCache } from "@/server/services/quantity-units";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -21,7 +20,12 @@ import { stubHook } from "@/server/contracts/stubs";
 //   WHERE product_id = NEW.id;
 // END
 
-export const products_UPD: TriggerHook<"products", "UPDATE"> = stubHook(
-  { name: "products_UPD", table: "products", timing: "AFTER", event: "UPDATE" },
-  "P2-03",
-);
+export const products_UPD: TriggerHook<"products", "UPDATE"> = {
+  name: "products_UPD",
+  table: "products",
+  timing: "AFTER",
+  event: "UPDATE",
+  async run(ctx, NEW) {
+    await refreshProductConversionCache(ctx.repository, NEW.id);
+  },
+};

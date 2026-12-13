@@ -21,7 +21,9 @@ export function computeQuantityUnitsResolved(input: ResolveInput): QuantityUnits
   return input.conversions.flatMap((c) => {
     if (c.product_id !== null || typeof c.from_qu_id !== "number") return [];
     const qu = units.get(c.from_qu_id);
-    return qu ? [{ id: -1 as const, qu_id: qu.id, related_qu_id: c.to_qu_id, factor: c.factor }] : [];
+    return qu
+      ? [{ id: -1 as const, qu_id: qu.id, related_qu_id: c.to_qu_id, factor: c.factor }]
+      : [];
   });
 }
 
@@ -48,7 +50,10 @@ export function computeProductQuRelations(input: ResolveInput): ProductQuRelatio
   for (const p of input.products) {
     for (const c of input.conversions) {
       if (!sqlEquals(p.id, c.product_id)) continue;
-      if (!sqlEquals(p.qu_id_stock, c.from_qu_id) && !sqlEquals(p.qu_id_purchase ?? null, c.from_qu_id)) {
+      if (
+        !sqlEquals(p.qu_id_stock, c.from_qu_id) &&
+        !sqlEquals(p.qu_id_purchase ?? null, c.from_qu_id)
+      ) {
         continue;
       }
       for (const r1 of qur) {

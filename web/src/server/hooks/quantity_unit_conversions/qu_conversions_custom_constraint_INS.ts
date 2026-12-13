@@ -1,10 +1,9 @@
 // Owner WP: P2-03
 // Legacy trigger `qu_conversions_custom_constraint_INS` on `quantity_unit_conversions`: BEFORE INSERT, fire order 1, RAISE(ABORT) (final definition in migrations/0254.sql).
-// Stub created by P1-02: Not implemented (WP P2-03)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { assertConversionIsUnique } from "@/server/services/quantity-units";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -26,12 +25,12 @@ import { stubHook } from "@/server/contracts/stubs";
 export const qu_conversions_custom_constraint_INS: TriggerHook<
   "quantity_unit_conversions",
   "INSERT"
-> = stubHook(
-  {
-    name: "qu_conversions_custom_constraint_INS",
-    table: "quantity_unit_conversions",
-    timing: "BEFORE",
-    event: "INSERT",
+> = {
+  name: "qu_conversions_custom_constraint_INS",
+  table: "quantity_unit_conversions",
+  timing: "BEFORE",
+  event: "INSERT",
+  async run(ctx, NEW) {
+    await assertConversionIsUnique(ctx.repository, NEW, false);
   },
-  "P2-03",
-);
+};
