@@ -1,9 +1,13 @@
 // Owner WP: P5-04
 // Legacy route (reference/ui-routes.md):
-//   GET /locations -> StockController::LocationsList (views/locations.blade.php, public/viewjs/locations.js)
-// Stub created by P1-02: Not implemented (WP P5-04)
-import { NotMigrated } from "@/components/placeholder/not-migrated";
+//   GET /locations -> StockController::LocationsList
+import { SimpleEntityList } from "@/features/master-data/components/simple-entity-list";
+import { loadSimpleEntityList } from "@/features/master-data/server/loaders";
+import { getPageRequestContext } from "@/server/auth";
 
-export default function Page() {
-  return <NotMigrated wp="P5-04" legacyRoute="/locations" />;
+export default async function Page({ searchParams }: PageProps<"/locations">) {
+  const ctx = await getPageRequestContext();
+  const includeDisabled = (await searchParams).include_disabled !== undefined;
+  const rows = await loadSimpleEntityList(ctx, "locations", includeDisabled);
+  return <SimpleEntityList kind="location" rows={rows} includeDisabled={includeDisabled} />;
 }

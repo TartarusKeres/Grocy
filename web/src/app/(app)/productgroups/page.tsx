@@ -1,9 +1,13 @@
 // Owner WP: P5-04
 // Legacy route (reference/ui-routes.md):
-//   GET /productgroups -> StockController::ProductGroupsList (views/productgroups.blade.php, public/viewjs/productgroups.js)
-// Stub created by P1-02: Not implemented (WP P5-04)
-import { NotMigrated } from "@/components/placeholder/not-migrated";
+//   GET /productgroups -> StockController::ProductGroupsList
+import { SimpleEntityList } from "@/features/master-data/components/simple-entity-list";
+import { loadSimpleEntityList } from "@/features/master-data/server/loaders";
+import { getPageRequestContext } from "@/server/auth";
 
-export default function Page() {
-  return <NotMigrated wp="P5-04" legacyRoute="/productgroups" />;
+export default async function Page({ searchParams }: PageProps<"/productgroups">) {
+  const ctx = await getPageRequestContext();
+  const includeDisabled = (await searchParams).include_disabled !== undefined;
+  const rows = await loadSimpleEntityList(ctx, "product_groups", includeDisabled);
+  return <SimpleEntityList kind="product-group" rows={rows} includeDisabled={includeDisabled} />;
 }
