@@ -33,6 +33,10 @@ export const user_permissions_resolved: ReadModel<ViewRow<"user_permissions_reso
       userIds,
       userPermissions,
     );
-    return applyReadModelOptions<ViewRow<"user_permissions_resolved">>("user_permissions_resolved", rows, options);
+    return applyReadModelOptions<ViewRow<"user_permissions_resolved">>(
+      "user_permissions_resolved",
+      rows,
+      options,
+    );
   },
 };

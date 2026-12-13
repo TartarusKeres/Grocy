@@ -1,9 +1,21 @@
 // Owner WP: P1-09
 // Legacy route (reference/ui-routes.md):
 //   GET /logout -> LoginController::Logout
-// Stub created by P1-02: Not implemented (WP P1-09)
-import { notImplementedResponse } from "@/lib/not-implemented";
+import type { NextRequest } from "next/server";
 
-export function GET(): Response {
-  return notImplementedResponse("P1-09");
+import { logoutSession } from "@/server/auth";
+import { parseCookieHeader, serializeCookie } from "@/server/auth/cookies";
+
+/**
+ * Port of `LoginController::Logout`: deletes the session tokens of the request's cookies and
+ * redirects to `/` (which leads to `/login`). A plain GET, like legacy (a prefetch logs out).
+ */
+export async function GET(request: NextRequest): Promise<Response> {
+  const changes = await logoutSession(parseCookieHeader(request.headers.get("cookie")));
+  const target = request.nextUrl.clone();
+  target.pathname = "/";
+  target.search = "";
+  const response = new Response(null, { status: 302, headers: { Location: target.toString() } });
+  for (const change of changes) response.headers.append("Set-Cookie", serializeCookie(change));
+  return response;
 }

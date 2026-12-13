@@ -42,6 +42,10 @@ export const uihelper_user_permissions: ReadModel<ViewRow<"uihelper_user_permiss
       userPermissions,
     );
     const rows = computeUihelperUserPermissions(hierarchy, resolved, userIds);
-    return applyReadModelOptions<ViewRow<"uihelper_user_permissions">>("uihelper_user_permissions", rows, options);
+    return applyReadModelOptions<ViewRow<"uihelper_user_permissions">>(
+      "uihelper_user_permissions",
+      rows,
+      options,
+    );
   },
 };

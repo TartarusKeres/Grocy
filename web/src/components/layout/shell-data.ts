@@ -3,10 +3,10 @@ import "server-only";
 
 import { cache } from "react";
 
+import { getPageAuthentication } from "@/server/auth";
 import {
   DEFAULT_USER_SETTINGS,
   authProviderName,
-  getConfig,
   phpTruthy,
   serializeFeatureFlags,
 } from "@/server/config";
@@ -16,7 +16,6 @@ import type {
   RequestUser,
   UserSettingValue,
 } from "@/server/contracts";
-import { PERMISSION, tryGetRequestContext } from "@/server/contracts";
 
 /**
  * Everything the app shell needs from the server, as plain serialisable data (passed to client
@@ -52,50 +51,33 @@ export function calendarFirstDayOfWeek(value: unknown): CalendarSettings["firstD
   return day >= 0 && day <= 6 ? (day as CalendarSettings["firstDayOfWeek"]) : 0;
 }
 
-/**
- * The fallback user while no request context exists (P1-09 not wired yet): like
- * `SessionService::GetDefaultUser()` in the auth-bypass modes, user 1 with every permission.
- */
-const FALLBACK_USER: RequestUser = {
-  id: 1,
-  username: "admin",
-  first_name: null,
-  last_name: null,
-  display_name: "admin",
-  picture_file_name: null,
-};
-
 /** Right-to-left UI locales (legacy: `he_IL`). English only today (ADR-011), kept for the `dir` attribute. */
 export function textDirection(locale: string): "ltr" | "rtl" {
   return /^(he|ar|fa)(_|-|$)/i.test(locale) ? "rtl" : "ltr";
 }
 
 /**
- * Loads the shell data from the current request context. Without one (before P1-09 wraps page
- * rendering in `runWithRequestContext`) it uses the default user, all permissions and the legacy
- * default user settings.
+ * Loads the shell data from the page's request context (P1-09). It never redirects: the root
+ * layout also renders `/login`. Without a valid session `user` is null, `authenticated` false and
+ * the settings are the defaults; `(app)/layout.tsx` redirects such requests to `/login`.
  */
 export const loadShellData = cache(async (): Promise<ShellData> => {
-  const ctx = tryGetRequestContext();
-  const config = ctx?.config ?? getConfig();
+  const ctx = await getPageAuthentication(false);
+  const config = ctx.config;
   const settings = config.settings;
 
   const userSettings: Record<string, UserSettingValue> = { ...DEFAULT_USER_SETTINGS };
-  if (ctx) {
-    for (const key of Object.keys(DEFAULT_USER_SETTINGS)) {
-      userSettings[key] = await ctx.userSettings.get(key);
-    }
+  for (const key of Object.keys(DEFAULT_USER_SETTINGS)) {
+    userSettings[key] = await ctx.userSettings.get(key);
   }
 
-  const user = ctx ? ctx.user : FALLBACK_USER;
-  const authenticated = ctx ? ctx.authenticated : true;
-  const locale = ctx?.locale ?? "en";
+  const { user, authenticated, locale } = ctx;
   const disableAuth = phpTruthy(settings.DISABLE_AUTH);
 
   return {
     user,
     authenticated,
-    permissions: ctx ? [...ctx.permissions] : (Object.values(PERMISSION) as PermissionName[]),
+    permissions: [...ctx.permissions],
     featureFlags: serializeFeatureFlags(config),
     userSettings,
     locale,

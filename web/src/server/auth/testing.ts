@@ -48,7 +48,7 @@ export async function seedTables(
   const db = await ensureDatabase(database);
   for (const table of tables) {
     const rows = snapshotRows(readSnapshot(fixture, "dump", table));
-    const collection = db.collection(table);
+    const collection = db.collection<{ _id: number }>(table);
     await collection.deleteMany({});
     if (rows.length > 0) {
       await collection.insertMany(rows.map((r) => rowToDocument(table, r, Number(r.id))));

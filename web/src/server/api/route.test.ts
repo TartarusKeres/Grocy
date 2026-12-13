@@ -143,13 +143,11 @@ describe("apiRoute", () => {
     expect(modes).toEqual(["default", "public"]);
   });
 
-  it("answers 501 until P1-09 provides authentication", async () => {
+  it("answers 401 without credentials (P1-09 authentication)", async () => {
     const r = apiRoute({ GET: { handler: () => Promise.resolve(emptyResponse()) } });
     const res = await r.GET(new Request("http://localhost/api/x"), next());
-    expect(res.status).toBe(501);
-    expect(await res.json()).toEqual({
-      error_message: "Not implemented (WP P1-09): authentication",
-    });
+    expect(res.status).toBe(401);
+    expect(await res.json()).toEqual({ error_message: "Unauthorized" });
   });
 });
 

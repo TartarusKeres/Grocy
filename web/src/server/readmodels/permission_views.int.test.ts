@@ -40,7 +40,7 @@ describe("read-model options", () => {
     expect(rows.map((r) => r.permission_name)).toEqual(["SHOPPINGLIST", "SHOPPINGLIST_ITEMS_ADD"]);
     const viaQuery = await uihelper_user_permissions.query(ctx, {
       query: {
-        conditions: [{ field: "user_id", operator: "=", value: "3" }],
+        conditions: [{ field: "user_id", operator: "=", value: "3", orNull: false }],
         order: { field: "permission_id", direction: "desc" },
         limit: 1,
       },

@@ -31,6 +31,10 @@ export const permission_tree: ReadModel<ViewRow<"permission_tree">> = {
   columns: VIEW_SCHEMA.permission_tree.map((c) => c.name),
   async query(ctx, options) {
     const { hierarchy } = await loadPermissionTables(ctx);
-    return applyReadModelOptions<ViewRow<"permission_tree">>("permission_tree", computePermissionTree(hierarchy), options);
+    return applyReadModelOptions<ViewRow<"permission_tree">>(
+      "permission_tree",
+      computePermissionTree(hierarchy),
+      options,
+    );
   },
 };
