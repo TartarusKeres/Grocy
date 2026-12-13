@@ -29,6 +29,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/manifest/route.ts`
 - `web/src/app/(app)/layout.tsx` (adopted from P1-09, P1-13: mount P6-01 runtime behaviours (shell has no mount point))
 - `web/src/app/layout.tsx` (adopted from P1-01, P1-13: inject data/custom_css.html and custom_js.html on every page like legacy layout)
+- `web/src/app/manifest/route.test.ts` (adopted from nobody: test next to owned file)
+- `web/tests/e2e/runtime.spec.ts` (adopted from nobody: P6-01 smoke test (precedent P1-13, P4-11))
 
 ## Read first
 
