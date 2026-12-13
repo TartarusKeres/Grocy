@@ -28,8 +28,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/components/grocy/cards/chore-card/**`
 - `web/src/components/grocy/cards/battery-card/**`
 - `web/src/components/grocy/cards/calendar-card/**`
-- `web/src/lib/format/date.ts` (adopted from P1-10: export moment humanize (duration without suffix) for the chore card's average frequency)
-- `web/src/lib/format/date.test.ts` (adopted from P1-10: test next to adopted date.ts (formatDuration))
+- `web/src/lib/format/date.ts` (adopted from P1-10: humanize for the average frequency; now P4-07 humanizeDuration, unchanged by P4-12)
+- `web/src/lib/format/date.test.ts` (adopted from P1-10: humanizeDuration unit test)
 
 ## Read first
 
@@ -56,7 +56,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `ChoreCardDialog({ choreId, onClose, now? })`: the legacy `asModal` variant (open while choreId is not null, Close button). Use it for the chores overview's `.chorecard-trigger` links.
 - `useChoreDetails(choreId)` + `choreDetailsQueryKey(choreId)` (`["chores", id, "details"]`): invalidate after track/undo so the card refreshes (legacy called `ChoreCard.Refresh` after tracking).
 - `fetchChoreDetails`, `ChoreDetails` (typed with the real `tracked_count` key; OpenAPI says `track_count`), pure `choreCardView(details, now)` and `nl2br`.
-- `formatDuration(ms)` added to `@/lib/format` (moment `duration().humanize()`).
+- Uses `humanizeDuration` (P4-07) for the average frequency; P4-12 added its tests in `date.test.ts`.
 - `battery-card/`, `calendar-card/`: dropped markers only (ADR-011).
 
 **Decision** `p4-12-chore-card`: legacy fields only (no "next estimated" despite the task text); journal is a plain link, not an embedded dialog.
@@ -67,5 +67,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
-- 2026-12-13 · agent-59db · Chore card (ChoreCard + ChoreCardDialog, useChoreDetails, formatDuration); battery/calendar cards dropped by ADR-011
-- 2026-12-13 · agent-59db · Chore card (ChoreCard + ChoreCardDialog, useChoreDetails, formatDuration); battery/calendar cards dropped by ADR-011
+- 2026-12-13 · agent-59db · Chore card (ChoreCard + ChoreCardDialog, useChoreDetails); battery/calendar cards dropped by ADR-011

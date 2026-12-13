@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
-  formatDuration,
+  humanizeDuration,
   formatPrintTimestamp,
   formatRelativeTime,
   formatTimeago,
@@ -49,14 +49,14 @@ describe("formatTimeago", () => {
   });
 });
 
-describe("formatDuration", () => {
+describe("humanizeDuration", () => {
   it("matches moment duration().humanize()", () => {
     const h = 36e5;
-    expect(formatDuration(0)).toBe("a few seconds");
-    expect(formatDuration(1.4 * h)).toBe("an hour");
-    expect(formatDuration(30 * h)).toBe("a day");
-    expect(formatDuration(16 * h * 24)).toBe("16 days");
-    expect(formatDuration(30 * h * 24)).toBe("a month");
-    expect(formatDuration(400 * h * 24)).toBe("a year");
+    expect(humanizeDuration(0)).toBe("a few seconds");
+    expect(humanizeDuration(1.4 * h)).toBe("an hour");
+    expect(humanizeDuration(30 * h)).toBe("a day");
+    expect(humanizeDuration(16 * h * 24)).toBe("16 days");
+    expect(humanizeDuration(30 * h * 24)).toBe("a month");
+    expect(humanizeDuration(400 * h * 24)).toBe("a year");
   });
 });
