@@ -43,21 +43,21 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Week view with sections (FullCalendar v6 or custom grid), add recipe/product/note entries, done toggle, consume, servings, drag & drop moves, week navigation with configurable first day (-1 = today), sections CRUD.
-- [ ] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/meal-plan/`.
-- [ ] Reads via server-side services/read models; writes via the typed `/api` client.
-- [ ] Playwright smoke test per page (`web/tests/e2e/meal-plan.spec.ts`) covering the primary action.
+- [ ] Week view with sections (FullCalendar v6 or custom grid), add recipe/product/note entries, done toggle, consume, servings, drag & drop moves, week navigation with configurable first day (-1 = today), sections CRUD. _(not applicable: ADR-011)_
+- [x] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/meal-plan/`.
+- [x] Reads via server-side services/read models; writes via the typed `/api` client.
+- [x] Playwright smoke test per page (`web/tests/e2e/meal-plan.spec.ts`) covering the primary action.
 
 ### Routes (see [ui-routes.md](../reference/ui-routes.md))
 
-- [ ] `GET /mealplan` -> `(app)/mealplan/page.tsx` (legacy view `mealplan`)
-- [ ] `GET /mealplansections` -> `(app)/mealplansections/page.tsx` (legacy view `mealplansections`)
-- [ ] `GET /mealplansection/{sectionId}` -> `(app)/mealplansection/[sectionId]/page.tsx` (legacy view `mealplansectionform`)
+- [x] `GET /mealplan` -> `(app)/mealplan/page.tsx` (legacy view `mealplan`)
+- [x] `GET /mealplansections` -> `(app)/mealplansections/page.tsx` (legacy view `mealplansections`)
+- [x] `GET /mealplansection/{sectionId}` -> `(app)/mealplansection/[sectionId]/page.tsx` (legacy view `mealplansectionform`)
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
 
 ## Handoff notes
 
@@ -82,3 +82,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-1855 · Meal plan week/day page (custom grid, entry dialogs, consume, shopping list, copy day, drag & drop), meal plan sections list and form, e2e smoke
