@@ -1,9 +1,16 @@
 // Owner WP: P5-11
 // Legacy route (reference/ui-routes.md):
 //   GET /stockjournal/summary -> StockController::JournalSummary (views/stockjournalsummary.blade.php, public/viewjs/stockjournalsummary.js)
-// Stub created by P1-02: Not implemented (WP P5-11)
-import { NotMigrated } from "@/components/placeholder/not-migrated";
+import type { Metadata } from "next";
 
-export default function Page() {
-  return <NotMigrated wp="P5-11" legacyRoute="/stockjournal/summary" />;
+import { JournalSummary } from "@/features/stock-journal/components/journal-summary";
+import { loadJournalSummary } from "@/features/stock-journal/server/loaders";
+import { getPageRequestContext } from "@/server/auth";
+
+export const metadata: Metadata = { title: "Stock journal summary" };
+
+export default async function Page({ searchParams }: PageProps<"/stockjournal/summary">) {
+  const ctx = await getPageRequestContext();
+  const data = await loadJournalSummary(ctx, await searchParams);
+  return <JournalSummary data={data} />;
 }
