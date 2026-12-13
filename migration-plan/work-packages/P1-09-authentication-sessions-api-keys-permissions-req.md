@@ -125,3 +125,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-4db4 · Auth (sessions, login/logout, default + reverse-proxy providers, bypass modes), request context for API and pages, permission read models with snapshot parity, proxy.ts, app shell wired to the real user
+- 2026-12-13 · agent-4db4 · Auth (sessions, login/logout, default + reverse-proxy providers, bypass modes), request context for API and pages, permission read models with snapshot parity, proxy.ts, app shell wired to the real user
