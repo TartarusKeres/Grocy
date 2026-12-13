@@ -137,7 +137,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | [P7-01](work-packages/P7-01-sqlite-mongodb-importer.md) | SQLite -> MongoDB importer | L | — | — | dropped | P1-12 | abandoned | — | — | 2026-12-12 |
 | [P7-02](work-packages/P7-02-config-php-conversion-settings-compatibility.md) | config.php conversion & settings compatibility | S | — | — | dropped | P1-03 | abandoned | — | — | 2026-12-12 |
-| [P7-03](work-packages/P7-03-docker-compose-backups-upgrades.md) | Docker, compose & backups | M | opus | xhigh | base | P1-01, P1-04 | in-progress | agent-778d | wp/P7-03-docker-compose-backups | 2026-12-13 |
+| [P7-03](work-packages/P7-03-docker-compose-backups-upgrades.md) | Docker, compose & backups | M | opus | xhigh | base | P1-01, P1-04 | done | agent-778d | wp/P7-03-docker-compose-backups | 2026-12-13 |
 | [P7-04](work-packages/P7-04-documentation-admin-developer.md) | Documentation (admin & developer) | M | — | — | — | P7-03 | split | — | — | 2026-12-12 |
 | [P7-04a](work-packages/P7-04a-deployment-guide-base.md) | Deployment guide (base version) | S | opus | xhigh | base | P7-03 | todo | — | — | 2026-12-12 |
 | [P7-04b](work-packages/P7-04b-documentation-admin-developer.md) | Documentation (admin & developer) | S | opus | xhigh | C | P7-04a, P2-17 | todo | — | — | 2026-12-12 |
