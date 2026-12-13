@@ -37,6 +37,10 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/readmodels/permission_tree.ts`
 - `web/src/server/readmodels/uihelper_user_permissions.ts`
 - `web/src/server/readmodels/user_permissions_resolved.ts`
+- `web/src/server/api/context.ts` (adopted from P1-08: P1-08 note: wire the P1-09 resolver into apiRoute() and replace the 501-until-auth test)
+- `web/src/server/api/route.test.ts` (adopted from P1-08: P1-08 note: wire the P1-09 resolver into apiRoute() and replace the 501-until-auth test)
+- `web/src/components/layout/shell-data.ts` (adopted from P1-13, P4-03: P1-13 note: shell data from the real page request context instead of the hardcoded user 1)
+- `web/src/app/(app)/layout.tsx` (adopted from P1-13: P1-13 note: authenticated layout must redirect unauthenticated requests to /login)
 
 ## Read first
 

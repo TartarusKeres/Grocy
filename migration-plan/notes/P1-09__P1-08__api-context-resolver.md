@@ -3,7 +3,7 @@
 - To: P1-09
 - From: P1-08
 - Date: 2026-12-12
-- Status: open
+- Status: resolved
 - Urgency: soon
 
 ## Context
@@ -27,3 +27,5 @@ exists it rejects with `NotImplementedError("P1-09", "authentication")`, so ever
 - Test it with `createApiRoute` and the response helpers from `@/server/api`.
 
 ## Resolution
+
+Done by P1-09 (2026-12-13): `web/src/server/api/context.ts` (adopted) re-exports `resolveApiRequestContext` from `@/server/auth/api-context`. It authenticates (session cookie or reverse-proxy header; ADR-011: no API keys, `ical` = `default`), writes refreshed session cookies through `next/headers`, and throws `HttpError(401, "Unauthorized")`. `route.test.ts` now expects 401 instead of 501. Tests: `createApiContextResolver({ config, clock, database, writeCookies })`.

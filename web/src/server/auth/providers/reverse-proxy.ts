@@ -38,9 +38,7 @@ export function createReverseProxyProvider(
       } else {
         const value = request.headers.get(name);
         if (value === null || value.length === 0) {
-          throw new GrocyError(
-            `ReverseProxyAuthMiddleware: ${name} header is missing or invalid`,
-          );
+          throw new GrocyError(`ReverseProxyAuthMiddleware: ${name} header is missing or invalid`);
         }
         username = value;
       }

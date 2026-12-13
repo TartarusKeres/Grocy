@@ -1,7 +1,12 @@
 // Owner WP: P1-09
 import "server-only";
 
-import type { AuthProvider, AuthRequestInfo, RequestContext, RequestUser } from "@/server/contracts";
+import type {
+  AuthProvider,
+  AuthRequestInfo,
+  RequestContext,
+  RequestUser,
+} from "@/server/contracts";
 
 import { removedSessionCookie, sessionCookie, type CookieSink } from "../cookies";
 import { passwordNeedsRehash, verifyPassword } from "../passwords";
