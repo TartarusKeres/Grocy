@@ -114,7 +114,7 @@
 | [P5-10](work-packages/P5-10-pages-transfer-inventory.md) | Pages: transfer & inventory | L | opus | xhigh | base | P4-11, P4-03, P4-04, P4-06, P4-07, P3-05, FIX-001 | todo | — | — | — |
 | [P5-11](work-packages/P5-11-pages-stock-journal-journal-summary-spendings-re.md) | Pages: stock journal, journal summary, spendings report | M | opus | xhigh | base | P4-11, P3-04, P3-05, P4-09, FIX-001 | todo | — | — | — |
 | [P5-12](work-packages/P5-12-pages-shopping-list-list-form-item-form-settings.md) | Pages: shopping list, list form, item form, settings | L | opus | xhigh | base | P4-11, P2-09, P4-04, P4-06, P4-07, FIX-001 | todo | — | — | — |
-| [P5-13](work-packages/P5-13-page-recipes-overview.md) | Page: recipes overview | L | opus | xhigh | B2 | P4-11, P3-08, P3-02, P4-09 | todo | — | — | — |
+| [P5-13](work-packages/P5-13-page-recipes-overview.md) | Page: recipes overview | L | opus | xhigh | B2 | P4-11, P3-08, P3-02, P4-09 | in-progress | agent-7f5c | wp/P5-13-page-recipes-overview | 2026-12-13 |
 | [P5-14](work-packages/P5-14-pages-recipe-form-ingredient-form-recipe-setting.md) | Pages: recipe form, ingredient form, recipe settings | M | opus | xhigh | B2 | P4-11, P3-08, P3-02, P2-18, P4-04, P4-06, P4-09 | todo | — | — | — |
 | [P5-15](work-packages/P5-15-pages-meal-plan-sections.md) | Pages: meal plan & sections | L | opus | xhigh | B2 | P4-11, P3-02, P3-08, P4-05 | todo | — | — | — |
 | [P5-16](work-packages/P5-16-pages-chores-overview-tracking-journal-list-form.md) | Pages: chores (overview, tracking, journal, list, form, settings) | L | opus | xhigh | B3 | P4-11, P3-09, P3-02, P4-03, P4-04, P4-12 | todo | — | — | — |
