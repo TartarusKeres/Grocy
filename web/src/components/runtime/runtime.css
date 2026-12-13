@@ -1,0 +1,27 @@
+/* Owner WP: P6-01. Fullscreen card (legacy public/css/grocy.css). */
+.fullscreen {
+  z-index: 8888;
+  height: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: auto;
+  background-color: var(--background);
+  width: 100%;
+}
+
+.fullscreen-card .card-header-fullscreen {
+  z-index: 9999;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+}
+
+body.fullscreen-card {
+  overflow: hidden;
+}
+
+body.fullscreen-card .hide-on-fullscreen-card {
+  display: none;
+}

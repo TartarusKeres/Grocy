@@ -10,6 +10,7 @@ import "./globals.css";
 
 import { boolVal, nightModeInitScript } from "@/components/layout/night-mode";
 import { loadShellData } from "@/components/layout/shell-data";
+import { CustomCss, CustomJsHtml } from "@/components/runtime/custom-html";
 
 export const metadata: Metadata = {
   title: { default: "Grocy", template: "%s | Grocy" },
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
  * Root layout: `lang`, `dir` and the night-mode class on <html>. The inline script sets the `dark`
  * class before first paint (no flash); the server already renders the stored state
  * (`night_mode_enabled_internal`, like legacy's body class). The app shell lives in (app)/layout.tsx.
+ * `data/custom_css.html` / `custom_js.html` are injected on every page like legacy (P6-01).
  */
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const shell = await loadShellData();
@@ -37,7 +39,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: nightModeInitScript(settings, shell.authenticated) }}
         />
       </head>
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="min-h-dvh antialiased">
+        <CustomCss />
+        {children}
+        <CustomJsHtml />
+      </body>
     </html>
   );
 }

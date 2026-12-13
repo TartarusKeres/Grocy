@@ -27,6 +27,8 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 - `web/src/components/runtime/**`
 - `web/src/app/manifest/route.ts`
+- `web/src/app/(app)/layout.tsx` (adopted from P1-09, P1-13: mount P6-01 runtime behaviours (shell has no mount point))
+- `web/src/app/layout.tsx` (adopted from P1-01, P1-13: inject data/custom_css.html and custom_js.html on every page like legacy layout)
 
 ## Read first
 
