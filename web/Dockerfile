@@ -38,7 +38,9 @@ ENV GROCY_BASE_PATH=${GROCY_BASE_PATH} \
     NODE_ENV=production
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN pnpm run build
+# `next build`, not `pnpm run build`: its prebuild (gen:api) reads ../grocy.openapi.json, which is
+# outside the build context; the generated src/generated/openapi.d.ts is committed.
+RUN pnpm exec next build
 
 # --- MongoDB database tools (mongodump/mongorestore for scripts/backup.ts) ---
 FROM ${MONGO_IMAGE} AS mongo-tools

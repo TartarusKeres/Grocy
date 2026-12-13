@@ -19,6 +19,8 @@ One page that gets the base version running on a home server.
 ## Owns (exclusive write scope)
 
 - `web/docs/deploy.md`
+- `web/Dockerfile` (adopted from P7-03: Docker build broke after FIX-002 added prebuild gen:api (reads ../grocy.openapi.json, outside the build context); build stage runs next build directly, generated types are committed)
+- `web/docker/healthcheck.mjs` (adopted from P7-03: With reverse-proxy auth every request without the auth header answers 500, so the container never became healthy (Traefik then drops it); found while verifying the deploy guide)
 
 ## Read first
 
