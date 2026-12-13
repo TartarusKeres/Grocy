@@ -23,6 +23,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/(app)/transfer/page.tsx` (+ siblings per ui-routes rules)
 - `web/src/features/transfer-inventory/**`
 - `web/tests/e2e/transfer-inventory.spec.ts`
+- `web/src/components/grocy/product-amount-picker/product-amount-picker.tsx` (adopted from P4-06: add notEqual pass-through for the inventory amount (legacy data-not-equal))
 
 ## Read first
 

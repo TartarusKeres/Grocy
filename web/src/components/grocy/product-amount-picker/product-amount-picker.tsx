@@ -65,6 +65,8 @@ export interface ProductAmountPickerProps<T extends FieldValues> {
   /** Overrides the minimum (legacy pages set `min` on `#display_amount`, e.g. tare weight). */
   min?: number;
   max?: number | null;
+  /** Value the amount must not equal (legacy `data-not-equal`, e.g. inventory's current stock). */
+  notEqual?: number | null;
   /** Tare weight handling: unit locked to the destination unit and the info text shown. */
   tareWeightHandling?: boolean;
   /** Extra help above the inputs (legacy `additionalHtmlContextHelp`). */
@@ -95,6 +97,7 @@ export function ProductAmountPicker<T extends FieldValues>({
   allowZero = false,
   min,
   max = null,
+  notEqual = null,
   tareWeightHandling = false,
   contextHelp,
   children,
@@ -194,6 +197,7 @@ export function ProductAmountPicker<T extends FieldValues>({
           kind="amount"
           min={minAmount}
           max={max}
+          notEqual={notEqual}
           disabled={disabled}
           className="sm:col-span-5"
           onKeyDown={onAmountKeyDown}
