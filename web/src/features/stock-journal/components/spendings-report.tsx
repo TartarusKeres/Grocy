@@ -152,7 +152,7 @@ export function SpendingsReport({ data }: { readonly data: SpendingsData }) {
         ) : null}
       </FilterBar>
       <DoughnutChart
-        label="Spendings"
+        label="Spendings chart"
         slices={slices}
         formatValue={currency}
         center={{ value: currency(total), caption: "Total" }}
