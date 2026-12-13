@@ -3,10 +3,12 @@
 // product groups, quantity units, QU conversion form, resolved conversions, plural testing.
 import { expect, test, type Page } from "@playwright/test";
 
-import { useFixture, useLogin } from "../helpers/playwright";
+// Aliased: these are Playwright helpers, not React hooks (react-hooks/rules-of-hooks).
+import { useFixture as resetToFixture, useLogin as loginAs } from "../helpers/playwright";
 
-useFixture(test, "edge");
-if (!process.env.GROCY_DISABLE_AUTH) useLogin(test);
+resetToFixture(test, "edge");
+// Pages need a session; the login page is P5-01. With GROCY_DISABLE_AUTH the default user is used.
+if (!process.env.GROCY_DISABLE_AUTH) loginAs(test);
 test.describe.configure({ mode: "serial" });
 
 async function addViaDialog(page: Page, listPath: string, dialogTitle: string, name: string) {
@@ -85,7 +87,9 @@ test("/productgroup/{id} edits a group", async ({ page }) => {
   await expect(page.getByRole("cell", { name: "Beverages" })).toBeVisible();
 });
 
-test("/quantityunits → /quantityunit/new creates a unit and adds a conversion", async ({ page }) => {
+test("/quantityunits → /quantityunit/new creates a unit and adds a conversion", async ({
+  page,
+}) => {
   await page.goto("./quantityunits");
   await expect(page.getByRole("heading", { name: "Quantity units" })).toBeVisible();
   await expect(page.getByRole("cell", { name: "Tablespoon" })).toBeVisible();
