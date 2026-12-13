@@ -32,6 +32,11 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/api/recipes/[recipeId]/copy/route.ts`
 - `web/src/app/api/recipes/[recipeId]/fulfillment/route.ts`
 - `web/src/app/api/recipes/fulfillment/route.ts`
+- `web/src/app/api/recipes/fulfillment/route.int.test.ts` (adopted from nobody: test next to owned route)
+- `web/src/app/api/recipes/[recipeId]/fulfillment/route.int.test.ts` (adopted from nobody: test next to owned route)
+- `web/src/app/api/recipes/[recipeId]/consume/route.int.test.ts` (adopted from nobody: test next to owned route)
+- `web/src/app/api/recipes/[recipeId]/copy/route.int.test.ts` (adopted from nobody: test next to owned route)
+- `web/src/app/api/recipes/[recipeId]/add-not-fulfilled-products-to-shoppinglist/route.int.test.ts` (adopted from nobody: test next to owned route)
 
 ## Read first
 
@@ -56,7 +61,22 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/app/api/recipes/`, thin adapters over `@/server/services/recipes/operations`, each with `route.int.test.ts` on `edge`)
+- `GET /api/recipes/fulfillment`: every `recipes_resolved` row, `query[]`/`order`/`limit`/`offset` via `filterRows(rows, searchParams, { view: "recipes_resolved" })`. No permission.
+- `GET /api/recipes/{recipeId}/fulfillment`: one `recipes_resolved` row. No permission.
+- `POST /api/recipes/{recipeId}/consume` (STOCK_CONSUME): 204.
+- `POST /api/recipes/{recipeId}/copy` (no permission): `{ "created_object_id": <id> }`.
+- `POST /api/recipes/{recipeId}/add-not-fulfilled-products-to-shoppinglist` (SHOPPINGLIST_ITEMS_ADD): body `{ "excludedProductIds"?: (number|string)[] }`, 204.
+
+**Errors**: unknown or non-numeric recipe id answers 400 `{"error_message":"Recipe does not exist"}` (fulfillment, consume, copy); service errors (e.g. the stock error of consuming edge recipe 3) answer 400 with the legacy message. add-not-fulfilled is a no-op 204 for an unknown recipe, like legacy. Status codes and messages checked on the live oracle.
+
+**Deviations** (decision `p3-08-recipes-api`)
+- Non-array `excludedProductIds` answers 400 "excludedProductIds must be an array" (legacy 500).
+- Fulfillment list filters compare numerically. Legacy's SQL on the untyped view columns makes `need_fulfilled=1` return [] and `need_fulfilled<1` return every row.
+
+**Tips for dependants** (recipes pages)
+- The POSTs need a JSON body: send `{}` (P1-08 answers 400 "Bad Content-Type" without one).
+- To show "enough in stock" badges, read `need_fulfilled` etc. from the fulfillment list; filtering by them server-side works here but did not in legacy.
 
 ## Work log
 
