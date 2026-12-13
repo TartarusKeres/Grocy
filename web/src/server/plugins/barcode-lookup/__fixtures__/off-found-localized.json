@@ -1,0 +1,23 @@
+{
+  "recorded": "2026-12-13",
+  "request": {
+    "method": "GET",
+    "url": "https://world.openfoodfacts.org/api/v2/product/3017624010701?fields=product_name,image_url,product_name_en"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "code": "3017624010701",
+      "product": {
+        "image_url": "https://images.openfoodfacts.org/images/products/301/762/401/0701/front_en.100.400.jpg",
+        "product_name": "Nutella",
+        "product_name_en": "Nutella"
+      },
+      "status": 1,
+      "status_verbose": "product found"
+    }
+  }
+}

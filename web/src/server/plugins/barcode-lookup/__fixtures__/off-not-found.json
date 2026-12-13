@@ -1,0 +1,18 @@
+{
+  "recorded": "2026-12-13",
+  "request": {
+    "method": "GET",
+    "url": "https://world.openfoodfacts.org/api/v2/product/2345678901289?fields=product_name,image_url,product_name_en"
+  },
+  "response": {
+    "status": 404,
+    "headers": {
+      "content-type": "application/json; charset=utf-8"
+    },
+    "body": {
+      "code": "2345678901289",
+      "status": 0,
+      "status_verbose": "product not found"
+    }
+  }
+}
