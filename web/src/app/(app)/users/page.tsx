@@ -1,9 +1,14 @@
 // Owner WP: P5-02
 // Legacy route (reference/ui-routes.md):
 //   GET /users -> UsersController::UsersList (views/users.blade.php, public/viewjs/users.js)
-// Stub created by P1-02: Not implemented (WP P5-02)
-import { NotMigrated } from "@/components/placeholder/not-migrated";
+import type { Metadata } from "next";
 
-export default function Page() {
-  return <NotMigrated wp="P5-02" legacyRoute="/users" />;
+import { loadUsersList } from "@/features/users/loaders";
+import { UsersList } from "@/features/users/users-list";
+
+export const metadata: Metadata = { title: "Users" };
+
+export default async function Page() {
+  const { users, currentUserId } = await loadUsersList();
+  return <UsersList users={users} currentUserId={currentUserId} />;
 }

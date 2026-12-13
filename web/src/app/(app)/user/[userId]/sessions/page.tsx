@@ -1,9 +1,15 @@
 // Owner WP: P5-02
 // Legacy route (reference/ui-routes.md):
 //   GET /user/{userId}/sessions -> UsersController::SessionList (views/managesessions.blade.php, public/viewjs/managesessions.js)
-// Stub created by P1-02: Not implemented (WP P5-02)
-import { NotMigrated } from "@/components/placeholder/not-migrated";
+import type { Metadata } from "next";
 
-export default function Page() {
-  return <NotMigrated wp="P5-02" legacyRoute="/user/{userId}/sessions" />;
+import { loadUserSessions } from "@/features/users/loaders";
+import { SessionsList } from "@/features/users/sessions-list";
+
+export const metadata: Metadata = { title: "Sessions" };
+
+export default async function Page({ params }: PageProps<"/user/[userId]/sessions">) {
+  const { userId } = await params;
+  const { user, sessions } = await loadUserSessions(userId);
+  return <SessionsList userDisplayName={user.display_name} sessions={sessions} />;
 }

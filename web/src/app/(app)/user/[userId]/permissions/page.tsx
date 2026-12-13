@@ -1,9 +1,22 @@
 // Owner WP: P5-02
 // Legacy route (reference/ui-routes.md):
 //   GET /user/{userId}/permissions -> UsersController::PermissionList (views/userpermissions.blade.php, public/viewjs/userpermissions.js)
-// Stub created by P1-02: Not implemented (WP P5-02)
-import { NotMigrated } from "@/components/placeholder/not-migrated";
+import type { Metadata } from "next";
 
-export default function Page() {
-  return <NotMigrated wp="P5-02" legacyRoute="/user/{userId}/permissions" />;
+import { loadUserPermissions } from "@/features/users/loaders";
+import { PermissionsEditor } from "@/features/users/permissions-editor";
+
+export const metadata: Metadata = { title: "Permissions" };
+
+export default async function Page({ params }: PageProps<"/user/[userId]/permissions">) {
+  const { userId } = await params;
+  const { user, rows, isSelf } = await loadUserPermissions(userId);
+  return (
+    <PermissionsEditor
+      userId={user.id}
+      userDisplayName={user.display_name}
+      rows={rows}
+      isSelf={isSelf}
+    />
+  );
 }
