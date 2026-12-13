@@ -1,10 +1,16 @@
 // Owner WP: P2-03
 // Legacy view `product_qu_relations` (final definition in migrations/0126.sql).
-// Stub created by P1-02: Not implemented (WP P2-03)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { createRepository } from "@/server/db/repository";
+import {
+  computeProductQuRelations,
+  emptyToNull,
+  loadResolveInput,
+} from "@/server/services/quantity-units";
+
+import { applyReadModelOptions } from "../auth/permission-views";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -54,7 +60,22 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // JOIN quantity_units_resolved qur2
 //   ON qur1.related_qu_id = qur2.qu_id
 
-export const product_qu_relations: ReadModel<ViewRow<"product_qu_relations">> = stubReadModel(
-  "product_qu_relations",
-  "P2-03",
-);
+type Row = ViewRow<"product_qu_relations">;
+
+/** Port of the view `product_qu_relations` (computed in TypeScript, `UNION` order). */
+export const product_qu_relations: ReadModel<Row> = {
+  name: "product_qu_relations",
+  columns: VIEW_SCHEMA.product_qu_relations.map((c) => c.name),
+  async query(ctx, options) {
+    const input = await loadResolveInput(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>(
+      "product_qu_relations",
+      computeProductQuRelations(input).map((r) => ({
+        id: r.id,
+        product_id: emptyToNull(r.product_id),
+        qu_id: emptyToNull(r.qu_id),
+      })) as Row[],
+      options,
+    );
+  },
+};

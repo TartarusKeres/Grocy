@@ -1,10 +1,12 @@
 // Owner WP: P2-03
 // Legacy view `quantity_unit_conversions_resolved` (final definition in migrations/0232.sql); exposed via /api/objects.
-// Stub created by P1-02: Not implemented (WP P2-03)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { createRepository } from "@/server/db/repository";
+import { computeResolvedConversions, emptyToNull } from "@/server/services/quantity-units";
+
+import { applyReadModelOptions } from "../auth/permission-views";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -224,6 +226,32 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // WINDOW win AS (PARTITION BY c.product_id, c.from_qu_id, c.to_qu_id ORDER BY c.depth)
 // ORDER BY c.product_id, c.from_qu_id, c.to_qu_id
 
-export const quantity_unit_conversions_resolved: ReadModel<
-  ViewRow<"quantity_unit_conversions_resolved">
-> = stubReadModel("quantity_unit_conversions_resolved", "P2-03");
+type Row = ViewRow<"quantity_unit_conversions_resolved">;
+
+/**
+ * Port of the recursive view `quantity_unit_conversions_resolved`: a graph search in TypeScript
+ * (`@/server/services/quantity-units`, `resolveConversions`), stored `''` returned as null.
+ */
+export const quantity_unit_conversions_resolved: ReadModel<Row> = {
+  name: "quantity_unit_conversions_resolved",
+  columns: VIEW_SCHEMA.quantity_unit_conversions_resolved.map((c) => c.name),
+  async query(ctx, options) {
+    const rows = await computeResolvedConversions(createRepository(ctx, { raw: true }));
+    return applyReadModelOptions<Row>(
+      "quantity_unit_conversions_resolved",
+      rows.map((r) => ({
+        id: r.id,
+        product_id: emptyToNull(r.product_id),
+        from_qu_id: emptyToNull(r.from_qu_id),
+        from_qu_name: emptyToNull(r.from_qu_name),
+        from_qu_name_plural: emptyToNull(r.from_qu_name_plural),
+        to_qu_id: emptyToNull(r.to_qu_id),
+        to_qu_name: emptyToNull(r.to_qu_name),
+        to_qu_name_plural: emptyToNull(r.to_qu_name_plural),
+        factor: r.factor,
+        path: emptyToNull(r.path),
+      })) as Row[],
+      options,
+    );
+  },
+};
