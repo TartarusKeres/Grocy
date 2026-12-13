@@ -55,9 +55,9 @@ Merged from [P3-01](P3-01-api-system-openapi.md) (ADR-011):
 
 ## Tasks
 
-- [ ] Bootstrap (idempotent, runs at startup on an empty database): seed rows identical to the `empty` fixture (admin/admin with argon2id, default QUs/locations/product groups localized with `DEFAULT_LOCALE`, default shopping list name, permission hierarchy, internal meal plan section -1, admin permissions, ...).
-- [ ] Always-run checks (port of 8888.php: location id 1 when location tracking is disabled).
-- [ ] System info (version from `version.json`, runtime info replacing PHP/SQLite versions with Node/MongoDB versions - document the field mapping), system time with offset, changelog parsing for the About page, exposed config subset for `/api/system/config`.
+- [ ] Bootstrap (idempotent, runs at startup on an empty database): seed rows identical to the `empty` fixture (admin/admin with argon2id, default QUs/locations/product groups localized with `DEFAULT_LOCALE`, default shopping list name, permission hierarchy, internal meal plan section -1, admin permissions, ...). _(not applicable: ADR-011)_
+- [x] Always-run checks (port of 8888.php: location id 1 when location tracking is disabled).
+- [x] System info (version from `version.json`, runtime info replacing PHP/SQLite versions with Node/MongoDB versions - document the field mapping), system time with offset, changelog parsing for the About page, exposed config subset for `/api/system/config`.
 
 ## Out of scope
 
@@ -65,8 +65,8 @@ Merged from [P3-01](P3-01-api-system-openapi.md) (ADR-011):
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] A fresh database after bootstrap equals `oracle/fixtures/empty/dump` (ignoring timestamps and password hash salts).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] A fresh database after bootstrap equals `oracle/fixtures/empty/dump` (ignoring timestamps and password hash salts).
 
 ## Notes & pitfalls
 
@@ -74,8 +74,25 @@ Merged from [P3-01](P3-01-api-system-openapi.md) (ADR-011):
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/server/services/system/`, barrel `@/server/services/system`)
+- `bootstrap.ts`: `bootstrapDatabase(ctx)` → `{ seeded, defaultLocationCreated }` (fresh DB → rows of the `empty` fixture with its ids and counters; `_meta` marker `bootstrap`; non-empty DBs never seeded), `ensureDefaultLocation(ctx)` (8888.php), `bootstrapRows(now)`, `PERMISSION_HIERARCHY`, `BOOTSTRAP_SEQUENCES`, `BOOTSTRAP_TABLES`.
+- `startup.ts`: `startApp()` (startDatabase + bootstrap, logs and swallows errors). Called from `web/src/instrumentation.ts` `register()` (adopted; Node runtime only, not during `next build`).
+- `info.ts`: `getInstalledVersion()` (version.json, cached), `getChangelog(dir?)` + `parseChangelogFileName` (About page: `{ changelog_items: [{version, release_date, body, release_number}], newest_release_number }`, newest first), `getSystemInfo(ctx, userAgent)`, `getSystemTime(ctx, offset)`, `parseTimeOffset(raw)`, `appRootPath()` (`GROCY_APP_ROOT` or cwd/..), `LEGACY_DB_VERSION` = 261.
+- `config.ts`: `getExposedConfig(ctx)`, `HIDDEN_CONFIG_SETTINGS`.
+- Routes: `GET /api/system/{info,time,db-changed-time,config}` with `route.int.test.ts` each (auth resolver mocked via `vi.mock("@/server/api/context")`). `/api/openapi/specification`, `/api/system/localization-strings`, `/api/system/log-missing-localization` stay stubs marked `// Dropped by ADR-011`.
+
+**Tests**: `bootstrap.int.test.ts` compares every non-dropped table and counter with the `empty` fixture (ignoring row_created_timestamp and password; admin/admin verified), idempotence, existing-data guard, 8888 rule. `info.test.ts` unit tests.
+
+**Decisions**: `p2-21-system-info-mapping` (php_version = Node, sqlite_version = MongoDB, db_version 261, time_local_sqlite3 = time_local, config exposure), `p2-21-fresh-install-bootstrap` (instrumentation hook, native seeding, `_meta` marker). Adopted `web/src/instrumentation.ts`.
+
+**Tips for dependants**
+- About page (P6-*): `await getChangelog()` and `getInstalledVersion()`; body is raw Markdown.
+- P7-03 Docker: ship `version.json` and `changelog/` next to `web/` or set `GROCY_APP_ROOT`; the server needs MongoDB at start for the bootstrap (errors are logged, not fatal).
+- P6-03 demo data: run after `bootstrapDatabase`; it only seeds a fresh DB.
+- Route tests pattern: `vi.mock("@/server/api/context", () => ({ resolveApiRequestContext: () => Promise.resolve(ctx) }))`, then `route.GET(request, { params: Promise.resolve({}) })`.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-267a · Fresh-install bootstrap (empty-fixture parity, 8888 rule, instrumentation hook), system info/time/config/changelog services, 4 system API routes; 3 dropped routes marked
