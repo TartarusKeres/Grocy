@@ -4,6 +4,8 @@ import "server-only";
 import { cache } from "react";
 
 import { getPageAuthentication } from "@/server/auth";
+import type { RequestContext } from "@/server/contracts";
+import { getExternalBarcodeLookupPluginName } from "@/server/services/barcode-lookup";
 import {
   DEFAULT_USER_SETTINGS,
   authProviderName,
@@ -37,6 +39,11 @@ export interface ShellData {
   readonly externallyManagedAuth: boolean;
   /** Legacy `Grocy.CalendarFirstDayOfWeek` / `Grocy.CalendarShowWeekNumbers` (date pickers, calendars). */
   readonly calendar: CalendarSettings;
+  /**
+   * Display name of the configured external barcode lookup plugin, `''` when none loads (legacy
+   * `Grocy.ExternalBarcodeLookupPluginName`, `StockController::__construct`). Product picker "E".
+   */
+  readonly externalBarcodeLookupPluginName: string;
 }
 
 export interface CalendarSettings {
@@ -89,5 +96,15 @@ export const loadShellData = cache(async (): Promise<ShellData> => {
       firstDayOfWeek: calendarFirstDayOfWeek(settings.CALENDAR_FIRST_DAY_OF_WEEK),
       showWeekNumbers: phpTruthy(settings.CALENDAR_SHOW_WEEK_OF_YEAR),
     },
+    externalBarcodeLookupPluginName: authenticated ? await lookupPluginName(ctx) : "",
   };
 });
+
+/** Legacy `StockController::__construct`: the plugin name, `''` when it cannot be loaded. */
+async function lookupPluginName(ctx: RequestContext): Promise<string> {
+  try {
+    return await getExternalBarcodeLookupPluginName(ctx);
+  } catch {
+    return "";
+  }
+}

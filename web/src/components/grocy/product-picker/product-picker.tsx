@@ -16,8 +16,14 @@ import {
 import { useController, type FieldPath, type FieldValues } from "react-hook-form";
 import { toast } from "sonner";
 
+import {
+  createCameraBarcodeSource,
+  externalBarcodeLookup,
+  useCameraScanningEnabled,
+} from "@/components/grocy/barcode-scanner";
 import { showGenericError } from "@/components/grocy/form";
 import { useGrocyFormContext } from "@/components/grocy/form/grocy-form";
+import { useOptionalShell } from "@/components/providers/shell";
 import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
 
 import { existsAsProductOrBarcode } from "./api";
@@ -111,7 +117,15 @@ export interface ProductPickerProps<T extends FieldValues> {
   controller?: ProductPickerController;
   /** Called whenever the selection changes (also to null). */
   onSelectionChange?: (selection: ProductSelection | null) => void;
+  /**
+   * Extra barcode inputs next to the field. Default: the camera scanner (P4-10) unless
+   * `FEATURE_FLAG_DISABLE_BROWSER_BARCODE_CAMERA_SCANNING`; pass `[]` for none.
+   */
   barcodeSources?: readonly BarcodeSource[];
+  /**
+   * The "E" workflow. Default: the configured lookup plugin (shell `externalBarcodeLookupPluginName`,
+   * legacy `Grocy.ExternalBarcodeLookupPluginName`); pass `null` for none.
+   */
   externalLookup?: ExternalBarcodeLookup | null;
   onKeyDown?: (e: KeyboardEvent<HTMLInputElement>) => void;
 }
@@ -139,10 +153,23 @@ export function ProductPicker<T extends FieldValues>({
   disallowAllProductWorkflows = false,
   controller,
   onSelectionChange,
-  barcodeSources = [],
-  externalLookup = null,
+  barcodeSources: barcodeSourcesProp,
+  externalLookup: externalLookupProp,
   onKeyDown,
 }: ProductPickerProps<T>) {
+  const shell = useOptionalShell();
+  const cameraEnabled = useCameraScanningEnabled();
+  const [cameraSource] = useState(() => createCameraBarcodeSource());
+  const barcodeSources = useMemo(
+    () => barcodeSourcesProp ?? (cameraEnabled ? [cameraSource] : []),
+    [barcodeSourcesProp, cameraEnabled, cameraSource],
+  );
+  const pluginName = shell?.externalBarcodeLookupPluginName;
+  const externalLookup = useMemo(
+    () =>
+      externalLookupProp === undefined ? externalBarcodeLookup(pluginName) : externalLookupProp,
+    [externalLookupProp, pluginName],
+  );
   const ctl = useController<T, FieldPath<T>>({ name, disabled });
   const { ref: fieldRef, ...field } = ctl.field;
   const fieldError = ctl.fieldState.error?.message;

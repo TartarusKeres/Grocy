@@ -1,9 +1,13 @@
-// Owner WP: P5-01
+// Owner WP: P4-10
 // Legacy route (reference/ui-routes.md):
 //   GET /barcodescannertesting -> SystemController::BarcodeScannerTesting (views/barcodescannertesting.blade.php, public/viewjs/barcodescannertesting.js)
-// Stub created by P1-02: Not implemented (WP P5-01)
-import { NotMigrated } from "@/components/placeholder/not-migrated";
+import type { Metadata } from "next";
 
-export default function Page() {
-  return <NotMigrated wp="P5-01" legacyRoute="/barcodescannertesting" />;
+import { BarcodeScannerTesting } from "./barcode-scanner-testing";
+
+export const metadata: Metadata = { title: "Barcode scanner testing" };
+
+export default async function Page({ searchParams }: PageProps<"/barcodescannertesting">) {
+  const raw = (await searchParams).barcode;
+  return <BarcodeScannerTesting initialExpected={typeof raw === "string" ? raw : ""} />;
 }
