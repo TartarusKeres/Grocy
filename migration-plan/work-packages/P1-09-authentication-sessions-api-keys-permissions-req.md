@@ -41,6 +41,9 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/api/route.test.ts` (adopted from P1-08: P1-08 note: wire the P1-09 resolver into apiRoute() and replace the 501-until-auth test)
 - `web/src/components/layout/shell-data.ts` (adopted from P1-13, P4-03: P1-13 note: shell data from the real page request context instead of the hardcoded user 1)
 - `web/src/app/(app)/layout.tsx` (adopted from P1-13: P1-13 note: authenticated layout must redirect unauthenticated requests to /login)
+- `web/src/app/logout/route.int.test.ts` (adopted from nobody: P1-09's own tests for logout, proxy and the permission read models)
+- `web/src/proxy.test.ts` (adopted from nobody: P1-09's own tests for logout, proxy and the permission read models)
+- `web/src/server/readmodels/permission_views.int.test.ts` (adopted from nobody: P1-09's own tests for logout, proxy and the permission read models)
 
 ## Read first
 
