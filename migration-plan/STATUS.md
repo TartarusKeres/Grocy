@@ -72,7 +72,7 @@
 | [P3-03](work-packages/P3-03-api-users-user-settings.md) | API: users & user settings (merged into P2-01) | M | — | — | dropped | P1-08 | abandoned | — | — | 2026-12-12 |
 | [P3-04](work-packages/P3-04-api-stock-reads-stock-entry.md) | API: stock reads & stock entry | M | opus | xhigh | base | P1-08, P1-12, P2-05, P2-06, P2-07, P2-19a | todo | — | — | — |
 | [P3-05](work-packages/P3-05-api-stock-bookings-undo-merge-copy.md) | API: stock bookings, undo, merge, copy | M | opus | xhigh | base | P1-08, P1-12, P2-04, P2-07, P2-08, P2-19a | todo | — | — | — |
-| [P3-06](work-packages/P3-06-api-printing-external-barcode-lookup.md) | API: external barcode lookup | S | opus | xhigh | B4 | P1-08, P1-12, P2-17 | todo | — | — | — |
+| [P3-06](work-packages/P3-06-api-printing-external-barcode-lookup.md) | API: external barcode lookup | S | opus | xhigh | B4 | P1-08, P1-12, P2-17 | in-progress | agent-911c | wp/P3-06-api-external-barcode-lookup | 2026-12-13 |
 | [P3-07](work-packages/P3-07-api-shopping-list.md) | API: shopping list (merged into P2-09) | S | — | — | dropped | P1-08 | abandoned | — | — | 2026-12-12 |
 | [P3-08](work-packages/P3-08-api-recipes.md) | API: recipes | S | opus | xhigh | B2 | P1-08, P1-12, P2-11 | todo | — | — | — |
 | [P3-09](work-packages/P3-09-api-chores.md) | API: chores | S | opus | xhigh | B3 | P1-08, P1-12, P2-13 | todo | — | — | — |
