@@ -1,9 +1,15 @@
 // Owner WP: P5-07
 // Legacy route (reference/ui-routes.md):
 //   GET /stocksettings -> StockController::StockSettings (views/stocksettings.blade.php, public/viewjs/stocksettings.js)
-// Stub created by P1-02: Not implemented (WP P5-07)
-import { NotMigrated } from "@/components/placeholder/not-migrated";
+import type { Metadata } from "next";
 
-export default function Page() {
-  return <NotMigrated wp="P5-07" legacyRoute="/stocksettings" />;
+import { StockSettingsForm } from "@/features/stock-overview/components/stock-settings-form";
+import { loadStockSettings } from "@/features/stock-overview/server/loaders";
+import { getPageRequestContext } from "@/server/auth";
+
+export const metadata: Metadata = { title: "Stock settings" };
+
+export default async function Page() {
+  const ctx = await getPageRequestContext();
+  return <StockSettingsForm data={await loadStockSettings(ctx)} />;
 }
