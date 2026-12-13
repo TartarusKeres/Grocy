@@ -46,22 +46,22 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Multiple lists selector, items table grouped by product group, done toggling, add missing/overdue/expired, clear, print dialog (layout options, thermal), "add to stock" workflow per item, calendar sidebar option, round-up option.
-- [ ] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/shopping-list/`.
-- [ ] Reads via server-side services/read models; writes via the typed `/api` client.
-- [ ] Playwright smoke test per page (`web/tests/e2e/shopping-list.spec.ts`) covering the primary action.
+- [ ] Multiple lists selector, items table grouped by product group, done toggling, add missing/overdue/expired, clear, print dialog (layout options, thermal), "add to stock" workflow per item, calendar sidebar option, round-up option. _(not applicable: ADR-011)_
+- [x] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/shopping-list/`.
+- [x] Reads via server-side services/read models; writes via the typed `/api` client.
+- [x] Playwright smoke test per page (`web/tests/e2e/shopping-list.spec.ts`) covering the primary action.
 
 ### Routes (see [ui-routes.md](../reference/ui-routes.md))
 
-- [ ] `GET /shoppinglist` -> `(app)/shoppinglist/page.tsx` (legacy view `shoppinglist`)
-- [ ] `GET /shoppinglistitem/{itemId}` -> `(app)/shoppinglistitem/[itemId]/page.tsx` (legacy view `shoppinglistitemform`)
-- [ ] `GET /shoppinglist/{listId}` -> `(app)/shoppinglist/[listId]/page.tsx` (legacy view `shoppinglistform`)
-- [ ] `GET /shoppinglistsettings` -> `(app)/shoppinglistsettings/page.tsx` (legacy view `shoppinglistsettings`)
+- [x] `GET /shoppinglist` -> `(app)/shoppinglist/page.tsx` (legacy view `shoppinglist`)
+- [x] `GET /shoppinglistitem/{itemId}` -> `(app)/shoppinglistitem/[itemId]/page.tsx` (legacy view `shoppinglistitemform`)
+- [x] `GET /shoppinglist/{listId}` -> `(app)/shoppinglist/[listId]/page.tsx` (legacy view `shoppinglistform`)
+- [x] `GET /shoppinglistsettings` -> `(app)/shoppinglistsettings/page.tsx` (legacy view `shoppinglistsettings`)
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
 
 ## Handoff notes
 
@@ -85,3 +85,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-657b · Shopping list pages: list (grouped table, done/edit/delete/add-to-stock rows, filters, list actions, stock actions, notes, print), list form, item form, settings; loader int + view-model + e2e tests
