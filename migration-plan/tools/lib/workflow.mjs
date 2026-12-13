@@ -28,7 +28,7 @@ export function agentId(given) {
 }
 
 /** STATUS as it is on origin/$INT right now (WP branches carry a stale copy). */
-function liveStatus() {
+export function liveStatus() {
   const { int } = settings();
   gitOk(['fetch', '-q', 'origin', int]);
   try { return parseStatus(execFileSync('git', ['show', `origin/${int}:migration-plan/STATUS.md`], { cwd: REPO, encoding: 'utf8' })); } catch { return parseStatus(); }

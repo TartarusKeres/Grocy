@@ -4,7 +4,7 @@ import { sql, php, ref, sectionCmd, nextdoc } from './extract.mjs';
 import { brief } from './brief.mjs';
 import { generate } from './generate.mjs';
 import { lint, digest, note } from './lint.mjs';
-import { claim, next, done, release, setStatus, ownsCheck, check, fmt, handoff, log, tick, adopt, decide, MpError } from './workflow.mjs';
+import { liveStatus, claim, next, done, release, setStatus, ownsCheck, check, fmt, handoff, log, tick, adopt, decide, MpError } from './workflow.mjs';
 import { setup, setupBackground, ensureSetup, setupStatus, exec } from './env.mjs';
 import { fixture, sqlite, oracle, page } from './legacy.mjs';
 import { review } from './lint.mjs';
@@ -66,7 +66,7 @@ function parseArgs(argv) {
 const row = (r, extra = '') => `${r.id.padEnd(9)} ${r.status.padEnd(11)} ${`${r.model}/${r.effort}`.padEnd(14)} ${r.release.padEnd(4)} ${r.size}  ${r.title}${extra}`;
 
 function readyCmd(o) {
-  const st = parseStatus();
+  const st = liveStatus();
   const ranked = rankedReady(st);
   const human = ranked.filter((x) => isGate(x.r));
   const agents = ranked.filter((x) => !isGate(x.r));
@@ -76,7 +76,7 @@ function readyCmd(o) {
 }
 
 function statusCmd(pos, o) {
-  const st = parseStatus();
+  const st = liveStatus();
   let rows = st.rows;
   if (pos.length) rows = rows.filter((r) => pos.includes(r.id));
   if (o.release) rows = rows.filter((r) => r.release === o.release);
