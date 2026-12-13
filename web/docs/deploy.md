@@ -26,15 +26,15 @@ set `rs0`; the app waits for it. Collections and indexes are created on the firs
 
 Compose variables go in the shell or in `web/.env` (not `docker/.env`):
 
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `GROCY_PORT` | `8080` | Host port |
-| `GROCY_DATA` | volume `grocy-data` | Data directory (`config.json`, `settingoverrides/`, `storage/`, `backups/`). A host path such as `./data` works if `GROCY_UID` can write to it (`chown 1000:1000 data`) |
-| `GROCY_UID` / `GROCY_GID` | `1000` | User the app runs as |
-| `GROCY_BASE_PATH` | empty | Serve under a sub-path such as `/grocy`. Build time: run `docker compose up -d --build` after changing it |
-| `GROCY_MONGODB_URI` | bundled `mongo` | Use your own MongoDB instead (must be a replica set) |
-| `GROCY_IMAGE` | `grocy-web:latest` | Image name and tag |
-| `TZ` | `UTC` | Time zone of the app. Set it (e.g. `Europe/Berlin`): due dates are local dates |
+| Variable                  | Default             | Meaning                                                                                                                                                                 |
+| ------------------------- | ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GROCY_PORT`              | `8080`              | Host port                                                                                                                                                               |
+| `GROCY_DATA`              | volume `grocy-data` | Data directory (`config.json`, `settingoverrides/`, `storage/`, `backups/`). A host path such as `./data` works if `GROCY_UID` can write to it (`chown 1000:1000 data`) |
+| `GROCY_UID` / `GROCY_GID` | `1000`              | User the app runs as                                                                                                                                                    |
+| `GROCY_BASE_PATH`         | empty               | Serve under a sub-path such as `/grocy`. Build time: run `docker compose up -d --build` after changing it                                                               |
+| `GROCY_MONGODB_URI`       | bundled `mongo`     | Use your own MongoDB instead (must be a replica set)                                                                                                                    |
+| `GROCY_IMAGE`             | `grocy-web:latest`  | Image name and tag                                                                                                                                                      |
+| `TZ`                      | `UTC`               | Time zone of the app. Set it (e.g. `Europe/Berlin`): due dates are local dates                                                                                          |
 
 ## 2. First sign-in
 
@@ -58,35 +58,35 @@ then apply with `docker compose up -d`. Precedence, highest first:
 Values: `true`/`false` for switches, lists as `ADMIN,STOCK` or a JSON array. With an invalid
 value every page fails with an error; `docker compose logs grocy` names the setting.
 
-| Setting (`GROCY_` + name) | Default | Meaning |
-| --- | --- | --- |
-| `MODE` | `production` | `production`; `dev` and `prerelease` skip authentication |
-| `CURRENCY` | `USD` | ISO 4217 code used for prices |
-| `ENERGY_UNIT` | `kcal` | Unit shown for product energy |
-| `ENTRY_PAGE` | `stock` | Start page: `stock`, `shoppinglist`, `recipes`, `chores`, `mealplan` |
-| `CALENDAR_FIRST_DAY_OF_WEEK` | empty | First day in date pickers, `0` (Sunday) to `6`; empty = locale |
-| `MEAL_PLAN_FIRST_DAY_OF_WEEK` | empty | First day of the meal plan week, `-1` (today) to `6`; empty = locale |
-| `STOCK_BARCODE_LOOKUP_PLUGIN` | `OpenFoodFactsBarcodeLookupPlugin` | Barcode lookup used for unknown barcodes |
-| `DISABLE_AUTH` | `false` | `true` = no login, everyone acts as the first user |
-| `AUTH_CLASS` | `default` | `default` (login form) or `reverse-proxy` (legacy class names work too) |
-| `REVERSE_PROXY_AUTH_HEADER` | `REMOTE_USER` | Header (or variable) holding the username |
-| `REVERSE_PROXY_AUTH_USE_ENV` | `false` | Read the username from the server environment instead of a header |
-| `DEFAULT_PERMISSIONS` | `ADMIN` | Permissions of users created by reverse-proxy authentication |
-| `FEATURE_FLAG_STOCK` | `true` | Stock (products, purchase, consume, inventory) |
-| `FEATURE_FLAG_SHOPPINGLIST` | `true` | Shopping list |
-| `FEATURE_FLAG_SHOPPINGLIST_MULTIPLE_LISTS` | `true` | More than one shopping list |
-| `FEATURE_FLAG_RECIPES` | `true` | Recipes |
-| `FEATURE_FLAG_RECIPES_MEALPLAN` | `true` | Meal plan |
-| `FEATURE_FLAG_CHORES` | `true` | Chores |
-| `FEATURE_FLAG_CHORES_ASSIGNMENTS` | `true` | Chore assignments to users |
-| `FEATURE_FLAG_STOCK_PRICE_TRACKING` | `true` | Prices |
-| `FEATURE_FLAG_STOCK_LOCATION_TRACKING` | `true` | Locations |
-| `FEATURE_FLAG_STOCK_BEST_BEFORE_DATE_TRACKING` | `true` | Due dates |
-| `FEATURE_FLAG_STOCK_BEST_BEFORE_DATE_FIELD_NUMBER_PAD` | `true` | Number pad on due date fields |
-| `FEATURE_FLAG_STOCK_PRODUCT_OPENED_TRACKING` | `true` | Opened products |
-| `FEATURE_FLAG_STOCK_PRODUCT_FREEZING` | `true` | Freezing and thawing |
-| `FEATURE_FLAG_DISABLE_BROWSER_BARCODE_CAMERA_SCANNING` | `false` | Hide camera barcode scanning |
-| `FEATURE_FLAG_AUTO_TORCH_ON_WITH_CAMERA` | `true` | Switch the torch on when scanning |
+| Setting (`GROCY_` + name)                              | Default                            | Meaning                                                                 |
+| ------------------------------------------------------ | ---------------------------------- | ----------------------------------------------------------------------- |
+| `MODE`                                                 | `production`                       | `production`; `dev` and `prerelease` skip authentication                |
+| `CURRENCY`                                             | `USD`                              | ISO 4217 code used for prices                                           |
+| `ENERGY_UNIT`                                          | `kcal`                             | Unit shown for product energy                                           |
+| `ENTRY_PAGE`                                           | `stock`                            | Start page: `stock`, `shoppinglist`, `recipes`, `chores`, `mealplan`    |
+| `CALENDAR_FIRST_DAY_OF_WEEK`                           | empty                              | First day in date pickers, `0` (Sunday) to `6`; empty = locale          |
+| `MEAL_PLAN_FIRST_DAY_OF_WEEK`                          | empty                              | First day of the meal plan week, `-1` (today) to `6`; empty = locale    |
+| `STOCK_BARCODE_LOOKUP_PLUGIN`                          | `OpenFoodFactsBarcodeLookupPlugin` | Barcode lookup used for unknown barcodes                                |
+| `DISABLE_AUTH`                                         | `false`                            | `true` = no login, everyone acts as the first user                      |
+| `AUTH_CLASS`                                           | `default`                          | `default` (login form) or `reverse-proxy` (legacy class names work too) |
+| `REVERSE_PROXY_AUTH_HEADER`                            | `REMOTE_USER`                      | Header (or variable) holding the username                               |
+| `REVERSE_PROXY_AUTH_USE_ENV`                           | `false`                            | Read the username from the server environment instead of a header       |
+| `DEFAULT_PERMISSIONS`                                  | `ADMIN`                            | Permissions of users created by reverse-proxy authentication            |
+| `FEATURE_FLAG_STOCK`                                   | `true`                             | Stock (products, purchase, consume, inventory)                          |
+| `FEATURE_FLAG_SHOPPINGLIST`                            | `true`                             | Shopping list                                                           |
+| `FEATURE_FLAG_SHOPPINGLIST_MULTIPLE_LISTS`             | `true`                             | More than one shopping list                                             |
+| `FEATURE_FLAG_RECIPES`                                 | `true`                             | Recipes                                                                 |
+| `FEATURE_FLAG_RECIPES_MEALPLAN`                        | `true`                             | Meal plan                                                               |
+| `FEATURE_FLAG_CHORES`                                  | `true`                             | Chores                                                                  |
+| `FEATURE_FLAG_CHORES_ASSIGNMENTS`                      | `true`                             | Chore assignments to users                                              |
+| `FEATURE_FLAG_STOCK_PRICE_TRACKING`                    | `true`                             | Prices                                                                  |
+| `FEATURE_FLAG_STOCK_LOCATION_TRACKING`                 | `true`                             | Locations                                                               |
+| `FEATURE_FLAG_STOCK_BEST_BEFORE_DATE_TRACKING`         | `true`                             | Due dates                                                               |
+| `FEATURE_FLAG_STOCK_BEST_BEFORE_DATE_FIELD_NUMBER_PAD` | `true`                             | Number pad on due date fields                                           |
+| `FEATURE_FLAG_STOCK_PRODUCT_OPENED_TRACKING`           | `true`                             | Opened products                                                         |
+| `FEATURE_FLAG_STOCK_PRODUCT_FREEZING`                  | `true`                             | Freezing and thawing                                                    |
+| `FEATURE_FLAG_DISABLE_BROWSER_BARCODE_CAMERA_SCANNING` | `false`                            | Hide camera barcode scanning                                            |
+| `FEATURE_FLAG_AUTO_TORCH_ON_WITH_CAMERA`               | `true`                             | Switch the torch on when scanning                                       |
 
 The list comes from `DEFAULT_SETTINGS` in `src/server/config/defaults.ts`. Settings of dropped
 features (batteries, tasks, equipment, calendar, LDAP, label and thermal printing) are ignored;
