@@ -59,7 +59,7 @@
 | [P2-18](work-packages/P2-18-files-image-processing.md) | Files & image processing (+ API, merged P3-11) | L | opus | xhigh | B1 | GATE-1, P1-09, P1-10, P1-12, P1-08, P4-07, P5-06 | todo | — | — | — |
 | [P2-19](work-packages/P2-19-grocycode-barcode-images.md) | Grocycode & barcode images | M | — | — | — | GATE-1, P1-09, P1-10, P1-12 | split | — | — | 2026-12-12 |
 | [P2-19a](work-packages/P2-19a-grocycode-parse-format.md) | Grocycode parse & format | S | opus | xhigh | base | GATE-1, P1-09, P1-10, P1-12 | done | agent-267a | wp/P2-19a-grocycode-parse-format | 2026-12-13 |
-| [P2-19b](work-packages/P2-19b-grocycode-barcode-images-label-page.md) | Grocycode & barcode images, stock entry label page | M | opus | xhigh | B4 | P2-19a, P4-11, P2-05 | in-progress | agent-55d4 | wp/P2-19b-grocycode-barcode-images-stock | 2026-12-13 |
+| [P2-19b](work-packages/P2-19b-grocycode-barcode-images-label-page.md) | Grocycode & barcode images, stock entry label page | M | opus | xhigh | B4 | P2-19a, P4-11, P2-05 | done | agent-55d4 | wp/P2-19b-grocycode-barcode-images-stock | 2026-12-13 |
 | [P2-20](work-packages/P2-20-printing-label-printer-webhook-thermal-esc-pos-p.md) | Printing: label printer webhook & thermal (ESC/POS) printer | M | — | — | dropped | GATE-1, P1-09, P1-10, P1-12 | abandoned | — | — | 2026-12-12 |
 | [P2-21](work-packages/P2-21-system-info-changelog-fresh-install-bootstrap.md) | System info, changelog & fresh-install bootstrap (+ system API, merged P3-01) | L | opus | xhigh | base | GATE-1, P1-09, P1-10, P1-12, P1-08 | done | agent-267a | wp/P2-21-system-info-changelog-fresh | 2026-12-13 |
 
