@@ -35,6 +35,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/app/api/stock/barcodes/external-lookup/[barcode]/route.ts`
 - `web/src/app/api/stock/entry/[entryId]/printlabel/route.ts`
 - `web/src/app/api/stock/products/[productId]/printlabel/route.ts`
+- `web/src/app/api/stock/barcodes/external-lookup/[barcode]/route.int.test.ts` (adopted from nobody: test next to owned file)
 
 ## Read first
 
