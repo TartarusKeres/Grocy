@@ -18,3 +18,5 @@ P1-11 generator (`web/scripts/gen-api-types.ts`).
 ## Resolution
 
 2026-12-13 (plan update): 1. accepted as is (the spec stays untouched). 2. scheduled as FIX-002, which adds the three scripts; adding scripts to `web/package.json` is now shared-append for every WP (PROTOCOL 6).
+
+2026-12-13 (FIX-002, agent-4ade): done. `gen:api`, `predev` and `prebuild` are in `web/package.json`; the regenerated `openapi.d.ts` is byte-identical.

@@ -22,3 +22,5 @@ done P1-01), so I could not add it.
 ## Resolution
 
 2026-12-13 (plan update): scheduled as FIX-002 (`.github/workflows/oracle-harness-ci.yml`).
+
+2026-12-13 (FIX-002, agent-4ade): done. `.github/workflows/oracle-harness-ci.yml` runs `pnpm -C oracle/harness check` on Node 26 / pnpm 12.29.0.
