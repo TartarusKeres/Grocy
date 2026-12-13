@@ -67,7 +67,9 @@ function isDuplicateKeyError(error: unknown): error is DuplicateKeyError {
  */
 export function mapDriverError(table: string, error: unknown): unknown {
   if (isDuplicateKeyError(error)) {
-    const columns = Object.keys(error.keyPattern ?? { _id: 1 }).map((c) => (c === "_id" ? "id" : c));
+    const columns = Object.keys(error.keyPattern ?? { _id: 1 }).map((c) =>
+      c === "_id" ? "id" : c,
+    );
     return new ConstraintError(uniqueConstraintMessage(table, columns), { cause: error });
   }
   return error;

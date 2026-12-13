@@ -17,10 +17,10 @@ import { getCounter } from "../counters";
 import { ensureDatabase } from "../startup";
 import { createRepository, repository, type HookSource } from "../repository";
 import { legacySchema } from "../schema";
-import { useTestDatabase } from "../testing";
+import { setupTestDatabase } from "../testing";
 import { afterCommit, currentSession, inTransaction, withTransaction } from "../transaction";
 
-const db = useTestDatabase("p1_04_repo");
+const db = setupTestDatabase("p1_04_repo");
 
 const PREFIX = "SQLSTATE[23000]: Integrity constraint violation: 19 ";
 
@@ -77,7 +77,8 @@ describe("reads and inserts", () => {
     await repo.insert("product_groups", { name: "b", description: "x" });
     await repo.insert("product_groups", { name: "a" });
     await repo.insert("product_groups", { name: "c", description: "a" });
-    const names = async (rows: Promise<Row[]>) => (await rows).map((r) => r.name);
+    const names = async (rows: Promise<readonly { name: string }[]>) =>
+      (await rows).map((r) => r.name);
     expect(await names(repo.find("product_groups", { id: "2" as unknown as number }))).toEqual([
       "a",
     ]);
@@ -89,9 +90,7 @@ describe("reads and inserts", () => {
     ).toEqual(["b"]);
     expect(await repo.find("product_groups", {}, { limit: 0 })).toEqual([]);
     expect(await repo.count("product_groups", { description: { $nin: ["x", null] } })).toBe(1);
-    expect((await repo.findOne("product_groups", {}, { sort: [["name", "asc"]] }))?.name).toBe(
-      "a",
-    );
+    expect((await repo.findOne("product_groups", {}, { sort: [["name", "asc"]] }))?.name).toBe("a");
     expect(await repo.findOne("product_groups", { name: "zz" })).toBeNull();
     await expect(repo.find("product_groups", { nope: 1 } as never)).rejects.toThrow(
       ValidationError,
@@ -124,7 +123,9 @@ describe("reads and inserts", () => {
     await expect(
       repo.insert("locations", { name: "x", active: null as unknown as number }),
     ).rejects.toThrow(`${PREFIX}NOT NULL constraint failed: locations.active`);
-    await expect(repo.insert("no_such_table" as never, {})).rejects.toThrow("Unknown table");
+    await expect(repo.insert("no_such_table" as "locations", { name: "x" })).rejects.toThrow(
+      "Unknown table",
+    );
     await repo.insert("product_groups", { name: "A" });
     const error = await repo.insert("product_groups", { name: "A" }).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(ConstraintError);
@@ -135,7 +136,9 @@ describe("reads and inserts", () => {
     await repo.insert("cache__products_average_price", { product_id: "" as never, price: 3 });
     await expect(
       repo.insert("cache__products_average_price", { product_id: "" as never, price: 4 }),
-    ).rejects.toThrow(`${PREFIX}UNIQUE constraint failed: cache__products_average_price.product_id`);
+    ).rejects.toThrow(
+      `${PREFIX}UNIQUE constraint failed: cache__products_average_price.product_id`,
+    );
     await expect(repo.update("product_groups", { name: "a" }, { name: "A" })).rejects.toThrow(
       `${PREFIX}UNIQUE constraint failed: product_groups.name`,
     );
@@ -209,13 +212,17 @@ describe("hooks", () => {
       hooks: hookSource([
         hook("bu", "product_groups", "BEFORE", "UPDATE", async (ctx, NEW, OLD) => {
           const stored = await ctx.repository.findById("product_groups", OLD?.id as number);
-          events.push(`BU ${String(OLD?.name)}→${String(NEW?.name)} stored=${String(stored?.name)}`);
+          events.push(
+            `BU ${String(OLD?.name)}→${String(NEW?.name)} stored=${String(stored?.name)}`,
+          );
           expect(Object.isFrozen(NEW)).toBe(true);
           expect(OLD?.description).toBe("");
         }),
         hook("au", "product_groups", "AFTER", "UPDATE", async (ctx, NEW) => {
           const stored = await ctx.repository.findById("product_groups", NEW?.id as number);
-          events.push(`AU stored=${String(stored?.name)} desc=${JSON.stringify(stored?.description)}`);
+          events.push(
+            `AU stored=${String(stored?.name)} desc=${JSON.stringify(stored?.description)}`,
+          );
         }),
         hook("bd", "product_groups", "BEFORE", "DELETE", async (ctx, NEW, OLD) => {
           expect(NEW).toBeUndefined();
@@ -285,9 +292,13 @@ describe("hooks", () => {
     const repo = db.repository({
       hooks: hookSource([
         hook("touch_self", "product_groups", "AFTER", "UPDATE", async (ctx, NEW) => {
-          await ctx.repository.update("product_groups", { id: NEW?.id as number }, {
-            description: `${String(NEW?.description ?? "")}+`,
-          });
+          await ctx.repository.update(
+            "product_groups",
+            { id: NEW?.id as number },
+            {
+              description: `${String(NEW?.description ?? "")}+`,
+            },
+          );
           await ctx.repository.insert("locations", { name: `loc ${String(NEW?.id)}` });
         }),
         hook("count_updates", "product_groups", "AFTER", "UPDATE", (ctx) => {

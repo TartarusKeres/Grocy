@@ -7,7 +7,10 @@ import { MongoMemoryReplSet } from "mongodb-memory-server";
 import { afterAll, beforeAll } from "vitest";
 
 import type { Repository, RequestContext } from "@/server/contracts";
-import { createTestRequestContext, type TestRequestContextOptions } from "@/server/contracts/testing";
+import {
+  createTestRequestContext,
+  type TestRequestContextOptions,
+} from "@/server/contracts/testing";
 
 import { connectDatabase, disconnectDatabase, nativeDb, readinessCache } from "./connection";
 import { createRepository, type RepositoryOptions } from "./repository";
@@ -19,7 +22,7 @@ import { afterCommit } from "./transaction";
  * file. Set `GROCY_TEST_MONGODB_URI` to use an existing replica set instead (a Vitest
  * `globalSetup` can start one for all workers, P1-12).
  *
- *     const db = useTestDatabase();
+ *     const db = setupTestDatabase();
  *     it("…", async () => {
  *       const repo = db.repository();
  *       await repo.insert("locations", { name: "Fridge" });
@@ -88,7 +91,7 @@ export function createDbTestContext(
   return { ...createTestRequestContext({ ...options, database }), afterCommit };
 }
 
-/** What {@link useTestDatabase} returns. */
+/** What {@link setupTestDatabase} returns. */
 export interface TestDatabase {
   /** The database of this test file. */
   readonly database: string;
@@ -104,7 +107,7 @@ export interface TestDatabase {
  * Registers `beforeAll`/`afterAll` that start the test replica set and drop this file's database
  * afterwards. Call it at the top level of a test file (or of a `describe`).
  */
-export function useTestDatabase(prefix = "test"): TestDatabase {
+export function setupTestDatabase(prefix = "test"): TestDatabase {
   const database = uniqueDatabaseName(prefix);
   beforeAll(async () => {
     await startTestMongo();

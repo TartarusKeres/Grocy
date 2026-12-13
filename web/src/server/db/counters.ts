@@ -27,7 +27,10 @@ async function maxExistingId(db: Db, table: string, session?: ClientSession): Pr
   const top = await db
     .collection<StoredDocument>(table)
     // Type bracketing: a numeric range only matches numeric ids.
-    .find({ _id: { $gt: -Infinity } }, { session, projection: { _id: 1 }, sort: { _id: -1 }, limit: 1 })
+    .find(
+      { _id: { $gt: -Infinity } },
+      { session, projection: { _id: 1 }, sort: { _id: -1 }, limit: 1 },
+    )
     .next();
   return typeof top?._id === "number" ? top._id : 0;
 }

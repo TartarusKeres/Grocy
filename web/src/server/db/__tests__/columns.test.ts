@@ -175,7 +175,10 @@ describe("errors", () => {
   });
 
   it("maps duplicate-key errors to the SQLite UNIQUE text", () => {
-    const mapped = mapDriverError("user_settings", { code: 11000, keyPattern: { user_id: 1, key: 1 } });
+    const mapped = mapDriverError("user_settings", {
+      code: 11000,
+      keyPattern: { user_id: 1, key: 1 },
+    });
     expect((mapped as Error).message).toBe(
       "UNIQUE constraint failed: user_settings.user_id, user_settings.key",
     );

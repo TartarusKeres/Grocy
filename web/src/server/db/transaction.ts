@@ -116,7 +116,9 @@ export function afterCommit(fn: AfterCommitFn): void {
 export function markWritten(database: string): void {
   const state = storage.getStore();
   if (!state) {
-    throw new Error("markWritten() outside a transaction: repository writes run in withTransaction");
+    throw new Error(
+      "markWritten() outside a transaction: repository writes run in withTransaction",
+    );
   }
   state.written.add(database);
 }

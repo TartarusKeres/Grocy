@@ -3,7 +3,7 @@
 - To: P1-04
 - From: P1-08
 - Date: 2026-12-12
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -24,3 +24,8 @@ What the repository will receive from API writes:
   (`"amount": "2"`) arrive as strings, as in legacy.
 
 ## Resolution
+2026-12-13, P1-04: covered. The repository converts every written value by the column's SQLite
+affinity from `TABLE_SCHEMA` (`web/src/server/db/columns.ts`, `applyAffinity`): numbers become text
+in TEXT columns (`name: 5` → `"5"`), numeric text becomes a number in INTEGER/REAL/NUMERIC columns,
+booleans become 0/1, `''` is stored as `''`. Filter values get the same affinity (`product_id: "5"`
+matches 5).

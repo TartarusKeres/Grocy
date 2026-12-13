@@ -6,7 +6,13 @@ import type { Db } from "mongodb";
 import { TABLE_NAMES, type Config } from "@/server/contracts";
 import { createLogger } from "@/server/log";
 
-import { connectDatabase, databaseNameFor, getConnection, nativeDb, readinessCache } from "./connection";
+import {
+  connectDatabase,
+  databaseNameFor,
+  getConnection,
+  nativeDb,
+  readinessCache,
+} from "./connection";
 import { runMigrations } from "./migrate";
 import { MIGRATIONS } from "./migrations";
 

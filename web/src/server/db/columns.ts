@@ -185,8 +185,7 @@ export function documentToRow(
   const row: RawRow = {};
   for (const col of tableColumns(table).list) {
     const value = col.primaryKey ? doc._id : doc[col.name];
-    row[col.name] =
-      value === undefined || (options.emptyAsNull && value === "") ? null : value;
+    row[col.name] = value === undefined || (options.emptyAsNull && value === "") ? null : value;
   }
   return row;
 }
