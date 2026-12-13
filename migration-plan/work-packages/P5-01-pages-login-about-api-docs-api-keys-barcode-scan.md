@@ -54,30 +54,49 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Login (server action calling P1-09 `processLogin`, remember me, hidden when auth disabled), About (version, changelog rendering), Swagger UI at `/api` (swagger-ui-react with the runtime spec URL), manage API keys (list, create via `/manageapikeys/new`, delete, QR code), barcode scanner testing page.
-- [ ] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/system/`.
-- [ ] Reads via server-side services/read models; writes via the typed `/api` client.
-- [ ] Playwright smoke test per page (`web/tests/e2e/system.spec.ts`) covering the primary action.
+- [ ] Login (server action calling P1-09 `processLogin`, remember me, hidden when auth disabled), About (version, changelog rendering), Swagger UI at `/api` (swagger-ui-react with the runtime spec URL), manage API keys (list, create via `/manageapikeys/new`, delete, QR code), barcode scanner testing page. _(not applicable: ADR-011)_
+- [x] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/system/`.
+- [x] Reads via server-side services/read models; writes via the typed `/api` client.
+- [x] Playwright smoke test per page (`web/tests/e2e/system.spec.ts`) covering the primary action.
 
 ### Routes (see [ui-routes.md](../reference/ui-routes.md))
 
-- [ ] `GET /about` -> `(app)/about/page.tsx` (legacy view `about`)
-- [ ] `GET /barcodescannertesting` -> `(app)/barcodescannertesting/page.tsx` (legacy view `barcodescannertesting`)
-- [ ] `GET /login` -> `(public)/login/page.tsx` (legacy view `login`)
-- [ ] `POST /login` -> `(public)/login/page.tsx`
-- [ ] `GET /api` -> `(app)/api/page.tsx` (legacy view `openapiui`)
-- [ ] `GET /manageapikeys` -> `(app)/manageapikeys/page.tsx` (legacy view `manageapikeys`)
-- [ ] `GET /manageapikeys/new` -> `(app)/manageapikeys/new/route.ts`
+- [x] `GET /about` -> `(app)/about/page.tsx` (legacy view `about`)
+- [x] `GET /barcodescannertesting` -> `(app)/barcodescannertesting/page.tsx` (legacy view `barcodescannertesting`)
+- [x] `GET /login` -> `(public)/login/page.tsx` (legacy view `login`)
+- [x] `POST /login` -> `(public)/login/page.tsx`
+- [x] `GET /api` -> `(app)/api/page.tsx` (legacy view `openapiui`)
+- [x] `GET /manageapikeys` -> `(app)/manageapikeys/page.tsx` (legacy view `manageapikeys`)
+- [x] `GET /manageapikeys/new` -> `(app)/manageapikeys/new/route.ts`
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- `/login` (`app/(public)/login/page.tsx`): plain page, Username (autofocus), Password, "Remember Me", OK; `?invalid=true` shows "Invalid credentials, please try again" (`#login-error`, role=alert). Form posts the Server Action `loginAction` (`features/system/login-action.ts`) → P1-09 `processLogin` → redirect `/` or `/login?invalid=true`. No redirect when already logged in (legacy).
+- `/about` (`app/(app)/about/page.tsx` → `features/system/about.tsx`): tabs System info / Changelog (`?tab=changelog`), rows Version, Released on (+ relative time), Node.js Version, MongoDB Version, Database Version, OS, Client; "Say thanks"; legacy footer. `features/system/changelog.tsx`: `<details>` card per release, newest 5 open, react-markdown body.
+- `/api`, `/manageapikeys` → `notFound()`, `/manageapikeys/new` → 404, all `// Dropped by ADR-011`. `/barcodescannertesting` stub retagged to P4-10 (moved by ADR-011).
+- Tests: `login-action.test.ts`, `changelog.test.tsx`, e2e `tests/e2e/system.spec.ts` (redirect to login, wrong credentials, sign-in + remember-me Set-Cookie, both About tabs).
+
+**Fixes outside Owns (adopted)**
+- `tests/helpers/playwright.ts` (P1-12): `useLogin` cached its storage state from before `useFixture`'s reset (Playwright sets up `storageState` once before `beforeAll`), so the session was wiped. It now logs in again after every reset. `FIXTURE_LOGINS` comment: `demo` user 1 is "Demo User" (password admin), so `useLogin` needs `edge` or `empty`.
+- `tests/e2e/shell.spec.ts` (P1-13) and `ui-gallery.spec.ts` (P4-11): `useFixture(test, "edge")` + `useLogin(test)`; full `mp e2e` 17 passed, 1 skipped.
+- `eslint.config.mjs`: `react-hooks/rules-of-hooks` off for `tests/e2e/**` (the `use*` helpers are not hooks).
+- `docs/deploy.md` section 2: admin/admin first sign-in (note from P7-04a), checked on an empty database with the dev server, not a Docker build.
+
+**Decisions**: `p5-01-login-server-action`, `p5-01-about-page`, `p5-01-dropped-api-pages`.
+
+**Tips for dependants**
+- E2E: `test.describe.configure({ mode: "default", timeout: 90_000 }); useFixture(test, "edge"); useLogin(test);` at the top of the spec. `mp e2e` needs a MongoDB replica set at `mongodb://127.0.0.1:27017/?replicaSet=rs0` (start `~/.cache/mongodb-binaries/mongod-* --replSet rs0 --dbpath <dir>` and `replSetInitiate`).
+- Specs in different files reset the same database; with 2 local workers a reset can delete another file's session (CI uses 1 worker). Not seen in 2 full runs.
+- The remember-me cookie expires 180 days after the frozen fixture clock (already past for the browser): assert Set-Cookie headers, not the cookie jar.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-4ef8 · Login page (Server Action → processLogin), About page (system info, changelog), dropped /api and API key pages as 404; system.spec e2e; fixed useLogin after fixture reset and logged-in shell/ui-gallery specs; deploy guide first sign-in
