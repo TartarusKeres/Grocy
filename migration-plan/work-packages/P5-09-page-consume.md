@@ -33,19 +33,19 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Consume / open flows, scan mode, specific stock entry selection, spoiled, recipe link, location, quick consume amount, sub-product substitution, undo toast.
-- [ ] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/consume/`.
-- [ ] Reads via server-side services/read models; writes via the typed `/api` client.
-- [ ] Playwright smoke test per page (`web/tests/e2e/consume.spec.ts`) covering the primary action.
+- [x] Consume / open flows, scan mode, specific stock entry selection, spoiled, recipe link, location, quick consume amount, sub-product substitution, undo toast.
+- [x] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/consume/`.
+- [x] Reads via server-side services/read models; writes via the typed `/api` client.
+- [x] Playwright smoke test per page (`web/tests/e2e/consume.spec.ts`) covering the primary action.
 
 ### Routes (see [ui-routes.md](../reference/ui-routes.md))
 
-- [ ] `GET /consume` -> `(app)/consume/page.tsx` (legacy view `consume`)
+- [x] `GET /consume` -> `(app)/consume/page.tsx` (legacy view `consume`)
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
 
 ## Handoff notes
 
@@ -68,3 +68,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-4dd2 · Consume page: consume/open flows, scan mode, specific stock entry, location, recipe, tare weight, undo toasts; loader + logic tests; e2e smoke
