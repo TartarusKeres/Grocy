@@ -1,10 +1,14 @@
 // Owner WP: P1-09
 // Legacy view `permission_tree` (final definition in migrations/0110.sql).
-// Stub created by P1-02: Not implemented (WP P1-09)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+
+import {
+  applyReadModelOptions,
+  computePermissionTree,
+  loadPermissionTables,
+} from "../auth/permission-views";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -21,7 +25,12 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // SELECT root AS id, name AS name
 // FROM perm
 
-export const permission_tree: ReadModel<ViewRow<"permission_tree">> = stubReadModel(
-  "permission_tree",
-  "P1-09",
-);
+/** Port of the view `permission_tree` (recursive: computed in TypeScript, SQLite row order). */
+export const permission_tree: ReadModel<ViewRow<"permission_tree">> = {
+  name: "permission_tree",
+  columns: VIEW_SCHEMA.permission_tree.map((c) => c.name),
+  async query(ctx, options) {
+    const { hierarchy } = await loadPermissionTables(ctx);
+    return applyReadModelOptions<ViewRow<"permission_tree">>("permission_tree", computePermissionTree(hierarchy), options);
+  },
+};

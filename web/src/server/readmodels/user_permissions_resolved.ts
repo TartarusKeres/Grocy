@@ -1,10 +1,15 @@
 // Owner WP: P1-09
 // Legacy view `user_permissions_resolved` (final definition in migrations/0110.sql).
-// Stub created by P1-02: Not implemented (WP P1-09)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+
+import {
+  applyReadModelOptions,
+  computePermissionTree,
+  computeUserPermissionsResolved,
+  loadPermissionTables,
+} from "../auth/permission-views";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -17,5 +22,17 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // FROM permission_tree pt, users u
 // WHERE pt.id IN (SELECT permission_id FROM user_permissions sub_up WHERE sub_up.user_id = u.id)
 
-export const user_permissions_resolved: ReadModel<ViewRow<"user_permissions_resolved">> =
-  stubReadModel("user_permissions_resolved", "P1-09");
+/** Port of the view `user_permissions_resolved` (computed in TypeScript, SQLite row order). */
+export const user_permissions_resolved: ReadModel<ViewRow<"user_permissions_resolved">> = {
+  name: "user_permissions_resolved",
+  columns: VIEW_SCHEMA.user_permissions_resolved.map((c) => c.name),
+  async query(ctx, options) {
+    const { hierarchy, userIds, userPermissions } = await loadPermissionTables(ctx);
+    const rows = computeUserPermissionsResolved(
+      computePermissionTree(hierarchy),
+      userIds,
+      userPermissions,
+    );
+    return applyReadModelOptions<ViewRow<"user_permissions_resolved">>("user_permissions_resolved", rows, options);
+  },
+};
