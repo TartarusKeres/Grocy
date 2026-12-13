@@ -47,6 +47,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/db/models/userfields.ts`
 - `web/src/server/db/models/userobjects.ts`
 - `web/src/server/db/models/users.ts`
+- `web/src/server/db/models/models-b.int.test.ts` (adopted from nobody: per-model tests (columns, defaults, NOT NULL, CHECK, unique, indexes, dropped stubs) for the P1-06 models)
 
 ## Read first
 

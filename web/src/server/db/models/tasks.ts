@@ -1,7 +1,7 @@
 // Owner WP: P1-06
 // Legacy table `tasks` (last CREATE in migrations/0118.sql); columns: TABLE_SCHEMA.tasks in
 // @/server/contracts/legacy-schema, full DDL in migration-plan/reference/legacy-schema.sql.
-// Stub created by P1-02: Not implemented (WP P1-06)
+// Dropped by ADR-011
 import "server-only";
 
 import type { LegacyModel } from "@/server/contracts";
