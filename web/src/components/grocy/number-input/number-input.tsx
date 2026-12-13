@@ -2,7 +2,13 @@
 "use client";
 
 import { ArrowDown, ArrowUp } from "lucide-react";
-import { useState, type ComponentProps, type FocusEvent, type KeyboardEvent, type Ref } from "react";
+import {
+  useState,
+  type ComponentProps,
+  type FocusEvent,
+  type KeyboardEvent,
+  type Ref,
+} from "react";
 
 import {
   InputGroup,

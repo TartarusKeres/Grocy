@@ -5,7 +5,8 @@ import { useEffect, useRef } from "react";
 
 import { useConfirm } from "@/components/providers/confirm-dialog";
 
-export const UNSAVED_CHANGES_TITLE = "You have unsaved changes. Do you really want to leave this page?";
+export const UNSAVED_CHANGES_TITLE =
+  "You have unsaved changes. Do you really want to leave this page?";
 
 function isGuardedLink(event: MouseEvent): HTMLAnchorElement | null {
   if (event.defaultPrevented || event.button !== 0) return null;

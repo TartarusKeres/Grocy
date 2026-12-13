@@ -7,8 +7,10 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
+  useState,
   type ComponentProps,
   type FormEvent,
   type ReactNode,
@@ -41,8 +43,10 @@ export type GrocyFormApi<T extends FieldValues> = UseFormReturn<T> & {
   readonly fieldValidators: Map<string, FieldValidator>;
 };
 
-export interface UseGrocyFormOptions<T extends FieldValues>
-  extends Omit<UseFormProps<T>, "resolver"> {
+export interface UseGrocyFormOptions<T extends FieldValues> extends Omit<
+  UseFormProps<T>,
+  "resolver"
+> {
   /** Zod schema for the values (input = output: no transforms). */
   schema?: z.ZodType<T, T>;
 }
@@ -55,31 +59,32 @@ export function useGrocyForm<T extends FieldValues>({
   schema,
   ...options
 }: UseGrocyFormOptions<T>): GrocyFormApi<T> {
-  const validatorsRef = useRef<Map<string, FieldValidator>>(null);
-  validatorsRef.current ??= new Map();
+  const [validators] = useState(() => new Map<string, FieldValidator>());
   const schemaRef = useRef(schema);
-  schemaRef.current = schema;
+  useLayoutEffect(() => {
+    schemaRef.current = schema;
+  }, [schema]);
 
-  const resolver = useCallback<Resolver<T>>(async (values, context, opts) => {
-    const base = schemaRef.current
-      ? await (zodResolver(schemaRef.current) as unknown as Resolver<T>)(values, context, opts)
-      : { values, errors: {} };
-    const errors = { ...base.errors } as FieldErrors<T>;
-    const names = opts.names ?? [...(validatorsRef.current?.keys() ?? [])];
-    for (const name of names) {
-      const validate = validatorsRef.current?.get(name);
-      if (!validate || get(errors, name)) continue;
-      const message = validate(get(values, name));
-      if (message) set(errors, name, { type: "validate", message });
-    }
-    return Object.keys(errors).length > 0 ? { values: {}, errors } : base;
-  }, []);
+  const resolver = useCallback<Resolver<T>>(
+    async (values, context, opts) => {
+      const base = schemaRef.current
+        ? await (zodResolver(schemaRef.current) as unknown as Resolver<T>)(values, context, opts)
+        : { values, errors: {} };
+      const errors = { ...base.errors } as FieldErrors<T>;
+      const names = opts.names ?? [...validators.keys()];
+      for (const name of names) {
+        const validate = validators.get(name);
+        if (!validate || get(errors, name)) continue;
+        const message = validate(get(values, name));
+        if (message) set(errors, name, { type: "validate", message });
+      }
+      return Object.keys(errors).length > 0 ? { values: {}, errors } : base;
+    },
+    [validators],
+  );
 
   const form = useForm<T>({ mode: "onTouched", reValidateMode: "onChange", ...options, resolver });
-  return useMemo(
-    () => Object.assign(form, { fieldValidators: validatorsRef.current! }),
-    [form],
-  );
+  return useMemo(() => Object.assign(form, { fieldValidators: validators }), [form, validators]);
 }
 
 interface GrocyFormContextValue {
@@ -103,8 +108,10 @@ export interface SubmitHelpers {
   readonly action: string;
 }
 
-export interface GrocyFormProps<T extends FieldValues>
-  extends Omit<ComponentProps<"form">, "onSubmit" | "children"> {
+export interface GrocyFormProps<T extends FieldValues> extends Omit<
+  ComponentProps<"form">,
+  "onSubmit" | "children"
+> {
   form: GrocyFormApi<T>;
   /** Saves the values. A thrown error shows the error toast and keeps the form editable. */
   onSubmit: (values: T, helpers: SubmitHelpers) => unknown;

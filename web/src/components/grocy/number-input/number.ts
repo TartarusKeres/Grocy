@@ -163,7 +163,10 @@ export function numberValidationMessage(rules: NumberRules): string {
 }
 
 /** Validates like the legacy `<input type="number">`; returns the legacy message or `null`. */
-export function validateNumber(value: number | null | undefined, rules: NumberRules): string | null {
+export function validateNumber(
+  value: number | null | undefined,
+  rules: NumberRules,
+): string | null {
   const required = rules.required ?? true;
   if (value === null || value === undefined) {
     return required ? numberValidationMessage(rules) : null;

@@ -14,7 +14,13 @@ import { NumberInput, useNumberSettings, validateNumber } from "@/components/gro
 import type { NumberKind } from "@/components/grocy/number-input";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -84,15 +90,22 @@ function a11y(id: string, hint: ReactNode, error: string | undefined, required?:
 
 type Ctl<T extends FieldValues> = UseControllerReturn<T, FieldPath<T>>;
 
-function useField<T extends FieldValues>(name: FieldPath<T>, disabled?: boolean): Ctl<T> {
-  return useController<T, FieldPath<T>>({ name, disabled });
+/** The controller split into plain field props, the element ref callback and the error text. */
+function useField<T extends FieldValues>(name: FieldPath<T>, disabled?: boolean) {
+  const ctl: Ctl<T> = useController<T, FieldPath<T>>({ name, disabled });
+  const { ref: inputRef, ...field } = ctl.field;
+  return { field, inputRef, error: ctl.fieldState.error?.message };
 }
 
 // --- text ---------------------------------------------------------------------------------
 
 export interface TextFieldProps<T extends FieldValues>
-  extends BaseFieldProps<T>,
-    Omit<ComponentProps<"input">, "name" | "id" | "value" | "defaultValue" | "onChange" | "disabled" | "required" | "className"> {}
+  extends
+    BaseFieldProps<T>,
+    Omit<
+      ComponentProps<"input">,
+      "name" | "id" | "value" | "defaultValue" | "onChange" | "disabled" | "required" | "className"
+    > {}
 
 export function TextField<T extends FieldValues>({
   name,
@@ -105,9 +118,8 @@ export function TextField<T extends FieldValues>({
   type = "text",
   ...input
 }: TextFieldProps<T>) {
-  const { field, fieldState } = useField<T>(name, disabled);
+  const { field, inputRef, error } = useField<T>(name, disabled);
   const id = fieldId(name, idProp);
-  const error = fieldState.error?.message;
   return (
     <FieldShell id={id} label={label} hint={hint} error={error} className={className}>
       <Input
@@ -115,7 +127,7 @@ export function TextField<T extends FieldValues>({
         {...a11y(id, hint, error, required)}
         type={type}
         name={field.name}
-        ref={field.ref}
+        ref={inputRef}
         disabled={field.disabled}
         value={(field.value as string | null | undefined) ?? ""}
         onChange={(e) => field.onChange(e.target.value)}
@@ -126,8 +138,12 @@ export function TextField<T extends FieldValues>({
 }
 
 export interface TextareaFieldProps<T extends FieldValues>
-  extends BaseFieldProps<T>,
-    Omit<ComponentProps<"textarea">, "name" | "id" | "value" | "defaultValue" | "onChange" | "disabled" | "required" | "className"> {}
+  extends
+    BaseFieldProps<T>,
+    Omit<
+      ComponentProps<"textarea">,
+      "name" | "id" | "value" | "defaultValue" | "onChange" | "disabled" | "required" | "className"
+    > {}
 
 export function TextareaField<T extends FieldValues>({
   name,
@@ -139,16 +155,15 @@ export function TextareaField<T extends FieldValues>({
   className,
   ...textarea
 }: TextareaFieldProps<T>) {
-  const { field, fieldState } = useField<T>(name, disabled);
+  const { field, inputRef, error } = useField<T>(name, disabled);
   const id = fieldId(name, idProp);
-  const error = fieldState.error?.message;
   return (
     <FieldShell id={id} label={label} hint={hint} error={error} className={className}>
       <Textarea
         {...textarea}
         {...a11y(id, hint, error, required)}
         name={field.name}
-        ref={field.ref}
+        ref={inputRef}
         disabled={field.disabled}
         value={(field.value as string | null | undefined) ?? ""}
         onChange={(e) => field.onChange(e.target.value)}
@@ -193,12 +208,11 @@ export function NumberField<T extends FieldValues>({
   notEqual = null,
   ...input
 }: NumberFieldProps<T>) {
-  const { field, fieldState } = useField<T>(name, disabled);
+  const { field, inputRef, error } = useField<T>(name, disabled);
   const { registerValidator } = useGrocyFormContext();
   const settings = useNumberSettings(kind);
   const decimals = decimalsProp ?? settings.decimals;
   const id = fieldId(name, idProp);
-  const error = fieldState.error?.message;
 
   useEffect(
     () =>
@@ -224,7 +238,7 @@ export function NumberField<T extends FieldValues>({
         min={min}
         max={max}
         name={field.name}
-        ref={field.ref}
+        ref={inputRef}
         disabled={field.disabled}
         value={(field.value as number | null | undefined) ?? null}
         onChange={field.onChange}
@@ -263,9 +277,8 @@ export function SelectField<T extends FieldValues>({
   emptyOption,
   placeholder,
 }: SelectFieldProps<T>) {
-  const { field, fieldState } = useField<T>(name, disabled);
+  const { field, inputRef, error } = useField<T>(name, disabled);
   const id = fieldId(name, idProp);
-  const error = fieldState.error?.message;
   const byKey = useMemo(() => new Map(options.map((o) => [String(o.value), o])), [options]);
   const current = field.value as string | number | null | undefined;
   const value =
@@ -285,7 +298,7 @@ export function SelectField<T extends FieldValues>({
           field.onBlur();
         }}
       >
-        <SelectTrigger ref={field.ref} className="w-full" {...a11y(id, hint, error, required)}>
+        <SelectTrigger ref={inputRef} className="w-full" {...a11y(id, hint, error, required)}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
@@ -352,15 +365,14 @@ export function CheckboxField<T extends FieldValues>({
   className,
   numeric,
 }: ToggleFieldProps<T>) {
-  const { field, fieldState } = useField<T>(name, disabled);
+  const { field, inputRef, error } = useField<T>(name, disabled);
   const id = fieldId(name, idProp);
-  const error = fieldState.error?.message;
   return (
     <ToggleShell id={id} label={label} hint={hint} error={error} className={className}>
       <Checkbox
         {...a11y(id, hint, error, required)}
         name={field.name}
-        ref={field.ref}
+        ref={inputRef}
         disabled={field.disabled}
         checked={isChecked(field.value)}
         onCheckedChange={(checked) => {
@@ -383,15 +395,14 @@ export function SwitchField<T extends FieldValues>({
   className,
   numeric,
 }: ToggleFieldProps<T>) {
-  const { field, fieldState } = useField<T>(name, disabled);
+  const { field, inputRef, error } = useField<T>(name, disabled);
   const id = fieldId(name, idProp);
-  const error = fieldState.error?.message;
   return (
     <ToggleShell id={id} label={label} hint={hint} error={error} className={className}>
       <Switch
         {...a11y(id, hint, error, required)}
         name={field.name}
-        ref={field.ref}
+        ref={inputRef}
         disabled={field.disabled}
         checked={isChecked(field.value)}
         onCheckedChange={(on) => field.onChange(numeric ? (on ? 1 : 0) : on)}
@@ -412,9 +423,8 @@ export function ColorField<T extends FieldValues>({
   disabled,
   className,
 }: BaseFieldProps<T>) {
-  const { field, fieldState } = useField<T>(name, disabled);
+  const { field, inputRef, error } = useField<T>(name, disabled);
   const id = fieldId(name, idProp);
-  const error = fieldState.error?.message;
   const value = (field.value as string | null | undefined) ?? "";
   return (
     <FieldShell id={id} label={label} hint={hint} error={error} className={className}>
@@ -424,7 +434,7 @@ export function ColorField<T extends FieldValues>({
           type="color"
           className="h-8 w-14 p-1"
           name={field.name}
-          ref={field.ref}
+          ref={inputRef}
           disabled={field.disabled}
           value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#000000"}
           onChange={(e) => field.onChange(e.target.value)}
@@ -467,9 +477,8 @@ export function FileField<T extends FieldValues>({
   className,
   accept,
 }: FileFieldProps<T>) {
-  const { field, fieldState } = useField<T>(name, disabled);
+  const { field, inputRef, error } = useField<T>(name, disabled);
   const id = fieldId(name, idProp);
-  const error = fieldState.error?.message;
   const file = field.value as File | null | undefined;
   return (
     <FieldShell id={id} label={label} hint={hint} error={error} className={className}>
@@ -480,7 +489,7 @@ export function FileField<T extends FieldValues>({
           type="file"
           accept={accept}
           name={field.name}
-          ref={field.ref}
+          ref={inputRef}
           disabled={field.disabled}
           onChange={(e) => field.onChange(e.target.files?.[0] ?? null)}
           onBlur={field.onBlur}
