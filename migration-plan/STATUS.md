@@ -33,7 +33,7 @@
 | [P1-10](work-packages/P1-10-localization-gettext-po-locale-resolution-format.md) | English strings & formatting | S | opus | xhigh | base | P1-02, P1-03 | done | agent-b72d | wp/P1-10-english-strings-formatting | 2026-12-13 |
 | [P1-11](work-packages/P1-11-typed-api-client-openapi-types-fetch-client-tans.md) | Typed API client (OpenAPI types, fetch client, TanStack Query setup) | S | sonnet | low | base | P1-02 | done | agent-ccfb | wp/P1-11-typed-api-client | 2026-12-12 |
 | [P1-12](work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) | Test infrastructure, fixture seeding & parity helpers | M | opus | xhigh | base | P1-04, P1-05, P1-06, P0-02, P0-03 | todo | — | — | — |
-| [P1-13](work-packages/P1-13-design-system-application-shell.md) | Design system & application shell | L | opus | xhigh | base | P1-02, P1-03, P1-10 | todo | — | — | — |
+| [P1-13](work-packages/P1-13-design-system-application-shell.md) | Design system & application shell | L | opus | xhigh | base | P1-02, P1-03, P1-10 | in-progress | agent-ec4b | wp/P1-13-design-system-application-shell | 2026-12-13 |
 
 ## Phase 2 – Domain core (server)
 
