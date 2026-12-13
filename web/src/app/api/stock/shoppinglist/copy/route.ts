@@ -4,7 +4,11 @@
 import { apiResponse, apiRoute, genericError } from "@/server/api";
 import { PERMISSION } from "@/server/contracts";
 import { copyShoppingList } from "@/server/services/shopping-list";
-import { NO_VALID_LIST_ID, asGenericError, numericField } from "@/server/services/shopping-list/api";
+import {
+  NO_VALID_LIST_ID,
+  asGenericError,
+  numericField,
+} from "@/server/services/shopping-list/api";
 
 /** Port of `StockApiController::CopyShoppingList`. */
 export const { POST, OPTIONS } = apiRoute({

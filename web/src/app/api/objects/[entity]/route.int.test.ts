@@ -275,10 +275,15 @@ describe("products auto-add to the shopping list (P2-09)", () => {
   const post = (body: unknown) =>
     call(list.POST, "products", { entity: "products" }, { method: "POST", ...json(body) });
   const put = (objectId: string, body: unknown) =>
-    call(item.PUT, `products/${objectId}`, { entity: "products", objectId }, {
-      method: "PUT",
-      ...json(body),
-    });
+    call(
+      item.PUT,
+      `products/${objectId}`,
+      { entity: "products", objectId },
+      {
+        method: "PUT",
+        ...json(body),
+      },
+    );
   const listItems = async () =>
     ((await (await get("shopping_list")).json()) as Record<string, unknown>[]).map((r) => [
       r.product_id,
@@ -306,21 +311,21 @@ describe("products auto-add to the shopping list (P2-09)", () => {
     expect(res.status).toBe(200);
     const { created_object_id: id } = (await res.json()) as { created_object_id: number };
     expect((await listItems()).at(-1)).toEqual([id, 4, 3]);
-    // Raising Gouda's minimum (stock 150) puts it on the list as well.
-    expect((await put("3", { min_stock_amount: 200 })).status).toBe(204);
-    expect((await listItems()).at(-1)).toEqual([3, 50, 3]);
+    // Raising Salt's minimum (stock 440) puts it on the list as well.
+    expect((await put("16", { min_stock_amount: 500 })).status).toBe(204);
+    expect((await listItems()).at(-1)).toEqual([16, 60, 3]);
   });
 
   it("does nothing when the setting is off", async () => {
     writes = true;
     autoAdd("0", "3");
-    expect((await put("3", { min_stock_amount: 200 })).status).toBe(204);
+    expect((await put("16", { min_stock_amount: 500 })).status).toBe(204);
     expect((await listItems()).length).toBe(11);
   });
 
   it("fails like legacy for an unknown list (the write is rolled back)", async () => {
     autoAdd("1", "99");
-    const res = await put("3", { min_stock_amount: 200 });
+    const res = await put("16", { min_stock_amount: 500 });
     expect(res.status).toBe(400);
     expect(await res.json()).toEqual({ error_message: "Shopping list does not exist" });
   });

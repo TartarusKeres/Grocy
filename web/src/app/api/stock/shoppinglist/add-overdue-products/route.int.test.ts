@@ -2,7 +2,6 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { PERMISSION, type RequestContext } from "@/server/contracts";
-import { createRepository } from "@/server/db/repository";
 import { apiRequest, items, read } from "@/server/services/shopping-list/testing";
 
 import { setupFixtureDatabase } from "../../../../../../tests/helpers";
@@ -19,7 +18,11 @@ const as = (permissions: string[] = Object.values(PERMISSION)) => {
 };
 const { POST } = await import("./route");
 const call = async (path: string, body?: unknown) =>
-  read(await POST(apiRequest("POST", `/stock/shoppinglist/${path}`, body), { params: Promise.resolve({}) }));
+  read(
+    await POST(apiRequest("POST", `/stock/shoppinglist/${path}`, body), {
+      params: Promise.resolve({}),
+    }),
+  );
 
 describe("POST /api/stock/shoppinglist/add-overdue-products", () => {
   it("adds one of each overdue product not on any list", async () => {

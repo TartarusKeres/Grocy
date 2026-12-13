@@ -7,7 +7,11 @@ import { withTransaction } from "@/server/db/transaction";
 import { sprintf } from "@/i18n";
 import { stored } from "@/server/services/products";
 import { type StoredValue } from "@/server/services/quantity-units";
-import { getDueProducts, getExpiredProducts, getMissingProducts } from "@/server/services/stock/queries";
+import {
+  getDueProducts,
+  getExpiredProducts,
+  getMissingProducts,
+} from "@/server/services/stock/queries";
 import { num, round2 } from "@/server/services/stock/queries/sql";
 
 /**
@@ -61,10 +65,14 @@ export async function addMissingProductsToShoppingList(
       })) as Raw | null;
       if (existing) {
         if ((num(stored(existing.amount)) ?? 0) < amountToAdd) {
-          await r.update("shopping_list", { id: existing.id as number }, {
-            amount: amountToAdd,
-            shopping_list_id: listId,
-          });
+          await r.update(
+            "shopping_list",
+            { id: existing.id as number },
+            {
+              amount: amountToAdd,
+              shopping_list_id: listId,
+            },
+          );
         }
       } else {
         await r.insert("shopping_list", {
@@ -157,11 +165,15 @@ export async function addProductToShoppingList(
       shopping_list_id: listId,
     })) as Raw | null;
     if (existing) {
-      await r.update("shopping_list", { id: existing.id as number }, {
-        amount: (num(stored(existing.amount)) ?? 0) + amount,
-        shopping_list_id: listId,
-        note,
-      });
+      await r.update(
+        "shopping_list",
+        { id: existing.id as number },
+        {
+          amount: (num(stored(existing.amount)) ?? 0) + amount,
+          shopping_list_id: listId,
+          note,
+        },
+      );
     } else {
       await r.insert("shopping_list", {
         product_id: productId,

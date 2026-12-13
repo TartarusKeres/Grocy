@@ -19,7 +19,11 @@ const as = (permissions: string[] = Object.values(PERMISSION)) => {
 };
 const { POST } = await import("./route");
 const call = async (path: string, body?: unknown) =>
-  read(await POST(apiRequest("POST", `/stock/shoppinglist/${path}`, body), { params: Promise.resolve({}) }));
+  read(
+    await POST(apiRequest("POST", `/stock/shoppinglist/${path}`, body), {
+      params: Promise.resolve({}),
+    }),
+  );
 
 describe("POST /api/stock/shoppinglist/copy", () => {
   it("copies a list with its items", async () => {

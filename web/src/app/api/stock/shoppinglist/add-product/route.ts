@@ -4,7 +4,12 @@
 import { apiRoute, emptyResponse, genericError } from "@/server/api";
 import { PERMISSION } from "@/server/contracts";
 import { addProductToShoppingList } from "@/server/services/shopping-list";
-import { NO_PRODUCT_ID, asGenericError, nonEmptyField, numericField } from "@/server/services/shopping-list/api";
+import {
+  NO_PRODUCT_ID,
+  asGenericError,
+  nonEmptyField,
+  numericField,
+} from "@/server/services/shopping-list/api";
 
 /** Port of `StockApiController::AddProductToShoppingList`. */
 export const { POST, OPTIONS } = apiRoute({

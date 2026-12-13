@@ -2,7 +2,6 @@
 import { describe, expect, it, vi } from "vitest";
 
 import { PERMISSION, type RequestContext } from "@/server/contracts";
-import { createRepository } from "@/server/db/repository";
 import { apiRequest, items, read } from "@/server/services/shopping-list/testing";
 
 import { setupFixtureDatabase } from "../../../../../../tests/helpers";
@@ -19,7 +18,11 @@ const as = (permissions: string[] = Object.values(PERMISSION)) => {
 };
 const { POST } = await import("./route");
 const call = async (path: string, body?: unknown) =>
-  read(await POST(apiRequest("POST", `/stock/shoppinglist/${path}`, body), { params: Promise.resolve({}) }));
+  read(
+    await POST(apiRequest("POST", `/stock/shoppinglist/${path}`, body), {
+      params: Promise.resolve({}),
+    }),
+  );
 
 describe("POST /api/stock/shoppinglist/remove-product", () => {
   it("lowers the amount, then deletes the item below the smallest amount", async () => {
@@ -29,9 +32,9 @@ describe("POST /api/stock/shoppinglist/remove-product", () => {
       body: null,
     });
     expect((await items(ctx)).find((r) => r[0] === 2)?.[1]).toBe(200);
-    expect((await call("remove-product", { product_id: 2, product_amount: 199.99995 })).status).toBe(
-      204,
-    );
+    expect(
+      (await call("remove-product", { product_id: 2, product_amount: 199.99995 })).status,
+    ).toBe(204);
     expect((await items(ctx)).some((r) => r[0] === 2)).toBe(false);
     await fx.reseed();
   });

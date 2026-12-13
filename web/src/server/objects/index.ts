@@ -256,7 +256,9 @@ export async function addObject(ctx: RequestContext, entity: string, body: Row):
 async function autoAddMissingProducts(ctx: RequestContext, table: TableName): Promise<void> {
   if (table !== "products") return;
   if (!phpBool(await ctx.userSettings.get("shopping_list_auto_add_below_min_stock_amount"))) return;
-  const listId = await ctx.userSettings.get("shopping_list_auto_add_below_min_stock_amount_list_id");
+  const listId = await ctx.userSettings.get(
+    "shopping_list_auto_add_below_min_stock_amount_list_id",
+  );
   await addMissingProductsToShoppingList(ctx, Number(listId));
 }
 
