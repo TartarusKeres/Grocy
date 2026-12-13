@@ -69,7 +69,8 @@ export function rangeTitle(days: readonly string[]): string {
   const m2 = MONTHS[last.getUTCMonth()]!;
   const y1 = first.getUTCFullYear();
   const y2 = last.getUTCFullYear();
-  if (days.length === 1) return `${WEEKDAYS[first.getUTCDay()]}, ${m1} ${first.getUTCDate()}, ${y1}`;
+  if (days.length === 1)
+    return `${WEEKDAYS[first.getUTCDay()]}, ${m1} ${first.getUTCDate()}, ${y1}`;
   if (y1 !== y2) return `${m1} ${first.getUTCDate()}, ${y1} – ${m2} ${last.getUTCDate()}, ${y2}`;
   if (m1 !== m2) return `${m1} ${first.getUTCDate()} – ${m2} ${last.getUTCDate()}, ${y1}`;
   return `${m1} ${first.getUTCDate()} – ${last.getUTCDate()}, ${y1}`;

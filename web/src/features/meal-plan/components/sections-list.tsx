@@ -50,7 +50,10 @@ export function MealPlanSectionsList({ rows }: { readonly rows: readonly MealPla
   const add: PageAction = { label: "Add", icon: <PlusIcon />, onSelect: () => setEditing("new") };
 
   const remove = async (row: MealPlanSectionRow) => {
-    const ok = await confirm({ title: sprintf(DELETE_SECTION_CONFIRM, row.name), destructive: true });
+    const ok = await confirm({
+      title: sprintf(DELETE_SECTION_CONFIRM, row.name),
+      destructive: true,
+    });
     if (!ok) return;
     try {
       await deleteObject("meal_plan_sections", row.id);

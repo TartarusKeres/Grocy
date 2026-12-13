@@ -21,7 +21,12 @@ import { useState, type ReactNode } from "react";
 import { basePath } from "@/client/api";
 import { Button } from "@/components/ui/button";
 import { __n, sprintf } from "@/i18n";
-import { formatCurrency, formatEnergy, formatQuantityAmount, type FormatOptions } from "@/lib/format";
+import {
+  formatCurrency,
+  formatEnergy,
+  formatQuantityAmount,
+  type FormatOptions,
+} from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 import type { MealPlanEntryView } from "../types";
@@ -198,7 +203,12 @@ export function EntryCard({ view, flags, actions, formatOptions, busy }: EntryCa
     );
   } else if (product) {
     label = product.name;
-    const unit = __n(entry.product_amount, product.qu_stock.name, product.qu_stock.name_plural, true);
+    const unit = __n(
+      entry.product_amount,
+      product.qu_stock.name,
+      product.qu_stock.name_plural,
+      true,
+    );
     const amountText = `${formatQuantityAmount(entry.product_amount, formatOptions)} ${unit}`;
     const enough = product.stock_amount_aggregated >= entry.product_amount;
     body = (

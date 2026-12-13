@@ -130,7 +130,8 @@ export function MealPlanPage(props: MealPlanPageProps) {
   };
 
   const actions: EntryCardActions = {
-    edit: (view) => setDialog({ kind: view.entry.type, target: { mode: "edit", entry: view.entry } }),
+    edit: (view) =>
+      setDialog({ kind: view.entry.type, target: { mode: "edit", entry: view.entry } }),
     // Legacy deletes without a confirmation.
     remove: (view) => void run(() => deleteObject("meal_plan", view.entry.id)),
     setDone: (view, done) => void run(() => setEntryDone(view.entry.id, done)),
@@ -163,7 +164,10 @@ export function MealPlanPage(props: MealPlanPageProps) {
         }, SERVER_ERROR);
         if (done) {
           toast.success(
-            sprintf('Removed all in stock ingredients needed by recipe "%s" from stock', recipe.name),
+            sprintf(
+              'Removed all in stock ingredients needed by recipe "%s" from stock',
+              recipe.name,
+            ),
           );
         }
       })();
@@ -224,7 +228,10 @@ export function MealPlanPage(props: MealPlanPageProps) {
       const done = await run(() => consumeRecipe(summary.recipeId), SERVER_ERROR);
       if (done) {
         toast.success(
-          sprintf('Removed all in stock ingredients needed by recipe "%s" from stock', summary.name),
+          sprintf(
+            'Removed all in stock ingredients needed by recipe "%s" from stock',
+            summary.name,
+          ),
         );
       }
     })();
@@ -371,9 +378,7 @@ export function MealPlanPage(props: MealPlanPageProps) {
                       className="rounded-r-none"
                       aria-label={`Add recipe on ${day}`}
                       title="Add recipe"
-                      onClick={() =>
-                        setDialog({ kind: "recipe", target: { mode: "add", day } })
-                      }
+                      onClick={() => setDialog({ kind: "recipe", target: { mode: "add", day } })}
                     >
                       <PlusIcon />
                     </Button>

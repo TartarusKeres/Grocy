@@ -135,7 +135,12 @@ export function RecipeEntryDialog({
         }}
       >
         <EditSection>
-          <DateField<RecipeValues> id="day" name="day" label="Day" invalidFeedback="A date is required" />
+          <DateField<RecipeValues>
+            id="day"
+            name="day"
+            label="Day"
+            invalidFeedback="A date is required"
+          />
           <RecipePicker<RecipeValues> recipes={recipes} id="recipe_id" />
           <ServingsFromRecipe recipes={recipes} />
           <NumberField<RecipeValues>
@@ -195,7 +200,12 @@ export function NoteEntryDialog({ target, sections, onClose }: DialogProps) {
         }}
       >
         <EditSection>
-          <DateField<NoteValues> id="day" name="day" label="Day" invalidFeedback="A date is required" />
+          <DateField<NoteValues>
+            id="day"
+            name="day"
+            label="Day"
+            invalidFeedback="A date is required"
+          />
           <TextareaField<NoteValues> id="note" name="note" label="Note" />
           <SelectField<NoteValues>
             id="section_id_note"
@@ -290,7 +300,12 @@ export function ProductEntryDialog({
         }}
       >
         <EditSection>
-          <DateField<ProductValues> id="day" name="day" label="Day" invalidFeedback="A date is required" />
+          <DateField<ProductValues>
+            id="day"
+            name="day"
+            label="Day"
+            invalidFeedback="A date is required"
+          />
           <ProductPicker<ProductValues>
             products={products}
             id="product_id"
@@ -353,7 +368,12 @@ export function CopyDayDialog({
         }}
       >
         <EditSection>
-          <DateField<CopyValues> id="day_to" name="day_to" label="Day" invalidFeedback="A date is required" />
+          <DateField<CopyValues>
+            id="day_to"
+            name="day_to"
+            label="Day"
+            invalidFeedback="A date is required"
+          />
         </EditSection>
         <EditFooter>
           <SubmitButton>Copy</SubmitButton>
