@@ -1,9 +1,13 @@
 // Owner WP: P2-19
 // Legacy route (reference/ui-routes.md):
 //   GET /product/{productId}/grocycode -> StockController::ProductGrocycodeImage
-// Stub created by P1-02: Not implemented (WP P2-19)
-import { notImplementedResponse } from "@/lib/not-implemented";
+import { productGrocycode } from "@/lib/grocycode";
+import { getPageRequestContext } from "@/server/auth";
+import { serveGrocycodeImage } from "@/server/services/grocycode-images";
 
-export function GET(): Response {
-  return notImplementedResponse("P2-19");
+/** Port of `StockController::ProductGrocycodeImage` (P2-19b): the grocycode PNG, `?size=`, `?download=`. */
+export async function GET(request: Request, { params }: RouteContext<"/product/[productId]/grocycode">): Promise<Response> {
+  const ctx = await getPageRequestContext();
+  const { productId } = await params;
+  return serveGrocycodeImage(ctx, productGrocycode(productId), new URL(request.url));
 }
