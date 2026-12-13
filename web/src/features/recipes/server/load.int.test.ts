@@ -40,7 +40,9 @@ describe("loadRecipesOverview (edge fixture)", () => {
       "Topping",
     ]);
     // Position 6 uses a sub product of its parent product.
-    expect(lasagne?.ingredients.find((i) => i.recipe_pos_id === 6)?.effective_product_name).not.toBeNull();
+    expect(
+      lasagne?.ingredients.find((i) => i.recipe_pos_id === 6)?.effective_product_name,
+    ).not.toBeNull();
     // Tomato base's first position, as part of Lasagne: 16 needed, 13 missing.
     const pos1 = tomatoBase?.ingredients.find((i) => i.recipe_pos_id === 1);
     expect(pos1).toMatchObject({ missing_amount: 13, status: "notenoughinstock" });

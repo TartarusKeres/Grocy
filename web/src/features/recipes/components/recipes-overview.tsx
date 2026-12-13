@@ -270,7 +270,12 @@ export function RecipesOverview({ data, params }: RecipesOverviewProps) {
           rowClassName={(row) => (row.id === data.selectedId ? "bg-primary/10" : undefined)}
           emptyState={<EmptyState title="No recipes yet" action={ADD_ACTION} />}
           rowActions={(row) => [
-            { label: "Edit this item", icon: <PencilIcon />, inline: true, href: `/recipe/${row.id}` },
+            {
+              label: "Edit this item",
+              icon: <PencilIcon />,
+              inline: true,
+              href: `/recipe/${row.id}`,
+            },
             ...(mealPlanEnabled
               ? [
                   {

@@ -226,10 +226,20 @@ function RecipeDetailView({
                 <>
                   {formatter.currency(detail.costs ?? 0)}
                   {detail.prices_incomplete ? (
-                    <span className="ml-1 inline-flex items-center gap-1 text-sm text-destructive">
-                      <CircleAlertIcon className="size-4" aria-hidden="true" />
-                      No price information is available for at least one ingredient
-                    </span>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <button
+                          type="button"
+                          className="ml-1 align-middle text-destructive"
+                          aria-label="No price information is available for at least one ingredient"
+                        >
+                          <CircleAlertIcon className="size-4" aria-hidden="true" />
+                        </button>
+                      </TooltipTrigger>
+                      <TooltipContent>
+                        No price information is available for at least one ingredient
+                      </TooltipContent>
+                    </Tooltip>
                   ) : null}
                 </>
               }
@@ -368,7 +378,10 @@ function ConsumeButton({ detail }: { detail: RecipeDetail }) {
     }
   };
   return (
-    <IconAction label="Consume all ingredients needed by this recipe" onClick={() => void consume()}>
+    <IconAction
+      label="Consume all ingredients needed by this recipe"
+      onClick={() => void consume()}
+    >
       <UtensilsIcon />
     </IconAction>
   );
@@ -480,13 +493,7 @@ function DesiredServings({ detail, formatter }: { detail: RecipeDetail; formatte
       <Label htmlFor="servings-scale" className="text-sm font-normal text-muted-foreground">
         Desired servings
       </Label>
-      <NumberInput
-        id="servings-scale"
-        kind="amount"
-        min={min}
-        value={value}
-        onChange={change}
-      />
+      <NumberInput id="servings-scale" kind="amount" min={min} value={value} onChange={change} />
     </div>
   );
 }
@@ -533,7 +540,10 @@ function IngredientList({
           headings.push(
             <li
               key="pg"
-              className={cn("border-0 pt-2 pb-1 text-sm font-bold", productHeadingIndented && "ml-3")}
+              className={cn(
+                "border-0 pt-2 pb-1 text-sm font-bold",
+                productHeadingIndented && "ml-3",
+              )}
             >
               {productHeading}
             </li>,
@@ -606,9 +616,7 @@ function IngredientList({
                   ) : null}
                 </div>
                 <div className="flex gap-2 text-sm italic">
-                  <span>
-                    {formatter.energy(line.calories ?? 0)} {formatter.options.energyUnit}
-                  </span>
+                  <span>{formatter.energy(line.calories ?? 0)}</span>
                   {priceTracking ? <span>{formatter.currency(line.costs ?? 0)}</span> : null}
                 </div>
               </div>
