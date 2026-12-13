@@ -125,3 +125,4 @@ _Append-only, owner only. One line per session: date, agent id, what happened, n
 - 2026-12-13 · agent-587f · Ported 10 current-stock read models (parity empty/demo/edge), 5 stock/stock_next_use hooks (trigger parity) and 11 StockService getters (tested against legacy SQL)
 - 2026-12-13 · agent-587f · Ported 10 current-stock read models (parity empty/demo/edge), 5 stock/stock_next_use hooks (trigger parity) and 11 StockService getters (tested against legacy SQL)
 - 2026-12-13 · agent-587f · Ported 10 current-stock read models (parity empty/demo/edge), 5 stock/stock_next_use hooks (trigger parity) and 11 StockService getters (tested against legacy SQL)
+- 2026-12-13 · agent-587f · Ported 10 current-stock read models (parity empty/demo/edge), 5 stock/stock_next_use hooks (trigger parity) and 11 StockService getters (tested against legacy SQL)
