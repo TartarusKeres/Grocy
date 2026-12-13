@@ -1,10 +1,11 @@
 // Owner WP: P2-13
 // Legacy view `chores_execution_timeline` (final definition in migrations/0167.sql).
-// Stub created by P1-02: Not implemented (WP P2-13)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { choresExecutionTimeline, loadChoreData } from "@/server/services/chores/views";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -19,5 +20,19 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // FROM chores_log cl
 // WHERE cl.undone = 0
 
-export const chores_execution_timeline: ReadModel<ViewRow<"chores_execution_timeline">> =
-  stubReadModel("chores_execution_timeline", "P2-13");
+type Row = ViewRow<"chores_execution_timeline">;
+
+/** Port of the view `chores_execution_timeline` (computed in TypeScript, `@/server/services/chores/views`). */
+export const chores_execution_timeline: ReadModel<Row> = {
+  name: "chores_execution_timeline",
+  columns: VIEW_SCHEMA.chores_execution_timeline.map((c) => c.name),
+  async query(ctx, options) {
+    const d = await loadChoreData(createRepository(ctx, { raw: true }));
+    const rows = choresExecutionTimeline(d);
+    return applyReadModelOptions<Row>(
+      "chores_execution_timeline",
+      rows as unknown as Row[],
+      options,
+    );
+  },
+};

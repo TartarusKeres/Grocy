@@ -1,10 +1,11 @@
 // Owner WP: P2-13
 // Legacy view `chores_execution_average_frequency` (final definition in migrations/0167.sql).
-// Stub created by P1-02: Not implemented (WP P2-13)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { choresExecutionAverageFrequency, loadChoreData } from "@/server/services/chores/views";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -17,6 +18,19 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // FROM chores_execution_timeline cet
 // GROUP BY cet.chore_id
 
-export const chores_execution_average_frequency: ReadModel<
-  ViewRow<"chores_execution_average_frequency">
-> = stubReadModel("chores_execution_average_frequency", "P2-13");
+type Row = ViewRow<"chores_execution_average_frequency">;
+
+/** Port of the view `chores_execution_average_frequency` (computed in TypeScript, `@/server/services/chores/views`). */
+export const chores_execution_average_frequency: ReadModel<Row> = {
+  name: "chores_execution_average_frequency",
+  columns: VIEW_SCHEMA.chores_execution_average_frequency.map((c) => c.name),
+  async query(ctx, options) {
+    const d = await loadChoreData(createRepository(ctx, { raw: true }));
+    const rows = choresExecutionAverageFrequency(d);
+    return applyReadModelOptions<Row>(
+      "chores_execution_average_frequency",
+      rows as unknown as Row[],
+      options,
+    );
+  },
+};

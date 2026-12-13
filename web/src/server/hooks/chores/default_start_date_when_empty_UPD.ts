@@ -1,10 +1,9 @@
 // Owner WP: P2-13
 // Legacy trigger `default_start_date_when_empty_UPD` on `chores`: AFTER UPDATE, fire order 1 (final definition in migrations/0164.sql).
-// Stub created by P1-02: Not implemented (WP P2-13)
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { stubHook } from "@/server/contracts/stubs";
+import { setDefaultStartDate } from "@/server/services/chores/start-date";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -16,7 +15,10 @@ import { stubHook } from "@/server/contracts/stubs";
 //     AND IFNULL(start_date, '') = '';
 // END
 
-export const default_start_date_when_empty_UPD: TriggerHook<"chores", "UPDATE"> = stubHook(
-  { name: "default_start_date_when_empty_UPD", table: "chores", timing: "AFTER", event: "UPDATE" },
-  "P2-13",
-);
+export const default_start_date_when_empty_UPD: TriggerHook<"chores", "UPDATE"> = {
+  name: "default_start_date_when_empty_UPD",
+  table: "chores",
+  timing: "AFTER",
+  event: "UPDATE",
+  run: (ctx, NEW) => setDefaultStartDate(ctx, NEW.id),
+};

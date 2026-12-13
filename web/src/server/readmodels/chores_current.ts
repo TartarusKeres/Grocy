@@ -1,10 +1,11 @@
 // Owner WP: P2-13
 // Legacy view `chores_current` (final definition in migrations/0185.sql).
-// Stub created by P1-02: Not implemented (WP P2-13)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { applyReadModelOptions } from "@/server/auth/permission-views";
+import { createRepository } from "@/server/db/repository";
+import { choresCurrent, loadChoreData } from "@/server/services/chores/views";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -88,7 +89,15 @@ import { stubReadModel } from "@/server/contracts/stubs";
 // GROUP BY h.id, h.name, h.period_days
 // ) x
 
-export const chores_current: ReadModel<ViewRow<"chores_current">> = stubReadModel(
-  "chores_current",
-  "P2-13",
-);
+type Row = ViewRow<"chores_current">;
+
+/** Port of the view `chores_current` (computed in TypeScript, `@/server/services/chores/views`). */
+export const chores_current: ReadModel<Row> = {
+  name: "chores_current",
+  columns: VIEW_SCHEMA.chores_current.map((c) => c.name),
+  async query(ctx, options) {
+    const d = await loadChoreData(createRepository(ctx, { raw: true }));
+    const rows = choresCurrent(d, ctx.clock.nowLocalString());
+    return applyReadModelOptions<Row>("chores_current", rows as unknown as Row[], options);
+  },
+};
