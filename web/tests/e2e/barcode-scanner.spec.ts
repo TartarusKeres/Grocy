@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 
 import { expect, test } from "@playwright/test";
 
-import { useFixture, useLogin } from "../helpers/playwright";
+// Aliased: the react-hooks lint takes `use*` calls at the top level for hooks.
+import { useLogin as loginForTests, resetFixture } from "../helpers/playwright";
 
 const CAMERA_FILE = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -17,8 +18,10 @@ const CAMERA_FILE = path.resolve(
 const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined;
 
 test.describe.configure({ mode: "serial" });
-useFixture(test, "edge");
-if (!process.env.GROCY_DISABLE_AUTH) useLogin(test);
+test.beforeAll(async () => {
+  await resetFixture("edge");
+});
+if (!process.env.GROCY_DISABLE_AUTH) loginForTests(test);
 test.use({
   launchOptions: {
     ...(executablePath ? { executablePath } : {}),
