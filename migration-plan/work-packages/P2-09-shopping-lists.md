@@ -104,3 +104,4 @@ Merged from [P3-07](P3-07-api-shopping-list.md) (ADR-011):
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-3722 · Shopping list service, 2 read models, 3 hooks, 7 shopping list API routes, /objects products auto-add
+- 2026-12-13 · agent-3722 · Shopping list service, 2 read models, 3 hooks, 7 shopping list API routes, /objects products auto-add
