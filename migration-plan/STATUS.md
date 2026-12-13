@@ -166,4 +166,4 @@ Rows for `FIX-NNN` and `ADD-NNN` WPs (PROTOCOL section 8). Keep in creation orde
 | WP | Title | Size | Model | Effort | Release | Depends on | Status | Owner | Branch | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [FIX-001](work-packages/FIX-001-verify-base-ui-capture-notes.md) | Verify base UI capture notes against the runner | M | sonnet | medium | base | P0-04a, P0-04b | done | — | wp/FIX-001-verify-base-ui-capture | 2026-12-12 |
-| [FIX-002](work-packages/FIX-002-toolchain-follow-ups.md) | Toolchain follow-ups: API type generation scripts, harness CI | S | opus | xhigh | base | — | todo | — | — | 2026-12-13 |
+| [FIX-002](work-packages/FIX-002-toolchain-follow-ups.md) | Toolchain follow-ups: API type generation scripts, harness CI | S | opus | xhigh | base | — | in-progress | agent-4ade | wp/FIX-002-toolchain-follow-ups-api | 2026-12-13 |
