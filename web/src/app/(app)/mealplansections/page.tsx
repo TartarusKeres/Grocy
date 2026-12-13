@@ -1,9 +1,12 @@
 // Owner WP: P5-15
 // Legacy route (reference/ui-routes.md):
 //   GET /mealplansections -> RecipesController::MealPlanSectionsList (views/mealplansections.blade.php, public/viewjs/mealplansections.js)
-// Stub created by P1-02: Not implemented (WP P5-15)
-import { NotMigrated } from "@/components/placeholder/not-migrated";
+import { MealPlanSectionsList } from "@/features/meal-plan/components/sections-list";
+import { loadMealPlanSectionList } from "@/features/meal-plan/server/sections";
+import { getPageRequestContext } from "@/server/auth";
 
-export default function Page() {
-  return <NotMigrated wp="P5-15" legacyRoute="/mealplansections" />;
+export default async function Page() {
+  const ctx = await getPageRequestContext();
+  const rows = await loadMealPlanSectionList(ctx);
+  return <MealPlanSectionsList rows={rows} />;
 }
