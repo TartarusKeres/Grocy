@@ -96,7 +96,7 @@
 | [P4-09](work-packages/P4-09-charts-rich-text.md) | Charts & rich text | M | opus | xhigh | base | P1-13 | done | agent-7b76 | wp/P4-09-charts-rich-text | 2026-12-13 |
 | [P4-10](work-packages/P4-10-camera-barcode-scanner.md) | Camera barcode scanner & barcode extras in the product picker | M | opus | xhigh | B4 | P1-13, P4-04, P4-11, P3-06 | done | agent-b097 | wp/P4-10-camera-barcode-scanner-barcode | 2026-12-13 |
 | [P4-11](work-packages/P4-11-page-templates-ux-patterns.md) | Page templates & UX patterns | M | opus | xhigh | base | P4-01, P4-02 | done | agent-5732 | wp/P4-11-page-templates-ux-patterns | 2026-12-13 |
-| [P4-12](work-packages/P4-12-chore-battery-calendar-cards.md) | Chore card | S | opus | xhigh | B3 | P1-13, P3-09 | todo | — | — | — |
+| [P4-12](work-packages/P4-12-chore-battery-calendar-cards.md) | Chore card | S | opus | xhigh | B3 | P1-13, P3-09 | in-progress | agent-59db | wp/P4-12-chore-card | 2026-12-13 |
 
 ## Phase 5 – UI pages
 
