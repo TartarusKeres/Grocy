@@ -1,0 +1,20 @@
+# Docker build context of web/Dockerfile (P7-03): only what `next build` needs.
+node_modules
+.next
+out
+coverage
+playwright-report
+test-results
+blob-report
+.mongo
+*.tsbuildinfo
+next-env.d.ts
+.env*
+!.env.example
+docker/.env
+docker-compose.yml
+Dockerfile
+# Tests are not part of the image; some read repo-root files outside this context.
+**/*.test.ts
+**/*.test.tsx
+tests

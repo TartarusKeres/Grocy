@@ -29,6 +29,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/docker-compose.yml`
 - `web/docker/**`
 - `web/scripts/backup.ts`
+- `web/.dockerignore` (adopted from nobody: Docker build context for web/Dockerfile (P7-03): excludes node_modules, .next, env files and tests)
 
 ## Read first
 

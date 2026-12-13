@@ -1,0 +1,72 @@
+# Owner WP: P7-03
+# Grocy + MongoDB (single-node replica set, needed for transactions). Run from web/:
+#
+#   cp docker/env.example docker/.env     # optional: settings (GROCY_CURRENCY, ...)
+#   docker compose up -d --build
+#   open http://localhost:8080            # default login: admin / admin
+#
+# Compose variables (shell environment or web/.env): GROCY_PORT (8080), GROCY_BASE_PATH (build
+# time, e.g. /grocy), GROCY_UID/GROCY_GID (1000), GROCY_DATA (named volume or a host directory),
+# GROCY_IMAGE. Backups, restore and upgrades: docker/README.md.
+name: grocy
+
+services:
+  mongo:
+    image: mongo:8.3
+    command: ["--replSet", "rs0", "--bind_ip_all", "--quiet"]
+    restart: unless-stopped
+    volumes:
+      - mongo-db:/data/db
+      - mongo-config:/data/configdb
+    # Initiates the replica set on first start; healthy once it has a primary.
+    healthcheck:
+      test:
+        - CMD
+        - mongosh
+        - --quiet
+        - --eval
+        - >-
+          try { rs.status() } catch (e) {
+          rs.initiate({ _id: "rs0", members: [{ _id: 0, host: "mongo:27017" }] }) }
+          quit(db.hello().isWritablePrimary ? 0 : 1)
+      interval: 10s
+      timeout: 10s
+      start_period: 60s
+      start_interval: 2s
+      retries: 5
+
+  grocy:
+    image: ${GROCY_IMAGE:-grocy-web:latest}
+    build:
+      context: .
+      args:
+        GROCY_BASE_PATH: ${GROCY_BASE_PATH:-}
+    restart: unless-stopped
+    user: "${GROCY_UID:-1000}:${GROCY_GID:-1000}"
+    depends_on:
+      mongo:
+        condition: service_healthy
+    env_file:
+      - path: docker/.env
+        required: false
+    environment:
+      GROCY_MONGODB_URI: ${GROCY_MONGODB_URI:-mongodb://mongo:27017/grocy?replicaSet=rs0}
+      GROCY_DATAPATH: /data
+      TZ: ${TZ:-UTC}
+    ports:
+      - "${GROCY_PORT:-8080}:8080"
+    volumes:
+      # A host directory works too (GROCY_DATA=./data); it must be writable by GROCY_UID.
+      - ${GROCY_DATA:-grocy-data}:/data
+    # Reverse proxy example (Traefik). Build with GROCY_BASE_PATH=/grocy to serve under a sub-path.
+    # labels:
+    #   traefik.enable: "true"
+    #   traefik.http.routers.grocy.rule: Host(`grocy.example.com`)
+    #   traefik.http.routers.grocy.entrypoints: websecure
+    #   traefik.http.routers.grocy.tls.certresolver: letsencrypt
+    #   traefik.http.services.grocy.loadbalancer.server.port: "8080"
+
+volumes:
+  grocy-data:
+  mongo-db:
+  mongo-config:
