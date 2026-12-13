@@ -54,7 +54,19 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/features/transfer-inventory/`):
+- Pages `(app)/transfer/page.tsx` and `(app)/inventory/page.tsx` (server: `server/load.ts` `loadTransferData`/`loadInventoryData`, ports of StockController::Transfer/Inventory) render client forms `components/transfer-form.tsx` and `components/inventory-form.tsx` in a `BookingPage` with the P4-07 `ProductCard`.
+- `api.ts`: `transferProduct`, `inventoryProduct` (answer the transaction id), `undoTransaction`, `useStockLocations(id)`, `useStockEntries(id)`, `fetchBarcodePrefill(barcode)` (product_barcodes_view amount/qu_id/note).
+- `logic.ts` (pure, `logic.test.ts`): `fromLocationOptions` (marks "(Default location)", default preselect), `toLocationOptions`, `stockEntryLabel`, `entriesAt`, `transferMax`, `transferMessage`, `freezerHints` (Frozen/Thawed/"This product shouldn't be frozen"), `inventoryChange` (add/remove preview, tare aware), `defaultDueDate`, `inventoryPricePrefill`/`inventoryPostedPrice`/`inventoryPriceHint`, `inventoryMessage`.
+- Tests: `logic.test.ts`, `server/load.int.test.ts` (edge), e2e `web/tests/e2e/transfer-inventory.spec.ts` (transfer Bread Pantry→Freezer; inventory Yogurt 3→5 + Undo).
+
+**Behaviour**: transfer rejects tare-weight products with the legacy picker error; To hides From; "Use a specific stock item" enables the entry select (entries of the From location); `stockId`/grocycode preselect entry + location; `locationId` preselects From. Inventory prefills stock amount, last price, last store, default location, due date from default_best_before_days; amount may not equal the current stock; due date/location required only when stock is added. Both: Undo via stock/transactions/{id}/undo, add-barcode flow saved after the booking, product card refreshed.
+
+**Adopted**: `product-amount-picker.tsx` (P4-06): new `notEqual` prop.
+
+**Decision**: `p5-10-transfer-inventory-ui` (embedded ignored, unit-aware transfer max, formatted amounts, no userfields/labels).
+
+**Tips for P5-08/P5-09** (purchase/consume): copy the form structure (picker → details → one-shot prefill effect keyed by product+barcode, `buildQuOptions` for the selected factor, `showBookingToast` with `undoneMessage: "Transaction successfully undone"`, `form.reset` + `picker.clear()`). e2e runs with `GROCY_DISABLE_AUTH=1` until P5-01's login page is merged (spec calls `useLogin` only without it).
 
 ## Work log
 
