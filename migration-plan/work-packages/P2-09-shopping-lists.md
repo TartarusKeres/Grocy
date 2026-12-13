@@ -55,18 +55,18 @@ Merged from [P3-07](P3-07-api-shopping-list.md) (ADR-011):
 
 ## Tasks
 
-- [ ] Add missing / overdue / expired products, add/remove product (QU conversion aware), copy list, clear list (done only), printable strings for thermal printing (localized).
+- [ ] Add missing / overdue / expired products, add/remove product (QU conversion aware), copy list, clear list (done only), printable strings for thermal printing (localized). _(not applicable: ADR-011)_
 
 ### Read models (one checkbox per legacy view - see [db-views.md](../reference/db-views.md))
 
-- [ ] `shopping_lists_view` (6 SQL lines) -> parity test on `empty`, `demo`, `edge`
-- [ ] `uihelper_shopping_list` (31 SQL lines, exposed via /api/objects) -> parity test on `empty`, `demo`, `edge`
+- [x] `shopping_lists_view` (6 SQL lines) -> parity test on `empty`, `demo`, `edge`
+- [x] `uihelper_shopping_list` (31 SQL lines, exposed via /api/objects) -> parity test on `empty`, `demo`, `edge`
 
 ### Hooks (one checkbox per legacy trigger - see [db-triggers.md](../reference/db-triggers.md))
 
-- [ ] `shopping_list.shopping_list_defaults_INS` (AFTER INSERT, fire order 1/1) -> trigger-parity test
-- [ ] `shopping_list.shopping_list_defaults_UPD` (AFTER UPDATE, fire order 1/1) -> trigger-parity test
-- [ ] `shopping_lists.remove_items_from_deleted_shopping_list` (AFTER DELETE, fire order 1/1) -> trigger-parity test
+- [x] `shopping_list.shopping_list_defaults_INS` (AFTER INSERT, fire order 1/1) -> trigger-parity test
+- [x] `shopping_list.shopping_list_defaults_UPD` (AFTER UPDATE, fire order 1/1) -> trigger-parity test
+- [x] `shopping_lists.remove_items_from_deleted_shopping_list` (AFTER DELETE, fire order 1/1) -> trigger-parity test
 
 ## Out of scope
 
@@ -74,12 +74,27 @@ Merged from [P3-07](P3-07-api-shopping-list.md) (ADR-011):
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- `web/src/server/services/shopping-list/` (barrel `@/server/services/shopping-list`): `addMissingProductsToShoppingList(ctx, listId=1)`, `addOverdueProductsToShoppingList`, `addExpiredProductsToShoppingList`, `addProductToShoppingList(ctx, { productId, amount?, quId?, note?, listId? })`, `removeProductFromShoppingList(ctx, productId, amount=1, listId=1)`, `clearShoppingList(ctx, listId=1, doneOnly=false)`, `copyShoppingList(ctx, listId)` → new id. Each runs in `withTransaction`; errors are `GrocyError` with legacy texts (`SHOPPING_LIST_NOT_FOUND`, `PRODUCT_NOT_FOUND`). Also `phpBool`, `minimumAmount`, `computeShoppingListsView`, `computeUihelperShoppingList`, `applyShoppingListDefaults` (hook body).
+- `api.ts`: body helpers `numericField`, `nonEmptyField`, `booleanField`, `asGenericError`; `testing.ts`: `items(ctx, listId?)` + request helpers for route tests.
+- Read models `shopping_lists_view`, `uihelper_shopping_list` (parity on empty/demo/edge). Hooks `shopping_list_defaults_INS/UPD`, `remove_items_from_deleted_shopping_list` (trigger-parity tests).
+- 7 routes `/api/stock/shoppinglist/*` with route.int.test.ts each (happy path, validation, unknown list, 403).
+- `/api/objects` (adopted `server/objects/index.ts`): products create/edit run the auto-add when `shopping_list_auto_add_below_min_stock_amount` is on (resolves note from P3-02); tests in `app/api/objects/[entity]/route.int.test.ts`.
+
+**Decisions**: `p2-09-shopping-list-quirks` (legacy any-list lookups, note overwrite, GetDueProducts(-1), auto-add rolls back with the write). Checked on the edge oracle: overdue/expired/add/remove/copy results match.
+
+**Deviations**: thermal printing strings dropped (ADR-011). Endpoints without a JSON body answer 400 "Bad Content-Type" (P1-08 body parser); the UI must send `{}`.
+
+**Tips for dependants**
+- Shopping list page (P5): list rows = `uihelper_shopping_list` read model; list picker = `shopping_lists_view`. Item CRUD goes through `/api/objects/shopping_list` (hooks default qu_id and amount).
+- Stock bookings that should drop items from the list call `removeProductFromShoppingList`.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-13 · agent-3722 · Shopping list service, 2 read models, 3 hooks, 7 shopping list API routes, /objects products auto-add
