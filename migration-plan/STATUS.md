@@ -166,3 +166,4 @@ Rows for `FIX-NNN` and `ADD-NNN` WPs (PROTOCOL section 8). Keep in creation orde
 | WP | Title | Size | Model | Effort | Release | Depends on | Status | Owner | Branch | Updated |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [FIX-001](work-packages/FIX-001-verify-base-ui-capture-notes.md) | Verify base UI capture notes against the runner | M | sonnet | medium | base | P0-04a, P0-04b | done | — | wp/FIX-001-verify-base-ui-capture | 2026-12-12 |
+| [FIX-002](work-packages/FIX-002-api-sanitiser-parity-gaps.md) | API body sanitiser parity gaps and download filename encoding | S | sonnet | low | base | P1-08 | todo | — | — | — |
