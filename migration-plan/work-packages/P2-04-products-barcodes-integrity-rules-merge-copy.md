@@ -39,6 +39,16 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/src/server/hooks/products/enfore_product_nesting_level.ts`
 - `web/src/server/hooks/products/prevent_self_referenced_parent_product_INS.ts`
 - `web/src/server/hooks/products/prevent_self_referenced_parent_product_UPD.ts`
+- `web/src/server/hooks/products/products_INS.int.test.ts` (adopted from P2-03: P2-03 note: cache ids now match once P2-04's product UPDATE hooks exist; drop ignoreColumns)
+- `web/src/server/hooks/products/products_UPD.int.test.ts` (adopted from P2-03: P2-03 note: cache ids now match once P2-04's product UPDATE hooks exist; drop ignoreColumns)
+- `web/src/server/hooks/products/products_default_qu_conversions_INS.int.test.ts` (adopted from P2-03: P2-03 note: cache ids now match once P2-04's product UPDATE hooks exist; drop ignoreColumns)
+- `web/src/server/hooks/products/products_default_qu_conversions_UPD.int.test.ts` (adopted from P2-03: P2-03 note: cache ids now match once P2-04's product UPDATE hooks exist; drop ignoreColumns)
+- `web/src/server/hooks/products/*.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/hooks/product_barcodes/*.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/product_barcodes_comma_separated.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/product_barcodes_view.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/products_resolved.int.test.ts` (adopted from nobody: test next to owned file)
+- `web/src/server/readmodels/products_view.int.test.ts` (adopted from nobody: test next to owned file)
 
 ## Read first
 

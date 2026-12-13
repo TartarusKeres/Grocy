@@ -9,7 +9,11 @@ const parity = async (...args: Parameters<typeof expectTriggerParity>): Promise<
   await expectTriggerParity(...args);
 };
 
-const TABLES = ["products", "quantity_unit_conversions", "cache__quantity_unit_conversions_resolved"];
+const TABLES = [
+  "products",
+  "quantity_unit_conversions",
+  "cache__quantity_unit_conversions_resolved",
+];
 
 describe("enforce_min_stock_amount_for_cumulated_childs_UPD trigger parity", () => {
   it("clears the children's min stock amount of a cumulating parent", () =>
@@ -24,7 +28,8 @@ describe("enforce_min_stock_amount_for_cumulated_childs_UPD trigger parity", () 
     parity(
       "edge",
       legacy("UPDATE products SET cumulate_min_stock_amount_of_sub_products = 1 WHERE id = 5"),
-      (repo) => repo.update("products", { id: 5 }, { cumulate_min_stock_amount_of_sub_products: 1 }),
+      (repo) =>
+        repo.update("products", { id: 5 }, { cumulate_min_stock_amount_of_sub_products: 1 }),
       TABLES,
     ));
 
@@ -43,5 +48,4 @@ describe("enforce_min_stock_amount_for_cumulated_childs_UPD trigger parity", () 
       (repo) => repo.update("products", { id: 3 }, { min_stock_amount: 7 }),
       TABLES,
     ));
-
 });

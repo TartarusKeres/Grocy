@@ -34,5 +34,4 @@ describe("default_qu_UPD trigger parity", () => {
       (repo) => repo.update("product_barcodes", { id: 1 }, { note: "x" }),
       TABLES,
     ));
-
 });

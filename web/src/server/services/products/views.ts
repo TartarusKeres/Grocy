@@ -18,7 +18,6 @@ import {
 
 type Raw = Readonly<Record<string, unknown>>;
 
-
 /** SQLite's text rendering of a stored value (`CAST(x AS TEXT)`, `GROUP_CONCAT`). */
 function sqlText(value: StoredValue): string | null {
   if (value === null) return null;

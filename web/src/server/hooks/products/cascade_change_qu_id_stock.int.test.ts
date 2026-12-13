@@ -18,7 +18,17 @@ const parity = async (...args: Parameters<typeof expectTriggerParity>): Promise<
   await expectTriggerParity(...args);
 };
 
-const TABLES = ["products", "chores", "meal_plan", "recipes_pos", "shopping_list", "stock", "stock_log", "quantity_unit_conversions", "cache__quantity_unit_conversions_resolved"];
+const TABLES = [
+  "products",
+  "chores",
+  "meal_plan",
+  "recipes_pos",
+  "shopping_list",
+  "stock",
+  "stock_log",
+  "quantity_unit_conversions",
+  "cache__quantity_unit_conversions_resolved",
+];
 
 describe("cascade_change_qu_id_stock trigger parity", () => {
   it("converts all amounts with the old → new unit factor", () =>
@@ -68,5 +78,4 @@ describe("cascade_change_qu_id_stock trigger parity", () => {
       (repo) => repo.update("products", { id: 14 }, { qu_id_stock: 3 }),
       TABLES,
     ));
-
 });

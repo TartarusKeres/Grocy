@@ -17,3 +17,4 @@ export {
   sqlNotEquals,
   stored,
 } from "./sql";
+export { copyProduct, getProductIdFromBarcode, mergeProducts } from "./admin";

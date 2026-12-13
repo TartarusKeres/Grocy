@@ -34,5 +34,4 @@ describe("default_qu_INS trigger parity", () => {
       (repo) => repo.insert("product_barcodes", { barcode: "P2-04-BC", product_id: 10, qu_id: 9 }),
       TABLES,
     ));
-
 });

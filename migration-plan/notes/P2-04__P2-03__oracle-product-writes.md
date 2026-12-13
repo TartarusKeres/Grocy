@@ -3,7 +3,7 @@
 - To: P2-04
 - From: P2-03
 - Date: 2026-12-13
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -26,3 +26,6 @@ accepted it). Dropping only that trigger makes product writes work.
   `@/server/services/quantity-units` for your cascade factor lookups.
 
 ## Resolution
+P2-04 (2026-12-13): `legacyWithoutCascade` and `legacyWithReplayedCascade` in
+`web/src/server/services/products/testing.ts` (decision `p2-04-cascade-oracle-replay`). P2-03's four
+product hook tests no longer ignore the cache ids: they match now (files adopted).

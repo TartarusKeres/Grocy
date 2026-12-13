@@ -4,8 +4,7 @@ import { describe, expect, it } from "vitest";
 import { expectTriggerParity } from "../../../../tests/helpers";
 import { legacyWithoutCascade as legacy } from "@/server/services/products/testing";
 
-const MESSAGE =
-  "Unsupported product nesting level detected (currently only 1 level is supported)";
+const MESSAGE = "Unsupported product nesting level detected (currently only 1 level is supported)";
 
 /** `expectTriggerParity` that also requires the legacy RAISE on both sides. */
 const rejects = async (...args: Parameters<typeof expectTriggerParity>): Promise<void> => {
@@ -18,7 +17,11 @@ const parity = async (...args: Parameters<typeof expectTriggerParity>): Promise<
   await expectTriggerParity(...args);
 };
 
-const TABLES = ["products", "quantity_unit_conversions", "cache__quantity_unit_conversions_resolved"];
+const TABLES = [
+  "products",
+  "quantity_unit_conversions",
+  "cache__quantity_unit_conversions_resolved",
+];
 
 describe("enfore_product_nesting_level trigger parity", () => {
   it("rejects a parent for a product that has sub products", () =>
@@ -44,5 +47,4 @@ describe("enfore_product_nesting_level trigger parity", () => {
       (repo) => repo.update("products", { id: 2 }, { parent_product_id: null }),
       TABLES,
     ));
-
 });

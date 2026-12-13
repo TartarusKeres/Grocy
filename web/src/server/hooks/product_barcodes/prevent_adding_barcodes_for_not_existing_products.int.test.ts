@@ -3,8 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import { expectTriggerParity } from "../../../../tests/helpers";
 
-const MESSAGE =
-  "product_id doesn't reference a existing product";
+const MESSAGE = "product_id doesn't reference a existing product";
 
 /** `expectTriggerParity` that also requires the legacy RAISE on both sides. */
 const rejects = async (...args: Parameters<typeof expectTriggerParity>): Promise<void> => {
@@ -32,7 +31,7 @@ describe("prevent_adding_barcodes_for_not_existing_products trigger parity", () 
     parity(
       "edge",
       "INSERT INTO product_barcodes (barcode) VALUES ('P2-04-BC')",
-      (repo) => repo.insert("product_barcodes", { barcode: "P2-04-BC" }),
+      (repo) => repo.insert("product_barcodes", { barcode: "P2-04-BC" } as never),
       TABLES,
     ));
 
@@ -43,5 +42,4 @@ describe("prevent_adding_barcodes_for_not_existing_products trigger parity", () 
       (repo) => repo.insert("product_barcodes", { barcode: "P2-04-BC", product_id: 8 }),
       TABLES,
     ));
-
 });
