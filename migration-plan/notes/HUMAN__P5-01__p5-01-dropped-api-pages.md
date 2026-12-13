@@ -11,3 +11,5 @@ ADR-011 drops the API docs page and API keys. `/api`, `/manageapikeys` call notF
 
 ## Review
 _The human may overrule this: set Status: resolved and add a FIX WP if the decision must change._
+
+Addendum (approved by the human, 2026-12-13): the stub marker of `/barcodescannertesting` still named P5-01, so `mp done` could not pass, and the file sits in P4-10's Owns (todo, so `mp adopt` refuses). P5-01 added the path to its own Owns list (shared with P4-10) only to retag the header and marker to P4-10; the page stays P4-10's work.
