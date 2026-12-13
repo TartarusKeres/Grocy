@@ -1,10 +1,12 @@
 // Owner WP: P2-01
 // Legacy view `users_dto` (final definition in migrations/0125.sql).
-// Stub created by P1-02: Not implemented (WP P2-01)
 import "server-only";
 
-import type { ReadModel, ViewRow } from "@/server/contracts";
-import { stubReadModel } from "@/server/contracts/stubs";
+import { VIEW_SCHEMA, type ReadModel, type ViewRow } from "@/server/contracts";
+import { createRepository } from "@/server/db/repository";
+
+import { applyReadModelOptions } from "../auth/permission-views";
+import { getUserDisplayName } from "../auth/users";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -26,4 +28,24 @@ import { stubReadModel } from "@/server/contracts/stubs";
 //   picture_file_name
 // FROM users
 
-export const users_dto: ReadModel<ViewRow<"users_dto">> = stubReadModel("users_dto", "P2-01");
+/** Port of the view `users_dto` (computed in TypeScript, ordered by `id`). */
+export const users_dto: ReadModel<ViewRow<"users_dto">> = {
+  name: "users_dto",
+  columns: VIEW_SCHEMA.users_dto.map((c) => c.name),
+  async query(ctx, options) {
+    const users = await createRepository(ctx).find("users", {}, { sort: [["id", "asc"]] });
+    const rows = users.map(
+      (u): ViewRow<"users_dto"> => ({
+        id: u.id,
+        username: u.username,
+        first_name: u.first_name ?? null,
+        last_name: u.last_name ?? null,
+        row_created_timestamp: u.row_created_timestamp ?? null,
+        // The CASE expression is GetUserDisplayName() (IFNULL(x, '') = '' covers NULL and '').
+        display_name: getUserDisplayName(u),
+        picture_file_name: u.picture_file_name ?? null,
+      }),
+    );
+    return applyReadModelOptions<ViewRow<"users_dto">>("users_dto", rows, options);
+  },
+};
