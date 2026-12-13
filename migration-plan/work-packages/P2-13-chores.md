@@ -80,7 +80,20 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/server/services/chores/`, barrel `@/server/services/chores`)
+- `service.ts`: `trackChore(ctx, choreId, { trackedTime, doneBy?, skipped? }, { newId?, random? })` → new chores_log id; `undoChoreExecution(ctx, executionId, options?)`; `calculateNextExecutionAssignment(ctx, choreId, { random? })`; `mergeChores(ctx, keepId, removeId)`; `getChoreDetails(ctx, choreId)` → `{ chore, last_tracked, tracked_count, last_done_by, next_estimated_execution_time, next_execution_assigned_user, average_execution_frequency_hours }` (legacy keys); `getCurrent(ctx)` → chores_current rows + `next_execution_assigned_user`. Constants `CHORE_ASSIGNMENT_TYPE`, `CHORE_PERIOD_TYPE`.
+- `views.ts`: the five chore views in TypeScript (`loadChoreData(repo)`, `choresCurrent(data, now)`, …); read models `chores_*` call them.
+- `sqlite-date.ts`: SQLite `DATETIME`/`STRFTIME`/`JULIANDAY` port (modifiers: N days/hours/minutes/seconds/months/years, start of month/year/day, weekday N). Reusable by any view with SQLite date math.
+- `start-date.ts`: body of the hooks `default_start_date_when_empty_INS/UPD` (clock `nowLocalString`). `cascade_chore_removal` deletes chores_log rows (userfields dropped).
+
+**Tests**: read-model parity on empty/demo/edge; `views.int.test.ts` compares all five views with the legacy view SQL on ~900 generated chores (every period type × rollover × date-only, month ends, leap days, undone rows); trigger parity for the three hooks; service tests whose expected values come from the live oracle (track/skip/consume/undo/details/assignment).
+
+**Decision**: `p2-13-chores` (TS views with SQLite date semantics, kept quirks, transactions, random with no users → null, error classes).
+
+**Tips for dependants**
+- P3 chores API: `/chores` → `getCurrent`, `/chores/{id}` → `getChoreDetails`, `/chores/{id}/execute` → `trackChore` (legacy returns the new chores_log row: read it by the returned id; `tracked_time` default is now, `done_by` default the current user), `/chores/executions/{id}/undo` → `undoChoreExecution`, `/chores/executions/calculate-next-assignments` → loop `calculateNextExecutionAssignment` over chores, merge → `mergeChores`.
+- Pages: due-soon uses the user setting `chores_due_soon_days` against `next_estimated_execution_time` in the UI (not in the view).
+- The live oracle route `/api/chores/merge/...` did not merge in my test (200, no change); check the legacy route definition before porting.
 
 ## Work log
 
