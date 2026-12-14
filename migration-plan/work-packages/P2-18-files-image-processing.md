@@ -47,12 +47,12 @@ Merged from [P3-11](P3-11-api-files.md) (ADR-011):
 
 ## Tasks
 
-- [ ] Path resolution per group (incl. demo per-locale suffix), file name validation (base64-encoded names in API path), save/delete/serve, image downscaling with `sharp` (`force_serve_as=picture`, `best_fit_height`, `best_fit_width`, cached downscaled copies with the legacy naming scheme).
+- [ ] Path resolution per group (incl. demo per-locale suffix), file name validation (base64-encoded names in API path), save/delete/serve, image downscaling with `sharp` (`force_serve_as=picture`, `best_fit_height`, `best_fit_width`, cached downscaled copies with the legacy naming scheme). _(not applicable: ADR-011)_
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Path traversal impossible (tests).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Path traversal impossible (tests).
 
 ## Notes & pitfalls
 
@@ -81,3 +81,5 @@ Merged from [P3-11](P3-11-api-files.md) (ADR-011):
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-14 · agent-0cd5 · Files service (storage, gumlet-parity downscaling with sharp, content-type sniffing), files API PUT/GET/DELETE with integration tests, product card picture, product form picture upload/delete with e2e
