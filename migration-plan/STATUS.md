@@ -167,7 +167,7 @@ Rows for `FIX-NNN` and `ADD-NNN` WPs (PROTOCOL section 8). Keep in creation orde
 |---|---|---|---|---|---|---|---|---|---|---|
 | [FIX-001](work-packages/FIX-001-verify-base-ui-capture-notes.md) | Verify base UI capture notes against the runner | M | sonnet | medium | base | P0-04a, P0-04b | done | — | wp/FIX-001-verify-base-ui-capture | 2026-12-12 |
 | [FIX-002](work-packages/FIX-002-toolchain-follow-ups.md) | Toolchain follow-ups: API type generation scripts, harness CI | S | opus | xhigh | base | — | done | agent-4ade | wp/FIX-002-toolchain-follow-ups-api | 2026-12-13 |
-| [FIX-003](work-packages/FIX-003-stock-write-round-trips.md) | Cut MongoDB round trips of stock bookings and product details | S | opus | xhigh | C | — | in-progress | agent-193a | wp/FIX-003-cut-mongodb-round-trips | 2026-12-14 |
+| [FIX-003](work-packages/FIX-003-stock-write-round-trips.md) | Cut MongoDB round trips of stock bookings and product details | S | opus | xhigh | C | — | done | agent-193a | wp/FIX-003-cut-mongodb-round-trips | 2026-12-14 |
 | [FIX-004](work-packages/FIX-004-docker-image-version-json-changelog.md) | Ship version.json and changelog/ in the Docker image | S | opus | xhigh | base | — | done | agent-028e | wp/FIX-004-ship-version-json-and | 2026-12-14 |
 | [FIX-005](work-packages/FIX-005-standalone-traces-whole-project.md) | Stop next build tracing the whole project into the standalone output | S | opus | xhigh | base | — | done | agent-b173 | wp/FIX-005-stop-next-build-tracing | 2026-12-14 |
 | [FIX-006](work-packages/FIX-006-csrf-guard-unsafe-api-methods.md) | Reject cross-origin writes to the cookie-authenticated API | S | opus | xhigh | base | — | done | agent-f7c5 | wp/FIX-006-reject-cross-origin-writes | 2026-12-14 |
