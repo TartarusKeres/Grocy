@@ -149,7 +149,7 @@
 | [P8-01](work-packages/P8-01-full-api-compatibility-verification.md) | Full API compatibility verification | M | — | — | dropped | P1-08 | abandoned | — | — | 2026-12-12 |
 | [P8-02](work-packages/P8-02-cross-domain-e2e-journeys.md) | Cross-domain E2E journeys | M | — | — | — | — | split | — | — | 2026-12-12 |
 | [P8-02a](work-packages/P8-02a-e2e-journeys-base.md) | E2E journeys: base version | M | opus | xhigh | base | P5-01, P5-02, P5-04, P5-05, P5-06, P5-07, P5-08, P5-09, P5-10, P5-11, P5-12 | done | agent-4908 | wp/P8-02a-e2e-journeys-base-version | 2026-12-14 |
-| [P8-02b](work-packages/P8-02b-e2e-journeys-upgrades.md) | E2E journeys: upgrades | M | opus | xhigh | C | P8-02a, all P5 | in-progress | agent-2271 | wp/P8-02b-e2e-journeys-upgrades | 2026-12-14 |
+| [P8-02b](work-packages/P8-02b-e2e-journeys-upgrades.md) | E2E journeys: upgrades | M | opus | xhigh | C | P8-02a, all P5 | done | agent-2271 | wp/P8-02b-e2e-journeys-upgrades | 2026-12-14 |
 | [P8-03](work-packages/P8-03-performance-large-datasets.md) | Performance smoke check | S | opus | xhigh | C | all P3 | done | agent-5c63 | wp/P8-03-performance-smoke-check | 2026-12-13 |
 | [P8-04](work-packages/P8-04-security-review-permission-coverage.md) | Security review & permission coverage | M | — | — | — | — | split | — | — | 2026-12-12 |
 | [P8-04a](work-packages/P8-04a-security-smoke-review-base.md) | Security smoke review: base version | M | opus | xhigh | base | P3-02, P3-04, P3-05, P2-01, P2-09, P2-21, P5-01, P5-02 | done | agent-6290 | wp/P8-04a-security-smoke-review-base | 2026-12-14 |
