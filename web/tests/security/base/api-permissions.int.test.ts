@@ -121,8 +121,8 @@ async function call(
   op: Operation,
   options: { params?: Record<string, string>; cookie?: string } = {},
 ): Promise<Response> {
-  const module = await ROUTE_MODULES[routeKey(op.file)]!();
-  const handler = module[op.method];
+  const routeModule = await ROUTE_MODULES[routeKey(op.file)]!();
+  const handler = routeModule[op.method];
   expect(handler, `${op.method} exported by ${op.file}`).toBeTypeOf("function");
   const params = paramsOf(op.file, options.params);
   const path = op.path.replace(/\{([^}]+)\}/g, (_, name: string) => {
@@ -162,7 +162,8 @@ describe("API route inventory", () => {
 
   it("uses apiRoute() (or a stub/dropped/fallback handler) in every route file", () => {
     const raw = Object.entries(ROUTE_SOURCES).filter(
-      ([, source]) => !/\bapiRoute[<(]|stubApiRoute\(|notFoundRoute\(|bookingBy\w+Route\(/.test(source),
+      ([, source]) =>
+        !/\bapiRoute[<(]|stubApiRoute\(|notFoundRoute\(|bookingBy\w+Route\(/.test(source),
     );
     expect(raw.map(([key]) => key)).toEqual([]);
   });
@@ -215,17 +216,16 @@ describe("permissions", () => {
     async (_, op) => {
       const entities = op.path.startsWith("/api/objects/") ? OBJECT_ENTITIES : [undefined];
       for (const entity of entities) {
-        const params = entity ? { entity } : {};
+        const params: Record<string, string> = entity ? { entity } : {};
         asUser([]);
         const denied = await call(op, { params });
-        expect(denied.status, `${label(op)} entity=${entity ?? "-"} without permissions`).toBe(
-          403,
-        );
+        expect(denied.status, `${label(op)} entity=${entity ?? "-"} without permissions`).toBe(403);
         asUser(Object.values(PERMISSION));
         const allowed = await call(op, { params });
-        expect(allowed.status, `${label(op)} entity=${entity ?? "-"} with all permissions`).not.toBe(
-          403,
-        );
+        expect(
+          allowed.status,
+          `${label(op)} entity=${entity ?? "-"} with all permissions`,
+        ).not.toBe(403);
         expect(allowed.status).not.toBe(401);
       }
     },

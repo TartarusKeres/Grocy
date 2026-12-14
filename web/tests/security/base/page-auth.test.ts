@@ -64,16 +64,20 @@ describe("UI route authentication", () => {
         expect(source).toMatch(VIA_LOADER[file]!);
         return;
       }
-      expect(source, `${file} must call getPageRequestContext() or requirePagePermission()`).toMatch(
-        AUTHENTICATES,
-      );
+      expect(
+        source,
+        `${file} must call getPageRequestContext() or requirePagePermission()`,
+      ).toMatch(AUTHENTICATES);
     },
   );
 
   it("keeps the listed exceptions current", () => {
     const keys = new Set(files.map(([key]) => rel(key)));
-    const stale = [...Object.keys(PUBLIC), ...Object.keys(NO_SERVER_DATA), ...Object.keys(VIA_LOADER)]
-      .filter((file) => !keys.has(file));
+    const stale = [
+      ...Object.keys(PUBLIC),
+      ...Object.keys(NO_SERVER_DATA),
+      ...Object.keys(VIA_LOADER),
+    ].filter((file) => !keys.has(file));
     expect(stale).toEqual([]);
     for (const file of Object.keys(NO_SERVER_DATA)) {
       // No loader, no server module: only a client component and metadata.
