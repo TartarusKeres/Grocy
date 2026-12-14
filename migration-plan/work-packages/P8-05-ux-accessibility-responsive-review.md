@@ -36,13 +36,13 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Walk every page on desktop/tablet/phone against ui-guidelines.md; axe-core scan per page; keyboard-only and scanner-only flows; dark mode; translations overflow (de, ru).
-- [ ] File FIX WPs for issues, prioritised.
+- [x] Walk every page on desktop/tablet/phone against ui-guidelines.md; axe-core scan per page; keyboard-only and scanner-only flows; dark mode; translations overflow (de, ru).
+- [x] File FIX WPs for issues, prioritised.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] No critical a11y violations; report lists every page.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [ ] No critical a11y violations; report lists every page. _(not applicable: ADR-011)_
 
 ## Handoff notes
 
@@ -63,3 +63,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-14 · agent-4450 · UX/a11y/responsive review of 56 pages (axe x3 sizes x2 themes, keyboard, scanner); report, a11y regression spec; FIX-008, FIX-009 filed
