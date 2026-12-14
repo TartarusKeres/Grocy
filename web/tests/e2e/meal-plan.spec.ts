@@ -17,7 +17,11 @@ test("/mealplan shows the week with sections and entries", async ({ page }) => {
   await expect(page.getByTestId("meal-plan-range")).toHaveText("Jan 11 – 17, 2026");
   await expect(page.getByRole("rowheader", { name: /Breakfast/ })).toBeVisible();
   await expect(page.getByRole("rowheader", { name: /Dinner/ })).toBeVisible();
-  const breakfast15 = page.getByRole("gridcell", { name: "Breakfast 2026-01-15" });
+  // Cells are described (not named) by their section and day headers (FIX-008 A2).
+  const breakfast15 = page
+    .getByRole("row")
+    .filter({ has: page.getByRole("rowheader", { name: /Breakfast/ }) })
+    .locator('[role="gridcell"][data-date="2026-01-15"]');
   await expect(breakfast15.getByRole("article", { name: "Eggs on toast" })).toBeVisible();
   await expect(breakfast15.getByText("1 serving")).toBeVisible();
   // Entry 1 (Pizza on the 14th) is done: struck through, with the undone button.
@@ -61,7 +65,8 @@ test("/mealplan adds a recipe with its base servings", async ({ page }) => {
   await expect(dialog.getByLabel("Servings")).toHaveValue("4");
   await dialog.getByRole("button", { name: "Save" }).click();
   await expect(dialog).toBeHidden();
-  const cell = page.getByRole("gridcell", { name: "Meal plan 2026-01-17" });
+  // The unnamed default section (id -1).
+  const cell = page.locator('[data-section-id="-1"] [role="gridcell"][data-date="2026-01-17"]');
   await expect(cell.getByRole("article", { name: "Bolognese sauce" })).toBeVisible();
   await expect(cell.getByText("4 servings")).toBeVisible();
 });

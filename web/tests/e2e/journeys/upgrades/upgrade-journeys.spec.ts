@@ -113,7 +113,7 @@ test("recipe with a nested recipe → meal plan → consume all ingredients", as
   await add.getByRole("button", { name: "Save" }).click();
   await expect(add).toBeHidden();
   const entry = page
-    .getByRole("gridcell", { name: "Meal plan 2026-01-15" })
+    .locator('[data-section-id="-1"] [role="gridcell"][data-date="2026-01-15"]')
     .getByRole("article", { name: "E2E Shakshuka" });
   await expect(entry).toBeVisible();
   await expect(entry.getByText("Enough in stock")).toBeVisible();

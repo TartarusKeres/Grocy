@@ -46,6 +46,8 @@ Remove every serious axe finding and the lost-focus problem found by P8-05, then
 - `web/src/components/grocy/data-table/data-table.tsx` (adopted from P4-01, P4-11: FIX-008 accessibility: focus return (A3) / hidden header text (A7) and their tests)
 - `web/src/components/grocy/data-table/types.ts` (adopted from P4-01: FIX-008 accessibility: focus return (A3) / hidden header text (A7) and their tests)
 - `web/src/components/grocy/page-templates/edit-page.test.tsx` (adopted from P4-11: FIX-008 A3 focus-return test next to owned edit-page.tsx)
+- `web/tests/e2e/meal-plan.spec.ts` (adopted from P5-15: FIX-008 A2: meal plan cells no longer carry an aria-label name)
+- `web/tests/e2e/journeys/upgrades/upgrade-journeys.spec.ts` (adopted from P8-02, P8-02b: FIX-008 A2: meal plan cells no longer carry an aria-label name)
 
 ## Read first
 
