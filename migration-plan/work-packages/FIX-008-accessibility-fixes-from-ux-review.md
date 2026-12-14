@@ -1,0 +1,74 @@
+# FIX-008 · Accessibility fixes from the UX review
+
+| | |
+|---|---|
+| Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
+| Size | M |
+| Model | opus |
+| Effort | xhigh |
+| Release | C |
+| Depends on | — |
+| Unblocks | [FIX-009](FIX-009-phone-ergonomics-touch-targets-filters.md) |
+| Status | Tracked only in [STATUS.md](../STATUS.md) |
+| Origin | FIX for P4-11 (shared components), P5-07, P5-08, P5-09, P5-13, P5-15, P5-16, P5-01; findings A1–A8 of P8-05 (`reports/ux-review.md`) |
+
+## Goal
+
+Remove every serious axe finding and the lost-focus problem found by P8-05, then make the axe regression spec fail on serious findings so they stay gone.
+
+## Owns (exclusive write scope)
+
+- `web/src/components/ui/button.tsx`
+- `web/src/app/globals.css`
+- `web/src/components/providers/confirm-dialog.tsx`
+- `web/src/components/grocy/page-templates/edit-page.tsx`
+- `web/src/components/grocy/page-templates/overview-page.tsx`
+- `web/src/components/grocy/page-templates/detail-page.tsx`
+- `web/src/components/grocy/page-templates/booking-page.tsx`
+- `web/src/components/grocy/cards/chore-card/chore-card.tsx`
+- `web/src/components/grocy/number-input/number-input.tsx`
+- `web/src/components/grocy/charts/chart-frame.tsx`
+- `web/src/components/ui/dropdown-menu.tsx`
+- `web/src/features/recipes/components/status-icon.tsx`
+- `web/src/features/recipes/components/recipe-panel.tsx`
+- `web/src/features/purchase/components/purchase-page.tsx`
+- `web/src/features/consume/components/consume-form.tsx`
+- `web/src/features/system/about.tsx`
+- `web/src/features/system/changelog.tsx`
+- `web/src/features/meal-plan/components/meal-plan-page.tsx`
+- `web/src/features/stock-overview/components/location-content-sheet.tsx`
+- `web/src/features/master-data/components/qu-conversions-resolved.tsx`
+- `web/src/app/(app)/stockentry/[entryId]/label/page.tsx`
+- `web/tests/e2e/a11y.spec.ts`
+
+## Read first
+
+- `migration-plan/reports/ux-review.md` (findings A1–A8, page table)
+- `migration-plan/architecture/ui-guidelines.md` (Accessibility, Status colours, Interaction rules)
+
+## Tasks
+
+- [ ] A1 contrast: darker amber for warning *text* (new token, light and dark); `destructive` button variant ≥ 4.5:1 in both themes; scan mode button on tokens (`outline` off, `success` on); underline About footer links; meal plan "today" column summary text and disabled NumberInput unit readable.
+- [ ] A2: drop `aria-label` from StatusSummary chips; meal plan cells without an `aria-label` that hides their content (visually hidden section/day text or `aria-describedby`).
+- [ ] A3: confirm service and EditPage dialog mode return focus to the opener on close (Escape, Cancel, Save); after a delete, focus the next row's action or the Add button. Component tests for both.
+- [ ] A4: meal plan day dropdown trigger ≥ 24 px (same size as the "+" button).
+- [ ] A5: location content sheet scroll container `tabIndex={0}`, `role="region"`, `aria-label`.
+- [ ] A6: h1 for DetailPage detail on mobile; no empty heading in the chore card before a chore is chosen; changelog markdown headings shifted one level; visually hidden h1 on the label print page.
+- [ ] A7: visually hidden header text for empty `th`/columnheader cells (meal plan corner, QU conversions resolved actions, chart data table).
+- [ ] A8: check `aria-hidden-focus` with menus open; fix (`modal={false}`) or record the acceptance with `mp decide`.
+- [ ] Set `FAIL_IMPACTS` in `web/tests/e2e/a11y.spec.ts` to critical + serious; run it (both runs) green.
+
+## Acceptance criteria
+
+- [ ] Global Definition of Done (PROTOCOL section 7)
+- [ ] `a11y.spec.ts` passes with serious findings failing; the e2e specs of the touched pages still pass.
+- [ ] Focus returns to the opener after every dialog/confirm (checked by a test).
+
+## Notes & pitfalls
+
+- Run e2e as in P8-05: dev server + external replica-set mongod, `useLogin` on the `edge` fixture; run specs singly.
+- Colours come from tokens only (ui-guidelines "Night mode"); check both themes.
+
+## Handoff notes
+
+## Work log

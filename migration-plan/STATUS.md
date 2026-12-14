@@ -172,3 +172,5 @@ Rows for `FIX-NNN` and `ADD-NNN` WPs (PROTOCOL section 8). Keep in creation orde
 | [FIX-005](work-packages/FIX-005-standalone-traces-whole-project.md) | Stop next build tracing the whole project into the standalone output | S | opus | xhigh | base | — | done | agent-b173 | wp/FIX-005-stop-next-build-tracing | 2026-12-14 |
 | [FIX-006](work-packages/FIX-006-csrf-guard-unsafe-api-methods.md) | Reject cross-origin writes to the cookie-authenticated API | S | opus | xhigh | base | — | done | agent-f7c5 | wp/FIX-006-reject-cross-origin-writes | 2026-12-14 |
 | [FIX-007](work-packages/FIX-007-auth-hardening-follow-ups.md) | Auth hardening: login throttling, proxy header trust, cookie and response headers | M | opus | xhigh | C | — | todo | — | — | 2026-12-14 |
+| [FIX-008](work-packages/FIX-008-accessibility-fixes-from-ux-review.md) | Accessibility fixes from the UX review | M | opus | xhigh | C | — | todo | — | — | 2026-12-14 |
+| [FIX-009](work-packages/FIX-009-phone-ergonomics-touch-targets-filters.md) | Phone ergonomics: touch targets and collapsible filters | M | opus | xhigh | C | FIX-008 | todo | — | — | 2026-12-14 |

@@ -1,0 +1,57 @@
+# FIX-009 · Phone ergonomics: touch targets and collapsible filters
+
+| | |
+|---|---|
+| Phase | [8 – Verification & cutover](../phases/phase-8-verification-cutover.md) |
+| Size | M |
+| Model | opus |
+| Effort | xhigh |
+| Release | C |
+| Depends on | [FIX-008](FIX-008-accessibility-fixes-from-ux-review.md) |
+| Unblocks | — |
+| Status | Tracked only in [STATUS.md](../STATUS.md) |
+| Origin | FIX for P4-11 (shared components and templates); findings U1–U3 of P8-05 (`reports/ux-review.md`) |
+
+## Goal
+
+Make the app comfortable on a phone held in one hand: every control meets the 40 px touch rule of ui-guidelines, and list/overview pages show data, not filters, on the first screen.
+
+## Owns (exclusive write scope)
+
+- `web/src/components/ui/input.tsx`
+- `web/src/components/ui/select.tsx`
+- `web/src/components/ui/checkbox.tsx`
+- `web/src/components/ui/radio-group.tsx`
+- `web/src/components/grocy/pickers/entity-combobox.tsx`
+- `web/src/components/grocy/form/fields.tsx`
+- `web/src/components/grocy/page-templates/filter-bar.tsx`
+- `web/src/components/grocy/page-templates/page-templates.test.tsx`
+- `web/tests/e2e/mobile-ergonomics.spec.ts`
+
+## Read first
+
+- `migration-plan/reports/ux-review.md` (findings U1–U3)
+- `migration-plan/architecture/ui-guidelines.md` (Responsive behaviour)
+- `mp page /stockoverview` (legacy filter toggle on small screens)
+
+## Tasks
+
+- [ ] U1: below `md`, inputs, selects, NumberInput and buttons at least 40 px tall, icon buttons 40×40; picker clear/open buttons with a ≥ 32 px hit area; checkbox/radio rows with the label clickable and ≥ 40 px row height. Desktop sizes unchanged.
+- [ ] U2: FilterBar below `md`: search stays visible, other filters fold behind a "Filter" button showing the number of active filters (legacy shows a filter toggle); StatusSummary chips in one horizontally scrollable row on phones.
+- [ ] U3: chips left-aligned, no wrapped count.
+- [ ] Update `ui-guidelines.md` "Responsive behaviour" if the filter pattern needs a line (adopt it).
+- [ ] e2e `mobile-ergonomics.spec.ts` at 390×844: no interactive element under 40 px tall on stock overview, purchase and product form (checkbox/radio inputs measured by their row); first stock overview row visible without scrolling.
+
+## Acceptance criteria
+
+- [ ] Global Definition of Done (PROTOCOL section 7)
+- [ ] `a11y.spec.ts` (P8-05/FIX-008) still passes; e2e specs of stock overview, purchase, consume and product form still pass.
+
+## Notes & pitfalls
+
+- Use responsive classes (`h-10 md:h-8`) so the desktop density stays as it is.
+- `button.tsx`, `overview-page.tsx` and `number-input.tsx` belong to FIX-008: once FIX-008 is done, `mp adopt` them (that is why this WP depends on it).
+
+## Handoff notes
+
+## Work log
