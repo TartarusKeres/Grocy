@@ -39,6 +39,9 @@ services:
     image: ${GROCY_IMAGE:-grocy-web:latest}
     build:
       context: .
+      # Repo root, for version.json and changelog/ only (see the Dockerfile; Compose >= 2.17).
+      additional_contexts:
+        app-root: ..
       args:
         GROCY_BASE_PATH: ${GROCY_BASE_PATH:-}
     restart: unless-stopped

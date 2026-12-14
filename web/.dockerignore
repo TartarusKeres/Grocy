@@ -18,3 +18,7 @@ Dockerfile
 **/*.test.ts
 **/*.test.tsx
 tests
+# Test-only helper modules next to the source; they import tests/ (FIX-004: broke `next build`'s
+# type check in the image). Nothing outside tests imports them.
+**/testing.ts
+**/testing.tsx

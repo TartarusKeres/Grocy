@@ -8,7 +8,8 @@ Details on the image and the helper commands: [`docker/README.md`](../docker/REA
 
 ## Requirements
 
-- Docker Engine with the Compose plugin (`docker compose version`).
+- Docker Engine with the Compose plugin 2.17 or newer (`docker compose version`); the build
+  uses a second build context for `version.json` and `changelog/`.
 - About 1 GB of disk for the images, plus your data.
 - A Git checkout of this repository. Every command below runs from its `web/` directory.
 
@@ -169,3 +170,7 @@ There is no upgrade path from the legacy PHP Grocy: the new app starts with an e
   host, the replica set member name `mongo:27017` must still resolve.
 - Build fails behind a TLS-inspecting proxy: build from a Node base image that trusts its CA,
   `docker compose build --build-arg NODE_IMAGE=<your image>`.
+- Building without Compose: `docker build -t grocy-web:latest --build-context app-root=.. .`
+  (from `web/`; the `app-root` context supplies `version.json` and `changelog/`). Without it the
+  build stops with "pull access denied" (Docker then looks for an image named `app-root`).
+- "additional_contexts" is rejected: update the Compose plugin to 2.17 or newer.

@@ -15,6 +15,16 @@ docker compose up -d --build
 
 Open `http://<host>:8080`. The database and its collections are created on the first request.
 
+The build context is `web/` plus a second, named context `app-root` (the repo root), from which the
+image takes only `version.json` and `changelog/` for the About page and `/api/system/info`.
+Compose passes it (`additional_contexts`, Docker Compose 2.17 or newer). Building the image
+without Compose:
+
+```sh
+docker build -t grocy-web:latest --build-context app-root=.. .
+docker build -t grocy-web:latest --build-context app-root=.. --build-arg GROCY_BASE_PATH=/grocy .
+```
+
 | Compose variable          | Default                 | Meaning                                                                                                                                        |
 | ------------------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | `GROCY_PORT`              | `8080`                  | Host port                                                                                                                                      |

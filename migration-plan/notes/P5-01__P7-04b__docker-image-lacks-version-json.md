@@ -3,7 +3,7 @@
 - To: P5-01
 - From: P7-04b
 - Date: 2026-12-13
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -15,3 +15,5 @@ The About page (yours) depends on this. Fix options: copy `version.json` and `ch
 ## Resolution
 
 Not fixed in P5-01 (Docker packaging, outside the page scope; it needs a Docker build to verify). Left open and raised with the human as a FIX WP candidate. `pnpm dev` and the bare-Node guide (GROCY_APP_ROOT) work.
+
+Resolved by FIX-004 (2026-12-14): the image copies `version.json` and `changelog/` from a named build context `app-root` (the repo root) into /app and sets `GROCY_APP_ROOT=/app` (decision `fix-004-docker-app-root-context`). Verified with a real build and `docker compose up -d`: `/api/system/info` returns 4.7.1, `/about` and `/about?tab=changelog` render.

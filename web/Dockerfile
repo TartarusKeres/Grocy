@@ -1,11 +1,13 @@
 # syntax=docker/dockerfile:1
 # Owner WP: P7-03
-# Production image of the Grocy web app (Next.js standalone output). Build context: web/.
+# Production image of the Grocy web app (Next.js standalone output). Build context: web/, plus the
+# named context `app-root` (the repo root) for version.json and changelog/ only. Run from web/:
 #
-#   docker build -t grocy-web .                                   # served at /
-#   docker build -t grocy-web --build-arg GROCY_BASE_PATH=/grocy . # served at /grocy
+#   docker build -t grocy-web --build-context app-root=.. .                                   # served at /
+#   docker build -t grocy-web --build-context app-root=.. --build-arg GROCY_BASE_PATH=/grocy . # served at /grocy
 #
 # GROCY_BASE_PATH is inlined into the client bundles, so it is a build argument (ADR-009).
+# docker-compose.yml passes the same context (`additional_contexts`).
 # See docker/README.md for compose, backups and upgrades.
 
 ARG NODE_IMAGE=node:26-bookworm-slim
@@ -62,6 +64,7 @@ ENV NODE_ENV=production \
     PORT=8080 \
     GROCY_BASE_PATH=${GROCY_BASE_PATH} \
     GROCY_DATAPATH=/data \
+    GROCY_APP_ROOT=/app \
     GROCY_MONGODB_URI=mongodb://mongo:27017/grocy?replicaSet=rs0
 
 WORKDIR /app
@@ -69,6 +72,10 @@ COPY --from=build --chown=node:node /app/.next/standalone ./
 COPY --from=build --chown=node:node /app/.next/static ./.next/static
 COPY --from=build --chown=node:node /app/public ./public
 COPY --chown=node:node scripts/backup.ts ./scripts/backup.ts
+# About page and /api/system/info read these from GROCY_APP_ROOT (FIX-004). Only these two paths
+# come from the repo root: no legacy PHP, localization/ or grocy.openapi.json in the image.
+COPY --from=app-root --chown=node:node version.json ./version.json
+COPY --from=app-root --chown=node:node changelog ./changelog
 COPY --chown=node:node docker/entrypoint.sh docker/healthcheck.mjs ./docker/
 RUN chmod 0755 ./docker/entrypoint.sh \
  && ln -s /app/docker/entrypoint.sh /usr/local/bin/grocy
