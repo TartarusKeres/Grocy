@@ -1,4 +1,5 @@
 // Owner WP: P1-09
+// Owner WP: FIX-007 (Secure flag)
 import "server-only";
 
 import type { Clock } from "@/server/contracts";
@@ -14,7 +15,8 @@ import {
 /**
  * Session cookies, port of `BaseAuthMiddleware::SetSessionCookie` / `RemoveSessionCookie`:
  * `HttpOnly`, `SameSite=Lax`, `Path=/`; the access cookie lives until the browser session ends, the
- * remember-me cookie 180 days.
+ * remember-me cookie 180 days. FIX-007: plus `Secure` when the request came over HTTPS (legacy never
+ * set it), see {@link isSecureRequest}.
  */
 export interface CookieChange {
   readonly name: string;
@@ -58,23 +60,37 @@ export function removedSessionCookie(tokenType: SessionTokenType, clock: Clock):
   };
 }
 
+/**
+ * Whether the browser talks HTTPS to us (FIX-007): an `https:` request URL, or `X-Forwarded-Proto:
+ * https` (first value). Next.js sets that header from the socket when the client sent none; a
+ * forged `https` only makes the sender's own cookie HTTPS-only, so it is trusted from any peer
+ * (decision `fix-007-secure-cookie`).
+ */
+export function isSecureRequest(headers: Headers, url?: URL): boolean {
+  if (url?.protocol === "https:") return true;
+  const proto = (headers.get("x-forwarded-proto") ?? "").split(",")[0]?.trim().toLowerCase();
+  return proto === "https";
+}
+
 /** Options for Next.js `cookies().set()`. */
-export function nextCookieOptions(change: CookieChange) {
+export function nextCookieOptions(change: CookieChange, secure = false) {
   return {
     name: change.name,
     value: change.value,
     httpOnly: true,
     sameSite: "lax" as const,
     path: "/",
+    ...(secure ? { secure: true } : {}),
     ...(change.expires ? { expires: change.expires } : {}),
   };
 }
 
 /** A `Set-Cookie` header value (for responses built by hand). */
-export function serializeCookie(change: CookieChange): string {
+export function serializeCookie(change: CookieChange, secure = false): string {
   const parts = [`${change.name}=${encodeURIComponent(change.value)}`];
   if (change.expires) parts.push(`Expires=${change.expires.toUTCString()}`);
   parts.push("Path=/", "HttpOnly", "SameSite=Lax");
+  if (secure) parts.push("Secure");
   return parts.join("; ");
 }
 

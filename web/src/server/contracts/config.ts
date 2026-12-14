@@ -48,6 +48,12 @@ export interface GrocySettings {
   readonly REVERSE_PROXY_AUTH_HEADER: string;
   /** Default `false`. */
   readonly REVERSE_PROXY_AUTH_USE_ENV: ExternalSetting<boolean>;
+  /**
+   * Default `[]` (any peer). Not in legacy (FIX-007): addresses or CIDR ranges of the reverse
+   * proxies, comma- or space-separated. When set, the reverse-proxy auth header is only accepted
+   * from these peers, and `X-Forwarded-For` from them names the client for login throttling.
+   */
+  readonly REVERSE_PROXY_AUTH_TRUSTED_PROXIES: ExternalSetting<readonly string[]>;
   /** Default `''`. */
   readonly LDAP_ADDRESS: string;
   /** Default `''`. */

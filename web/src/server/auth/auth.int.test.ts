@@ -10,8 +10,10 @@ import { setupTestDatabase } from "@/server/db/testing";
 
 import { createApiContextResolver } from "./api-context";
 import { authenticate } from "./authenticate";
+import { PEER_ADDRESS_HEADER } from "./client-address";
 import { serializeCookie, type CookieChange } from "./cookies";
 import { loginWithCredentials, logoutSession } from "./login";
+import { LoginThrottle } from "./login-throttle";
 import { hashPassword } from "./passwords";
 import { hashToken, validateToken } from "./sessions";
 import { seedTables } from "./testing";
@@ -125,6 +127,23 @@ describe("login", () => {
       );
       expect(result).toEqual({ ok: false, cookies: [] });
     }
+  });
+
+  it("throttles failed logins and refuses even the right password meanwhile (FIX-007)", async () => {
+    let now = 0;
+    const throttle = new LoginThrottle({ now: () => now });
+    const attempt = (password: string, clientAddress = "198.51.100.1") =>
+      loginWithCredentials(
+        { username: "tester", password, rememberMe: false, userAgent: "x", clientAddress },
+        { ...env(), throttle },
+      );
+    for (let i = 0; i < 5; i++) expect((await attempt("wrong")).ok).toBe(false);
+    expect(await attempt("secret")).toEqual({ ok: false, cookies: [], throttled: true });
+    expect(await attempt("secret", "203.0.113.5")).toMatchObject({ throttled: true });
+    now += 1000;
+    expect((await attempt("secret")).ok).toBe(true);
+    // Success reset the counters.
+    for (let i = 0; i < 5; i++) expect((await attempt("wrong")).throttled).toBeUndefined();
   });
 
   it("rehashes a password hashed with other argon2id costs", async () => {
@@ -381,6 +400,18 @@ describe("reverse-proxy provider", () => {
     await expect(resolve(apiRequest(), "default")).rejects.toThrow(
       "ReverseProxyAuthMiddleware: X-Remote-User header is missing or invalid",
     );
+  });
+
+  it("accepts the header only from REVERSE_PROXY_AUTH_TRUSTED_PROXIES when set (FIX-007)", async () => {
+    const { resolve } = resolver({ ...RP, REVERSE_PROXY_AUTH_TRUSTED_PROXIES: ["10.0.0.0/8"] });
+    const request = (peer?: string) =>
+      apiRequest(undefined, {
+        "X-Remote-User": "tester",
+        ...(peer === undefined ? {} : { [PEER_ADDRESS_HEADER]: peer }),
+      });
+    expect((await resolve(request("::ffff:10.0.0.7"), "default")).user?.id).toBe(testerId);
+    await expect(resolve(request("192.168.1.20"), "default")).rejects.toThrow("Unauthorized");
+    await expect(resolve(request(), "default")).rejects.toThrow("Unauthorized");
   });
 
   it("reads the environment variable with REVERSE_PROXY_AUTH_USE_ENV", async () => {

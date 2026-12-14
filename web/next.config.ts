@@ -18,11 +18,24 @@ export function normalizeBasePath(raw: string | undefined): string {
   return value;
 }
 
+/**
+ * Hardening headers on every response (FIX-007, finding M3; legacy sent none): no framing by other
+ * origins (clickjacking), no MIME sniffing, no referrer to other origins.
+ */
+export const SECURITY_HEADERS: ReadonlyArray<{ key: string; value: string }> = [
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "same-origin" },
+];
+
 const nextConfig: NextConfig = {
   output: "standalone",
   basePath: normalizeBasePath(process.env.GROCY_BASE_PATH),
   reactStrictMode: true,
   poweredByHeader: false,
+  headers() {
+    return Promise.resolve([{ source: "/:path*", headers: [...SECURITY_HEADERS] }]);
+  },
   // forbidden() renders (app)/forbidden.tsx with status 403 (P1-13); still experimental in Next 16.5.
   experimental: { authInterrupts: true },
   // Native modules and packages that must be required at runtime instead of bundled.

@@ -1,21 +1,30 @@
 // Owner WP: P1-09
 import "server-only";
 
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 
 import { HttpError, type ApiAuthMode, type RequestContext } from "@/server/contracts";
 
 import { authenticate, type AuthenticateOptions } from "./authenticate";
-import { nextCookieOptions, parseCookieHeader, type CookieChange } from "./cookies";
+import {
+  isSecureRequest,
+  nextCookieOptions,
+  parseCookieHeader,
+  type CookieChange,
+} from "./cookies";
 
 /** Writes session cookie changes to the response of the current route handler. */
 export type CookieWriter = (changes: readonly CookieChange[]) => Promise<void>;
 
-/** Writes through Next.js `cookies()` (route handlers merge them into the response). */
+/**
+ * Writes through Next.js `cookies()` (route handlers merge them into the response), with `Secure`
+ * over HTTPS (FIX-007).
+ */
 export const nextCookieWriter: CookieWriter = async (changes) => {
   if (changes.length === 0) return;
-  const jar = await cookies();
-  for (const change of changes) jar.set(nextCookieOptions(change));
+  const [jar, requestHeaders] = await Promise.all([cookies(), headers()]);
+  const secure = isSecureRequest(new Headers(requestHeaders));
+  for (const change of changes) jar.set(nextCookieOptions(change, secure));
 };
 
 export interface ApiContextResolverOptions extends Partial<

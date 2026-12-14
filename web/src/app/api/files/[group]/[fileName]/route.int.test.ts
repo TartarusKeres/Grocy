@@ -55,7 +55,7 @@ describe("GET /api/files/{group}/{fileName}", () => {
     const res = await call(GET, "productpictures", b64("tomatoes.jpg"));
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toBe("image/jpeg");
-    expect(res.headers.get("cache-control")).toBe("max-age=2592000");
+    expect(res.headers.get("cache-control")).toBe("private, max-age=2592000");
     expect(res.headers.get("content-disposition")).toContain('inline; filename="tomatoes.jpg"');
     expect(Buffer.from(await res.arrayBuffer())).toEqual(
       readFileSync(path.join(storage, "productpictures", "tomatoes.jpg")),

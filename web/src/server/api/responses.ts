@@ -6,8 +6,11 @@ import "server-only";
  * `JsonMiddleware` (every response without `Content-Disposition` is `application/json`).
  */
 
-/** `Cache-Control` value legacy sends for cacheable responses (`ApiResponse(..., $cache = true)`). */
-export const CACHE_CONTROL_CACHED = "max-age=2592000";
+/**
+ * `Cache-Control` for cacheable responses (`ApiResponse(..., $cache = true)`); legacy sends it
+ * without `private` (FIX-007, security.md L3).
+ */
+export const CACHE_CONTROL_CACHED = "private, max-age=2592000";
 
 /** The JSON error body of every API error (ADR-011: one shape for all errors). */
 export interface ApiErrorBody {
@@ -17,7 +20,10 @@ export interface ApiErrorBody {
 }
 
 export interface ApiResponseOptions {
-  /** Adds `Cache-Control: max-age=2592000` (legacy `$cache = true`). */
+  /**
+   * Adds `Cache-Control: private, max-age=2592000` (legacy `$cache = true`, without `private`;
+   * FIX-007: shared caches must not keep user content).
+   */
   readonly cache?: boolean;
   /** Default 200. */
   readonly status?: number;

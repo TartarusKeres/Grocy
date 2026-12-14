@@ -26,6 +26,19 @@ Make the internet-facing home-server setup safer than legacy where it costs litt
 - `web/src/server/auth/providers/reverse-proxy.ts`
 - `web/next.config.ts`
 - `web/docs/deploy.md`
+- `web/src/server/auth/client-address.ts` (adopted from P1-09: new FIX-007 helpers next to owned auth files)
+- `web/src/server/auth/client-address.test.ts` (adopted from P1-09: new FIX-007 helpers next to owned auth files)
+- `web/src/server/auth/peer-address.ts` (adopted from P1-09: new FIX-007 helpers next to owned auth files)
+- `web/src/instrumentation.ts` (adopted from P2-21: install peer-address stamp; Secure flag where session cookies are written)
+- `web/src/server/auth/api-context.ts` (adopted from P1-09: install peer-address stamp; Secure flag where session cookies are written)
+- `web/src/app/logout/route.ts` (adopted from P1-09, FIX-006: install peer-address stamp; Secure flag where session cookies are written)
+- `web/src/server/contracts/config.ts` (adopted from P1-02: additive setting REVERSE_PROXY_AUTH_TRUSTED_PROXIES (decision fix-007-trusted-proxies))
+- `web/src/server/contracts/testing.ts` (adopted from P1-02: additive setting REVERSE_PROXY_AUTH_TRUSTED_PROXIES (decision fix-007-trusted-proxies))
+- `web/src/server/config/defaults.ts` (adopted from P1-03: additive setting REVERSE_PROXY_AUTH_TRUSTED_PROXIES (decision fix-007-trusted-proxies))
+- `web/src/server/services/system/config.ts` (adopted from P2-21: additive setting REVERSE_PROXY_AUTH_TRUSTED_PROXIES (decision fix-007-trusted-proxies))
+- `web/src/server/api/responses.ts` (adopted from P1-08: Cache-Control private (security.md L3); tests for throttle/trusted proxies)
+- `web/src/app/api/files/[group]/[fileName]/route.int.test.ts` (adopted from P2-18: Cache-Control private (security.md L3); tests for throttle/trusted proxies)
+- `web/src/server/auth/auth.int.test.ts` (adopted from P1-09: Cache-Control private (security.md L3); tests for throttle/trusted proxies)
 
 ## Read first
 

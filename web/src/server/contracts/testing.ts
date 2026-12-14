@@ -57,6 +57,7 @@ export const TEST_SETTINGS: GrocySettings = {
   AUTH_CLASS: "Grocy\\Middleware\\Auth\\DefaultAuthMiddleware",
   REVERSE_PROXY_AUTH_HEADER: "REMOTE_USER",
   REVERSE_PROXY_AUTH_USE_ENV: false,
+  REVERSE_PROXY_AUTH_TRUSTED_PROXIES: [],
   LDAP_ADDRESS: "",
   LDAP_BASE_DN: "",
   LDAP_BIND_DN: "",

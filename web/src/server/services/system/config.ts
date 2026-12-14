@@ -13,6 +13,7 @@ import type { RequestContext, SettingName } from "@/server/contracts";
 export const HIDDEN_CONFIG_SETTINGS: readonly SettingName[] = [
   "REVERSE_PROXY_AUTH_HEADER",
   "REVERSE_PROXY_AUTH_USE_ENV",
+  "REVERSE_PROXY_AUTH_TRUSTED_PROXIES",
   "LDAP_ADDRESS",
   "LDAP_BASE_DN",
   "LDAP_BIND_DN",

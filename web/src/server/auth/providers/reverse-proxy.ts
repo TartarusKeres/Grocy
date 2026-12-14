@@ -1,9 +1,11 @@
 // Owner WP: P1-09
+// Owner WP: FIX-007 (trusted proxies)
 import "server-only";
 
 import { GrocyError, type AuthProvider } from "@/server/contracts";
 import { phpTruthy } from "@/server/config";
 
+import { parseTrustedProxies, peerAddress } from "../client-address";
 import { createUser, findUserByUsername, toRequestUser } from "../users";
 
 import type { ProviderDependencies } from "./default";
@@ -13,6 +15,9 @@ import type { ProviderDependencies } from "./default";
  * request header (or, with `REVERSE_PROXY_AUTH_USE_ENV`, the server environment variable of that
  * name); unknown users are created with `DEFAULT_PERMISSIONS`. ADR-011: no API-key bypass.
  * Misconfiguration throws, like legacy (500), with the legacy messages.
+ *
+ * FIX-007: with `REVERSE_PROXY_AUTH_TRUSTED_PROXIES` set, a header from any other peer address is
+ * ignored and the request is unauthenticated (401 / login redirect) instead of trusted.
  */
 export function createReverseProxyProvider(
   deps: ProviderDependencies,
@@ -36,6 +41,8 @@ export function createReverseProxyProvider(
         }
         username = value;
       } else {
+        const trusted = parseTrustedProxies(settings.REVERSE_PROXY_AUTH_TRUSTED_PROXIES);
+        if (trusted !== null && !trusted.contains(peerAddress(request.headers) ?? "")) return null;
         const value = request.headers.get(name);
         if (value === null || value.length === 0) {
           throw new GrocyError(`ReverseProxyAuthMiddleware: ${name} header is missing or invalid`);

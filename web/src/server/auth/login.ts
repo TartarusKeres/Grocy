@@ -1,4 +1,5 @@
 // Owner WP: P1-09
+// Owner WP: FIX-007 (login throttling, Secure cookies)
 import "server-only";
 
 import { cookies, headers } from "next/headers";
@@ -9,12 +10,15 @@ import { GrocyError, type Clock, type Config } from "@/server/contracts";
 import { databaseNameFor } from "@/server/db/connection";
 import { createSystemContext } from "@/server/db/context";
 
+import { clientAddress, parseTrustedProxies } from "./client-address";
 import {
+  isSecureRequest,
   nextCookieOptions,
   removedSessionCookie,
   sessionCookie,
   type CookieChange,
 } from "./cookies";
+import { loginThrottle, loginThrottleKeys, type LoginThrottle } from "./login-throttle";
 import { createAuthProvider } from "./providers";
 import {
   SESSION_TOKEN_COOKIE_NAME_ACCESS,
@@ -30,6 +34,8 @@ export interface SessionEnvironment {
   readonly config?: Config;
   readonly clock?: Clock;
   readonly database?: string;
+  /** Failed-login throttle (FIX-007); defaults to the process-wide one. */
+  readonly throttle?: LoginThrottle;
 }
 
 function systemContext(env: SessionEnvironment) {
@@ -47,6 +53,8 @@ export interface LoginInput {
   readonly rememberMe: boolean;
   /** `GetClientUserAgent()`: the User-Agent header, else `unknown`. */
   readonly userAgent: string;
+  /** Client address for the per-address throttle (FIX-007); `null` = unknown. */
+  readonly clientAddress?: string | null;
 }
 
 /**
@@ -54,11 +62,14 @@ export interface LoginInput {
  * (rehashing the password when needed), creates the access token and, with remember-me, the
  * remember-me token. `ok: false` for wrong credentials. Providers without a login form
  * (`reverse-proxy`) throw `Not implemented`, like legacy.
+ *
+ * FIX-007: failed attempts are throttled per username and client address (`login-throttle.ts`);
+ * a throttled attempt is refused without checking the password (`ok: false, throttled: true`).
  */
 export async function loginWithCredentials(
   input: LoginInput,
   env: SessionEnvironment = {},
-): Promise<{ ok: boolean; cookies: CookieChange[] }> {
+): Promise<{ ok: boolean; cookies: CookieChange[]; throttled?: boolean }> {
   const ctx = systemContext(env);
   const provider = createAuthProvider({
     ctx,
@@ -67,8 +78,12 @@ export async function loginWithCredentials(
     userAgent: input.userAgent,
   });
   if (!provider.verifyCredentials) throw new GrocyError("Not implemented");
+  const throttle = env.throttle ?? loginThrottle;
+  const keys = loginThrottleKeys(input.username, input.clientAddress ?? null);
+  if (throttle.begin(keys) > 0) return { ok: false, cookies: [], throttled: true };
   const user = await provider.verifyCredentials(input.username, input.password);
   if (!user) return { ok: false, cookies: [] };
+  throttle.succeed(keys);
   const access = await createToken(ctx, SESSION_TOKEN_TYPE_ACCESS, user.id, input.userAgent);
   const changes = [sessionCookie(SESSION_TOKEN_TYPE_ACCESS, access, ctx.clock)];
   if (input.rememberMe) {
@@ -93,10 +108,19 @@ export async function processLogin(
   password: string,
   rememberMe: boolean,
 ): Promise<boolean> {
-  const userAgent = (await headers()).get("user-agent") ?? "unknown";
-  const result = await loginWithCredentials({ username, password, rememberMe, userAgent });
+  const requestHeaders = new Headers(await headers());
+  const userAgent = requestHeaders.get("user-agent") ?? "unknown";
+  const trusted = parseTrustedProxies(getConfig().settings.REVERSE_PROXY_AUTH_TRUSTED_PROXIES);
+  const result = await loginWithCredentials({
+    username,
+    password,
+    rememberMe,
+    userAgent,
+    clientAddress: clientAddress(requestHeaders, trusted),
+  });
+  const secure = isSecureRequest(requestHeaders);
   const jar = await cookies();
-  for (const change of result.cookies) jar.set(nextCookieOptions(change));
+  for (const change of result.cookies) jar.set(nextCookieOptions(change, secure));
   return result.ok;
 }
 

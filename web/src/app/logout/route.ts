@@ -5,7 +5,7 @@ import type { NextRequest } from "next/server";
 
 import { isForeignOrigin } from "@/server/api/csrf";
 import { logoutSession } from "@/server/auth";
-import { parseCookieHeader, serializeCookie } from "@/server/auth/cookies";
+import { isSecureRequest, parseCookieHeader, serializeCookie } from "@/server/auth/cookies";
 
 /**
  * Port of `LoginController::Logout`: deletes the session tokens of the request's cookies and
@@ -21,6 +21,9 @@ export async function GET(request: NextRequest): Promise<Response> {
   target.pathname = "/";
   target.search = "";
   const response = new Response(null, { status: 302, headers: { Location: target.toString() } });
-  for (const change of changes) response.headers.append("Set-Cookie", serializeCookie(change));
+  const secure = isSecureRequest(request.headers, request.nextUrl);
+  for (const change of changes) {
+    response.headers.append("Set-Cookie", serializeCookie(change, secure));
+  }
   return response;
 }

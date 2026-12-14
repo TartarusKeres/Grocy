@@ -71,6 +71,7 @@ value every page fails with an error; `docker compose logs grocy` names the sett
 | `AUTH_CLASS`                                           | `default`                          | `default` (login form) or `reverse-proxy` (legacy class names work too) |
 | `REVERSE_PROXY_AUTH_HEADER`                            | `REMOTE_USER`                      | Header (or variable) holding the username                               |
 | `REVERSE_PROXY_AUTH_USE_ENV`                           | `false`                            | Read the username from the server environment instead of a header       |
+| `REVERSE_PROXY_AUTH_TRUSTED_PROXIES`                   | empty                              | Proxy addresses/CIDR ranges allowed to send the header (section 4)      |
 | `DEFAULT_PERMISSIONS`                                  | `ADMIN`                            | Permissions of users created by reverse-proxy authentication            |
 | `FEATURE_FLAG_STOCK`                                   | `true`                             | Stock (products, purchase, consume, inventory)                          |
 | `FEATURE_FLAG_SHOPPINGLIST`                            | `true`                             | Shopping list                                                           |
@@ -109,13 +110,41 @@ GROCY_AUTH_CLASS=reverse-proxy
 GROCY_REVERSE_PROXY_AUTH_HEADER=Remote-User    # the header your proxy sets
 ```
 
-Anyone who can reach port 8080 directly can send that header, so do not publish the port:
-remove the `ports:` entry and let only the proxy reach the container. A request without the
-header fails with an error (HTTP 500), as in legacy Grocy. Set `GROCY_AUTH_CLASS` as an
+Anyone who can reach port 8080 directly can send that header and sign in as any user, admin
+included. So the app port must not be reachable except through the proxy:
+
+- Proxy on the same host (not in Docker): bind the port to loopback in `docker-compose.yml`,
+  `ports: ["127.0.0.1:8080:8080"]`.
+- Proxy in Docker: remove the `ports:` entry and put the proxy and `grocy` on one Docker network.
+- In addition, list the proxy's addresses, so the header is ignored from anyone else (the
+  request is then unauthenticated: 401 on the API):
+
+  ```sh
+  GROCY_REVERSE_PROXY_AUTH_TRUSTED_PROXIES=172.16.0.0/12   # Docker networks; or 127.0.0.1,::1
+  ```
+
+  Addresses or CIDR ranges, IPv4 or IPv6, comma- or space-separated. Find the proxy's address
+  with `docker network inspect <network>`. Not a legacy Grocy setting; empty = any peer.
+
+A request without the header fails with an error (HTTP 500), as in legacy Grocy. Set `GROCY_AUTH_CLASS` as an
 environment variable (not in `config.json`): the container healthcheck reads it to expect that.
 
 Check it: `curl -H 'Remote-User: alice' http://localhost:8080/stockoverview` answers 200, and
 the user `alice` now exists.
+
+**HTTPS and security headers**: terminate TLS at the proxy and have it send
+`X-Forwarded-Proto: https` (nginx: `proxy_set_header X-Forwarded-Proto $scheme;`; Traefik and
+Caddy send it by default). Grocy then marks its session cookies `Secure`. Every response carries
+`X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff` and
+`Referrer-Policy: same-origin`, so Grocy cannot be embedded in a page of another origin; to show it
+in a dashboard frame (Home Assistant, Heimdall ...), serve both from the same origin.
+
+**Failed logins** are throttled: after 5 failures for a username (20 from one client address)
+each further attempt has to wait 1 s, 2 s, 4 s ... up to 15 minutes; meanwhile even the right
+password is answered with "Invalid credentials". A successful login, or a server restart, resets
+it. The client address is the TCP peer; with `GROCY_REVERSE_PROXY_AUTH_TRUSTED_PROXIES` set, the
+`X-Forwarded-For` of those proxies names it, otherwise all clients behind a proxy share one
+address. The setting works with the login form too.
 
 **No authentication**: `GROCY_DISABLE_AUTH=true`. Everyone acts as the first user. Only on a
 network you trust.
