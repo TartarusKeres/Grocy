@@ -44,26 +44,41 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Recipe form (picture, rich text preparation, servings, produced product, nestings, ingredients table), ingredient form (amount/QU, only check single unit, variable amount, price factor, ingredient group, round up), recipe settings.
-- [ ] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/recipe-form/`.
-- [ ] Reads via server-side services/read models; writes via the typed `/api` client.
-- [ ] Playwright smoke test per page (`web/tests/e2e/recipe-form.spec.ts`) covering the primary action.
+- [x] Recipe form (picture, rich text preparation, servings, produced product, nestings, ingredients table), ingredient form (amount/QU, only check single unit, variable amount, price factor, ingredient group, round up), recipe settings.
+- [x] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/recipe-form/`.
+- [x] Reads via server-side services/read models; writes via the typed `/api` client.
+- [x] Playwright smoke test per page (`web/tests/e2e/recipe-form.spec.ts`) covering the primary action.
 
 ### Routes (see [ui-routes.md](../reference/ui-routes.md))
 
-- [ ] `GET /recipe/{recipeId}` -> `(app)/recipe/[recipeId]/page.tsx` (legacy view `recipeform`)
-- [ ] `GET /recipe/{recipeId}/pos/{recipePosId}` -> `(app)/recipe/[recipeId]/pos/[recipePosId]/page.tsx` (legacy view `recipeposform`)
-- [ ] `GET /recipessettings` -> `(app)/recipessettings/page.tsx` (legacy view `recipessettings`)
+- [x] `GET /recipe/{recipeId}` -> `(app)/recipe/[recipeId]/page.tsx` (legacy view `recipeform`)
+- [x] `GET /recipe/{recipeId}/pos/{recipePosId}` -> `(app)/recipe/[recipeId]/pos/[recipePosId]/page.tsx` (legacy view `recipeposform`)
+- [x] `GET /recipessettings` -> `(app)/recipessettings/page.tsx` (legacy view `recipessettings`)
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/features/recipe-form/`)
+- Pages: `(app)/recipe/[recipeId]/page.tsx` (`new` = create), `(app)/recipe/[recipeId]/pos/[recipePosId]/page.tsx` (`new` = add ingredient), `(app)/recipessettings/page.tsx`.
+- `server/load.ts`: `parseRecipeArgument`, `loadRecipeFormData(ctx, id|"new")` (recipe, products, normal recipes, ingredient rows with display amounts, nestings), `loadIngredientFormData(ctx, recipeId, posId|"new")` (active products in create mode, all units, resolved conversions, STOCK / price tracking flags). `load.int.test.ts` on edge.
+- `values.ts` (pure): `initialRecipeValues`, `recipeRequestBody`, `recipeSaveTarget`, `ingredientListAmount` (legacy amount column: stock amount × resolved factor qu_id_stock→qu_id unless any-unit), `initialIngredientValues`, `ingredientRequestBody`. `picture.ts`: recipepictures plan/upload/delete. `api.ts`: `saveObject`/`deleteObject` for recipes, recipes_pos, recipes_nestings.
+- Components: `recipe-form.tsx` (Name, Servings, not_check_shoppinglist, Produces product picker without workflows, Preparation rich text, Save & continue / Save & return to recipes), `recipe-sub-tables.tsx` (Ingredients list grouped by ingredient group, Show notes dialog, Included recipes + "Add/Edit included recipe" dialog, Grocycode image + Download), `recipe-picture.tsx`, `ingredient-form.tsx`, `recipes-settings-form.tsx` (three auto-saving switches, OK → /recipes).
+- e2e `web/tests/e2e/recipe-form.spec.ts` (5 tests, edge + real login, all pass).
+
+**Decisions**: `p5-14-ingredient-form-as-page` (page instead of iframe dialog; recipe form PUT before ingredient/include changes when dirty; Enter saves; notes dialog; picture edit-only; foreign ingredient id 404), `p5-14-ingredient-fulfillment-default` (create mode takes the product's not_check_stock_fulfillment_for_recipes; legacy bug never did).
+
+**Dropped (ADR-011)**: userfields, "Print on label printer".
+
+**Tips**
+- e2e: wait for the initial focus (`#display_amount` / `#product_id` / Name) before typing, otherwise hydration resets the filled values.
+- The ingredient form has no `?embedded` dialog mode; P8 journeys should navigate `/recipe/{id}` → Add → `/recipe/{id}/pos/new` → Save → back.
 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-14 · agent-3b4d · Recipe form (picture, rich text, servings, produced product, ingredients, included recipes, grocycode), ingredient form, recipes settings; loader int tests, values/picture unit tests, 5 Playwright smoke tests
