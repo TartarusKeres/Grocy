@@ -27,7 +27,7 @@ Generated from STATUS.md by `mp graph`.
 <!-- mp:generated:start (do not edit by hand; run `mp graph`) -->
 ### Base version
 
-45 of 56 WPs left (S 6 · M 20 · L 19; opus 45).
+3 of 57 WPs left (S 1 · M 2 · L 0; opus 3).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -39,123 +39,125 @@ Generated from STATUS.md by `mp graph`.
 | [P1-02](work-packages/P1-02-shared-contracts-registries-full-stub-skeleton.md) | Shared contracts, registries & full stub skeleton | L | — | — | done |
 | [GATE-1](work-packages/GATE-1-human-review-contracts-stubs-and-adrs.md) | Human review: contracts, stubs and ADRs | S | human | — | done |
 | [P1-03](work-packages/P1-03-configuration-feature-flags-clock-logging.md) | Configuration, feature flags, clock & logging | M | sonnet | medium | done |
-| [P1-04](work-packages/P1-04-mongodb-data-layer-core-connection-ids-transacti.md) | MongoDB data layer core (connection, ids, transactions, repository, hook runner) | L | opus | xhigh | todo |
-| [P1-05](work-packages/P1-05-mongoose-models-a-master-data-stock-shopping-lis.md) | Mongoose models A: master data, stock, shopping list, caches | M | opus | xhigh | todo |
-| [P1-06](work-packages/P1-06-mongoose-models-b-users-auth-recipes-meal-plan-c.md) | Mongoose models B: users/auth, recipes, meal plan, chores | M | opus | xhigh | todo |
+| [P1-04](work-packages/P1-04-mongodb-data-layer-core-connection-ids-transacti.md) | MongoDB data layer core (connection, ids, transactions, repository, hook runner) | L | opus | xhigh | done |
+| [P1-05](work-packages/P1-05-mongoose-models-a-master-data-stock-shopping-lis.md) | Mongoose models A: master data, stock, shopping list, caches | M | opus | xhigh | done |
+| [P1-06](work-packages/P1-06-mongoose-models-b-users-auth-recipes-meal-plan-c.md) | Mongoose models B: users/auth, recipes, meal plan, chores | M | opus | xhigh | done |
 | [P1-07](work-packages/P1-07-generic-query-engine-legacy-query-order-limit-of.md) | Generic query engine (filter/order/limit/offset for /objects) | S | sonnet | medium | done |
 | [P1-08](work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) | API framework (route wrapper, errors, body parsing, sanitisation, entity exposure) | M | sonnet | medium | done |
-| [P1-09](work-packages/P1-09-authentication-sessions-api-keys-permissions-req.md) | Authentication, sessions, permissions & request context | M | opus | xhigh | todo |
-| [P1-10](work-packages/P1-10-localization-gettext-po-locale-resolution-format.md) | English strings & formatting | S | opus | xhigh | todo |
+| [P1-09](work-packages/P1-09-authentication-sessions-api-keys-permissions-req.md) | Authentication, sessions, permissions & request context | M | opus | xhigh | done |
+| [P1-10](work-packages/P1-10-localization-gettext-po-locale-resolution-format.md) | English strings & formatting | S | opus | xhigh | done |
 | [P1-11](work-packages/P1-11-typed-api-client-openapi-types-fetch-client-tans.md) | Typed API client (OpenAPI types, fetch client, TanStack Query setup) | S | sonnet | low | done |
-| [P1-12](work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) | Test infrastructure, fixture seeding & parity helpers | M | opus | xhigh | todo |
-| [P1-13](work-packages/P1-13-design-system-application-shell.md) | Design system & application shell | L | opus | xhigh | todo |
-| [P2-01](work-packages/P2-01-users-user-settings-permission-administration.md) | Users, user settings & permission administration (+ API, merged P3-03) | L | opus | xhigh | todo |
-| [P2-03](work-packages/P2-03-quantity-units-conversion-engine.md) | Quantity units & conversion engine | L | opus | xhigh | todo |
-| [P2-04](work-packages/P2-04-products-barcodes-integrity-rules-merge-copy.md) | Products & barcodes (integrity rules, merge, copy) | L | opus | xhigh | todo |
-| [P2-05](work-packages/P2-05-stock-current-stock-read-models-queries.md) | Stock: current stock read models & queries | L | opus | xhigh | todo |
-| [P2-06](work-packages/P2-06-stock-history-prices-journals-caches.md) | Stock: history, prices, journals & caches | L | opus | xhigh | todo |
-| [P2-07](work-packages/P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md) | Stock bookings I: purchase/add, inventory, edit entry, compact | L | opus | xhigh | todo |
-| [P2-08](work-packages/P2-08-stock-bookings-ii-consume-open-transfer-undo.md) | Stock bookings II: consume, open, transfer, undo | L | opus | xhigh | todo |
-| [P2-09](work-packages/P2-09-shopping-lists.md) | Shopping lists (+ API, merged P3-07) | L | opus | xhigh | todo |
-| [P2-19a](work-packages/P2-19a-grocycode-parse-format.md) | Grocycode parse & format | S | opus | xhigh | todo |
-| [P2-21](work-packages/P2-21-system-info-changelog-fresh-install-bootstrap.md) | System info, changelog & fresh-install bootstrap (+ system API, merged P3-01) | L | opus | xhigh | todo |
-| [P3-02](work-packages/P3-02-api-generic-entity-endpoints-objects-userfields.md) | API: generic entity endpoints (/objects) | M | opus | xhigh | todo |
-| [P3-04](work-packages/P3-04-api-stock-reads-stock-entry.md) | API: stock reads & stock entry | M | opus | xhigh | todo |
-| [P3-05](work-packages/P3-05-api-stock-bookings-undo-merge-copy.md) | API: stock bookings, undo, merge, copy | M | opus | xhigh | todo |
-| [P4-01](work-packages/P4-01-datatable-component-replaces-datatables-net.md) | DataTable component (replaces DataTables.net) | L | opus | xhigh | todo |
-| [P4-02](work-packages/P4-02-form-kit-number-input.md) | Form kit & number input | M | opus | xhigh | todo |
-| [P4-03](work-packages/P4-03-date-time-pickers-with-grocy-shortcuts.md) | Date/time pickers with Grocy shortcuts | M | opus | xhigh | todo |
-| [P4-04](work-packages/P4-04-product-picker-barcode-workflows.md) | Product picker & barcode workflows | L | opus | xhigh | todo |
-| [P4-05](work-packages/P4-05-entity-pickers-location-shopping-location-recipe.md) | Entity pickers (location, shopping location, recipe, user) | S | opus | xhigh | todo |
-| [P4-06](work-packages/P4-06-product-amount-picker-qu-aware.md) | Product amount picker (QU aware) | M | opus | xhigh | todo |
-| [P4-07](work-packages/P4-07-product-card.md) | Product card | M | opus | xhigh | todo |
-| [P4-09](work-packages/P4-09-charts-rich-text.md) | Charts & rich text | M | opus | xhigh | todo |
-| [P4-11](work-packages/P4-11-page-templates-ux-patterns.md) | Page templates & UX patterns | M | opus | xhigh | todo |
-| [P5-01](work-packages/P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) | Pages: login, about | S | opus | xhigh | todo |
-| [P5-02](work-packages/P5-02-pages-users-permissions-sessions-user-settings.md) | Pages: users, permissions, sessions, user settings | M | opus | xhigh | todo |
-| [P5-04](work-packages/P5-04-pages-locations-shopping-locations-product-group.md) | Pages: locations, shopping locations, product groups, quantity units, conversions | M | opus | xhigh | todo |
-| [P5-05](work-packages/P5-05-pages-products-list-product-barcode-form.md) | Pages: products list & product barcode form | M | opus | xhigh | todo |
-| [P5-06](work-packages/P5-06-page-product-form.md) | Page: product form | L | opus | xhigh | todo |
-| [P5-07](work-packages/P5-07-pages-stock-overview-stock-entries-entry-form-la.md) | Pages: stock overview, stock entries, entry form, location content sheet, stock settings | L | opus | xhigh | todo |
-| [P5-08](work-packages/P5-08-page-purchase.md) | Page: purchase | L | opus | xhigh | todo |
-| [P5-09](work-packages/P5-09-page-consume.md) | Page: consume | L | opus | xhigh | todo |
-| [P5-10](work-packages/P5-10-pages-transfer-inventory.md) | Pages: transfer & inventory | L | opus | xhigh | todo |
-| [P5-11](work-packages/P5-11-pages-stock-journal-journal-summary-spendings-re.md) | Pages: stock journal, journal summary, spendings report | M | opus | xhigh | todo |
-| [P5-12](work-packages/P5-12-pages-shopping-list-list-form-item-form-settings.md) | Pages: shopping list, list form, item form, settings | L | opus | xhigh | todo |
-| [P7-03](work-packages/P7-03-docker-compose-backups-upgrades.md) | Docker, compose & backups | M | opus | xhigh | todo |
-| [P7-04a](work-packages/P7-04a-deployment-guide-base.md) | Deployment guide (base version) | S | opus | xhigh | todo |
-| [P8-02a](work-packages/P8-02a-e2e-journeys-base.md) | E2E journeys: base version | M | opus | xhigh | todo |
+| [P1-12](work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md) | Test infrastructure, fixture seeding & parity helpers | M | opus | xhigh | done |
+| [P1-13](work-packages/P1-13-design-system-application-shell.md) | Design system & application shell | L | opus | xhigh | done |
+| [P2-01](work-packages/P2-01-users-user-settings-permission-administration.md) | Users, user settings & permission administration (+ API, merged P3-03) | L | opus | xhigh | done |
+| [P2-03](work-packages/P2-03-quantity-units-conversion-engine.md) | Quantity units & conversion engine | L | opus | xhigh | done |
+| [P2-04](work-packages/P2-04-products-barcodes-integrity-rules-merge-copy.md) | Products & barcodes (integrity rules, merge, copy) | L | opus | xhigh | done |
+| [P2-05](work-packages/P2-05-stock-current-stock-read-models-queries.md) | Stock: current stock read models & queries | L | opus | xhigh | done |
+| [P2-06](work-packages/P2-06-stock-history-prices-journals-caches.md) | Stock: history, prices, journals & caches | L | opus | xhigh | done |
+| [P2-07](work-packages/P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md) | Stock bookings I: purchase/add, inventory, edit entry, compact | L | opus | xhigh | done |
+| [P2-08](work-packages/P2-08-stock-bookings-ii-consume-open-transfer-undo.md) | Stock bookings II: consume, open, transfer, undo | L | opus | xhigh | done |
+| [P2-09](work-packages/P2-09-shopping-lists.md) | Shopping lists (+ API, merged P3-07) | L | opus | xhigh | done |
+| [P2-19a](work-packages/P2-19a-grocycode-parse-format.md) | Grocycode parse & format | S | opus | xhigh | done |
+| [P2-21](work-packages/P2-21-system-info-changelog-fresh-install-bootstrap.md) | System info, changelog & fresh-install bootstrap (+ system API, merged P3-01) | L | opus | xhigh | done |
+| [P3-02](work-packages/P3-02-api-generic-entity-endpoints-objects-userfields.md) | API: generic entity endpoints (/objects) | M | opus | xhigh | done |
+| [P3-04](work-packages/P3-04-api-stock-reads-stock-entry.md) | API: stock reads & stock entry | M | opus | xhigh | done |
+| [P3-05](work-packages/P3-05-api-stock-bookings-undo-merge-copy.md) | API: stock bookings, undo, merge, copy | M | opus | xhigh | done |
+| [P4-01](work-packages/P4-01-datatable-component-replaces-datatables-net.md) | DataTable component (replaces DataTables.net) | L | opus | xhigh | done |
+| [P4-02](work-packages/P4-02-form-kit-number-input.md) | Form kit & number input | M | opus | xhigh | done |
+| [P4-03](work-packages/P4-03-date-time-pickers-with-grocy-shortcuts.md) | Date/time pickers with Grocy shortcuts | M | opus | xhigh | done |
+| [P4-04](work-packages/P4-04-product-picker-barcode-workflows.md) | Product picker & barcode workflows | L | opus | xhigh | done |
+| [P4-05](work-packages/P4-05-entity-pickers-location-shopping-location-recipe.md) | Entity pickers (location, shopping location, recipe, user) | S | opus | xhigh | done |
+| [P4-06](work-packages/P4-06-product-amount-picker-qu-aware.md) | Product amount picker (QU aware) | M | opus | xhigh | done |
+| [P4-07](work-packages/P4-07-product-card.md) | Product card | M | opus | xhigh | done |
+| [P4-09](work-packages/P4-09-charts-rich-text.md) | Charts & rich text | M | opus | xhigh | done |
+| [P4-11](work-packages/P4-11-page-templates-ux-patterns.md) | Page templates & UX patterns | M | opus | xhigh | done |
+| [P5-01](work-packages/P5-01-pages-login-about-api-docs-api-keys-barcode-scan.md) | Pages: login, about | S | opus | xhigh | done |
+| [P5-02](work-packages/P5-02-pages-users-permissions-sessions-user-settings.md) | Pages: users, permissions, sessions, user settings | M | opus | xhigh | done |
+| [P5-04](work-packages/P5-04-pages-locations-shopping-locations-product-group.md) | Pages: locations, shopping locations, product groups, quantity units, conversions | M | opus | xhigh | done |
+| [P5-05](work-packages/P5-05-pages-products-list-product-barcode-form.md) | Pages: products list & product barcode form | M | opus | xhigh | done |
+| [P5-06](work-packages/P5-06-page-product-form.md) | Page: product form | L | opus | xhigh | done |
+| [P5-07](work-packages/P5-07-pages-stock-overview-stock-entries-entry-form-la.md) | Pages: stock overview, stock entries, entry form, location content sheet, stock settings | L | opus | xhigh | done |
+| [P5-08](work-packages/P5-08-page-purchase.md) | Page: purchase | L | opus | xhigh | done |
+| [P5-09](work-packages/P5-09-page-consume.md) | Page: consume | L | opus | xhigh | done |
+| [P5-10](work-packages/P5-10-pages-transfer-inventory.md) | Pages: transfer & inventory | L | opus | xhigh | done |
+| [P5-11](work-packages/P5-11-pages-stock-journal-journal-summary-spendings-re.md) | Pages: stock journal, journal summary, spendings report | M | opus | xhigh | done |
+| [P5-12](work-packages/P5-12-pages-shopping-list-list-form-item-form-settings.md) | Pages: shopping list, list form, item form, settings | L | opus | xhigh | done |
+| [P7-03](work-packages/P7-03-docker-compose-backups-upgrades.md) | Docker, compose & backups | M | opus | xhigh | done |
+| [P7-04a](work-packages/P7-04a-deployment-guide-base.md) | Deployment guide (base version) | S | opus | xhigh | done |
+| [P8-02a](work-packages/P8-02a-e2e-journeys-base.md) | E2E journeys: base version | M | opus | xhigh | in-progress |
 | [P8-04a](work-packages/P8-04a-security-smoke-review-base.md) | Security smoke review: base version | M | opus | xhigh | todo |
 | [GATE-BASE](work-packages/GATE-BASE-human-go-no-go-base-version.md) | Human go/no-go: base version live | S | human | — | todo |
 | [FIX-001](work-packages/FIX-001-verify-base-ui-capture-notes.md) | Verify base UI capture notes against the runner | M | sonnet | medium | done |
-| [FIX-002](work-packages/FIX-002-toolchain-follow-ups.md) | Toolchain follow-ups: API type generation scripts, harness CI | S | opus | xhigh | todo |
+| [FIX-002](work-packages/FIX-002-toolchain-follow-ups.md) | Toolchain follow-ups: API type generation scripts, harness CI | S | opus | xhigh | done |
+| [FIX-004](work-packages/FIX-004-docker-image-version-json-changelog.md) | Ship version.json and changelog/ in the Docker image | S | opus | xhigh | todo |
 
 ### B1 · Files & pictures
 
-1 of 2 WPs left (S 0 · M 0 · L 1; opus 1).
+0 of 2 WPs left (S 0 · M 0 · L 0; —).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
 | [P0-04b](work-packages/P0-04b-legacy-ui-capture-upgrade-pages.md) | Legacy UI capture: upgrade pages | S | haiku | medium | done |
-| [P2-18](work-packages/P2-18-files-image-processing.md) | Files & image processing (+ API, merged P3-11) | L | opus | xhigh | todo |
+| [P2-18](work-packages/P2-18-files-image-processing.md) | Files & image processing (+ API, merged P3-11) | L | opus | xhigh | done |
 
 ### B2 · Recipes & meal plan
 
-7 of 7 WPs left (S 1 · M 3 · L 3; opus 7).
+1 of 7 WPs left (S 0 · M 1 · L 0; opus 1).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
-| [P2-10](work-packages/P2-10-recipes-resolution-read-models-integrity.md) | Recipes: resolution read models & integrity | L | opus | xhigh | todo |
-| [P2-11](work-packages/P2-11-recipes-operations.md) | Recipes: operations | M | opus | xhigh | todo |
-| [P2-12](work-packages/P2-12-meal-plan.md) | Meal plan | M | opus | xhigh | todo |
-| [P3-08](work-packages/P3-08-api-recipes.md) | API: recipes | S | opus | xhigh | todo |
-| [P5-13](work-packages/P5-13-page-recipes-overview.md) | Page: recipes overview | L | opus | xhigh | todo |
+| [P2-10](work-packages/P2-10-recipes-resolution-read-models-integrity.md) | Recipes: resolution read models & integrity | L | opus | xhigh | done |
+| [P2-11](work-packages/P2-11-recipes-operations.md) | Recipes: operations | M | opus | xhigh | done |
+| [P2-12](work-packages/P2-12-meal-plan.md) | Meal plan | M | opus | xhigh | done |
+| [P3-08](work-packages/P3-08-api-recipes.md) | API: recipes | S | opus | xhigh | done |
+| [P5-13](work-packages/P5-13-page-recipes-overview.md) | Page: recipes overview | L | opus | xhigh | done |
 | [P5-14](work-packages/P5-14-pages-recipe-form-ingredient-form-recipe-setting.md) | Pages: recipe form, ingredient form, recipe settings | M | opus | xhigh | todo |
-| [P5-15](work-packages/P5-15-pages-meal-plan-sections.md) | Pages: meal plan & sections | L | opus | xhigh | todo |
+| [P5-15](work-packages/P5-15-pages-meal-plan-sections.md) | Pages: meal plan & sections | L | opus | xhigh | done |
 
 ### B3 · Chores
 
-4 of 4 WPs left (S 2 · M 0 · L 2; opus 4).
+0 of 4 WPs left (S 0 · M 0 · L 0; —).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
-| [P2-13](work-packages/P2-13-chores.md) | Chores | L | opus | xhigh | todo |
-| [P3-09](work-packages/P3-09-api-chores.md) | API: chores | S | opus | xhigh | todo |
-| [P4-12](work-packages/P4-12-chore-battery-calendar-cards.md) | Chore card | S | opus | xhigh | todo |
-| [P5-16](work-packages/P5-16-pages-chores-overview-tracking-journal-list-form.md) | Pages: chores (overview, tracking, journal, list, form, settings) | L | opus | xhigh | todo |
+| [P2-13](work-packages/P2-13-chores.md) | Chores | L | opus | xhigh | done |
+| [P3-09](work-packages/P3-09-api-chores.md) | API: chores | S | opus | xhigh | done |
+| [P4-12](work-packages/P4-12-chore-battery-calendar-cards.md) | Chore card | S | opus | xhigh | done |
+| [P5-16](work-packages/P5-16-pages-chores-overview-tracking-journal-list-form.md) | Pages: chores (overview, tracking, journal, list, form, settings) | L | opus | xhigh | done |
 
 ### B4 · Barcode extras
 
-4 of 4 WPs left (S 1 · M 3 · L 0; opus 4).
+0 of 4 WPs left (S 0 · M 0 · L 0; —).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
-| [P2-17](work-packages/P2-17-external-barcode-lookup-plugins.md) | External barcode lookup plugins | M | opus | xhigh | todo |
-| [P2-19b](work-packages/P2-19b-grocycode-barcode-images-label-page.md) | Grocycode & barcode images, stock entry label page | M | opus | xhigh | todo |
-| [P3-06](work-packages/P3-06-api-printing-external-barcode-lookup.md) | API: external barcode lookup | S | opus | xhigh | todo |
-| [P4-10](work-packages/P4-10-camera-barcode-scanner.md) | Camera barcode scanner & barcode extras in the product picker | M | opus | xhigh | todo |
+| [P2-17](work-packages/P2-17-external-barcode-lookup-plugins.md) | External barcode lookup plugins | M | opus | xhigh | done |
+| [P2-19b](work-packages/P2-19b-grocycode-barcode-images-label-page.md) | Grocycode & barcode images, stock entry label page | M | opus | xhigh | done |
+| [P3-06](work-packages/P3-06-api-printing-external-barcode-lookup.md) | API: external barcode lookup | S | opus | xhigh | done |
+| [P4-10](work-packages/P4-10-camera-barcode-scanner.md) | Camera barcode scanner & barcode extras in the product picker | M | opus | xhigh | done |
 
 ### B5 · Runtime behaviours
 
-1 of 1 WPs left (S 0 · M 1 · L 0; opus 1).
+0 of 1 WPs left (S 0 · M 0 · L 0; —).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
-| [P6-01](work-packages/P6-01-client-runtime-behaviours-web-manifest.md) | Client runtime behaviours & web manifest | M | opus | xhigh | todo |
+| [P6-01](work-packages/P6-01-client-runtime-behaviours-web-manifest.md) | Client runtime behaviours & web manifest | M | opus | xhigh | done |
 
 ### C · Hardening & cutover
 
-6 of 6 WPs left (S 2 · M 3 · L 1; opus 6).
+5 of 7 WPs left (S 1 · M 3 · L 1; opus 5).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
-| [P7-04b](work-packages/P7-04b-documentation-admin-developer.md) | Documentation (admin & developer) | S | opus | xhigh | todo |
+| [P7-04b](work-packages/P7-04b-documentation-admin-developer.md) | Documentation (admin & developer) | S | opus | xhigh | done |
 | [P8-02b](work-packages/P8-02b-e2e-journeys-upgrades.md) | E2E journeys: upgrades | M | opus | xhigh | todo |
-| [P8-03](work-packages/P8-03-performance-large-datasets.md) | Performance smoke check | S | opus | xhigh | todo |
+| [P8-03](work-packages/P8-03-performance-large-datasets.md) | Performance smoke check | S | opus | xhigh | done |
 | [P8-04b](work-packages/P8-04b-security-review-full.md) | Security review & permission coverage (full) | M | opus | xhigh | todo |
 | [P8-05](work-packages/P8-05-ux-accessibility-responsive-review.md) | UX, accessibility & responsive review | M | opus | xhigh | todo |
 | [GATE-2](work-packages/GATE-2-human-go-no-go-for-cutover.md) | Human go/no-go for cutover | S | human | — | todo |
 | [P8-06](work-packages/P8-06-cutover-remove-php-relocate-shared-assets-finali.md) | Cutover: remove PHP, relocate shared assets, finalize repo | L | opus | xhigh | todo |
+| [FIX-003](work-packages/FIX-003-stock-write-round-trips.md) | Cut MongoDB round trips of stock bookings and product details | S | opus | xhigh | todo |
 
 ### Dropped or merged (ADR-011)
 

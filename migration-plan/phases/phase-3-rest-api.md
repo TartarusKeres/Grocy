@@ -20,14 +20,14 @@ All contract scenarios pass against the Next.js app; the entity matrix (P3-12) p
 | WP | Title | Size | Model | Effort | Release | Status | Depends on |
 |---|---|---|---|---|---|---|---|
 | [P3-01](../work-packages/P3-01-api-system-openapi.md) | API: system & OpenAPI (merged into P2-21) | S | — | — | dropped | abandoned | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
-| [P3-02](../work-packages/P3-02-api-generic-entity-endpoints-objects-userfields.md) | API: generic entity endpoints (/objects) | M | opus | xhigh | base | todo | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P1-07](../work-packages/P1-07-generic-query-engine-legacy-query-order-limit-of.md) |
+| [P3-02](../work-packages/P3-02-api-generic-entity-endpoints-objects-userfields.md) | API: generic entity endpoints (/objects) | M | opus | xhigh | base | done | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P1-07](../work-packages/P1-07-generic-query-engine-legacy-query-order-limit-of.md) |
 | [P3-03](../work-packages/P3-03-api-users-user-settings.md) | API: users & user settings (merged into P2-01) | M | — | — | dropped | abandoned | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
-| [P3-04](../work-packages/P3-04-api-stock-reads-stock-entry.md) | API: stock reads & stock entry | M | opus | xhigh | base | todo | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-05](../work-packages/P2-05-stock-current-stock-read-models-queries.md), [P2-06](../work-packages/P2-06-stock-history-prices-journals-caches.md), [P2-07](../work-packages/P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-19a](../work-packages/P2-19a-grocycode-parse-format.md) |
-| [P3-05](../work-packages/P3-05-api-stock-bookings-undo-merge-copy.md) | API: stock bookings, undo, merge, copy | M | opus | xhigh | base | todo | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-04](../work-packages/P2-04-products-barcodes-integrity-rules-merge-copy.md), [P2-07](../work-packages/P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-08](../work-packages/P2-08-stock-bookings-ii-consume-open-transfer-undo.md), [P2-19a](../work-packages/P2-19a-grocycode-parse-format.md) |
-| [P3-06](../work-packages/P3-06-api-printing-external-barcode-lookup.md) | API: external barcode lookup | S | opus | xhigh | B4 | todo | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-17](../work-packages/P2-17-external-barcode-lookup-plugins.md) |
+| [P3-04](../work-packages/P3-04-api-stock-reads-stock-entry.md) | API: stock reads & stock entry | M | opus | xhigh | base | done | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-05](../work-packages/P2-05-stock-current-stock-read-models-queries.md), [P2-06](../work-packages/P2-06-stock-history-prices-journals-caches.md), [P2-07](../work-packages/P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-19a](../work-packages/P2-19a-grocycode-parse-format.md) |
+| [P3-05](../work-packages/P3-05-api-stock-bookings-undo-merge-copy.md) | API: stock bookings, undo, merge, copy | M | opus | xhigh | base | done | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-04](../work-packages/P2-04-products-barcodes-integrity-rules-merge-copy.md), [P2-07](../work-packages/P2-07-stock-bookings-i-purchase-add-inventory-edit-ent.md), [P2-08](../work-packages/P2-08-stock-bookings-ii-consume-open-transfer-undo.md), [P2-19a](../work-packages/P2-19a-grocycode-parse-format.md) |
+| [P3-06](../work-packages/P3-06-api-printing-external-barcode-lookup.md) | API: external barcode lookup | S | opus | xhigh | B4 | done | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-17](../work-packages/P2-17-external-barcode-lookup-plugins.md) |
 | [P3-07](../work-packages/P3-07-api-shopping-list.md) | API: shopping list (merged into P2-09) | S | — | — | dropped | abandoned | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
-| [P3-08](../work-packages/P3-08-api-recipes.md) | API: recipes | S | opus | xhigh | B2 | todo | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-11](../work-packages/P2-11-recipes-operations.md) |
-| [P3-09](../work-packages/P3-09-api-chores.md) | API: chores | S | opus | xhigh | B3 | todo | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-13](../work-packages/P2-13-chores.md) |
+| [P3-08](../work-packages/P3-08-api-recipes.md) | API: recipes | S | opus | xhigh | B2 | done | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-11](../work-packages/P2-11-recipes-operations.md) |
+| [P3-09](../work-packages/P3-09-api-chores.md) | API: chores | S | opus | xhigh | B3 | done | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md), [P1-12](../work-packages/P1-12-test-infrastructure-fixture-seeding-parity-helpe.md), [P2-13](../work-packages/P2-13-chores.md) |
 | [P3-10](../work-packages/P3-10-api-batteries-tasks.md) | API: batteries & tasks | S | — | — | dropped | abandoned | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
 | [P3-11](../work-packages/P3-11-api-files.md) | API: files (merged into P2-18) | S | — | — | dropped | abandoned | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
 | [P3-12](../work-packages/P3-12-api-entity-matrix-permission-matrix-contract-cov.md) | API: entity matrix & permission matrix contract coverage | M | — | — | dropped | abandoned | [P1-08](../work-packages/P1-08-api-framework-route-wrapper-errors-cors-body-par.md) |
@@ -43,12 +43,12 @@ Live and done WPs of this phase; arrows come from dependencies (split parents ar
 
 ```mermaid
 flowchart LR
-  P3_02["P3-02<br/>API: generic entity endpoints (/objects)"]
-  P3_04["P3-04<br/>API: stock reads & stock entry"]
-  P3_05["P3-05<br/>API: stock bookings, undo, merge, copy"]
-  P3_06["P3-06<br/>API: external barcode lookup"]
-  P3_08["P3-08<br/>API: recipes"]
-  P3_09["P3-09<br/>API: chores"]
+  P3_02["P3-02<br/>API: generic entity endpoints (/objects)"]:::done
+  P3_04["P3-04<br/>API: stock reads & stock entry"]:::done
+  P3_05["P3-05<br/>API: stock bookings, undo, merge, copy"]:::done
+  P3_06["P3-06<br/>API: external barcode lookup"]:::done
+  P3_08["P3-08<br/>API: recipes"]:::done
+  P3_09["P3-09<br/>API: chores"]:::done
   P1_08 --> P3_02
   P1_12 --> P3_02
   P1_07 --> P3_02
