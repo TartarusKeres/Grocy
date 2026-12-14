@@ -1,6 +1,5 @@
 // Owner WP: P5-09
 // Smoke test of /consume: consume a product (primary action) with Undo, then mark one as opened.
-/* eslint-disable react-hooks/rules-of-hooks -- useFixture/useLogin are Playwright helpers, not React hooks */
 import { expect, test } from "@playwright/test";
 
 import { useFixture, useLogin } from "../helpers/playwright";

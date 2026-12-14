@@ -40,6 +40,7 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 - `web/tests/e2e/product-form.spec.ts` (adopted from P5-06: P5-01 eslint override makes its rules-of-hooks disable directive unused)
 - `web/tests/e2e/products.spec.ts` (adopted from P5-05: P5-01 eslint override makes their rules-of-hooks disable directive unused)
 - `web/tests/e2e/transfer-inventory.spec.ts` (adopted from P5-10: P5-01 eslint override makes their rules-of-hooks disable directive unused)
+- `web/tests/e2e/consume.spec.ts` (adopted from P5-09: P5-01 eslint override makes its rules-of-hooks disable directive unused)
 
 ## Read first
 
