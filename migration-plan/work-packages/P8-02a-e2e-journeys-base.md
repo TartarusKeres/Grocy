@@ -19,6 +19,9 @@ End-to-end confidence for the base version before it goes live.
 ## Owns (exclusive write scope)
 
 - `web/tests/e2e/journeys/base/**`
+- `web/src/components/grocy/product-picker/flows.ts` (adopted from P4-04, P4-10: P8-02a journey found the picker strips flow=shoppinglistitemtostock, breaking purchase from the shopping list)
+- `web/src/components/grocy/product-picker/flows.test.ts` (adopted from P4-04, P4-10: P8-02a journey found the picker strips flow=shoppinglistitemtostock, breaking purchase from the shopping list)
+- `web/src/components/grocy/product-picker/product-picker.tsx` (adopted from P4-04, P4-10: keep non-picker flow params (P8-02a journey: shopping list to purchase))
 
 ## Read first
 

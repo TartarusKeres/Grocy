@@ -52,6 +52,15 @@ describe("product picker flows", () => {
     expect(readPickerFlow(new URLSearchParams("product=7")).productId).toBe(7);
     expect(readPickerFlow(new URLSearchParams("barcode=1")).pendingBarcode).toBeNull();
     expect(withoutFlowParams("/purchase", params)).toBe("/purchase?list=2");
-    expect(withoutFlowParams("/purchase", new URLSearchParams("flow=x"))).toBe("/purchase");
+    expect(
+      withoutFlowParams("/purchase", new URLSearchParams("flow=InplaceNewProductWithName")),
+    ).toBe("/purchase");
+  });
+
+  it("keeps flows that are not the picker's own (shopping list → purchase)", () => {
+    const params = new URLSearchParams("flow=shoppinglistitemtostock&product=21&listitemid=12");
+    expect(withoutFlowParams("/purchase", params)).toBe(
+      "/purchase?flow=shoppinglistitemtostock&product=21&listitemid=12",
+    );
   });
 });

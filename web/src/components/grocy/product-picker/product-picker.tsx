@@ -29,7 +29,6 @@ import { Field, FieldDescription, FieldError, FieldLabel } from "@/components/ui
 import { existsAsProductOrBarcode } from "./api";
 import {
   externalLookupProductUrl,
-  FLOW_PARAMS,
   newProductUrl,
   newProductWithBarcodeUrl,
   readPickerFlow,
@@ -338,7 +337,8 @@ export function ProductPicker<T extends FieldValues>({
     if (focusNext && nextInputSelector) {
       document.querySelector<HTMLElement>(nextInputSelector)?.focus();
     }
-    if (FLOW_PARAMS.some((p) => searchParams.has(p))) {
+    const current = new URLSearchParams(searchParams.toString()).toString();
+    if (origin !== (current ? `${pathname}?${current}` : pathname)) {
       router.replace(origin, { scroll: false });
     }
   }, [
@@ -352,6 +352,7 @@ export function ProductPicker<T extends FieldValues>({
     internal,
     router,
     origin,
+    pathname,
   ]);
 
   function closeDialog() {

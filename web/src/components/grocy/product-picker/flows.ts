@@ -41,10 +41,19 @@ export function readPickerFlow(params: URLSearchParams): PickerFlowState {
   };
 }
 
-/** `pathname?search` without the picker's flow parameters (legacy `RemoveUriParam`). */
+const PICKER_FLOWS: ReadonlySet<string> = new Set(Object.values(FLOW));
+
+/**
+ * `pathname?search` without the picker's flow parameters (legacy `RemoveUriParam` in `FinishFlow`).
+ * `flow` is removed only when it is one of the picker's own workflows: other pages' flows (the
+ * purchase page's `flow=shoppinglistitemtostock`) must survive the picker (P8-02a).
+ */
 export function withoutFlowParams(pathname: string, params: URLSearchParams): string {
   const rest = new URLSearchParams(params);
-  for (const key of FLOW_PARAMS) rest.delete(key);
+  for (const key of FLOW_PARAMS) {
+    if (key === "flow" && !PICKER_FLOWS.has(rest.get("flow") ?? "")) continue;
+    rest.delete(key);
+  }
   const query = rest.toString();
   return query ? `${pathname}?${query}` : pathname;
 }
