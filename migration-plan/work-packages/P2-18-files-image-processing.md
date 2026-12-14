@@ -60,7 +60,23 @@ Merged from [P3-11](P3-11-api-files.md) (ADR-011):
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- `web/src/server/services/files/` (barrel `@/server/services/files`, port of FilesService + FilesApiController helpers): `storagePath(ctx)`, `requireFileGroup`, `decodeFileName` (base64 path segment, IsValidFileName), `getFilePath` (creates the group folder, path stays inside it), `saveFile` (raw stream, never overwrites), `deleteFile` (also `<name>__downscaledto*` for images), `downscaleImage` / `downscaledSize` (gumlet sizing, legacy cache names, sharp), `resolveServedFile(ctx, group, name, searchParams)`, `fileContentType` / `sniffContentType`, `bestFitParam`.
+- `web/src/app/api/files/[group]/[fileName]/route.ts`: PUT (raw body) / GET (`force_serve_as=picture`, `best_fit_height`, `best_fit_width`, `<b64>_<b64 download name>`, cache header, nosniff, sandbox CSP for html/svg) / DELETE. 24 integration tests in `route.int.test.ts` against the edge storage (sizes and names checked on the oracle), unit tests in `storage.test.ts`.
+- `web/src/lib/files.ts` (isomorphic): `FILE_GROUPS`, `isFileGroup`, `isValidFileName`, `encodeFileName` (UTF-8 base64), `fileUrl(group, name, { picture: { width?, height? } | true })`, `cleanFileName`, `randomString`, `uploadFileName`.
+- Product card: picture (`best_fit_width=400`, alt "Picture of <name>") between spoil rate and price history; `ProductDetails.product.picture_file_name`, view `pictureUrl`.
+- Product form: `features/product-form/picture.ts` (`PictureState`, `planPictureSave`, `uploadProductPicture`, `deleteProductPicture`), `components/product-picture.tsx` (`ProductPicture`), `ProductRow.picture_file_name` ('' read as null). Save flow like productform.js: delete first, POST/PUT with `picture_file_name`, then upload.
+- e2e `tests/e2e/product-form.spec.ts`: new "uploads, shows and deletes a product picture"; `useLogin` now only when `GROCY_DISABLE_AUTH` is unset (login page still a P5-01 stub on nextjs-migration). Passed 3/3 with `GROCY_DISABLE_AUTH=1 GROCY_DATAPATH=/tmp/x`.
+
+**Decisions**: `p2-18-files-api` (errors/status as the oracle, content-type sniffing, nosniff + sandbox CSP), `p2-18-downscale-bounds` (gumlet sizes; height-only bound and sizes < 1 no longer crash; sharp encoder; EXIF orientation), `p2-18-product-picture-ui`.
+
+**Deviations**: no demo-mode storage suffix (ADR-011); downscaled bytes differ from GD (sizes match); replacing a product picture keeps the old file, like legacy.
+
+**Tips for dependants**
+- Recipe pictures (P5 recipes pages), user pictures/files: `fileUrl("recipepictures", name, { picture: { width: 400 } })` for display; upload with `fetch(fileUrl(group, name), { method: "PUT", body: file })`, name via `uploadFileName(file.name)`; DELETE the same URL.
+- `<img loading="lazy">` below the fold does not load in Playwright until scrolled into view.
+- Server code that writes into storage (e.g. barcode-lookup picture download) can use `getFilePath(ctx, group, name)`.
+- The rich-text editor has a "Picture" button: in e2e select the file input with `input[type=file]`, not `getByLabel("Picture")`.
 
 ## Work log
 
