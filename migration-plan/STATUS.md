@@ -56,7 +56,7 @@
 | [P2-15](work-packages/P2-15-tasks-equipment.md) | Tasks & equipment | S | — | — | dropped | GATE-1, P1-09, P1-10, P1-12 | abandoned | — | — | 2026-12-12 |
 | [P2-16](work-packages/P2-16-calendar-events-ical.md) | Calendar events & iCal | M | — | — | dropped | GATE-1, P1-09, P1-10, P1-12 | abandoned | — | — | 2026-12-12 |
 | [P2-17](work-packages/P2-17-external-barcode-lookup-plugins.md) | External barcode lookup plugins | M | opus | xhigh | B4 | GATE-1, P1-09, P1-10, P1-12, P2-04 | done | agent-b520 | wp/P2-17-external-barcode-lookup-plugins | 2026-12-13 |
-| [P2-18](work-packages/P2-18-files-image-processing.md) | Files & image processing (+ API, merged P3-11) | L | opus | xhigh | B1 | GATE-1, P1-09, P1-10, P1-12, P1-08, P4-07, P5-06 | in-progress | agent-0cd5 | wp/P2-18-files-image-processing | 2026-12-13 |
+| [P2-18](work-packages/P2-18-files-image-processing.md) | Files & image processing (+ API, merged P3-11) | L | opus | xhigh | B1 | GATE-1, P1-09, P1-10, P1-12, P1-08, P4-07, P5-06 | done | agent-0cd5 | wp/P2-18-files-image-processing | 2026-12-14 |
 | [P2-19](work-packages/P2-19-grocycode-barcode-images.md) | Grocycode & barcode images | M | — | — | — | GATE-1, P1-09, P1-10, P1-12 | split | — | — | 2026-12-12 |
 | [P2-19a](work-packages/P2-19a-grocycode-parse-format.md) | Grocycode parse & format | S | opus | xhigh | base | GATE-1, P1-09, P1-10, P1-12 | done | agent-267a | wp/P2-19a-grocycode-parse-format | 2026-12-13 |
 | [P2-19b](work-packages/P2-19b-grocycode-barcode-images-label-page.md) | Grocycode & barcode images, stock entry label page | M | opus | xhigh | B4 | P2-19a, P4-11, P2-05 | done | agent-55d4 | wp/P2-19b-grocycode-barcode-images-stock | 2026-12-13 |
