@@ -70,3 +70,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-4dd2 · Consume page: consume/open flows, scan mode, specific stock entry, location, recipe, tare weight, undo toasts; loader + logic tests; e2e smoke
+- 2026-12-14 · agent-4dd2 · Consume page: consume/open flows, scan mode, specific stock entry, location, recipe, tare weight, undo toasts; loader + logic tests; e2e smoke
