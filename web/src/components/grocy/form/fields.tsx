@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { cn } from "@/lib/utils";
 
 import { useGrocyFormContext } from "./grocy-form";
 
@@ -334,7 +335,12 @@ function ToggleShell({
   children: ReactNode;
 }) {
   return (
-    <Field orientation="horizontal" data-invalid={error ? true : undefined} className={className}>
+    // Phones: the whole row (label included) is a 40 px touch target (FIX-009 U1).
+    <Field
+      orientation="horizontal"
+      data-invalid={error ? true : undefined}
+      className={cn("max-md:min-h-10 max-md:items-center", className)}
+    >
       {children}
       <FieldContent>
         <FieldLabel htmlFor={id}>{label}</FieldLabel>

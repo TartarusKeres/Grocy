@@ -27,6 +27,15 @@ Make the app comfortable on a phone held in one hand: every control meets the 40
 - `web/src/components/grocy/page-templates/filter-bar.tsx`
 - `web/src/components/grocy/page-templates/page-templates.test.tsx`
 - `web/tests/e2e/mobile-ergonomics.spec.ts`
+- `web/src/components/ui/button.tsx` (adopted from P1-13, FIX-008: FIX-009 U1/U2: phone touch sizes (WP notes: adopt after FIX-008))
+- `web/src/components/grocy/page-templates/overview-page.tsx` (adopted from P4-11, FIX-008: FIX-009 U1/U2: phone touch sizes (WP notes: adopt after FIX-008))
+- `web/src/components/grocy/number-input/number-input.tsx` (adopted from P4-02, FIX-008: FIX-009 U1/U2: phone touch sizes (WP notes: adopt after FIX-008))
+- `web/src/components/ui/input-group.tsx` (adopted from P1-13: FIX-009 U1/U2: phone touch sizes (WP notes: adopt after FIX-008))
+- `web/src/components/grocy/rich-text/rich-text-editor.tsx` (adopted from P4-09: FIX-009 U1: 40 px phone touch targets on stock overview / purchase / product form)
+- `web/src/features/stock-overview/components/stock-overview.tsx` (adopted from P5-07: FIX-009 U1: 40 px phone touch targets on stock overview / purchase / product form)
+- `web/src/components/layout/top-bar.tsx` (adopted from P1-13: FIX-009 U1: 40 px phone touch targets on stock overview / purchase / product form)
+- `web/src/components/grocy/product-picker/product-combobox.tsx` (adopted from P4-04, P4-10: FIX-009 U1: picker clear/open buttons 32 px on phones)
+- `migration-plan/architecture/ui-guidelines.md` (adopted from P4-11: FIX-009: phone touch targets and filter pattern)
 
 ## Read first
 

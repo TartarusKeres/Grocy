@@ -14,7 +14,7 @@ import { BookingPage, showBookingToast } from "./booking-page";
 import { DetailPage } from "./detail-page";
 import { EditFooter, EditPage, EditSection } from "./edit-page";
 import { EmptyState } from "./empty-state";
-import { FilterBar, SearchFilter, SwitchFilter } from "./filter-bar";
+import { FilterBar, SearchFilter, SelectFilter, SwitchFilter } from "./filter-bar";
 import { JournalPage, JournalPager, useJournalUndo } from "./journal-page";
 import { ListPage } from "./list-page";
 import { OverviewPage, StatusSummary } from "./overview-page";
@@ -97,6 +97,50 @@ describe("ListPage", () => {
     await user.click(screen.getByRole("button", { name: "Clear filter" }));
     expect(onClear).toHaveBeenCalled();
     expect(screen.getByText("No locations yet")).toBeTruthy();
+  });
+});
+
+describe("FilterBar", () => {
+  const options = [{ value: "2", label: "Fridge" }];
+
+  it("folds the filters behind a phone Filter button counting the active ones", async () => {
+    const user = userEvent.setup();
+    render(
+      <FilterBar onClear={() => {}}>
+        <SearchFilter value="" onChange={() => {}} />
+        <>
+          <SelectFilter label="Location" value="2" onChange={() => {}} options={options} />
+          <SelectFilter label="Product group" value="" onChange={() => {}} options={options} />
+        </>
+        <SwitchFilter label="Show disabled" checked onChange={() => {}} />
+      </FilterBar>,
+    );
+    const bar = screen.getByRole("group", { name: "Filters" });
+    const toggle = within(bar).getByRole("button", { name: "Filter 2 active" });
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(bar).toHaveAttribute("data-expanded", "false");
+    // The search is marked to stay visible while folded (CSS hides the other children).
+    expect(screen.getByLabelText("Search").closest("[data-filter=search]")).not.toBeNull();
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+    expect(bar).toHaveAttribute("data-expanded", "true");
+  });
+
+  it("has no Filter button when only a search is there, and honours activeCount", () => {
+    const { unmount } = render(
+      <FilterBar onClear={() => {}}>
+        <SearchFilter value="x" onChange={() => {}} />
+      </FilterBar>,
+    );
+    expect(screen.queryByRole("button", { name: /^Filter/ })).toBeNull();
+    expect(screen.getByRole("button", { name: "Clear filter" })).toBeInTheDocument();
+    unmount();
+    render(
+      <FilterBar activeCount={3}>
+        <div>Date range</div>
+      </FilterBar>,
+    );
+    expect(screen.getByRole("button", { name: "Filter 3 active" })).toBeInTheDocument();
   });
 });
 

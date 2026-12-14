@@ -243,7 +243,7 @@ function Toolbar({
               .setHeading({ level: level as (typeof HEADINGS)[number] })
               .run();
         }}
-        className="h-7 rounded-md border border-input bg-background px-1 text-xs disabled:opacity-50"
+        className="h-7 rounded-md border border-input bg-background px-1 text-xs disabled:opacity-50 max-md:h-10"
       >
         <option value={0}>Paragraph</option>
         {HEADINGS.map((level) => (
@@ -391,6 +391,7 @@ function ToolToggle({
   return (
     <Toggle
       size="sm"
+      className="max-md:size-10"
       aria-label={label}
       title={label}
       pressed={pressed ?? false}

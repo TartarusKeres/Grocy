@@ -75,7 +75,7 @@ function buildColumns(
       cell: (row) => (
         <button
           type="button"
-          className="text-left hover:underline"
+          className="text-left hover:underline max-md:min-h-10"
           onClick={() => openCard(row.product_id)}
         >
           {row.product_name}
@@ -198,7 +198,7 @@ function buildColumns(
         row.parent_product_id !== null ? (
           <button
             type="button"
-            className="text-left hover:underline"
+            className="text-left hover:underline max-md:min-h-10"
             onClick={() => openCard(row.parent_product_id!)}
           >
             {row.parent_product_name}

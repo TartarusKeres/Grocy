@@ -95,7 +95,8 @@ The calendar event colours come from the user settings (`calendar_color_*`).
 ## Responsive behaviour
 
 - **Tables.** On screens below `md`, the DataTable switches to a card list, with the primary columns as card title and subtitle and the actions in a menu. Column choice is per table via the `mobilePriority` column meta.
-- **Touch targets.** At least 40 px.
+- **Touch targets.** At least 40 px below `md`. The shared controls (Button, Input, Select, InputGroup/NumberInput, Checkbox/Radio hit areas) do it with `max-md:` classes, so desktop density and caller size overrides stay; custom controls add `max-md:min-h-10` (or `max-md:size-10` for icon buttons). Clear/open/step buttons inside a field: 32 px hit area. Checkbox/radio rows: the label is clickable and the row 40 px high. `tests/e2e/mobile-ergonomics.spec.ts` checks stock overview, purchase and product form at 390×844.
+- **Filters on phones.** Below `md` the FilterBar shows only the search plus a "Filter" button with the number of active filters (legacy filter toggle); the other filters and "Clear filter" unfold from it. Counted automatically from direct `SelectFilter`/`SwitchFilter` children, else pass `activeCount`. StatusSummary chips form one horizontally scrollable row.
 - **Mobile numeric input.** Number inputs use `inputMode="decimal"`. Due-date fields use a numeric keypad when `FEATURE_FLAG_STOCK_BEST_BEFORE_DATE_FIELD_NUMBER_PAD` is on.
 
 ## Content and wording

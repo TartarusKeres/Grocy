@@ -185,7 +185,7 @@ export function TopBar({ settings, userMenu, userDisplayName }: TopBarProps) {
   return (
     <header className="sticky top-0 z-20 flex h-14 shrink-0 items-center gap-2 border-b bg-background/95 px-4 backdrop-blur supports-backdrop-filter:bg-background/80 lg:px-6">
       <SidebarTrigger className="-ml-1 size-9" aria-label="Toggle navigation" />
-      <Link href="/" className="lg:hidden" aria-label="Grocy home">
+      <Link href="/" className="flex min-h-10 items-center lg:hidden" aria-label="Grocy home">
         <Image src={logoSvg} alt="Grocy" width={91} height={24} className="dark:brightness-150" />
       </Link>
       <HeaderClockSlot />

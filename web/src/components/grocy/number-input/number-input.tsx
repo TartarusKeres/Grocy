@@ -179,6 +179,7 @@ export function NumberInput({
         {/* Not in the tab order, like legacy: the keyboard uses ArrowUp/ArrowDown. */}
         <InputGroupButton
           size="icon-xs"
+          className="max-md:size-8"
           tabIndex={-1}
           aria-label="Increase"
           disabled={disabled || readOnly}
@@ -188,6 +189,7 @@ export function NumberInput({
         </InputGroupButton>
         <InputGroupButton
           size="icon-xs"
+          className="max-md:size-8"
           tabIndex={-1}
           aria-label="Decrease"
           disabled={disabled || readOnly}

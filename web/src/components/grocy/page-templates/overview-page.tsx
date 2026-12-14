@@ -89,7 +89,8 @@ export function StatusSummary({
       role="group"
       aria-label={label}
       data-slot="status-summary"
-      className="flex flex-wrap gap-2"
+      // Phones: one horizontally scrollable row of left-aligned chips (FIX-009 U2/U3).
+      className="flex gap-2 max-md:-mx-4 max-md:overflow-x-auto max-md:px-4 max-md:pb-1 md:flex-wrap"
     >
       {visible.map((item) => {
         const active = value === item.id;
@@ -100,7 +101,7 @@ export function StatusSummary({
             aria-pressed={active}
             onClick={() => onChange(active ? null : item.id)}
             className={cn(
-              "inline-flex min-h-10 items-center gap-2 rounded-full border px-3 text-sm transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
+              "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full border px-3 text-left text-sm whitespace-nowrap transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
               active && "border-foreground/40 bg-muted font-medium",
             )}
           >

@@ -132,7 +132,7 @@ export function EntityCombobox({
         aria-activedescendant={activeOption ? `${listId}-${activeOption.id}` : undefined}
         disabled={disabled}
         value={text}
-        className="pr-14"
+        className="pr-14 max-md:pr-[4.5rem]"
         onChange={(e) => {
           setDraft(e.target.value);
           setOpen(true);
@@ -152,7 +152,7 @@ export function EntityCombobox({
             type="button"
             tabIndex={-1}
             aria-label={clearLabel}
-            className="rounded p-0.5 text-muted-foreground hover:text-foreground"
+            className="inline-flex items-center justify-center rounded p-0.5 text-muted-foreground hover:text-foreground max-md:size-8"
             onMouseDown={(e) => e.preventDefault()}
             onClick={() => pick(null)}
           >
@@ -164,7 +164,7 @@ export function EntityCombobox({
           tabIndex={-1}
           aria-hidden
           disabled={disabled}
-          className="rounded p-0.5 text-muted-foreground hover:text-foreground"
+          className="inline-flex items-center justify-center rounded p-0.5 text-muted-foreground hover:text-foreground max-md:size-8"
           onMouseDown={(e) => e.preventDefault()}
           onClick={() => {
             setOpen((o) => !o);
