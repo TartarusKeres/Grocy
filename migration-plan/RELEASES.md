@@ -27,7 +27,7 @@ Generated from STATUS.md by `mp graph`.
 <!-- mp:generated:start (do not edit by hand; run `mp graph`) -->
 ### Base version
 
-3 of 57 WPs left (S 1 · M 2 · L 0; opus 3).
+2 of 58 WPs left (S 1 · M 1 · L 0; opus 2).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -84,12 +84,13 @@ Generated from STATUS.md by `mp graph`.
 | [P5-12](work-packages/P5-12-pages-shopping-list-list-form-item-form-settings.md) | Pages: shopping list, list form, item form, settings | L | opus | xhigh | done |
 | [P7-03](work-packages/P7-03-docker-compose-backups-upgrades.md) | Docker, compose & backups | M | opus | xhigh | done |
 | [P7-04a](work-packages/P7-04a-deployment-guide-base.md) | Deployment guide (base version) | S | opus | xhigh | done |
-| [P8-02a](work-packages/P8-02a-e2e-journeys-base.md) | E2E journeys: base version | M | opus | xhigh | in-progress |
-| [P8-04a](work-packages/P8-04a-security-smoke-review-base.md) | Security smoke review: base version | M | opus | xhigh | todo |
+| [P8-02a](work-packages/P8-02a-e2e-journeys-base.md) | E2E journeys: base version | M | opus | xhigh | done |
+| [P8-04a](work-packages/P8-04a-security-smoke-review-base.md) | Security smoke review: base version | M | opus | xhigh | in-progress |
 | [GATE-BASE](work-packages/GATE-BASE-human-go-no-go-base-version.md) | Human go/no-go: base version live | S | human | — | todo |
 | [FIX-001](work-packages/FIX-001-verify-base-ui-capture-notes.md) | Verify base UI capture notes against the runner | M | sonnet | medium | done |
 | [FIX-002](work-packages/FIX-002-toolchain-follow-ups.md) | Toolchain follow-ups: API type generation scripts, harness CI | S | opus | xhigh | done |
-| [FIX-004](work-packages/FIX-004-docker-image-version-json-changelog.md) | Ship version.json and changelog/ in the Docker image | S | opus | xhigh | todo |
+| [FIX-004](work-packages/FIX-004-docker-image-version-json-changelog.md) | Ship version.json and changelog/ in the Docker image | S | opus | xhigh | done |
+| [FIX-005](work-packages/FIX-005-standalone-traces-whole-project.md) | Stop next build tracing the whole project into the standalone output | S | opus | xhigh | todo |
 
 ### B1 · Files & pictures
 

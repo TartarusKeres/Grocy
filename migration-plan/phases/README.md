@@ -46,9 +46,9 @@ Upgrades do not wait for GATE-BASE technically (only dependencies gate a WP), bu
 <!-- mp:generated:start (do not edit by hand; run `mp graph`) -->
 Longest remaining dependency chain, weighted by size. Staff these first; `mp ready` already ranks them first.
 
-**Base version:** `P8-02a` → `GATE-BASE`  (weight 3; S=1, M=2, L=3, gates=1)
+**Base version:** `P8-04a` → `GATE-BASE`  (weight 3; S=1, M=2, L=3, gates=1)
 
-**Everything remaining:** `P8-02a` → `P8-02b` → `GATE-2` → `P8-06`  (weight 8; S=1, M=2, L=3, gates=1)
+**Everything remaining:** `P5-14` → `P8-02b` → `GATE-2` → `P8-06`  (weight 8; S=1, M=2, L=3, gates=1)
 <!-- mp:generated:end -->
 
 ## Waves (earliest possible start, assuming unlimited agents)
@@ -60,14 +60,14 @@ Earliest possible start of each remaining WP, assuming unlimited agents. Wave 0 
 
 | Wave | Ready WPs (earliest, unlimited agents) |
 |---|---|
-| 0 | FIX-004, P8-02a, P8-04a |
+| 0 | FIX-005, P8-04a |
 | 1 | GATE-BASE |
 
 **Everything remaining**
 
 | Wave | Ready WPs (earliest, unlimited agents) |
 |---|---|
-| 0 | FIX-003, FIX-004, P5-14, P8-02a, P8-04a |
+| 0 | FIX-003, FIX-005, P5-14, P8-04a |
 | 1 | GATE-BASE, P8-02b, P8-04b, P8-05 |
 | 2 | GATE-2 |
 | 3 | P8-06 |
