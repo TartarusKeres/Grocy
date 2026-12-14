@@ -63,4 +63,18 @@ Make the app comfortable on a phone held in one hand: every control meets the 40
 
 ## Handoff notes
 
+**What exists**
+- Phone touch targets (U1) below `md`, via `max-md:` classes so desktop sizes and callers' `h-*` overrides are unchanged: Button (default/sm/lg h-10, icon/icon-sm/icon-lg size-10; xs/icon-xs untouched), Input, SelectTrigger, InputGroup (so NumberInput) 40 px; Checkbox/RadioGroupItem 40×40 hit area (`::after`); CheckboxField/SwitchField rows `min-h-10`; EntityCombobox/ProductCombobox clear/open buttons and NumberInput steppers 32 px. Also adopted: top-bar logo link, rich-text toolbar (Toggle + "Text style" select), stock overview product-name buttons.
+- FilterBar (U2): below `md` only the `SearchFilter` (`data-filter="search"`) and a "Filter" toggle (`data-slot="filter-toggle"`, `aria-expanded`, badge "N active") show; other children and "Clear filter" unfold from it. Active count = direct `SelectFilter` (value ≠ "") + `SwitchFilter` (checked) children, fragments included; `activeCount` prop overrides (exported `countActiveFilters`). A bar with only a search has no toggle. md+ unchanged.
+- StatusSummary (U2/U3): one horizontally scrollable, left-aligned, non-wrapping chip row on phones; wraps as before from md.
+- e2e `web/tests/e2e/mobile-ergonomics.spec.ts` (390×844, touch): no interactive element under 40 px on /stockoverview, /purchase, /product/new (checkbox/radio by row or hit area; buttons inside pickers/input groups ≥ 32 px; sr-only and aria-hidden native inputs skipped); first stock row in view; filter fold + count. Unit tests for FilterBar in page-templates.test.tsx.
+- ui-guidelines.md "Responsive behaviour": touch-target and phone-filter lines.
+
+**Checks**
+- a11y.spec (2 runs), stock-overview, purchase, consume, product-form specs pass. shell.spec fails 5/9 with real login on, as before this WP (known: it calls no useLogin).
+
+**Tips for dependants**
+- Custom interactive elements on phone pages: add `max-md:min-h-10` (`max-md:size-10` for icon buttons). Reuse `smallTargets()` from mobile-ergonomics.spec to check another page.
+- spendings-report passes DatePickers in its FilterBar: they are not counted; pass `activeCount` there if the badge should include dates.
+
 ## Work log
