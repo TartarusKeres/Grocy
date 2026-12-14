@@ -79,4 +79,23 @@ Remove every serious axe finding and the lost-focus problem found by P8-05, then
 
 ## Handoff notes
 
+**What exists**
+- Serious axe findings from the UX review (A1–A7) are fixed; `web/tests/e2e/a11y.spec.ts` now fails on `critical` and `serious` (both runs green, ~5.6 min).
+- Focus return: `captureFocusReturn()` in `web/src/components/providers/focus-return.ts`. Call it when a dialog opens; the returned `restore()` refocuses the opener (the menu button when a menu item opened it). If the opener disappears later (deleted row) focus moves to the same control in the next/previous row, else to the page primary action (`[data-primary-action]`, set by `PageActionButton`). Wired into the confirm service (`onCloseAutoFocus`) and EditPage dialog mode (`onOpenAutoFocus`/`onCloseAutoFocus`). Tests: `confirm-dialog.test.tsx`, `page-templates/edit-page.test.tsx`.
+- Tokens: `--warning-text` / `text-warning-text` (amber for text, both themes); `warning` stays for dots and fills. Button variants: `destructive` is now solid (`bg-destructive text-destructive-foreground`), new `success` variant. Scan mode buttons (purchase, consume) use `outline` (off) / `success` (on).
+- DataTable column option `headerHidden` (visually hidden header text, also on mobile cards); used for the QU conversions resolved sentence column ("Conversion").
+- StatusSummary chips: no `aria-label`, the visible "3 due soon" is the name. Meal plan cells: no `aria-label`, `aria-describedby` points at the section and day headers; corner header has hidden "Section"; day dropdown trigger 28 px; today's summary `text-foreground/80`.
+- Location content sheet: table wrapped in a focusable `role="region"`. DetailPage: sr-only h1 below lg while a detail is open. Chore card: h2 name, only when a chore is chosen. Changelog: release summary is an h2, markdown h1/h2 render as h3. Label page: sr-only h1. NumberInput: disabled fields no longer dim the unit label. About footer links underlined.
+
+**Decisions**
+- `fix-008-modal-menus-aria-hidden`: keep modal dropdown menus, accept axe `aria-hidden-focus` while a menu is open (A8).
+
+**Deviations**
+- Changelog: instead of shifting every markdown heading down a level, the release header became an h2 and markdown h1/h2 map to h3 (h3 stays): the outline is h1 → h2 → h3 with no skip.
+
+**Tips for dependants**
+- Meal plan e2e: cells have no accessible name now; locate them by `[data-section-id] [role="gridcell"][data-date]` (meal-plan.spec, upgrade-journeys.spec updated).
+- New dialogs opened programmatically (no Radix Trigger): use `captureFocusReturn()` the same way.
+- Colour for warning text: `text-warning-text`, never `text-warning`.
+
 ## Work log
