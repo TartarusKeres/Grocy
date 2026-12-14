@@ -186,6 +186,19 @@ describe("ProductCard", () => {
     expect(chart.getAttribute("data-series")).toContain("Shop A|Unknown store");
   });
 
+  it("shows the downscaled product picture (legacy best_fit_width=400)", async () => {
+    get.mockImplementation(() =>
+      Promise.resolve({
+        data: { ...details, product: { ...details.product, picture_file_name: "tomatoes.jpg" } },
+      }),
+    );
+    render(wrap(<ProductCard productId={7} formatOptions={opts} now={now} />));
+    const picture = await screen.findByRole("img", { name: "Picture of Milk" });
+    expect(picture.getAttribute("src")).toBe(
+      "/api/files/productpictures/dG9tYXRvZXMuanBn?force_serve_as=picture&best_fit_width=400",
+    );
+  });
+
   it("toggles the description", async () => {
     const user = userEvent.setup();
     render(wrap(<ProductCard productId={7} formatOptions={opts} now={now} />));
@@ -219,6 +232,7 @@ describe("ProductCard", () => {
     expect(screen.queryByRole("link", { name: "Add to shopping list" })).toBeNull();
     expect(screen.queryByText("Price history")).toBeNull();
     expect(get).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("img", { name: /^Picture of/ })).toBeNull();
   });
 
   it("shows the empty price history hint and API errors", async () => {

@@ -240,6 +240,18 @@ function CardBody({
         {bestBeforeTracking ? <Row label="Average shelf life">{view.averageShelfLife}</Row> : null}
         <Row label="Spoil rate">{view.spoilRate}</Row>
       </dl>
+      {view.pictureUrl ? (
+        <p className="mx-auto mt-3 w-3/4">
+          {/* Legacy #productcard-product-picture; a plain img: the API serves the downscaled copy. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={view.pictureUrl}
+            alt={`Picture of ${view.name}`}
+            loading="lazy"
+            className="h-auto max-w-full rounded-md border p-1"
+          />
+        </p>
+      ) : null}
       {priceTracking ? (
         <PriceHistory productId={view.productId} details={details} formatOptions={formatOptions} />
       ) : null}

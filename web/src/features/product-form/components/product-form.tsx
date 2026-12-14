@@ -3,11 +3,11 @@
 
 /**
  * The product form (`/product/{id}`, `/product/new`): port of `views/productform.blade.php` and
- * `public/viewjs/productform.js`. ADR-011 / scope: no userfields, no label printer fields, no
- * picture upload (P2-18, release B1) and no external barcode lookup (release B4).
+ * `public/viewjs/productform.js`. ADR-011 / scope: no userfields, no label printer fields and no
+ * external barcode lookup (release B4). The picture section is P2-18's.
  */
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useWatch } from "react-hook-form";
 import { z } from "zod";
 
@@ -41,7 +41,15 @@ import {
   unitsAfterStockChange,
   type ProductFormValues,
 } from "../values";
+import {
+  NO_PICTURE_CHANGE,
+  deleteProductPicture,
+  planPictureSave,
+  uploadProductPicture,
+  type PictureState,
+} from "../picture";
 import { RadioChoiceField, RichTextField } from "./form-controls";
+import { ProductPicture } from "./product-picture";
 import { ProductSubTables } from "./product-sub-tables";
 
 type ObjectBody = paths["/objects/{entity}"]["post"]["requestBody"]["content"]["application/json"];
@@ -100,6 +108,7 @@ export function ProductForm({ data, query }: ProductFormProps) {
   const schema = useMemo(() => buildSchema(flags.locationTracking), [flags.locationTracking]);
   const form = useGrocyForm<ProductFormValues>({ schema, defaultValues: defaults });
   const { control, setValue, getValues } = form;
+  const [picture, setPicture] = useState<PictureState>(NO_PICTURE_CHANGE);
 
   // Changing the stock unit moves the other units along (legacy `#qu_id_stock` change).
   const quIdStock = useWatch({ control, name: "qu_id_stock" });
@@ -142,7 +151,14 @@ export function ProductForm({ data, query }: ProductFormProps) {
   const hideReturn = query.flow !== null || query.returnto !== null;
 
   async function onSubmit(values: ProductFormValues, { action }: { action: string }) {
-    const body = toRequestBody(values, { flags, parentDisabled, minStockDisabled });
+    const body: Record<string, unknown> = toRequestBody(values, {
+      flags,
+      parentDisabled,
+      minStockDisabled,
+    });
+    const pictures = planPictureSave(picture, product?.picture_file_name ?? null, isEdit);
+    if (pictures.pictureFileName !== undefined) body.picture_file_name = pictures.pictureFileName;
+    if (pictures.deleteFileName) await deleteProductPicture(fetch, pictures.deleteFileName);
     let id: number;
     if (product) {
       await api.PUT("/objects/{entity}/{objectId}", {
@@ -157,6 +173,10 @@ export function ProductForm({ data, query }: ProductFormProps) {
       });
       id = Number((created as { created_object_id?: unknown } | undefined)?.created_object_id);
     }
+    if (pictures.upload && pictures.pictureFileName) {
+      await uploadProductPicture(fetch, pictures.pictureFileName, pictures.upload);
+    }
+    setPicture(NO_PICTURE_CHANGE);
     form.reset(values);
     const target = redirectAfterSave(saveAction(action, isEdit), id, values.name, query);
     if (target === "close") {
@@ -469,7 +489,12 @@ export function ProductForm({ data, query }: ProductFormProps) {
       </GrocyForm>
 
       {product ? <ProductSubTables data={data} product={product} /> : null}
-      {/* Extension point (P2-18, release B1): the "Picture" section (upload, current picture, delete). */}
+      <ProductPicture
+        currentFileName={product?.picture_file_name ?? null}
+        isEdit={isEdit}
+        value={picture}
+        onChange={setPicture}
+      />
     </EditPage>
   );
 }

@@ -4,6 +4,7 @@
  * into display strings. Port of `Grocy.Components.ProductCard.Refresh`
  * (`public/viewjs/components/productcard.js`).
  */
+import { fileUrl } from "@/lib/files";
 import type { LinePoint, LineSeries } from "@/components/grocy/charts";
 import {
   formatCurrency,
@@ -29,6 +30,7 @@ export interface ProductDetails {
     readonly id: number;
     readonly description?: string | null;
     readonly no_own_stock?: number | string | null;
+    readonly picture_file_name?: string | null;
   };
   readonly quantity_unit_stock?: NamedRow | null;
   readonly quantity_unit_price?: NamedRow | null;
@@ -81,6 +83,8 @@ export interface ProductCardView {
   readonly averagePrice: PriceText;
   readonly averageShelfLife: string;
   readonly spoilRate: string;
+  /** Downscaled picture URL (legacy `best_fit_width=400`), or `null` without a picture. */
+  readonly pictureUrl: string | null;
 }
 
 const num = (v: number | string | null | undefined): number => toNumberOrNull(v) ?? 0;
@@ -154,6 +158,9 @@ export function buildProductCardView(
     averagePrice: priceText(details.avg_price, factor, details, opts),
     averageShelfLife: averageShelfLifeText(details.average_shelf_life_days),
     spoilRate: spoilRateText(details.spoil_rate_percent),
+    pictureUrl: details.product.picture_file_name
+      ? fileUrl("productpictures", details.product.picture_file_name, { picture: { width: 400 } })
+      : null,
   };
 }
 

@@ -72,10 +72,26 @@ describe("GET /api/files/{group}/{fileName}", () => {
   // Sizes and cached names observed on the legacy oracle (edge).
   it.each([
     ["?force_serve_as=picture&best_fit_width=400", "400x267", "tomatoes__downscaledtoautox400.jpg"],
-    ["?force_serve_as=picture&best_fit_width=32&best_fit_height=32", "32x21", "tomatoes__downscaledto32x32.jpg"],
-    ["?force_serve_as=picture&best_fit_width=600&best_fit_height=100", "150x100", "tomatoes__downscaledto100x600.jpg"],
-    ["?force_serve_as=picture&best_fit_width=1000", "480x320", "tomatoes__downscaledtoautox1000.jpg"],
-    ["?force_serve_as=picture&best_fit_width=abc", "480x320", "tomatoes__downscaledtoautoxauto.jpg"],
+    [
+      "?force_serve_as=picture&best_fit_width=32&best_fit_height=32",
+      "32x21",
+      "tomatoes__downscaledto32x32.jpg",
+    ],
+    [
+      "?force_serve_as=picture&best_fit_width=600&best_fit_height=100",
+      "150x100",
+      "tomatoes__downscaledto100x600.jpg",
+    ],
+    [
+      "?force_serve_as=picture&best_fit_width=1000",
+      "480x320",
+      "tomatoes__downscaledtoautox1000.jpg",
+    ],
+    [
+      "?force_serve_as=picture&best_fit_width=abc",
+      "480x320",
+      "tomatoes__downscaledtoautoxauto.jpg",
+    ],
   ])("downscales %s", async (query, expected, cached) => {
     const res = await call(GET, "productpictures", b64("tomatoes.jpg"), { query });
     expect(res.status).toBe(200);
@@ -110,7 +126,9 @@ describe("GET /api/files/{group}/{fileName}", () => {
   });
 
   it("sandboxes active content", async () => {
-    await call(PUT, "userfiles", b64("x.svg"), { body: "<svg xmlns='http://www.w3.org/2000/svg'/>" });
+    await call(PUT, "userfiles", b64("x.svg"), {
+      body: "<svg xmlns='http://www.w3.org/2000/svg'/>",
+    });
     const res = await call(GET, "userfiles", b64("x.svg"));
     expect(res.headers.get("content-type")).toBe("image/svg+xml");
     expect(res.headers.get("content-security-policy")).toContain("sandbox");

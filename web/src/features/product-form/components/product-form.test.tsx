@@ -158,6 +158,28 @@ describe("ProductForm (create)", () => {
     await waitFor(() => expect(router.push).toHaveBeenCalledWith("/product/42"));
   });
 
+  it("uploads a chosen picture after creating the product", async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 204 })));
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    renderForm(data());
+    expect(screen.getByText("No picture available")).toBeTruthy();
+    await user.type(screen.getByLabelText("Name"), "Kiwi");
+    const file = new File(["x"], "My Kiwi.png", { type: "image/png" });
+    await user.upload(screen.getByLabelText("Picture"), file);
+    expect(screen.getByTestId("product-picture-label").textContent).toBe("My Kiwi.png");
+    await user.click(screen.getByRole("button", { name: "Save & continue" }));
+    await waitFor(() => expect(router.push).toHaveBeenCalledWith("/product/42"));
+    const [, init] = api.POST.mock.calls[0] as [string, { body: Record<string, unknown> }];
+    const name = init.body.picture_file_name as string;
+    expect(name).toMatch(/^[0-9a-z]+mykiwi\.png$/);
+    expect(fetchMock).toHaveBeenCalledWith(
+      `/api/files/productpictures/${btoa(name)}`,
+      expect.objectContaining({ method: "PUT", body: file }),
+    );
+    vi.unstubAllGlobals();
+  });
+
   it("returns to the caller with the new name in the in-place flow", async () => {
     const user = userEvent.setup();
     renderForm(data(), {
@@ -205,6 +227,7 @@ const product: ProductRow = {
   should_not_be_frozen: 0,
   treat_opened_as_out_of_stock: 0,
   no_own_stock: 0,
+  picture_file_name: null,
   default_consume_location_id: null,
   move_on_open: 0,
   disable_open: 0,
@@ -243,6 +266,28 @@ describe("ProductForm (edit)", () => {
     expect(init.body).not.toHaveProperty("tare_weight");
     expect(init.body).toMatchObject({ name: "Gouda", due_type: 2, parent_product_id: 5 });
     await waitFor(() => expect(router.push).toHaveBeenCalledWith("/products?product=7"));
+  });
+
+  it("shows the current picture and deletes it on save", async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(new Response(null, { status: 204 })));
+    vi.stubGlobal("fetch", fetchMock);
+    const user = userEvent.setup();
+    renderForm(data({ ...edit(), product: { ...product, picture_file_name: "a.jpg" } }));
+    expect(screen.getByRole("img", { name: "Current picture" }).getAttribute("src")).toBe(
+      "/api/files/productpictures/YS5qcGc=?force_serve_as=picture&best_fit_width=400",
+    );
+    await user.click(screen.getByRole("button", { name: "Delete picture" }));
+    expect(screen.getByText("The current picture will be deleted on save")).toBeTruthy();
+    expect(screen.queryByRole("img", { name: "Current picture" })).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Save & return to products" }));
+    await waitFor(() => expect(api.PUT).toHaveBeenCalledTimes(1));
+    const [, init] = api.PUT.mock.calls[0] as [string, { body: Record<string, unknown> }];
+    expect(init.body.picture_file_name).toBeNull();
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/files/productpictures/YS5qcGc=",
+      expect.objectContaining({ method: "DELETE" }),
+    );
+    vi.unstubAllGlobals();
   });
 
   it("lists barcodes and conversions with the legacy meaning text", () => {

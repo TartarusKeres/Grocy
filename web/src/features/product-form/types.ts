@@ -33,6 +33,8 @@ export interface ProductRow {
   readonly should_not_be_frozen: number;
   readonly treat_opened_as_out_of_stock: number;
   readonly no_own_stock: number;
+  /** Stored name in `productpictures` (P2-18), `null` without a picture. */
+  readonly picture_file_name: string | null;
   readonly default_consume_location_id: number | null;
   readonly move_on_open: number;
   readonly disable_open: number;

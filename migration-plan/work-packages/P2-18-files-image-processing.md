@@ -33,6 +33,9 @@ Merged from [P3-11](P3-11-api-files.md) (ADR-011):
 - `web/src/app/api/files/[group]/[fileName]/route.ts`
 - `web/src/components/grocy/cards/product-card/**` (handover after P4-07, ADR-011)
 - `web/src/features/product-form/**` (handover after P5-06, ADR-011)
+- `web/src/lib/files.ts` (adopted from nobody: shared file name/URL helpers for the files API and UI (P2-18))
+- `web/src/app/api/files/[group]/[fileName]/route.int.test.ts` (adopted from nobody: test next to owned route)
+- `web/tests/e2e/product-form.spec.ts` (adopted from P5-06: picture upload smoke test (P2-18 handover of product form))
 
 ## Read first
 

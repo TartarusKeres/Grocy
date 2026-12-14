@@ -106,6 +106,7 @@ export function toProductRow(row: Row): ProductRow {
     should_not_be_frozen: num(row.should_not_be_frozen),
     treat_opened_as_out_of_stock: num(row.treat_opened_as_out_of_stock),
     no_own_stock: num(row.no_own_stock),
+    picture_file_name: strOrNull(row.picture_file_name) || null,
     default_consume_location_id: numOrNull(row.default_consume_location_id),
     move_on_open: num(row.move_on_open),
     disable_open: num(row.disable_open),

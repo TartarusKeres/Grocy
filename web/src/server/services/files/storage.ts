@@ -172,7 +172,11 @@ export interface Size {
  * `resizeToBestFit(null, h)` for a height-only bound and crashed; here it resizes to the height
  * (decision `p2-18-downscale-bounds`). PHP's int conversion of a fractional size truncates.
  */
-export function downscaledSize(source: Size, maxHeight: number | null, maxWidth: number | null): Size {
+export function downscaledSize(
+  source: Size,
+  maxHeight: number | null,
+  maxWidth: number | null,
+): Size {
   const { width: sw, height: sh } = source;
   const resize = (width: number, height: number): Size =>
     width > sw || height > sh ? source : { width: Math.trunc(width), height: Math.trunc(height) };

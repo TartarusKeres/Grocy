@@ -68,6 +68,7 @@ const product: ProductRow = {
   should_not_be_frozen: 1,
   treat_opened_as_out_of_stock: 1,
   no_own_stock: 0,
+  picture_file_name: null,
   default_consume_location_id: null,
   move_on_open: 0,
   disable_open: 0,

@@ -60,7 +60,10 @@ export const { PUT, GET, DELETE, OPTIONS } = apiRoute({
         );
         response.headers.set("X-Content-Type-Options", "nosniff");
         if (ACTIVE_CONTENT.has(contentType)) {
-          response.headers.set("Content-Security-Policy", "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:");
+          response.headers.set(
+            "Content-Security-Policy",
+            "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:",
+          );
         }
         return response;
       } catch (error) {
