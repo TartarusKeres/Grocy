@@ -44,4 +44,17 @@
 
 ## Handoff notes
 
+**What exists:** `web/src/server/services/system/info.ts`: the three fs calls (`readFile` of `version.json`, `readdir` and `readFile` of `changelog/`) carry `/* turbopackIgnore: true */`. Behaviour unchanged; the files still come from `GROCY_APP_ROOT` at runtime.
+
+**Result:** `next build` no longer prints "Dynamic filesystem access causes tracing of the whole project" (no warnings at all). `.next/standalone` 96 MB → 79 MB locally; it no longer holds docs/, i18n-pending/, configs, tests/ or most of src/.
+
+**Deviation:** 18 src files (`src/server/config/*`, `src/features/master-data/*`, `log-missing-localization/route.ts`, ~176 KB) and `tsconfig.json` are still traced, via middleware and instrumentation traces, not info.ts. `outputFileTracingExcludes` did not remove them. Accepted; decision `fix-005-leftover-traced-src`.
+
+**Verification (sandbox, 2026-12-14):**
+- Docker build (FIX-004 recipe, `--build-context app-root=..`): before (origin/nextjs-migration) `/app` 96 MB, 789 files in `/app/src`, image 563 MB; after `/app` 84 MB, 18 files in `/app/src`, image 547 MB. `/app` now: changelog, docker, node_modules, package.json, public, scripts, server.js, src, tsconfig.json, version.json.
+- `docker compose up -d`: both healthy; after login admin/admin `GET /api/system/info` 200 (4.7.1, 2026-09-04); `/about?tab=changelog` 200 with 83 "Version x" entries (4.7.1, 4.7.0, 4.6.0 …).
+- Bare-Node standalone (cwd /tmp, `GROCY_APP_ROOT=<repo root>`): `/api/system/info` 200, 4.7.1. `pnpm dev`: `/api/system/info` 200, 4.7.1. `info.test.ts` passes.
+
+**Tips:** New server code that reads files from a runtime path should mark the fs call `/* turbopackIgnore: true */` and check the `next build` output for the whole-project warning.
+
 ## Work log
