@@ -45,15 +45,15 @@ Make the app comfortable on a phone held in one hand: every control meets the 40
 
 ## Tasks
 
-- [ ] U1: below `md`, inputs, selects, NumberInput and buttons at least 40 px tall, icon buttons 40×40; picker clear/open buttons with a ≥ 32 px hit area; checkbox/radio rows with the label clickable and ≥ 40 px row height. Desktop sizes unchanged.
-- [ ] U2: FilterBar below `md`: search stays visible, other filters fold behind a "Filter" button showing the number of active filters (legacy shows a filter toggle); StatusSummary chips in one horizontally scrollable row on phones.
-- [ ] U3: chips left-aligned, no wrapped count.
-- [ ] Update `ui-guidelines.md` "Responsive behaviour" if the filter pattern needs a line (adopt it).
-- [ ] e2e `mobile-ergonomics.spec.ts` at 390×844: no interactive element under 40 px tall on stock overview, purchase and product form (checkbox/radio inputs measured by their row); first stock overview row visible without scrolling.
+- [x] U1: below `md`, inputs, selects, NumberInput and buttons at least 40 px tall, icon buttons 40×40; picker clear/open buttons with a ≥ 32 px hit area; checkbox/radio rows with the label clickable and ≥ 40 px row height. Desktop sizes unchanged.
+- [x] U2: FilterBar below `md`: search stays visible, other filters fold behind a "Filter" button showing the number of active filters (legacy shows a filter toggle); StatusSummary chips in one horizontally scrollable row on phones.
+- [x] U3: chips left-aligned, no wrapped count.
+- [x] Update `ui-guidelines.md` "Responsive behaviour" if the filter pattern needs a line (adopt it).
+- [x] e2e `mobile-ergonomics.spec.ts` at 390×844: no interactive element under 40 px tall on stock overview, purchase and product form (checkbox/radio inputs measured by their row); first stock overview row visible without scrolling.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 - [ ] `a11y.spec.ts` (P8-05/FIX-008) still passes; e2e specs of stock overview, purchase, consume and product form still pass.
 
 ## Notes & pitfalls
@@ -78,3 +78,5 @@ Make the app comfortable on a phone held in one hand: every control meets the 40
 - spendings-report passes DatePickers in its FilterBar: they are not counted; pass `activeCount` there if the badge should include dates.
 
 ## Work log
+
+- 2026-12-14 · agent-6d64 · 40 px phone touch targets in shared controls, phone FilterBar fold with active count, one-row status chips, mobile-ergonomics e2e
