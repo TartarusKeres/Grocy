@@ -26,6 +26,7 @@ These override the tasks and acceptance criteria below. The global ADR-011 rules
 While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL section 5). Unit tests live next to the source files and are included.
 
 - `migration-plan/reports/ux-review.md`
+- `web/tests/e2e/a11y.spec.ts` (adopted from nobody: P8-05 accessibility regression scan for every page)
 
 ## Read first
 
