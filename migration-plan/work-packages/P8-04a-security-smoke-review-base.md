@@ -20,6 +20,7 @@ Make sure the base version is safe to run on a home server before it goes live.
 
 - `web/tests/security/base/**`
 - `migration-plan/reports/security-base.md`
+- `web/vitest.config.ts` (adopted from P1-01, P1-12: P8-04a: run the security tests in web/tests/security/** (unit + integration projects))
 
 ## Read first
 
