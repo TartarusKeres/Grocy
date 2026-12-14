@@ -154,7 +154,7 @@
 | [P8-04](work-packages/P8-04-security-review-permission-coverage.md) | Security review & permission coverage | M | — | — | — | — | split | — | — | 2026-12-12 |
 | [P8-04a](work-packages/P8-04a-security-smoke-review-base.md) | Security smoke review: base version | M | opus | xhigh | base | P3-02, P3-04, P3-05, P2-01, P2-09, P2-21, P5-01, P5-02 | done | agent-6290 | wp/P8-04a-security-smoke-review-base | 2026-12-14 |
 | [P8-04b](work-packages/P8-04b-security-review-full.md) | Security review & permission coverage (full) | M | opus | xhigh | C | P8-04a, all P3, all P5 | done | agent-e262 | wp/P8-04b-security-review-permission-coverage | 2026-12-14 |
-| [P8-05](work-packages/P8-05-ux-accessibility-responsive-review.md) | UX, accessibility & responsive review | M | opus | xhigh | C | all P5 | todo | — | — | — |
+| [P8-05](work-packages/P8-05-ux-accessibility-responsive-review.md) | UX, accessibility & responsive review | M | opus | xhigh | C | all P5 | in-progress | agent-4450 | wp/P8-05-ux-accessibility-responsive-review | 2026-12-14 |
 | [GATE-BASE](work-packages/GATE-BASE-human-go-no-go-base-version.md) | Human go/no-go: base version live | S | human | — | base | P8-02a, P8-04a, P7-03, P7-04a | todo | human | — | 2026-12-12 |
 | [GATE-2](work-packages/GATE-2-human-go-no-go-for-cutover.md) | Human go/no-go for cutover | S | human | — | C | P8-02b, P8-03, P8-04b, P8-05, P6-01, P7-04b | todo | human | — | — |
 | [P8-06](work-packages/P8-06-cutover-remove-php-relocate-shared-assets-finali.md) | Cutover: remove PHP, relocate shared assets, finalize repo | L | opus | xhigh | C | GATE-2 | todo | — | — | — |
