@@ -14,6 +14,7 @@ import type { RequestContext, TableName } from "@/server/contracts";
 import { createRepository } from "@/server/db/repository";
 import { getFormatOptions } from "@/server/i18n";
 import { getReadModel } from "@/server/readmodels";
+import { safeReturnPath } from "@/lib/return-path";
 
 import type { LocationRow, NamedRow, PurchasePageData, PurchaseQuery } from "../types";
 
@@ -52,7 +53,7 @@ function param(sp: SearchParams, name: string): string | null {
 
 /** Only same-origin paths are followed after the shopping list flow. */
 function localPath(value: string | null): string | null {
-  return value && value.startsWith("/") && !value.startsWith("//") ? value : null;
+  return safeReturnPath(value);
 }
 
 export function readPurchaseQuery(sp: SearchParams): PurchaseQuery {

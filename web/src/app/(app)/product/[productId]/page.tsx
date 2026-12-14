@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import { ProductForm } from "@/features/product-form/components/product-form";
 import { loadProductFormData, parseProductId } from "@/features/product-form/server/load";
 import type { ProductFormQuery } from "@/features/product-form/types";
+import { safeReturnPath } from "@/lib/return-path";
 import { getPageRequestContext } from "@/server/auth";
 
 function param(value: string | string[] | undefined): string | null {
@@ -23,7 +24,7 @@ export default async function Page({ params, searchParams }: PageProps<"/product
   const query: ProductFormQuery = {
     flow: param(sp.flow),
     name: param(sp.name),
-    returnto: param(sp.returnto),
+    returnto: safeReturnPath(param(sp.returnto)),
     closeAfterCreation: sp.closeAfterCreation !== undefined,
   };
   return <ProductForm key={String(id)} data={data} query={query} />;

@@ -14,6 +14,7 @@ import { getFormatOptions } from "@/server/i18n";
 import { getReadModel } from "@/server/readmodels";
 import { phpIsNumeric } from "@/server/services/stock/api";
 import { addDays } from "@/server/services/stock/bookings/common/dates";
+import { safeReturnPath } from "@/lib/return-path";
 import {
   getCurrentStock,
   getCurrentStockLocationContent,
@@ -396,9 +397,7 @@ export async function loadStockEntries(
 
 /** A local path to return to (open redirects are refused). */
 function returnTo(value: string | undefined): string {
-  return value !== undefined && value.startsWith("/") && !value.startsWith("//")
-    ? value
-    : "/stockentries";
+  return safeReturnPath(value) ?? "/stockentries";
 }
 
 /** Port of StockController::StockEntryEditForm; `null` for an unknown entry id. */

@@ -1,6 +1,7 @@
 // Owner WP: P5-05
 /** Query parameters of `/products` (legacy `GetUriParam` / `UpdateUriParam` in `products.js`). */
 import type { ProductStatusFilter, ProductsListQuery } from "./types";
+import { safeReturnPath as sharedSafeReturnPath } from "@/lib/return-path";
 
 type SearchParams = Readonly<Record<string, string | string[] | undefined>>;
 
@@ -79,8 +80,5 @@ export function productPictureUrl(fileName: string): string {
 
 /** A same-origin path (`/…`, not `//…`), else null: `returnto` never leaves the app. */
 export function safeReturnPath(value: string | null): string | null {
-  if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) {
-    return null;
-  }
-  return value;
+  return sharedSafeReturnPath(value);
 }

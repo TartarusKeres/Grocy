@@ -4,6 +4,7 @@
  * and the defaults/hidden inputs of `views/productform.blade.php`.
  */
 import type { ProductFormFlags, ProductFormQuery, ProductPresets, ProductRow } from "./types";
+import { safeReturnPath as sharedSafeReturnPath } from "@/lib/return-path";
 
 /** The form values (legacy field names; `product_id` of the picker is `parent_product_id` here). */
 export interface ProductFormValues {
@@ -244,10 +245,7 @@ export function toRequestBody(
 
 /** A same-origin path (`/…`, not `//…`), else null: `returnto` never leaves the app. */
 export function safeReturnPath(value: string | null): string | null {
-  if (!value || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) {
-    return null;
-  }
-  return value;
+  return sharedSafeReturnPath(value);
 }
 
 /** Where to go after a save: "close", a path, or null for "stay and refresh". */
