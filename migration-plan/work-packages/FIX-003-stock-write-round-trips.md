@@ -46,3 +46,23 @@ Bring `POST /api/stock/products/{id}/add|consume` and `GET /api/stock/products/{
 
 - [ ] Global Definition of Done (PROTOCOL section 7)
 - [ ] add, consume and product details p95 ≤ legacy p95 × 1.5 in `bench.ts` (40 runs), or the remaining gap documented in the report.
+
+## Handoff notes
+
+**What exists**
+- `services/stock/history/views.ts`: `productHistoryScope` reads a product's `stock_log` rows (plus rows sharing their stock_ids) once per transaction attempt; later calls are served from memory. `trackStockLogWrite(row, deleted?)` keeps that copy equal to the table; the stock_log INS/UPD/DEL hooks call it.
+- `db/transaction.ts`: `transactionLocal(key, init)` = per-attempt scratch state (undefined outside a transaction, empty again on retry).
+- `db/counters.ts`: `allocateId` = one `findOneAndUpdate` (pipeline max(seq, largest id) + 1); the largest-id read only on a table's first allocation per transaction. Ids unchanged.
+- Indexes `ix_stock_stock_id` (stock.stock_id) and `ix_stock_log_transaction_id` (created by syncIndexes at startup).
+- `uihelper_product_details` read model with `where: { id: <number> }` (GetProductDetails) computes only that product from its own stock_log rows.
+
+**Results** (bench.ts, large dataset, 40 runs, 2 runs): add 1.24–1.33×, consume 0.91–1.06×, product details 0.81–0.84× legacy p95. Profiler add 105 → 84 ops, ~3,900 → ~1,200 docs examined. Report updated: verdict green.
+
+**Decisions / deviations**
+- `fix-003-cache-refresh-per-write`: caches are still refreshed on every stock_log write (REPLACE gives new ids, legacy parity); only the reads are shared per transaction.
+
+**Tips for dependants**
+- Any code that writes `stock_log` must go through the repository so the stock_log hooks fire; a raw driver write inside a transaction would leave `productHistoryScope`'s copy stale.
+- Found, not fixed: `avg_price` differs in the last float digits from legacy (SQLite ≥ 3.43 uses compensated SUM for REAL; the TS ports add naively). Predates FIX-003; see the report.
+
+## Work log
