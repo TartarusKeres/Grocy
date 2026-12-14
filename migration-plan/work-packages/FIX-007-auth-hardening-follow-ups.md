@@ -47,15 +47,15 @@ Make the internet-facing home-server setup safer than legacy where it costs litt
 
 ## Tasks
 
-- [ ] M1: throttle failed logins per username and per client IP (in-memory, e.g. 5 failures then exponential delay up to a cap; reset on success). Generic "Invalid credentials" message unchanged.
-- [ ] M2: optional `REVERSE_PROXY_AUTH_TRUSTED_PROXIES` (CIDR list) setting; when set, the auth header is ignored (401) unless the peer address is in the list. Document in `deploy.md` that with `ReverseProxyAuthMiddleware` the app port must not be reachable except through the proxy (bind `127.0.0.1:8080:8080` in compose).
-- [ ] M3: add `Secure` to session cookies when the request is HTTPS (`X-Forwarded-Proto: https` from a trusted proxy, or an https URL); add response headers in `next.config.ts`: `X-Frame-Options: SAMEORIGIN` (or CSP `frame-ancestors 'self'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`. Check the camera scanner and rich-text iframes still work.
-- [ ] Record each deviation from legacy with `mp decide`.
+- [x] M1: throttle failed logins per username and per client IP (in-memory, e.g. 5 failures then exponential delay up to a cap; reset on success). Generic "Invalid credentials" message unchanged.
+- [x] M2: optional `REVERSE_PROXY_AUTH_TRUSTED_PROXIES` (CIDR list) setting; when set, the auth header is ignored (401) unless the peer address is in the list. Document in `deploy.md` that with `ReverseProxyAuthMiddleware` the app port must not be reachable except through the proxy (bind `127.0.0.1:8080:8080` in compose).
+- [x] M3: add `Secure` to session cookies when the request is HTTPS (`X-Forwarded-Proto: https` from a trusted proxy, or an https URL); add response headers in `next.config.ts`: `X-Frame-Options: SAMEORIGIN` (or CSP `frame-ancestors 'self'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: same-origin`. Check the camera scanner and rich-text iframes still work.
+- [x] Record each deviation from legacy with `mp decide`.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Unit tests for the throttle and the trusted-proxy check; `web/tests/security/base/**` passes.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Unit tests for the throttle and the trusted-proxy check; `web/tests/security/base/**` passes.
 
 ## Notes & pitfalls
 
@@ -83,3 +83,5 @@ Make the internet-facing home-server setup safer than legacy where it costs litt
 - Checked in `next dev`: headers present, Secure only with X-Forwarded-Proto https, peer stamp works and forged stamps are overwritten.
 
 ## Work log
+
+- 2026-12-14 · agent-efee · Login throttling, REVERSE_PROXY_AUTH_TRUSTED_PROXIES with peer-address stamp, Secure session cookies over HTTPS, security headers, Cache-Control private, deploy docs
