@@ -3,7 +3,7 @@
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
-import { refreshProductHistoryCaches } from "@/server/services/stock/history";
+import { refreshProductHistoryCaches, trackStockLogWrite } from "@/server/services/stock/history";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -30,6 +30,7 @@ export const stock_log_UPD: TriggerHook<"stock_log", "UPDATE"> = {
   timing: "AFTER",
   event: "UPDATE",
   async run(ctx, NEW) {
+    trackStockLogWrite(NEW);
     await refreshProductHistoryCaches(ctx.repository, NEW.product_id);
   },
 };

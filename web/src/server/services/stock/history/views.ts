@@ -506,8 +506,18 @@ const QU_CACHE = "cache__quantity_unit_conversions_resolved";
 /** The view `uihelper_product_details`. */
 export async function computeUihelperProductDetails(
   source: Repository | StockData,
+  options: { productId?: number | null } = {},
 ): Promise<Row[]> {
-  const scope = await historyScope(source);
+  // One product: its stock_log rows (plus rows sharing their stock_ids) are all its columns need
+  // (FIX-003); the rows of other products are left out, not computed from a partial scope.
+  const productId = options.productId ?? null;
+  const scope =
+    productId === null
+      ? await historyScope(source)
+      : await productHistoryScope(
+          source instanceof StockData ? source.repository : source,
+          productId,
+        );
   const d = scope.data;
   const products = [...(await d.table("products"))].sort(byIdAsc);
   const plpOf = groupBy(await d.table("cache__products_last_purchased"), "product_id");
@@ -542,6 +552,7 @@ export async function computeUihelperProductDetails(
   const rows: Row[] = [];
   for (const p of products) {
     const id = col(p, "id");
+    if (productId !== null && !sqlEquals(id, productId)) continue;
     const used = consumedOf(id);
     const lastUsed = used.length === 0 ? null : max(used.map((sl) => col(sl, "used_date")));
     const stock = stockOf(id);

@@ -21,7 +21,7 @@ export {
   stockAverageProductShelfLifeRaw,
   type HistoryScope,
 } from "./views";
-export { refreshProductHistoryCaches } from "./cache";
+export { refreshProductHistoryCaches, trackStockLogWrite } from "./cache";
 export {
   getProductPriceHistory,
   getSpendingsReport,

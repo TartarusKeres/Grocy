@@ -36,6 +36,8 @@ interface TransactionState {
   readonly afterCommit: AfterCommitFn[];
   /** Databases written in this transaction (DB-changed time bumps). */
   readonly written: Set<string>;
+  /** Per-attempt scratch state of {@link transactionLocal}. */
+  readonly locals: Map<symbol, unknown>;
 }
 
 const storage = new AsyncLocalStorage<TransactionState>();
@@ -64,7 +66,7 @@ export async function withTransaction<T>(fn: () => Promise<T>): Promise<T> {
   await connection.transaction(
     async (session) => {
       // A retried attempt starts with a clean state: callbacks of the failed attempt are dropped.
-      attempt = { session, afterCommit: [], written: new Set() };
+      attempt = { session, afterCommit: [], written: new Set(), locals: new Map() };
       result = await storage.run(attempt, fn);
       return result;
     },
@@ -121,4 +123,17 @@ export function markWritten(database: string): void {
     );
   }
   state.written.add(database);
+}
+
+/**
+ * Scratch state that lives as long as one attempt of the running transaction (a retried attempt
+ * starts empty, like its writes), created by `init` on first use. `undefined` outside
+ * {@link withTransaction}. For caches of data the transaction itself keeps up to date
+ * (FIX-003: the stock_log rows of the cache hooks, id allocation), never for side effects.
+ */
+export function transactionLocal<T>(key: symbol, init: () => T): T | undefined {
+  const state = storage.getStore();
+  if (!state) return undefined;
+  if (!state.locals.has(key)) state.locals.set(key, init());
+  return state.locals.get(key) as T;
 }

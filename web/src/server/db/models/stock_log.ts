@@ -49,4 +49,7 @@ schema.index(
   { name: "ix_stock_log_performance2" },
 );
 
+// FIX-003 (no legacy counterpart): undo and the booking responses read a transaction's rows.
+schema.index({ transaction_id: 1 }, { name: "ix_stock_log_transaction_id" });
+
 export const stock_log: LegacyModel<"stock_log"> = legacyModel("stock_log", schema);

@@ -4,6 +4,7 @@ import "server-only";
 import type { ClientSession, Db } from "mongodb";
 
 import type { StoredDocument } from "./columns";
+import { transactionLocal } from "./transaction";
 
 /**
  * Integer id allocation with SQLite `AUTOINCREMENT` semantics (ADR-002): a new id is one more
@@ -35,14 +36,32 @@ async function maxExistingId(db: Db, table: string, session?: ClientSession): Pr
   return typeof top?._id === "number" ? top._id : 0;
 }
 
-/** Allocates the next id of `table` and records it in `_counters`. */
+/**
+ * Tables that already allocated an id in the running transaction attempt (FIX-003). From then on
+ * the counter is at least every id of the table: ids inserted in the transaction went through
+ * {@link allocateId} or {@link recordId}, and the ones before were checked by the first
+ * allocation. So later allocations skip the `maxExistingId` read.
+ */
+const ALLOCATED = Symbol("counters.allocated");
+
+/**
+ * Allocates the next id of `table` and records it in `_counters`: one `findOneAndUpdate` that
+ * returns `max(seq, largest existing id) + 1` and stores it, plus the largest-id read on the
+ * table's first allocation in a transaction.
+ */
 export async function allocateId(db: Db, table: string, session?: ClientSession): Promise<number> {
+  const allocated = session ? transactionLocal(ALLOCATED, () => new Set<string>()) : undefined;
+  const key = `${db.databaseName}\u0000${table}`;
   // Sequential on purpose: operations of one transaction session must not run concurrently.
-  const counter = await counters(db).findOne({ _id: table }, { session });
-  const maxId = await maxExistingId(db, table, session);
-  const id = Math.max(counter?.seq ?? 0, maxId) + 1;
-  await recordId(db, table, id, session);
-  return id;
+  const maxId = allocated?.has(key) ? 0 : await maxExistingId(db, table, session);
+  const counter = await counters(db).findOneAndUpdate(
+    { _id: table },
+    [{ $set: { seq: { $add: [{ $max: [{ $ifNull: ["$seq", 0] }, maxId] }, 1] } } }],
+    { session, upsert: true, returnDocument: "after" },
+  );
+  if (!counter) throw new Error(`Could not allocate an id of ${table}`);
+  allocated?.add(key);
+  return counter.seq;
 }
 
 /** Raises the counter of `table` to at least `id` (an insert with an explicit id, like SQLite). */
@@ -71,4 +90,9 @@ export async function setCounter(
   session?: ClientSession,
 ): Promise<void> {
   await counters(db).updateOne({ _id: table }, { $set: { seq } }, { session, upsert: true });
+  // A lowered counter must be checked against the existing ids again.
+  if (session)
+    transactionLocal(ALLOCATED, () => new Set<string>())?.delete(
+      `${db.databaseName}\u0000${table}`,
+    );
 }

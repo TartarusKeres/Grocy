@@ -24,6 +24,10 @@ Bring `POST /api/stock/products/{id}/add|consume` and `GET /api/stock/products/{
 - `web/src/server/readmodels/uihelper_product_details.ts`
 - `web/src/server/db/models/stock.ts`
 - `web/src/server/db/models/stock_log.ts`
+- `web/src/server/db/transaction.ts` (adopted from P1-04: FIX-003: per-transaction scratch state (transactionLocal) for the stock_log cache scope and id allocation)
+- `web/src/server/db/counters.ts` (adopted from P1-04: FIX-003: fewer _counters round trips per id)
+- `migration-plan/reports/performance.md` (adopted from P8-03: FIX-003: re-run bench, update API table and verdict)
+- `web/src/server/db/models/models-a.int.test.ts` (adopted from P1-05: FIX-003: expect the new stock.stock_id and stock_log.transaction_id indexes)
 
 ## Read first
 

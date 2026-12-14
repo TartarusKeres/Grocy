@@ -34,8 +34,13 @@ const TABLES = [
 
 const LEGACY_INDEXES: Partial<Record<TableName, string[]>> = {
   products: ["ix_products_performance1", "ix_products_performance2"],
-  stock: ["ix_stock_performance1"],
-  stock_log: ["ix_stock_log_performance1", "ix_stock_log_performance2"],
+  // + FIX-003's own indexes (no legacy counterpart)
+  stock: ["ix_stock_performance1", "ix_stock_stock_id"],
+  stock_log: [
+    "ix_stock_log_performance1",
+    "ix_stock_log_performance2",
+    "ix_stock_log_transaction_id",
+  ],
   cache__quantity_unit_conversions_resolved: [
     "ix_cache__quantity_unit_conversions_resolved_performance1",
   ],

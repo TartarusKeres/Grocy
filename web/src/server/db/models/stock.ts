@@ -28,4 +28,7 @@ schema.index(
   { name: "ix_stock_performance1" },
 );
 
+// FIX-003 (no legacy counterpart): compaction and undo look entries up by stock_id.
+schema.index({ stock_id: 1 }, { name: "ix_stock_stock_id" });
+
 export const stock: LegacyModel<"stock"> = legacyModel("stock", schema);

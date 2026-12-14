@@ -3,6 +3,7 @@
 import "server-only";
 
 import type { TriggerHook } from "@/server/contracts";
+import { trackStockLogWrite } from "@/server/services/stock/history";
 
 // Legacy SQL (migration-plan/reference/legacy-schema.sql):
 //
@@ -23,6 +24,7 @@ export const stock_log_DEL: TriggerHook<"stock_log", "DELETE"> = {
   timing: "AFTER",
   event: "DELETE",
   async run(ctx, _NEW, OLD) {
+    trackStockLogWrite(OLD, true);
     // Legacy compares product_id with OLD.id (the stock_log row id), not OLD.product_id: kept.
     const filter = { product_id: OLD.id } as never;
     await ctx.repository.delete("cache__products_average_price", filter);

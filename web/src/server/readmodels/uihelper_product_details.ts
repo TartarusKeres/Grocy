@@ -81,7 +81,13 @@ export const uihelper_product_details: ReadModel<Row> = {
   name: "uihelper_product_details",
   columns: VIEW_SCHEMA.uihelper_product_details.map((c) => c.name),
   async query(ctx, options) {
-    const rows = await computeUihelperProductDetails(createRepository(ctx, { raw: true }));
+    // One product (`where: { id }`, GetProductDetails): read only its stock_log rows (FIX-003).
+    const where = options?.where as Record<string, unknown> | undefined;
+    const productId =
+      where && Object.keys(where).length === 1 && typeof where.id === "number" ? where.id : null;
+    const rows = await computeUihelperProductDetails(createRepository(ctx, { raw: true }), {
+      productId,
+    });
     return applyReadModelOptions<Row>(
       "uihelper_product_details",
       rows as unknown as Row[],
