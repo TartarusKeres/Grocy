@@ -48,24 +48,24 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Tasks
 
-- [ ] Overview with due filters and quick track/skip/reschedule (swap buttons setting), tracking page, journal with undo, chores list (merge), chore form (all period types with config UIs, assignments, product consumption), settings.
-- [ ] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/chores/`.
-- [ ] Reads via server-side services/read models; writes via the typed `/api` client.
-- [ ] Playwright smoke test per page (`web/tests/e2e/chores.spec.ts`) covering the primary action.
+- [x] Overview with due filters and quick track/skip/reschedule (swap buttons setting), tracking page, journal with undo, chores list (merge), chore form (all period types with config UIs, assignments, product consumption), settings.
+- [x] Replace each stub `page.tsx` (plus optional `loading.tsx`, `_components/**` in the same route folder) and keep feature code in `web/src/features/chores/`.
+- [x] Reads via server-side services/read models; writes via the typed `/api` client.
+- [x] Playwright smoke test per page (`web/tests/e2e/chores.spec.ts`) covering the primary action.
 
 ### Routes (see [ui-routes.md](../reference/ui-routes.md))
 
-- [ ] `GET /choresoverview` -> `(app)/choresoverview/page.tsx` (legacy view `choresoverview`)
-- [ ] `GET /choretracking` -> `(app)/choretracking/page.tsx` (legacy view `choretracking`)
-- [ ] `GET /choresjournal` -> `(app)/choresjournal/page.tsx` (legacy view `choresjournal`)
-- [ ] `GET /chores` -> `(app)/chores/page.tsx` (legacy view `chores`)
-- [ ] `GET /chore/{choreId}` -> `(app)/chore/[choreId]/page.tsx` (legacy view `choreform`)
-- [ ] `GET /choressettings` -> `(app)/choressettings/page.tsx` (legacy view `choressettings`)
+- [x] `GET /choresoverview` -> `(app)/choresoverview/page.tsx` (legacy view `choresoverview`)
+- [x] `GET /choretracking` -> `(app)/choretracking/page.tsx` (legacy view `choretracking`)
+- [x] `GET /choresjournal` -> `(app)/choresjournal/page.tsx` (legacy view `choresjournal`)
+- [x] `GET /chores` -> `(app)/chores/page.tsx` (legacy view `chores`)
+- [x] `GET /chore/{choreId}` -> `(app)/chore/[choreId]/page.tsx` (legacy view `choreform`)
+- [x] `GET /choressettings` -> `(app)/choressettings/page.tsx` (legacy view `choressettings`)
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every behaviour listed in the matching `oracle/ui-capture/<route>.md` notes exists (or is consciously dropped and documented in handoff notes).
 
 ## Handoff notes
 
@@ -87,3 +87,5 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 ## Work log
 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
+
+- 2026-12-14 · agent-d97e · Chores pages: overview, tracking, journal, list (merge), form, settings; loaders, logic tests, e2e
