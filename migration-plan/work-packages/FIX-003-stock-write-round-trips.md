@@ -36,16 +36,16 @@ Bring `POST /api/stock/products/{id}/add|consume` and `GET /api/stock/products/{
 
 ## Tasks
 
-- [ ] Rebuild `cache__products_last_purchased` / `cache__products_average_price` once per product per transaction (e.g. collect dirty product ids and rebuild in a pre-commit step) instead of on every stock/stock_log hook call (today 3× per add, each reading the product's `stock_log` twice).
-- [ ] Add indexes `stock_log.transaction_id` and `stock.stock_id` (both are collection scans today).
-- [ ] Reduce `_counters` round trips per booking (8 per add) if it can be done without changing ids.
-- [ ] Product details: read only the product's `stock_log` rows for shelf life / spoil rate instead of the whole collection.
-- [ ] Re-run `web/tests/perf/bench.ts` on the large dataset and update the API table and verdict in `migration-plan/reports/performance.md` (adopt it: owned by P8-03, done).
+- [x] Rebuild `cache__products_last_purchased` / `cache__products_average_price` once per product per transaction (e.g. collect dirty product ids and rebuild in a pre-commit step) instead of on every stock/stock_log hook call (today 3× per add, each reading the product's `stock_log` twice).
+- [x] Add indexes `stock_log.transaction_id` and `stock.stock_id` (both are collection scans today).
+- [x] Reduce `_counters` round trips per booking (8 per add) if it can be done without changing ids.
+- [x] Product details: read only the product's `stock_log` rows for shelf life / spoil rate instead of the whole collection.
+- [x] Re-run `web/tests/perf/bench.ts` on the large dataset and update the API table and verdict in `migration-plan/reports/performance.md` (adopt it: owned by P8-03, done).
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] add, consume and product details p95 ≤ legacy p95 × 1.5 in `bench.ts` (40 runs), or the remaining gap documented in the report.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] add, consume and product details p95 ≤ legacy p95 × 1.5 in `bench.ts` (40 runs), or the remaining gap documented in the report.
 
 ## Handoff notes
 
@@ -66,3 +66,5 @@ Bring `POST /api/stock/products/{id}/add|consume` and `GET /api/stock/products/{
 - Found, not fixed: `avg_price` differs in the last float digits from legacy (SQLite ≥ 3.43 uses compensated SUM for REAL; the TS ports add naively). Predates FIX-003; see the report.
 
 ## Work log
+
+- 2026-12-14 · agent-193a · Cache hooks and product details share one stock_log read per transaction; allocateId 1 round trip; indexes stock.stock_id, stock_log.transaction_id; single-product details; bench: add 1.24-1.33x, consume 0.91-1.06x, details 0.81-0.84x legacy p95
