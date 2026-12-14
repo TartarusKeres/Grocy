@@ -117,7 +117,7 @@
 | [P5-13](work-packages/P5-13-page-recipes-overview.md) | Page: recipes overview | L | opus | xhigh | B2 | P4-11, P3-08, P3-02, P4-09 | in-progress | agent-7f5c | wp/P5-13-page-recipes-overview | 2026-12-13 |
 | [P5-14](work-packages/P5-14-pages-recipe-form-ingredient-form-recipe-setting.md) | Pages: recipe form, ingredient form, recipe settings | M | opus | xhigh | B2 | P4-11, P3-08, P3-02, P2-18, P4-04, P4-06, P4-09 | todo | — | — | — |
 | [P5-15](work-packages/P5-15-pages-meal-plan-sections.md) | Pages: meal plan & sections | L | opus | xhigh | B2 | P4-11, P3-02, P3-08, P4-05 | done | agent-1855 | wp/P5-15-pages-meal-plan-sections | 2026-12-13 |
-| [P5-16](work-packages/P5-16-pages-chores-overview-tracking-journal-list-form.md) | Pages: chores (overview, tracking, journal, list, form, settings) | L | opus | xhigh | B3 | P4-11, P3-09, P3-02, P4-03, P4-04, P4-12 | in-progress | agent-d97e | wp/P5-16-pages-chores | 2026-12-14 |
+| [P5-16](work-packages/P5-16-pages-chores-overview-tracking-journal-list-form.md) | Pages: chores (overview, tracking, journal, list, form, settings) | L | opus | xhigh | B3 | P4-11, P3-09, P3-02, P4-03, P4-04, P4-12 | done | agent-d97e | wp/P5-16-pages-chores | 2026-12-14 |
 | [P5-17](work-packages/P5-17-pages-batteries-overview-tracking-journal-list-f.md) | Pages: batteries (overview, tracking, journal, list, form, settings) | M | — | — | dropped | P4-11 | abandoned | — | — | 2026-12-12 |
 | [P5-18](work-packages/P5-18-pages-tasks-task-form-categories-settings.md) | Pages: tasks, task form, categories, settings | M | — | — | dropped | P4-11 | abandoned | — | — | 2026-12-12 |
 | [P5-19](work-packages/P5-19-pages-equipment.md) | Pages: equipment | S | — | — | dropped | P4-11 | abandoned | — | — | 2026-12-12 |
