@@ -19,9 +19,10 @@ export {
   productsLastPurchasedRaw,
   productsPriceHistoryRaw,
   stockAverageProductShelfLifeRaw,
+  trackStockLogWrite,
   type HistoryScope,
 } from "./views";
-export { refreshProductHistoryCaches, trackStockLogWrite } from "./cache";
+export { refreshProductHistoryCaches } from "./cache";
 export {
   getProductPriceHistory,
   getSpendingsReport,

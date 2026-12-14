@@ -4,6 +4,7 @@ import "server-only";
 import type { Repository } from "@/server/contracts";
 import { getUserDisplayName } from "@/server/auth/users";
 import { compareStored, sqlEquals, type StoredValue } from "@/server/services/quantity-units";
+import { transactionLocal } from "@/server/db/transaction";
 import { StockData, stockNextUseRaw } from "@/server/services/stock/queries";
 import {
   col,
@@ -52,13 +53,100 @@ export async function historyScope(source: Repository | StockData): Promise<Hist
   return { data: d, stockLog: [...(await d.table("stock_log"))].sort(byIdAsc) };
 }
 
-/** One product's `stock_log` rows plus all rows sharing their `stock_id`s (cache hooks). */
+/**
+ * The `stock_log` rows {@link productHistoryScope} has read in the running transaction attempt
+ * (FIX-003): the cache hooks and the product details of a booking share them.
+ * A booking fires the hooks several times for one product (stock_log insert, compaction updates);
+ * each refresh used to re-read all of the product's `stock_log` rows twice. Now the first refresh
+ * of a product loads them, and every later `stock_log` write of the transaction is applied to
+ * this copy by the hooks themselves ({@link trackStockLogWrite}), so it stays equal to the table.
+ *
+ * Invariants: `products` holds every product whose rows are all in `rows`, `stockIds` every
+ * `stock_id` whose rows are all in `rows`. Both stay true because every `stock_log` write fires
+ * `stock_log_INS` / `stock_log_UPD` / `stock_log_DEL`, which report the new row (or the deleted
+ * one) here. The copy lives only as long as the transaction attempt (`transactionLocal`).
+ */
+interface LoadedStockLog {
+  readonly rows: Map<string, Raw>;
+  readonly products: Set<string>;
+  readonly stockIds: Set<string>;
+}
+
+const LOADED = Symbol("stock-history.loaded-stock-log");
+
+const key = (value: StoredValue): string => groupKey([value]);
+
+function loadedStockLog(): LoadedStockLog | undefined {
+  return transactionLocal(LOADED, () => ({
+    rows: new Map<string, Raw>(),
+    products: new Set<string>(),
+    stockIds: new Set<string>(),
+  }));
+}
+
+/**
+ * Applies a `stock_log` write to the rows loaded in this transaction: `NEW` after an insert or
+ * update, `OLD` of a deleted row (`deleted`). Called by the `stock_log` AFTER hooks before they
+ * refresh the caches. Outside a transaction it does nothing.
+ */
+export function trackStockLogWrite(row: object, deleted = false): void {
+  const loaded = loadedStockLog();
+  if (!loaded) return;
+  const raw = row as Raw;
+  const id = key(col(raw, "id"));
+  if (deleted) loaded.rows.delete(id);
+  else loaded.rows.set(id, raw);
+}
+
+/** {@link productHistoryScope} from the rows loaded in this transaction, plus at most two reads. */
+async function trackedProductScope(
+  repository: Repository,
+  productId: StoredValue,
+  loaded: LoadedStockLog,
+): Promise<HistoryScope> {
+  const add = (rows: readonly Raw[]) => {
+    for (const r of rows) loaded.rows.set(key(col(r, "id")), r);
+  };
+  const productKey = key(productId);
+  if (!loaded.products.has(productKey)) {
+    add(
+      (await repository.find("stock_log", { product_id: productId } as never)) as unknown as Raw[],
+    );
+    loaded.products.add(productKey);
+  }
+  const own = [...loaded.rows.values()].filter((r) => key(col(r, "product_id")) === productKey);
+  const stockIds = new Map<string, StoredValue>();
+  for (const r of own) {
+    const s = col(r, "stock_id");
+    if (s !== null) stockIds.set(key(s), s);
+  }
+  const missing = [...stockIds].filter(([k]) => !loaded.stockIds.has(k)).map(([, s]) => s);
+  if (missing.length > 0) {
+    add(
+      (await repository.find("stock_log", {
+        stock_id: { $in: missing },
+      } as never)) as unknown as Raw[],
+    );
+    for (const s of missing) loaded.stockIds.add(key(s));
+  }
+  const rows = [...loaded.rows.values()].filter(
+    (r) => key(col(r, "product_id")) === productKey || stockIds.has(key(col(r, "stock_id"))),
+  );
+  return { data: new StockData(repository), stockLog: rows.sort(byIdAsc) };
+}
+
+/**
+ * One product's `stock_log` rows plus all rows sharing their `stock_id`s (cache hooks, product
+ * details). Inside a transaction they are read once per product ({@link LoadedStockLog}).
+ */
 export async function productHistoryScope(
   repository: Repository,
   productId: StoredValue,
 ): Promise<HistoryScope> {
   const d = new StockData(repository);
   if (productId === null) return { data: d, stockLog: [] };
+  const loaded = loadedStockLog();
+  if (loaded) return trackedProductScope(repository, productId, loaded);
   const own = (await repository.find("stock_log", {
     product_id: productId,
   } as never)) as unknown as Raw[];
