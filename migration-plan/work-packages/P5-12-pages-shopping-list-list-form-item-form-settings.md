@@ -87,3 +87,4 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 _Append-only, owner only. One line per session: date, agent id, what happened, next step._
 
 - 2026-12-13 · agent-657b · Shopping list pages: list (grouped table, done/edit/delete/add-to-stock rows, filters, list actions, stock actions, notes, print), list form, item form, settings; loader int + view-model + e2e tests
+- 2026-12-14 · agent-657b · Shopping list pages: list (grouped table, done/edit/delete/add-to-stock rows, filters, list actions, stock actions, notes, print), list form, item form, settings; loader int + view-model + e2e tests
