@@ -69,7 +69,20 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists** (`web/src/features/chores/`, pages in `web/src/app/(app)/{choresoverview,choretracking,choresjournal,chores,chore/[choreId],choressettings}/page.tsx`):
+- `server/loaders.ts`: `loadChoresOverview(ctx, searchParams)` (rows of chores_current with due type, date cells, assignee names, counts, `?user=`), `loadChoreTracking`, `loadChoresJournal(ctx, sp)` (`months` default 12, `chore`, `embedded`), `loadChoresList(ctx, includeDisabled)`, `loadChoreForm(ctx, id | "new")` (null for unknown ids; `tracked` locks the start date).
+- `api.ts` (typed client): `trackChore`, `undoChoreExecution`, `calculateNextAssignments`, `mergeChores`, `saveChore`, `deleteChore`.
+- `logic.ts`: period/assignment type labels and order, schedule/assignment explanation texts, `weekdaysOf`/`weekdaysConfig`, `normalisePeriod`, `choreDueType`, `matchesStatus`, `overviewTrackedTime`.
+- Components: `ChoresOverview` (status chips, Status/Assignment filters, track/skip/track-now with swap setting, reschedule dialog, chore card dialog), `ChoreTracking` (BookingPage + `ChorePicker` with grocycode `grcy:c:<id>` + camera button, OK/Skip, toast with Undo, ChoreCard side card), `ChoresJournal`, `ChoresList` (+ `MergeChoresDialog`), `ChoreForm` (all period types, weekdays, assignees, product consumption, Grocycode image + Download), `ChoresSettings`.
+- Tests: `logic.test.ts` (5), `server/loaders.int.test.ts` (5, edge), e2e `web/tests/e2e/chores.spec.ts` (6, one per page; passes with GROCY_DISABLE_AUTH=1).
+
+**Decision**: `p5-16-chores-pages` (server reload after tracking instead of in-place row updates, journal as a link not an embedded dialog, assignees as a checkbox list, journal shows inactive chore names, list Clear filter only clears search).
+
+**Dropped (ADR-011)**: userfields, "Print … on label printer".
+
+**Tips for dependants**
+- `ChorePicker`/`choreIdForGrocycode` in `components/chore-picker.tsx` resolve chore grocycodes for other scanners.
+- Overview counts and row tones are server-side; the page reloads after every track (router.refresh).
 
 ## Work log
 
