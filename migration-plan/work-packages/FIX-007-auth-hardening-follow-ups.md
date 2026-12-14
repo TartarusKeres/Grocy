@@ -63,4 +63,23 @@ Make the internet-facing home-server setup safer than legacy where it costs litt
 
 ## Handoff notes
 
+**What exists**
+- `server/auth/login-throttle.ts`: `LoginThrottle` (begin/succeed/retryAfterMs), `loginThrottleKeys(username, address)`, process-wide `loginThrottle`. Username: 5 free failures, address: 20, then 1 s doubling up to 15 min; throttled attempts refused without a password check (decision `fix-007-login-throttle`).
+- `loginWithCredentials(input, env)`: new `input.clientAddress`, `env.throttle` (inject a fresh `LoginThrottle` in tests that make many failed logins); result may carry `throttled: true`. `processLogin()` fills both and sets Secure.
+- `server/auth/client-address.ts`: `PEER_ADDRESS_HEADER` (`x-grocy-peer-address`), `normalizeAddress`, `parseTrustedProxies`, `peerAddress(headers)`, `clientAddress(headers, trusted)`.
+- `server/auth/peer-address.ts`: `installPeerAddressHeader()`, called from `instrumentation.ts`; overwrites the header with the socket address on every request (decision `fix-007-trusted-proxies`).
+- New setting `REVERSE_PROXY_AUTH_TRUSTED_PROXIES` (default `[]`, hidden from `/api/system/config`): when set, the reverse-proxy header from other peers gives an unauthenticated request (401), and X-Forwarded-For from listed proxies names the throttle client.
+- `cookies.ts`: `isSecureRequest(headers, url?)`; `nextCookieOptions(change, secure)` / `serializeCookie(change, secure)`. Used by processLogin, `nextCookieWriter`, `/logout` (decision `fix-007-secure-cookie`).
+- `next.config.ts` `SECURITY_HEADERS`: X-Frame-Options SAMEORIGIN, nosniff, Referrer-Policy same-origin on every response; `CACHE_CONTROL_CACHED` = `private, max-age=2592000` (decision `fix-007-security-headers`).
+- `docs/deploy.md` section 4: bind `127.0.0.1:8080:8080` or no ports with reverse-proxy auth, trusted-proxy setting, X-Forwarded-Proto, framing, throttling.
+
+**Deviations**
+- Secure trusts X-Forwarded-Proto from any peer (a forged https only hurts the sender).
+- No files upload size limit (security.md L1 stays accepted); no CSP frame-ancestors (files route has its own CSP).
+
+**Tips**
+- Unit tests that build requests for the reverse-proxy provider with a trusted list must set `x-grocy-peer-address` themselves.
+- e2e: more than 5 wrong logins for one user (without a success between) throttle that user for the server process; restart the dev server.
+- Checked in `next dev`: headers present, Secure only with X-Forwarded-Proto https, peer stamp works and forged stamps are overwritten.
+
 ## Work log
