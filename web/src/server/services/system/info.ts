@@ -15,7 +15,11 @@ import { ensureDatabase } from "@/server/db/startup";
  * versions (decision `p2-21-system-info-mapping`).
  */
 
-/** Repo root (holds `version.json` and `changelog/`). `web/` is the app's working directory. */
+/**
+ * Repo root (holds `version.json` and `changelog/`). `web/` is the app's working directory.
+ * The files are read at runtime from here, never from the build trace: the fs calls below carry
+ * `turbopackIgnore` so `next build` does not trace the whole project into `.next/standalone` (FIX-005).
+ */
 export function appRootPath(): string {
   return process.env.GROCY_APP_ROOT ?? path.resolve(process.cwd(), "..");
 }
@@ -35,9 +39,10 @@ let installedVersion: Promise<InstalledVersion> | undefined;
 
 /** Port of `ApplicationService::GetInstalledVersion` (`version.json`, read once). */
 export function getInstalledVersion(): Promise<InstalledVersion> {
-  installedVersion ??= readFile(path.join(appRootPath(), "version.json"), "utf8").then(
-    (text) => JSON.parse(text) as InstalledVersion,
-  );
+  installedVersion ??= readFile(
+    /* turbopackIgnore: true */ path.join(appRootPath(), "version.json"),
+    "utf8",
+  ).then((text) => JSON.parse(text) as InstalledVersion);
   installedVersion.catch(() => (installedVersion = undefined));
   return installedVersion;
 }
@@ -70,12 +75,15 @@ export function parseChangelogFileName(fileName: string): Omit<ChangelogItem, "b
 export async function getChangelog(
   directory = path.join(appRootPath(), "changelog"),
 ): Promise<Changelog> {
-  const files = (await readdir(directory)).sort();
+  const files = (await readdir(/* turbopackIgnore: true */ directory)).sort();
   const items: ChangelogItem[] = [];
   for (const file of files) {
     const meta = parseChangelogFileName(file);
     if (meta === null) continue;
-    items.push({ ...meta, body: await readFile(path.join(directory, file), "utf8") });
+    items.push({
+      ...meta,
+      body: await readFile(/* turbopackIgnore: true */ path.join(directory, file), "utf8"),
+    });
   }
   items.sort((a, b) => b.release_number - a.release_number);
   return { changelog_items: items, newest_release_number: items[0]?.release_number ?? 0 };
