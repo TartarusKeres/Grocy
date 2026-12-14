@@ -1,6 +1,5 @@
 // Owner WP: P5-05
 // Smoke tests of the products list (filters, copy, merge, delete) and the product barcode form.
-/* eslint-disable react-hooks/rules-of-hooks -- useFixture/useLogin are Playwright helpers, not React hooks */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 

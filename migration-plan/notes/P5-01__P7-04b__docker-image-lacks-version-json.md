@@ -13,3 +13,5 @@
 The About page (yours) depends on this. Fix options: copy `version.json` and `changelog/` into the image (build context is `web/`, so via a build step or by moving the context) and set `GROCY_APP_ROOT=/app`; or embed the version at build time. `Dockerfile` is adoptable (P7-03/P7-04a done). The bare-Node guide (`web/docs/admin/install-without-docker.md`) already sets `GROCY_APP_ROOT`. If you do not fix it, open a FIX WP.
 
 ## Resolution
+
+Not fixed in P5-01 (Docker packaging, outside the page scope; it needs a Docker build to verify). Left open and raised with the human as a FIX WP candidate. `pnpm dev` and the bare-Node guide (GROCY_APP_ROOT) work.

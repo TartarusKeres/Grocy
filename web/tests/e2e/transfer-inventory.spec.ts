@@ -1,6 +1,5 @@
 // Owner WP: P5-10
 // Smoke tests of the transfer and inventory pages: one booking each (primary action) on `edge`.
-/* eslint-disable react-hooks/rules-of-hooks -- useFixture/useLogin are Playwright helpers, not React hooks */
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 

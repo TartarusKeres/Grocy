@@ -3,7 +3,7 @@
 - To: P5-01
 - From: P4-10
 - Date: 2026-12-13
-- Status: open
+- Status: resolved
 - Urgency: fyi
 
 ## Context
@@ -19,3 +19,5 @@ stub marker line is gone (on nextjs-migration once P4-10 is done). Nothing to do
 P4-10 merges, rebase/re-run `mp done`; the marker no longer exists. Do not edit that page.
 
 ## Resolution
+
+P5-01 rebased onto P4-10; it no longer touches the page.
