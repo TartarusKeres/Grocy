@@ -46,7 +46,19 @@ While this WP is `in-progress`, only its owner may modify these paths (PROTOCOL 
 
 ## Handoff notes
 
-_Filled in by the owner when the WP is done: what was built, where, public functions/components, deviations from the plan, known gaps, tips for dependants._
+**What exists**
+- Report `migration-plan/reports/ux-review.md`: method, what works, findings A1-A8 (accessibility) and U1-U3 (phone ergonomics) in plain words with fixes, and the axe result of every page (56 pages x desktop/tablet/phone x light/dark).
+- `web/tests/e2e/a11y.spec.ts` (adopted): axe on all 56 pages, desktop light and phone dark; fails on critical, lists serious as annotations. Passes (3.4 min, `mp e2e web/tests/e2e/a11y.spec.ts`).
+
+**Result**: no critical violations anywhere; 43 of 56 pages clean in all six runs; no horizontal overflow at 390 px. Keyboard and simulated-scanner flows on purchase/consume/transfer/inventory work (focus to Amount after a scan, Enter books, toast with Undo, focus back to the picker).
+
+**FIX WPs filed** (pushed as a plan commit): FIX-008 accessibility fixes (contrast, aria-label replacing visible text, focus lost after dialogs/confirms, meal plan target size, headings, empty headers; then tighten the spec to serious), FIX-009 phone ergonomics (40 px touch targets, collapsible filters, chip row; depends on FIX-008 for shared files).
+
+**Decision**: `p8-05-a11y-gate`.
+
+**Tips for dependants**
+- Run the audit like this: external replica-set mongod, `pnpm dev` with `GROCY_MONGODB_URI`, then `mp e2e <spec>` (useLogin on edge works). `mp e2e` ignores `--grep`/`-g`: put throwaway checks in their own spec file.
+- Not covered: real screen reader and hardware scanner; a short VoiceOver pass after FIX-008 is worth it.
 
 ## Work log
 
