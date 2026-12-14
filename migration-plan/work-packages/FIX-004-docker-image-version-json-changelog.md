@@ -34,17 +34,17 @@ Make the About page (`/about`, both tabs) and `GET /api/system/info` work inside
 
 ## Tasks
 
-- [ ] Get `version.json` and `changelog/` into the runtime image without pulling the whole repo into the build context. Preferred: a named build context for the repo root (`docker build --build-context app-root=.. ...`, compose `additional_contexts: { app-root: .. }`) and `COPY --from=app-root version.json changelog/ ...`; alternatively move the build context to the repo root with a tight `.dockerignore`. Record the choice with `mp decide`.
-- [ ] Set `GROCY_APP_ROOT` in the runtime stage to the directory holding them (e.g. `/app`), so `appRootPath()` does not depend on the cwd. Do not change `info.ts` unless that is impossible (owned by done P2-21: adopt it then).
-- [ ] Update every documented `docker build` / `docker compose` command (`web/docker/README.md`, `web/docs/deploy.md`, the Dockerfile header comment) to the new invocation.
-- [ ] Set the note's Status to `resolved` with a Resolution line, on the WP branch before `mp done`.
+- [x] Get `version.json` and `changelog/` into the runtime image without pulling the whole repo into the build context. Preferred: a named build context for the repo root (`docker build --build-context app-root=.. ...`, compose `additional_contexts: { app-root: .. }`) and `COPY --from=app-root version.json changelog/ ...`; alternatively move the build context to the repo root with a tight `.dockerignore`. Record the choice with `mp decide`.
+- [x] Set `GROCY_APP_ROOT` in the runtime stage to the directory holding them (e.g. `/app`), so `appRootPath()` does not depend on the cwd. Do not change `info.ts` unless that is impossible (owned by done P2-21: adopt it then).
+- [x] Update every documented `docker build` / `docker compose` command (`web/docker/README.md`, `web/docs/deploy.md`, the Dockerfile header comment) to the new invocation.
+- [x] Set the note's Status to `resolved` with a Resolution line, on the WP branch before `mp done`.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Verified with a real Docker build (see project tips: in the cloud sandbox start `dockerd`, build with `--network host`, a Node base image that trusts the proxy CA, and the proxy as build args; `docker compose up --build` fails there, so build first, then `up -d`): the image contains `version.json` and `changelog/`; with the compose stack up, `GET /api/system/info` returns 200 with the `version.json` version, and `/about` and `/about?tab=changelog` render (changelog entries listed) after login. Paste the commands and results in the handoff.
-- [ ] `pnpm dev` and the bare-Node standalone run (`GROCY_APP_ROOT` as in `web/docs/admin/install-without-docker.md`) still serve `/api/system/info`.
-- [ ] Documented build commands match the Dockerfile (a fresh reader can build the image from the docs alone).
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Verified with a real Docker build (see project tips: in the cloud sandbox start `dockerd`, build with `--network host`, a Node base image that trusts the proxy CA, and the proxy as build args; `docker compose up --build` fails there, so build first, then `up -d`): the image contains `version.json` and `changelog/`; with the compose stack up, `GET /api/system/info` returns 200 with the `version.json` version, and `/about` and `/about?tab=changelog` render (changelog entries listed) after login. Paste the commands and results in the handoff.
+- [x] `pnpm dev` and the bare-Node standalone run (`GROCY_APP_ROOT` as in `web/docs/admin/install-without-docker.md`) still serve `/api/system/info`.
+- [x] Documented build commands match the Dockerfile (a fresh reader can build the image from the docs alone).
 
 ## Notes & pitfalls
 
@@ -53,4 +53,23 @@ Make the About page (`/about`, both tabs) and `GET /api/system/info` work inside
 
 ## Handoff notes
 
+**What exists:** `web/Dockerfile` runtime stage copies `version.json` and `changelog/` from a named build context `app-root` (repo root) into `/app` and sets `GROCY_APP_ROOT=/app`. `web/docker-compose.yml` passes it via `additional_contexts: { app-root: .. }` (Compose >= 2.17). `info.ts` unchanged. Docs: Dockerfile header, `web/docker/README.md` (plain `docker build` commands), `web/docs/deploy.md` (requirement + troubleshooting).
+
+**Invocation:** from `web/`: `docker build -t grocy-web:latest --build-context app-root=.. .` (add `--build-arg GROCY_BASE_PATH=/grocy` for a sub-path); `docker compose up -d --build` unchanged. Without the context the build fails with "pull access denied" (Docker treats `app-root` as an image).
+
+**Deviation:** `web/.dockerignore` now also excludes `**/testing.ts(x)`: test-only helpers that import `tests/` broke `next build`'s type check in the image (4 TS2307 errors). Nothing outside tests imports them.
+
+**Decisions:** `fix-004-docker-app-root-context`. Note `P5-01__P7-04b__docker-image-lacks-version-json` resolved.
+
+**Verification (sandbox, 2026-12-14):**
+- `docker build --network host --build-arg NODE_IMAGE=node-ca:26 --build-arg HTTPS_PROXY=… --build-arg HTTP_PROXY=… --build-context app-root=.. -t grocy-web:latest .` → exit 0; `[context app-root]` transferred only the referenced files.
+- In the image: `GROCY_APP_ROOT=/app`, `/app/version.json` = 4.7.1, `/app/changelog` 85 files.
+- `docker compose up -d` → both healthy; after login as admin: `GET /api/system/info` 200 `{"Version":"4.7.1","ReleaseDate":"2026-09-04"}`; `/about` 200 (Version 4.7.1, MongoDB 8.3.18, DB 261); `/about?tab=changelog` 200, 83 "Version x" entries (4.7.1, 4.7.0, 4.6.0 …).
+- `pnpm dev` (port 3123): `/api/system/info` 200, 4.7.1.
+- Bare-Node standalone (image's /app copied out, its version.json/changelog removed, `GROCY_APP_ROOT=<repo root>`, cwd /tmp): `/api/system/info` 200, 4.7.1.
+
+**Tips / follow-ups:** `next build` warns that `readdir` in `info.ts` (`getChangelog`) "causes tracing of the whole project", so the standalone output (and image, 96 MB /app) contains `src/`, configs, docs. Not in FIX-004's scope (info.ts owned by P2-21); a `/*turbopackIgnore: true*/` comment on that call would fix it. P8-06 can drop the named context once `changelog/` and `version.json` live in `web/`.
+
 ## Work log
+
+- 2026-12-14 · agent-028e · Docker image ships version.json and changelog/ via named build context app-root; GROCY_APP_ROOT=/app; docs updated; .dockerignore excludes testing.ts helpers; verified with real build + compose
