@@ -52,4 +52,43 @@ describe("GET /logout", () => {
     expect(res.status).toBe(302);
     expect(res.headers.getSetCookie()).toEqual([]);
   });
+
+  it.each(["cross-site", "same-site"])(
+    "keeps the session when another origin (%s) triggers it",
+    async (site) => {
+      const login = await loginWithCredentials(
+        { username: "bob", password: "pw", rememberMe: false, userAgent: "x" },
+        env,
+      );
+      const cookie = login.cookies.map((c) => `${c.name}=${c.value}`).join("; ");
+      const res = await GET(
+        new NextRequest("http://localhost/logout", {
+          headers: { cookie, "Sec-Fetch-Site": site },
+        }),
+      );
+      expect(res.status).toBe(302);
+      expect(res.headers.get("location")).toBe("http://localhost/");
+      expect(res.headers.getSetCookie()).toEqual([]);
+      const repo = createRepository(createSystemContext(env));
+      for (const c of login.cookies) {
+        expect(await repo.count("sessions", { token_hash: hashToken(c.value) })).toBe(1);
+      }
+    },
+  );
+
+  it("logs out on a same-origin or typed-in navigation", async () => {
+    for (const site of ["same-origin", "none"]) {
+      const login = await loginWithCredentials(
+        { username: "bob", password: "pw", rememberMe: false, userAgent: "x" },
+        env,
+      );
+      const cookie = login.cookies.map((c) => `${c.name}=${c.value}`).join("; ");
+      const res = await GET(
+        new NextRequest("http://localhost/logout", {
+          headers: { cookie, "Sec-Fetch-Site": site },
+        }),
+      );
+      expect(res.headers.getSetCookie().length).toBeGreaterThan(0);
+    }
+  });
 });

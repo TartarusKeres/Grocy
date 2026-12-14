@@ -241,3 +241,74 @@ describe("notFoundRoute", () => {
     }
   });
 });
+
+describe("cross-origin write guard (FIX-006)", () => {
+  let resolved = 0;
+  let handled = 0;
+  const guarded = createApiRoute({
+    resolveContext: () => {
+      resolved += 1;
+      return Promise.resolve(ctx);
+    },
+  })({
+    GET: { handler: () => Promise.resolve(apiResponse({ ok: true })) },
+    POST: {
+      handler: () => {
+        handled += 1;
+        return Promise.resolve(emptyResponse());
+      },
+    },
+    DELETE: { handler: () => Promise.resolve(emptyResponse()) },
+  });
+
+  const call = (method: "GET" | "POST" | "DELETE", headers: Record<string, string>) =>
+    guarded[method](
+      new Request("http://grocy.home/api/stock/transactions/x/undo", { method, headers }),
+      next(),
+    );
+
+  it.each([
+    ["same-site sibling", { "Sec-Fetch-Site": "same-site" }],
+    ["cross-site", { "Sec-Fetch-Site": "cross-site" }],
+    ["mismatched Origin", { Origin: "http://other.home", Host: "grocy.home" }],
+  ])("rejects a body-less POST from a %s before authentication", async (_name, headers) => {
+    resolved = 0;
+    handled = 0;
+    const res = await call("POST", headers);
+    expect(res.status).toBe(403);
+    expect(await res.json()).toEqual({ error_message: "Cross-origin request blocked" });
+    expect(resolved).toBe(0);
+    expect(handled).toBe(0);
+  });
+
+  it("rejects DELETE too", async () => {
+    expect((await call("DELETE", { "Sec-Fetch-Site": "same-site" })).status).toBe(403);
+  });
+
+  it.each([
+    ["same-origin", { "Sec-Fetch-Site": "same-origin" }],
+    ["matching Origin", { Origin: "http://grocy.home", Host: "grocy.home" }],
+    ["no headers", {}],
+  ])("lets a %s POST through", async (_name, headers) => {
+    handled = 0;
+    const res = await call("POST", headers);
+    expect(res.status).toBe(204);
+    expect(handled).toBe(1);
+  });
+
+  it("leaves GET unchanged", async () => {
+    const res = await call("GET", { "Sec-Fetch-Site": "cross-site" });
+    expect(res.status).toBe(200);
+  });
+
+  it("leaves OPTIONS unchanged", async () => {
+    const res = await guarded.OPTIONS(
+      new Request("http://grocy.home/api/x", {
+        method: "OPTIONS",
+        headers: { "Sec-Fetch-Site": "cross-site" },
+      }),
+      next(),
+    );
+    expect(res.status).toBe(200);
+  });
+});

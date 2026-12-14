@@ -15,6 +15,7 @@ import {
 
 import { parseRequestBody } from "./body";
 import { resolveApiRequestContext, type ApiContextResolver } from "./context";
+import { CROSS_ORIGIN_BLOCKED, isCrossOriginWrite } from "./csrf";
 import { errorResponse } from "./errors";
 import { genericError } from "./responses";
 
@@ -42,6 +43,8 @@ function methodHandler<P extends RouteParams>(
   deps: ApiRouteDependencies,
 ): RouteHandler {
   return async (request, context) => {
+    // FIX-006: session cookies are SameSite=Lax, so sibling subdomains and other ports could post.
+    if (isCrossOriginWrite(request)) return genericError(CROSS_ORIGIN_BLOCKED, 403);
     let ctx: RequestContext | undefined;
     try {
       ctx = await deps.resolveContext(request, definition.auth ?? "default");
@@ -88,7 +91,7 @@ export function createApiRoute(deps: ApiRouteDependencies) {
 
 /**
  * The API route wrapper (contract `ApiRouteFactory`, `@/server/contracts/api`). For each defined
- * method: request context (authentication, P1-09), static permission check (403), handler inside
+ * method: cross-origin write guard (403, FIX-006), request context (authentication, P1-09), static permission check (403), handler inside
  * the AsyncLocalStorage context, legacy exception mapping. `OPTIONS` is always exported.
  *
  * ```ts
