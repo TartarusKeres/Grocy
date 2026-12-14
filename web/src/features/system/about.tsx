@@ -91,7 +91,7 @@ export function About({ systemInfo, changelog, newestReleaseNumber, now, tab }: 
           href="https://grocy.info"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-foreground"
+          className="text-foreground underline underline-offset-2"
         >
           Grocy
         </a>{" "}
@@ -100,7 +100,7 @@ export function About({ systemInfo, changelog, newestReleaseNumber, now, tab }: 
           href="https://berrnd.de"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-foreground"
+          className="text-foreground underline underline-offset-2"
         >
           Bernd Bestel
         </a>

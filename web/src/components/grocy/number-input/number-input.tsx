@@ -58,6 +58,9 @@ function sameNumber(a: number | null, b: number | null): boolean {
   return a === b || (a !== null && b !== null && Number.isNaN(a) && Number.isNaN(b));
 }
 
+/** Overrides InputGroup's whole-group `opacity-50` when the input is disabled (same variant). */
+const DISABLED_GROUP_UNDIMMED = "has-disabled:[&:not(:has([popover]_:disabled))]:opacity-100";
+
 /**
  * Port of the numberpicker component: a decimal text input with up/down buttons (and the
  * ArrowUp/ArrowDown keys), decimal places from the user settings, the price auto decimal
@@ -135,7 +138,12 @@ export function NumberInput({
   const current = parseNumberText(text);
 
   return (
-    <InputGroup className={groupClassName} data-disabled={disabled ? "true" : undefined}>
+    // FIX-008 A1e: a disabled field dims only its value (the input's own `disabled:` style), so
+    // the unit label keeps its readable muted colour.
+    <InputGroup
+      className={cn(DISABLED_GROUP_UNDIMMED, groupClassName)}
+      data-disabled={disabled ? "true" : undefined}
+    >
       <InputGroupInput
         {...rest}
         ref={ref}
@@ -160,7 +168,10 @@ export function NumberInput({
         onKeyDown={handleKeyDown}
       />
       {unit ? (
-        <InputGroupAddon align="inline-end">
+        <InputGroupAddon
+          align="inline-end"
+          className="group-data-[disabled=true]/input-group:opacity-100"
+        >
           <InputGroupText data-slot="number-input-unit">{unit}</InputGroupText>
         </InputGroupAddon>
       ) : null}

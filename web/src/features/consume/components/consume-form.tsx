@@ -46,7 +46,6 @@ import { useUserSetting } from "@/components/providers/user-settings";
 import { uiSound } from "@/components/runtime/ui-sound";
 import { Button } from "@/components/ui/button";
 import type { FeatureFlag } from "@/server/contracts/config";
-import { cn } from "@/lib/utils";
 
 import {
   consumeProduct,
@@ -434,15 +433,10 @@ export function ConsumeForm({ data, query, onBooked }: ConsumeFormProps) {
   const scanButton = query.embedded ? null : (
     <Button
       type="button"
-      variant="outline"
       id="scan-mode-button"
       aria-pressed={scanMode}
       title={SCAN_MODE_HINT}
-      className={cn(
-        scanMode
-          ? "border-green-600 text-green-700 dark:text-green-400"
-          : "border-red-600 text-red-700 dark:text-red-400",
-      )}
+      variant={scanMode ? "success" : "outline"}
       onClick={() => {
         if (!scanMode) uiSound.askForPermission();
         void setScanSetting(!scanMode);

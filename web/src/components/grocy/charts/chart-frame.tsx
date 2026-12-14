@@ -46,7 +46,7 @@ export function ChartFrame({
           <tr>
             {table.columns.map((c) => (
               <th key={c} scope="col">
-                {c}
+                {c || "Label"}
               </th>
             ))}
           </tr>

@@ -681,6 +681,6 @@ export function ingredientLayout(
 function dueScoreClass(score: number): string | undefined {
   if (score === 20) return "text-destructive";
   if (score === 10) return "text-muted-foreground";
-  if (score === 1) return "text-warning";
+  if (score === 1) return "text-warning-text";
   return undefined;
 }

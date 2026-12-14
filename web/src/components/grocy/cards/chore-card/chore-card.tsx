@@ -100,9 +100,12 @@ function ChoreCardBody({
 }) {
   return (
     <>
-      <h3 className="text-xl font-semibold" data-testid="chore-card-name">
-        {view?.name}
-      </h3>
+      {/* FIX-008 A6: no empty heading before a chore is chosen; h2 below the page h1. */}
+      {view?.name ? (
+        <h2 className="text-xl font-semibold" data-testid="chore-card-name">
+          {view.name}
+        </h2>
+      ) : null}
       <RichTextContent html={view?.descriptionHtml} className="text-muted-foreground" />
       <Fact label="Tracked count" testId="chore-card-tracked-count">
         {view?.trackedCount}

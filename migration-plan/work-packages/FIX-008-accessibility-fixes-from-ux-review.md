@@ -40,6 +40,12 @@ Remove every serious axe finding and the lost-focus problem found by P8-05, then
 - `web/src/features/master-data/components/qu-conversions-resolved.tsx`
 - `web/src/app/(app)/stockentry/[entryId]/label/page.tsx`
 - `web/tests/e2e/a11y.spec.ts`
+- `web/src/components/providers/focus-return.ts` (adopted from P1-13: FIX-008 accessibility: focus return (A3) / hidden header text (A7) and their tests)
+- `web/src/components/providers/confirm-dialog.test.tsx` (adopted from P1-13: FIX-008 accessibility: focus return (A3) / hidden header text (A7) and their tests)
+- `web/src/components/grocy/page-templates/page-header.tsx` (adopted from P4-11: FIX-008 accessibility: focus return (A3) / hidden header text (A7) and their tests)
+- `web/src/components/grocy/data-table/data-table.tsx` (adopted from P4-01, P4-11: FIX-008 accessibility: focus return (A3) / hidden header text (A7) and their tests)
+- `web/src/components/grocy/data-table/types.ts` (adopted from P4-01: FIX-008 accessibility: focus return (A3) / hidden header text (A7) and their tests)
+- `web/src/components/grocy/page-templates/edit-page.test.tsx` (adopted from P4-11: FIX-008 A3 focus-return test next to owned edit-page.tsx)
 
 ## Read first
 

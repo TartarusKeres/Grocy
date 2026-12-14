@@ -3,7 +3,8 @@
 /**
  * Confirm-dialog service: the replacement for `bootbox.confirm` (ADR-005). One AlertDialog for the
  * whole app; `const confirm = useConfirm(); if (await confirm({ title: "Delete product 'Milk'?" }))`.
- * Escape, the cancel button and closing the dialog resolve `false`; focus returns to the trigger.
+ * Escape, the cancel button and closing the dialog resolve `false`; focus returns to the element
+ * that asked (the menu button for a menu item), or to the next row / "Add" after a delete (FIX-008).
  */
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 
@@ -17,6 +18,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+
+import { captureFocusReturn, type RestoreFocus } from "./focus-return";
 
 export interface ConfirmOptions {
   /** The question, naming the object ("Are you sure you want to delete product "Milk"?"). */
@@ -46,6 +49,7 @@ export function useConfirm(): ConfirmFn {
 export function ConfirmProvider({ children }: { children: ReactNode }) {
   const [options, setOptions] = useState<ConfirmOptions | null>(null);
   const resolver = useRef<((value: boolean) => void) | null>(null);
+  const restoreFocus = useRef<RestoreFocus | null>(null);
 
   const settle = useCallback((value: boolean) => {
     resolver.current?.(value);
@@ -54,8 +58,9 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const confirm = useCallback<ConfirmFn>((next) => {
-    // A second request cancels a pending one.
-    resolver.current?.(false);
+    // A second request cancels a pending one (and keeps the first opener).
+    if (resolver.current) resolver.current(false);
+    else restoreFocus.current = captureFocusReturn();
     setOptions(next);
     return new Promise<boolean>((resolve) => {
       resolver.current = resolve;
@@ -71,7 +76,15 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           if (!open) settle(false);
         }}
       >
-        <AlertDialogContent>
+        <AlertDialogContent
+          onCloseAutoFocus={(event) => {
+            const restore = restoreFocus.current;
+            restoreFocus.current = null;
+            if (!restore) return;
+            event.preventDefault();
+            restore();
+          }}
+        >
           <AlertDialogHeader>
             <AlertDialogTitle>{options?.title}</AlertDialogTitle>
             {options?.description ? (

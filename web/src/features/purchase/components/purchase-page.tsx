@@ -8,7 +8,6 @@ import { useProductPicker } from "@/components/grocy/product-picker";
 import { useUserSetting } from "@/components/providers/user-settings";
 import { uiSound } from "@/components/runtime/ui-sound";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 
 import { SCAN_MODE_HINT, settingBool } from "../logic";
 import type { PurchasePageData } from "../types";
@@ -28,10 +27,7 @@ export function PurchasePage({ data }: { data: PurchasePageData }) {
       id="scan-mode-button"
       aria-pressed={scanMode}
       title={SCAN_MODE_HINT}
-      className={cn(
-        "text-white",
-        scanMode ? "bg-green-600 hover:bg-green-700" : "bg-red-600 hover:bg-red-700",
-      )}
+      variant={scanMode ? "success" : "outline"}
       onClick={() => {
         if (!scanMode) uiSound.askForPermission();
         void saveScanSetting(!scanMode);

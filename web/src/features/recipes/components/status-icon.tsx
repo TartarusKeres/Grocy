@@ -21,7 +21,7 @@ export function StatusIcon({ status, className }: { status: RecipeStatus; classN
         status === "Xenoughinstock"
           ? "text-success"
           : status === "enoughinstockwithshoppinglist"
-            ? "text-warning"
+            ? "text-warning-text"
             : "text-destructive",
         className,
       )}

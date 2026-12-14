@@ -57,7 +57,8 @@ export function QuConversionsResolved({ product, units, rows }: QuConversionsRes
       },
       {
         id: "sentence",
-        header: "",
+        header: "Conversion",
+        headerHidden: true,
         sortable: false,
         accessor: (row) => {
           const from = row.from_qu_id === null ? undefined : byId.get(row.from_qu_id);

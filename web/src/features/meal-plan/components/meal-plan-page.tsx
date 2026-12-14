@@ -73,6 +73,10 @@ export const MISSING_CONFIRM =
   'Are you sure you want to put all missing ingredients for recipe "%s" on the shopping list?';
 export const CONSUME_CONFIRM =
   'Are you sure you want to consume all ingredients needed by recipe "%s" (ingredients marked with "only check if any amount is in stock" will be ignored)?';
+/** Ids of the day and section headers; each cell is described by both (FIX-008 A2). */
+const dayHeaderId = (day: string) => `mealplan-day-${day}`;
+const sectionHeaderId = (sectionId: number) => `mealplan-section-${sectionId}`;
+
 const CONSUME_CONFIRM_DETAIL =
   "(For ingredients that are only partially in stock, the in stock amount will be consumed.)";
 
@@ -355,21 +359,24 @@ export function MealPlanPage(props: MealPlanPageProps) {
           }}
         >
           <div role="row" className="contents">
-            <div role="columnheader" className="bg-muted" />
+            <div role="columnheader" className="bg-muted">
+              <span className="sr-only">Section</span>
+            </div>
             {days.map((day) => {
               const summary = daySummaries[day];
               return (
                 <div
                   key={day}
                   role="columnheader"
-                  aria-label={day}
                   data-date={day}
                   className={cn(
                     "grid content-start gap-1 bg-muted p-2 text-center text-sm",
                     day === today && "bg-primary/10",
                   )}
                 >
-                  <span className="font-medium">{dayHeader(day)}</span>
+                  <span id={dayHeaderId(day)} className="font-medium">
+                    {dayHeader(day)}
+                  </span>
                   <div className="flex justify-center print:hidden">
                     <Button
                       type="button"
@@ -388,7 +395,7 @@ export function MealPlanPage(props: MealPlanPageProps) {
                           type="button"
                           variant="outline"
                           size="icon-sm"
-                          className="-ml-px w-5 rounded-l-none"
+                          className="-ml-px rounded-l-none"
                           aria-label={`More actions for ${day}`}
                         >
                           <ChevronDownIcon />
@@ -414,7 +421,12 @@ export function MealPlanPage(props: MealPlanPageProps) {
                     </DropdownMenu>
                   </div>
                   {summary ? (
-                    <span className="border-t pt-1 text-xs text-muted-foreground">
+                    <span
+                      className={cn(
+                        "border-t pt-1 text-xs",
+                        day === today ? "text-foreground/80" : "text-muted-foreground",
+                      )}
+                    >
                       {flags.priceTracking
                         ? `${formatCurrency(summary.costs ?? 0, formatOptions)} / `
                         : ""}
@@ -431,7 +443,7 @@ export function MealPlanPage(props: MealPlanPageProps) {
                 role="rowheader"
                 className="grid content-center bg-muted p-2 text-center text-sm font-medium"
               >
-                <span>{section.name}</span>
+                <span id={sectionHeaderId(section.id)}>{section.name}</span>
                 {section.time_info ? (
                   <span className="text-xs font-normal text-muted-foreground">
                     {section.time_info}
@@ -447,7 +459,7 @@ export function MealPlanPage(props: MealPlanPageProps) {
                   <div
                     key={day}
                     role="gridcell"
-                    aria-label={`${section.name || "Meal plan"} ${day}`}
+                    aria-describedby={`${sectionHeaderId(section.id)} ${dayHeaderId(day)}`}
                     data-date={day}
                     className={cn(
                       "grid min-h-16 content-start gap-2 bg-background p-1.5",

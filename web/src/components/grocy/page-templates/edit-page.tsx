@@ -17,8 +17,9 @@
  * ```
  */
 import Link from "next/link";
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useRef, type ReactNode } from "react";
 
+import { captureFocusReturn, type RestoreFocus } from "@/components/providers/focus-return";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -67,10 +68,22 @@ export type EditPageProps = EditPageAsPageProps | EditPageAsDialogProps;
 
 export function EditPage(props: EditPageProps) {
   const { title, description, actions, children, className } = props;
+  // Dialog mode: focus returns to the opener on Escape, Cancel and Save (FIX-008 A3).
+  const restoreFocus = useRef<RestoreFocus | null>(null);
   if (props.mode === "dialog") {
     return (
       <Dialog open={props.open} onOpenChange={props.onOpenChange}>
         <DialogContent
+          onOpenAutoFocus={() => {
+            restoreFocus.current = captureFocusReturn();
+          }}
+          onCloseAutoFocus={(event) => {
+            const restore = restoreFocus.current;
+            restoreFocus.current = null;
+            if (!restore) return;
+            event.preventDefault();
+            restore();
+          }}
           data-template="edit-page"
           data-mode="dialog"
           className={cn("max-h-[90dvh] overflow-y-auto sm:max-w-2xl", className)}

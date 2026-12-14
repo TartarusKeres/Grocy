@@ -388,7 +388,14 @@ export function DataTable<T>({
                           <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
                             {details.map((column) => (
                               <div key={column.id} className="contents">
-                                <dt className="text-muted-foreground">{column.header}</dt>
+                                <dt
+                                  className={cn(
+                                    "text-muted-foreground",
+                                    column.headerHidden && "sr-only",
+                                  )}
+                                >
+                                  {column.header}
+                                </dt>
                                 <dd className={cellClass(column, item.row.original)}>
                                   {defaultCell(column, item.row.original)}
                                 </dd>
@@ -472,6 +479,8 @@ export function DataTable<T>({
                           />
                         )}
                       </button>
+                    ) : column.headerHidden ? (
+                      <span className="sr-only">{column.header}</span>
                     ) : (
                       column.header
                     )}

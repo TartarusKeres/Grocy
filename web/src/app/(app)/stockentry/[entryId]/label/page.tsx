@@ -46,6 +46,7 @@ export default async function Page({ params }: PageProps<"/stockentry/[entryId]/
   return (
     <div className="flex flex-col items-start gap-4 p-4">
       <style>{PRINT_CSS}</style>
+      <h1 className="sr-only">Stock entry label</h1>
       <p id="stock-entry-label" className="font-sans">
         {/* Rendered at 100 px and scaled down by CSS so printing stays sharp (legacy comment). */}
         {/* eslint-disable-next-line @next/next/no-img-element -- a PNG route, not a static asset */}

@@ -1,6 +1,6 @@
 // Accessibility regression scan (P8-05). axe-core on every page of the app, desktop light and phone
-// dark. Fails on `critical` violations (P8-05 acceptance); `serious` ones are listed as annotations
-// until FIX-008 fixes them, then FIX-008 tightens FAIL_IMPACTS to include "serious".
+// dark. Fails on `critical` and `serious` violations (P8-05, tightened by FIX-008); moderate and
+// minor ones are listed as annotations.
 // Findings and method: migration-plan/reports/ux-review.md.
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
@@ -71,7 +71,7 @@ const A11Y_PAGES = [
   "barcodescannertesting",
 ] as const;
 
-const FAIL_IMPACTS = new Set(["critical"]);
+const FAIL_IMPACTS = new Set(["critical", "serious"]);
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
 const RUNS = [

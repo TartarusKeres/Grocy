@@ -61,7 +61,7 @@ export function PageActionButton({
   const variant = secondary ? "outline" : "default";
   if (action.href && !action.disabled) {
     return (
-      <Button asChild variant={variant} size="lg">
+      <Button asChild variant={variant} size="lg" data-primary-action={secondary ? undefined : ""}>
         <Link href={action.href}>
           {action.icon}
           {action.label}
@@ -74,6 +74,7 @@ export function PageActionButton({
       type="button"
       variant={variant}
       size="lg"
+      data-primary-action={secondary ? undefined : ""}
       disabled={action.disabled}
       onClick={action.onSelect}
     >

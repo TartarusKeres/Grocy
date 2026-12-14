@@ -109,26 +109,34 @@ export function LocationContentSheet({ data }: { readonly data: LocationContentS
             </Button>
           </h2>
           <p className="hidden text-center text-sm print:block">Time of printing: {printedAt}</p>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="w-px whitespace-nowrap">Product</TableHead>
-                <TableHead className="w-px whitespace-nowrap">Amount</TableHead>
-                <TableHead>Consumed amount / Notes</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {location.rows.map((row) => (
-                <TableRow key={`${row.product_id}`}>
-                  <TableCell className="whitespace-nowrap">{row.product_name}</TableCell>
-                  <TableCell className="whitespace-nowrap">
-                    {row.amount_text} <span className="text-xs italic">{row.opened_text}</span>
-                  </TableCell>
-                  <TableCell />
+          {/* FIX-008 A5: the scrolling wrapper is keyboard-reachable on phones. */}
+          <div
+            role="region"
+            tabIndex={0}
+            aria-label={`${location.name} content`}
+            className="overflow-x-auto rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&>[data-slot=table-container]]:overflow-visible"
+          >
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead className="w-px whitespace-nowrap">Product</TableHead>
+                  <TableHead className="w-px whitespace-nowrap">Amount</TableHead>
+                  <TableHead>Consumed amount / Notes</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {location.rows.map((row) => (
+                  <TableRow key={`${row.product_id}`}>
+                    <TableCell className="whitespace-nowrap">{row.product_name}</TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      {row.amount_text} <span className="text-xs italic">{row.opened_text}</span>
+                    </TableCell>
+                    <TableCell />
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </div>
         </section>
       ))}
     </div>

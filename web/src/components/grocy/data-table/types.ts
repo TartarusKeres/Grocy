@@ -13,6 +13,11 @@ export interface DataTableColumn<T> {
   id: string;
   /** Plain header text; also the label in the table options dialog and on mobile cards. */
   header: string;
+  /**
+   * Header text for assistive technology only (legacy columns without a visible header, FIX-008
+   * A7): the `th` and the mobile card label render it visually hidden.
+   */
+  headerHidden?: boolean;
   /** Raw value of the cell. Default for display, sorting, searching and grouping. */
   accessor?: (row: T) => DataTableValue;
   /** Rendered cell. Default: the accessor value as text. */

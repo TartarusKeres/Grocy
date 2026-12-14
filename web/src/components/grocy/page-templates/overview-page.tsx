@@ -98,7 +98,6 @@ export function StatusSummary({
             key={item.id}
             type="button"
             aria-pressed={active}
-            aria-label={`${item.count} ${item.label}`}
             onClick={() => onChange(active ? null : item.id)}
             className={cn(
               "inline-flex min-h-10 items-center gap-2 rounded-full border px-3 text-sm transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50",
@@ -109,8 +108,8 @@ export function StatusSummary({
               aria-hidden="true"
               className={cn("size-2.5 rounded-full", STATUS_DOT_CLASS[item.tone])}
             />
-            <span className="tabular-nums">{item.count}</span>
-            <span>{item.label}</span>
+            {/* The visible text is the accessible name (FIX-008 A2): keep the space. */}
+            <span className="tabular-nums">{item.count}</span> <span>{item.label}</span>
           </button>
         );
       })}

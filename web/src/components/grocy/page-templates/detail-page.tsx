@@ -58,6 +58,8 @@ export function DetailPage({
       >
         {selected ? (
           <>
+            {/* FIX-008 A6: the page h1 is hidden below lg while a detail is open. */}
+            <h1 className="sr-only lg:hidden">{title}</h1>
             <Button
               type="button"
               variant="ghost"
