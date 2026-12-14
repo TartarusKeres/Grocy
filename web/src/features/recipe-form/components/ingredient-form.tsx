@@ -126,6 +126,8 @@ export function IngredientForm({ data }: { readonly data: IngredientFormData }) 
               if (!form.getValues("only_check_single_unit_in_stock") && p.qu_id_stock !== null) {
                 setValue("qu_id", p.qu_id_stock, { shouldDirty: true });
               }
+              // Legacy: the amount is focused after a product was chosen.
+              setTimeout(() => form.setFocus("display_amount", { shouldSelect: true }), 0);
               if (!ingredient) {
                 // Decision p5-14-ingredient-fulfillment-default: the product's default applies.
                 setValue(
