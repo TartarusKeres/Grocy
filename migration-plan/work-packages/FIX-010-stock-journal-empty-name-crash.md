@@ -42,4 +42,14 @@
 
 ## Handoff notes
 
+**What changed**
+- `loaders.ts`: product, location and product-group names go through `text()` (null → `''`) before `byNameNoCase`, so `NamedOption.name` is always a string. Cause: the repository reads `''` as `null` (`emptyAsNull`), legacy `name TEXT NOT NULL` accepts `''` (the API creates such a product), and the comparator called `.replace` on null: `/stockjournal` and `/stockjournal/summary` answered 500 (React #441 in production).
+- `loaders.int.test.ts`: an empty-named product and location are listed first (SQLite `COLLATE NOCASE` order), journal and summary load.
+
+**Checks**
+- Production build (standalone) with an empty-named product: both pages 200; before: 500 with the same stack as the GATE-BASE report.
+
+**Tips**
+- Other loaders that sort repository rows by name with a `.replace`/`localeCompare` comparator should map names with a null-safe `text()` first.
+
 ## Work log
