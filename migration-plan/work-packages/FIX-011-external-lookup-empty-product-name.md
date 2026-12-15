@@ -40,4 +40,12 @@ The product picker's "External barcode lookup" (`GET stock/barcodes/external-loo
 
 ## Handoff notes
 
+**What changed**
+- `externalBarcodeLookup(ctx, barcode, true)`: a plugin result whose `name` is null, missing or blank returns `null` and creates nothing (no product, barcode, conversion or picture). Without `add` the output is unchanged. Decision `fix-011-nameless-lookup` (deviation from legacy).
+- Cause found in GATE-BASE: Open Food Facts answered `product_name: ""`, the picker's "External barcode lookup" created product `''`, which crashed the stock journal (FIX-010).
+- Test: plugins answering `""`, `"  "` and null with `add` leave products/barcodes untouched and return null.
+
+**Tips**
+- Existing nameless products (from before this fix) still exist in a database: rename them on the product page.
+
 ## Work log
