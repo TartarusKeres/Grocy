@@ -55,7 +55,7 @@ function amountText(amount: Value, quName: Value, quNamePlural: Value, opts: For
 
 async function activeProducts(ctx: RequestContext): Promise<NamedOption[]> {
   const rows = await createRepository(ctx).find("products", { active: 1 });
-  return rows.map((p) => ({ id: p.id, name: p.name })).sort(byNameNoCase);
+  return rows.map((p) => ({ id: p.id, name: text(p.name) })).sort(byNameNoCase);
 }
 
 async function userOptions(ctx: RequestContext): Promise<NamedOption[]> {
@@ -105,7 +105,7 @@ export async function loadStockJournal(
   return {
     rows,
     products,
-    locations: locations.map((l) => ({ id: l.id, name: l.name })).sort(byNameNoCase),
+    locations: locations.map((l) => ({ id: l.id, name: text(l.name) })).sort(byNameNoCase),
     users,
     months: months === undefined ? "6" : String(months),
     productId: productId === undefined ? "" : String(productId),
@@ -194,7 +194,7 @@ export async function loadSpendings(ctx: RequestContext, sp: SearchParams): Prom
           : text(m.group_name),
     })),
     groupBy,
-    productGroups: groups.map((g) => ({ id: g.id, name: g.name })).sort(byNameNoCase),
+    productGroups: groups.map((g) => ({ id: g.id, name: text(g.name) })).sort(byNameNoCase),
     selectedGroup: productGroup === undefined || productGroup === "all" ? "" : productGroup,
     // The picker shows the query dates, else the current month (legacy moment defaults).
     startDate: startDate !== undefined && isoDate.test(startDate) ? startDate : month.start,

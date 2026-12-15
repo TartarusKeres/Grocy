@@ -1,6 +1,8 @@
 // Owner WP: P5-11
 import { afterAll, describe, expect, it } from "vitest";
 
+import { createRepository } from "@/server/db/repository";
+
 import { setupFixtureDatabase, sqliteOracle } from "../../../../tests/helpers";
 
 import { loadJournalSummary, loadSpendings, loadStockJournal } from "./loaders";
@@ -122,5 +124,29 @@ describe("stock journal loaders (edge fixture)", () => {
     expect(data.startDate).toBe(`${today.slice(0, 8)}01`);
     expect(data.endDate.slice(0, 7)).toBe(today.slice(0, 7));
     expect(data.selectedGroup).toBe("");
+  });
+});
+
+// FIX-010: NOT NULL accepts '' and the repository reads '' back as null; the pages crashed sorting it.
+describe("stock journal loaders: empty names (FIX-010)", () => {
+  it("journal and summary list an empty-named product and location first", async () => {
+    const ctx = fx.context();
+    const repo = createRepository(ctx);
+    const productId = await repo.insert("products", {
+      name: "",
+      location_id: 1,
+      qu_id_purchase: 1,
+      qu_id_stock: 1,
+      qu_id_consume: 1,
+      qu_id_price: 1,
+    });
+    const locationId = await repo.insert("locations", { name: "" });
+
+    const journal = await loadStockJournal(ctx, {});
+    expect(journal.products[0]).toEqual({ id: productId, name: "" });
+    expect(journal.locations[0]).toEqual({ id: locationId, name: "" });
+
+    const summary = await loadJournalSummary(ctx, {});
+    expect(summary.products[0]).toEqual({ id: productId, name: "" });
   });
 });
