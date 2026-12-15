@@ -28,13 +28,13 @@
 
 ## Tasks
 
-- [ ] Map product and location names with `text()` (null → `''`) before sorting, so `NamedOption.name` is always a string; empty names sort first like SQLite `ORDER BY name COLLATE NOCASE`.
-- [ ] Integration test: an active product and a location with `name = ''` load the journal and the summary without error, listed first with an empty name.
+- [x] Map product and location names with `text()` (null → `''`) before sorting, so `NamedOption.name` is always a string; empty names sort first like SQLite `ORDER BY name COLLATE NOCASE`.
+- [x] Integration test: an active product and a location with `name = ''` load the journal and the summary without error, listed first with an empty name.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] `/stockjournal` and `/stockjournal/summary` answer 200 with an empty-named product in a production build.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] `/stockjournal` and `/stockjournal/summary` answer 200 with an empty-named product in a production build.
 
 ## Notes & pitfalls
 
@@ -53,3 +53,5 @@
 - Other loaders that sort repository rows by name with a `.replace`/`localeCompare` comparator should map names with a null-safe `text()` first.
 
 ## Work log
+
+- 2026-12-15 · agent-3ee3 · Stock journal + summary no longer crash on empty product/location names (null-safe name sort); regression test
