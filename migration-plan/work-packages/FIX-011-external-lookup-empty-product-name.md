@@ -28,13 +28,13 @@ The product picker's "External barcode lookup" (`GET stock/barcodes/external-loo
 
 ## Tasks
 
-- [ ] With `add`, a plugin result whose name is null, missing or blank counts as "nothing found": return `null`, create nothing (the picker then offers the normal "add as new product" flow). Without `add`, the output is unchanged.
-- [ ] Record the deviation from legacy with `mp decide`.
-- [ ] Integration test: a plugin answering `name: ""` (and `"  "`, null) with `add` creates no product or barcode and returns null.
+- [x] With `add`, a plugin result whose name is null, missing or blank counts as "nothing found": return `null`, create nothing (the picker then offers the normal "add as new product" flow). Without `add`, the output is unchanged.
+- [x] Record the deviation from legacy with `mp decide`.
+- [x] Integration test: a plugin answering `name: ""` (and `"  "`, null) with `add` creates no product or barcode and returns null.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
+- [x] Global Definition of Done (PROTOCOL section 7)
 
 ## Notes & pitfalls
 
@@ -49,3 +49,5 @@ The product picker's "External barcode lookup" (`GET stock/barcodes/external-loo
 - Existing nameless products (from before this fix) still exist in a database: rename them on the product page.
 
 ## Work log
+
+- 2026-12-15 · agent-3ee3 · External barcode lookup no longer creates nameless products (empty/null plugin name = nothing found); decision fix-011-nameless-lookup
