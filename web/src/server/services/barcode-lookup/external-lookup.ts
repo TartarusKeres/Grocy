@@ -66,6 +66,11 @@ export async function externalBarcodeLookup(
   const plugin = await loadBarcodeLookupPlugin(ctx);
   const output = await lookupWithPlugin(plugin, barcode, await buildLookupContext(ctx, fetchFn));
   if (output === null || !addFoundProduct) return output;
+  // Deviation (decision fix-011-nameless-lookup): legacy inserts a product named '' when the plugin
+  // answers an empty name (Open Food Facts often does). Treat it as "nothing found" instead.
+  if (output.name === null || output.name === undefined || String(output.name).trim() === "") {
+    return null;
+  }
 
   // services/StockService.php:647 (`name = :1`: case-sensitive, inactive products included)
   if (

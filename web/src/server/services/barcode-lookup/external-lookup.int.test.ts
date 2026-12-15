@@ -74,6 +74,20 @@ writePlugin("UnknownColumn", {
   colour: "red",
 });
 
+for (const [plugin, name] of [
+  ["EmptyName", ""],
+  ["BlankName", "  "],
+  ["NullName", null],
+] as const) {
+  writePlugin(plugin, {
+    name,
+    location_id: 2,
+    qu_id_purchase: 2,
+    qu_id_stock: 2,
+    __qu_factor_purchase_to_stock: 1,
+  });
+}
+
 describe("externalBarcodeLookup (StockService::ExternalBarcodeLookup)", () => {
   const fx = setupFixtureDatabase("edge");
   const ctxFor = (plugin: string) =>
@@ -127,6 +141,22 @@ describe("externalBarcodeLookup (StockService::ExternalBarcodeLookup)", () => {
     });
     await expect(externalBarcodeLookup(ctx, "none", true)).resolves.toBeNull();
     expect(await createRepository(ctx).count("products")).toBe(before);
+  });
+
+  it("treats a result without a name as nothing found when adding (FIX-011)", async () => {
+    for (const plugin of ["EmptyName", "BlankName", "NullName"]) {
+      const ctx = ctxFor(plugin);
+      const before = await createRepository(ctx).count("products");
+      await expect(externalBarcodeLookup(ctx, "nameless", true)).resolves.toBeNull();
+      expect(await createRepository(ctx).count("products")).toBe(before);
+      expect(await createRepository(ctx).count("product_barcodes", { barcode: "nameless" })).toBe(
+        0,
+      );
+      // A plain lookup still answers the plugin's output.
+      await expect(externalBarcodeLookup(ctx, "nameless", false)).resolves.toMatchObject({
+        __barcode: "nameless",
+      });
+    }
   });
 
   it("stores a data URI picture, extra columns and no conversion for equal units", async () => {
