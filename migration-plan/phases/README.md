@@ -48,7 +48,7 @@ Longest remaining dependency chain, weighted by size. Staff these first; `mp rea
 
 **Base version:** `GATE-BASE`  (weight 1; S=1, M=2, L=3, gates=1)
 
-**Everything remaining:** `P8-05` → `GATE-2` → `P8-06`  (weight 6; S=1, M=2, L=3, gates=1)
+**Everything remaining:** `GATE-2` → `P8-06`  (weight 4; S=1, M=2, L=3, gates=1)
 <!-- mp:generated:end -->
 
 ## Waves (earliest possible start, assuming unlimited agents)
@@ -60,15 +60,14 @@ Earliest possible start of each remaining WP, assuming unlimited agents. Wave 0 
 
 | Wave | Ready WPs (earliest, unlimited agents) |
 |---|---|
-| 0 | GATE-BASE |
+| 0 | FIX-010, GATE-BASE |
 
 **Everything remaining**
 
 | Wave | Ready WPs (earliest, unlimited agents) |
 |---|---|
-| 0 | FIX-003, FIX-007, FIX-008, GATE-BASE, P8-05 |
-| 1 | FIX-009, GATE-2 |
-| 2 | P8-06 |
+| 0 | FIX-010, GATE-2, GATE-BASE |
+| 1 | P8-06 |
 <!-- mp:generated:end -->
 
 ## If you change dependencies

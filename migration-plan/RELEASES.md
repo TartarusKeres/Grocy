@@ -27,7 +27,7 @@ Generated from STATUS.md by `mp graph`.
 <!-- mp:generated:start (do not edit by hand; run `mp graph`) -->
 ### Base version
 
-0 of 59 WPs left (S 0 · M 0 · L 0; —).
+1 of 60 WPs left (S 1 · M 0 · L 0; opus 1).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -92,6 +92,7 @@ Generated from STATUS.md by `mp graph`.
 | [FIX-004](work-packages/FIX-004-docker-image-version-json-changelog.md) | Ship version.json and changelog/ in the Docker image | S | opus | xhigh | done |
 | [FIX-005](work-packages/FIX-005-standalone-traces-whole-project.md) | Stop next build tracing the whole project into the standalone output | S | opus | xhigh | done |
 | [FIX-006](work-packages/FIX-006-csrf-guard-unsafe-api-methods.md) | Reject cross-origin writes to the cookie-authenticated API | S | opus | xhigh | done |
+| [FIX-010](work-packages/FIX-010-stock-journal-empty-name-crash.md) | Stock journal pages crash on a product with an empty name | S | opus | xhigh | todo |
 
 ### B1 · Files & pictures
 
@@ -148,7 +149,7 @@ Generated from STATUS.md by `mp graph`.
 
 ### C · Hardening & cutover
 
-6 of 10 WPs left (S 1 · M 4 · L 1; opus 6).
+1 of 10 WPs left (S 0 · M 0 · L 1; opus 1).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -156,13 +157,13 @@ Generated from STATUS.md by `mp graph`.
 | [P8-02b](work-packages/P8-02b-e2e-journeys-upgrades.md) | E2E journeys: upgrades | M | opus | xhigh | done |
 | [P8-03](work-packages/P8-03-performance-large-datasets.md) | Performance smoke check | S | opus | xhigh | done |
 | [P8-04b](work-packages/P8-04b-security-review-full.md) | Security review & permission coverage (full) | M | opus | xhigh | done |
-| [P8-05](work-packages/P8-05-ux-accessibility-responsive-review.md) | UX, accessibility & responsive review | M | opus | xhigh | in-progress |
+| [P8-05](work-packages/P8-05-ux-accessibility-responsive-review.md) | UX, accessibility & responsive review | M | opus | xhigh | done |
 | [GATE-2](work-packages/GATE-2-human-go-no-go-for-cutover.md) | Human go/no-go for cutover | S | human | — | todo |
 | [P8-06](work-packages/P8-06-cutover-remove-php-relocate-shared-assets-finali.md) | Cutover: remove PHP, relocate shared assets, finalize repo | L | opus | xhigh | todo |
-| [FIX-003](work-packages/FIX-003-stock-write-round-trips.md) | Cut MongoDB round trips of stock bookings and product details | S | opus | xhigh | todo |
-| [FIX-007](work-packages/FIX-007-auth-hardening-follow-ups.md) | Auth hardening: login throttling, proxy header trust, cookie and response headers | M | opus | xhigh | todo |
-| [FIX-008](work-packages/FIX-008-accessibility-fixes-from-ux-review.md) | Accessibility fixes from the UX review | M | opus | xhigh | todo |
-| [FIX-009](work-packages/FIX-009-phone-ergonomics-touch-targets-filters.md) | Phone ergonomics: touch targets and collapsible filters | M | opus | xhigh | todo |
+| [FIX-003](work-packages/FIX-003-stock-write-round-trips.md) | Cut MongoDB round trips of stock bookings and product details | S | opus | xhigh | done |
+| [FIX-007](work-packages/FIX-007-auth-hardening-follow-ups.md) | Auth hardening: login throttling, proxy header trust, cookie and response headers | M | opus | xhigh | done |
+| [FIX-008](work-packages/FIX-008-accessibility-fixes-from-ux-review.md) | Accessibility fixes from the UX review | M | opus | xhigh | done |
+| [FIX-009](work-packages/FIX-009-phone-ergonomics-touch-targets-filters.md) | Phone ergonomics: touch targets and collapsible filters | M | opus | xhigh | done |
 
 ### Dropped or merged (ADR-011)
 
