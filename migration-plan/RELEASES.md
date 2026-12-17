@@ -27,7 +27,7 @@ Generated from STATUS.md by `mp graph`.
 <!-- mp:generated:start (do not edit by hand; run `mp graph`) -->
 ### Base version
 
-1 of 61 WPs left (S 1 · M 0 · L 0; opus 1).
+0 of 61 WPs left (S 0 · M 0 · L 0; —).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -93,7 +93,7 @@ Generated from STATUS.md by `mp graph`.
 | [FIX-005](work-packages/FIX-005-standalone-traces-whole-project.md) | Stop next build tracing the whole project into the standalone output | S | opus | xhigh | done |
 | [FIX-006](work-packages/FIX-006-csrf-guard-unsafe-api-methods.md) | Reject cross-origin writes to the cookie-authenticated API | S | opus | xhigh | done |
 | [FIX-010](work-packages/FIX-010-stock-journal-empty-name-crash.md) | Stock journal pages crash on a product with an empty name | S | opus | xhigh | done |
-| [FIX-011](work-packages/FIX-011-external-lookup-empty-product-name.md) | External barcode lookup creates products without a name | S | opus | xhigh | todo |
+| [FIX-011](work-packages/FIX-011-external-lookup-empty-product-name.md) | External barcode lookup creates products without a name | S | opus | xhigh | done |
 
 ### B1 · Files & pictures
 
@@ -131,7 +131,7 @@ Generated from STATUS.md by `mp graph`.
 
 ### B4 · Barcode extras
 
-0 of 4 WPs left (S 0 · M 0 · L 0; —).
+1 of 5 WPs left (S 0 · M 0 · L 1; opus 1).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -139,6 +139,7 @@ Generated from STATUS.md by `mp graph`.
 | [P2-19b](work-packages/P2-19b-grocycode-barcode-images-label-page.md) | Grocycode & barcode images, stock entry label page | M | opus | xhigh | done |
 | [P3-06](work-packages/P3-06-api-printing-external-barcode-lookup.md) | API: external barcode lookup | S | opus | xhigh | done |
 | [P4-10](work-packages/P4-10-camera-barcode-scanner.md) | Camera barcode scanner & barcode extras in the product picker | M | opus | xhigh | done |
+| [ADD-001](work-packages/ADD-001-quick-scan-page.md) | Quick scan page for back-to-back stock actions | L | opus | xhigh | todo |
 
 ### B5 · Runtime behaviours
 
