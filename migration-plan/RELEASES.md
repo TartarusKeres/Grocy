@@ -151,7 +151,7 @@ Generated from STATUS.md by `mp graph`.
 
 ### C · Hardening & cutover
 
-1 of 10 WPs left (S 0 · M 0 · L 1; opus 1).
+2 of 11 WPs left (S 0 · M 1 · L 1; opus 2).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -166,6 +166,7 @@ Generated from STATUS.md by `mp graph`.
 | [FIX-007](work-packages/FIX-007-auth-hardening-follow-ups.md) | Auth hardening: login throttling, proxy header trust, cookie and response headers | M | opus | xhigh | done |
 | [FIX-008](work-packages/FIX-008-accessibility-fixes-from-ux-review.md) | Accessibility fixes from the UX review | M | opus | xhigh | done |
 | [FIX-009](work-packages/FIX-009-phone-ergonomics-touch-targets-filters.md) | Phone ergonomics: touch targets and collapsible filters | M | opus | xhigh | done |
+| [ADD-002](work-packages/ADD-002-back-navigation.md) | Back navigation: a way back from every second-level screen | M | opus | xhigh | todo |
 
 ### Dropped or merged (ADR-011)
 

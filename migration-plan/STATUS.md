@@ -177,3 +177,4 @@ Rows for `FIX-NNN` and `ADD-NNN` WPs (PROTOCOL section 8). Keep in creation orde
 | [FIX-010](work-packages/FIX-010-stock-journal-empty-name-crash.md) | Stock journal pages crash on a product with an empty name | S | opus | xhigh | base | — | done | agent-3ee3 | wp/FIX-010-stock-journal-pages-crash | 2026-12-15 |
 | [FIX-011](work-packages/FIX-011-external-lookup-empty-product-name.md) | External barcode lookup creates products without a name | S | opus | xhigh | base | — | done | agent-3ee3 | wp/FIX-011-external-barcode-lookup-creates | 2026-12-15 |
 | [ADD-001](work-packages/ADD-001-quick-scan-page.md) | Quick scan page for back-to-back stock actions | L | opus | xhigh | B4 | — | todo | — | — | — |
+| [ADD-002](work-packages/ADD-002-back-navigation.md) | Back navigation: a way back from every second-level screen | M | opus | xhigh | C | — | todo | — | — | — |
