@@ -13,6 +13,7 @@ useLogin(test);
 
 /** Every page of the new UI with edge-fixture ids (dropped ADR-011 pages left out). */
 const A11Y_PAGES = [
+  "scan",
   "stockoverview",
   "shoppinglist",
   "shoppinglist/1",

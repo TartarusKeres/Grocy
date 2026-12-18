@@ -62,6 +62,14 @@ export interface Navigation {
   readonly settings: readonly (readonly NavLink[])[];
 }
 
+/** The booking permissions of the quick scan page's modes (ADD-001). */
+export const SCAN_PERMISSIONS: readonly PermissionName[] = [
+  "STOCK_PURCHASE",
+  "STOCK_CONSUME",
+  "STOCK_TRANSFER",
+  "STOCK_INVENTORY",
+];
+
 function has(input: NavigationInput, permission: PermissionName): boolean {
   const p = input.permissions;
   return p instanceof Set
@@ -80,6 +88,10 @@ export function buildNavigation(input: NavigationInput): Navigation {
 
   // Legacy: Stock overview and Shopping list carry no permission class; Recipes/Meal plan do.
   const stockItems: NavLink[] = [];
+  // ADD-001: the quick scan page (no legacy equivalent), first in Stock, for any booking permission.
+  if (stock && SCAN_PERMISSIONS.some((p) => has(input, p))) {
+    stockItems.push({ label: "Scan", href: "/scan", icon: "barcode" });
+  }
   if (stock) {
     stockItems.push({ label: "Stock overview", href: "/stockoverview", icon: "stock" });
   }

@@ -29,7 +29,7 @@ describe("buildNavigation", () => {
   it("mirrors the legacy sidebar order with every feature on", () => {
     const nav = buildNavigation({ flags: ALL_ON, permissions: ALL });
     expect(nav.sections.map((s) => [s.id, s.items.map((i) => i.label)])).toEqual([
-      ["stock", ["Stock overview", "Shopping list", "Recipes", "Meal plan"]],
+      ["stock", ["Scan", "Stock overview", "Shopping list", "Recipes", "Meal plan"]],
       ["household", ["Chores overview"]],
       ["track", ["Purchase", "Consume", "Transfer", "Inventory", "Chore tracking"]],
     ]);
@@ -70,6 +70,7 @@ describe("buildNavigation", () => {
   it("hides disabled features", () => {
     const nav = buildNavigation({ flags: { STOCK: true }, permissions: ALL });
     expect(hrefs(nav)).toEqual([
+      "/scan",
       "/stockoverview",
       "/purchase",
       "/consume",
@@ -88,11 +89,23 @@ describe("buildNavigation", () => {
   it("hides entries the user lacks the permission for", () => {
     const nav = buildNavigation({ flags: ALL_ON, permissions: ["STOCK_CONSUME"] });
     expect(nav.sections.map((s) => s.items.map((i) => i.href))).toEqual([
-      ["/stockoverview", "/shoppinglist"],
+      ["/scan", "/stockoverview", "/shoppinglist"],
       ["/choresoverview"],
       ["/consume"],
     ]);
     expect(nav.settings[1]?.map((i) => i.href)).toEqual(["/usersettings"]);
+  });
+
+  it("shows Scan (ADD-001) only with one of the four booking permissions", () => {
+    const stockHrefs = (permissions: PermissionName[]) =>
+      buildNavigation({ flags: ALL_ON, permissions }).sections[0]?.items.map((i) => i.href);
+    expect(stockHrefs(["STOCK_INVENTORY"])?.[0]).toBe("/scan");
+    expect(stockHrefs(["RECIPES"])).not.toContain("/scan");
+    expect(
+      buildNavigation({ flags: { STOCK: false }, permissions: ALL }).sections.flatMap((s) =>
+        s.items.map((i) => i.href),
+      ),
+    ).not.toContain("/scan");
   });
 });
 
