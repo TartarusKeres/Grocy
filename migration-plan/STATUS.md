@@ -176,5 +176,5 @@ Rows for `FIX-NNN` and `ADD-NNN` WPs (PROTOCOL section 8). Keep in creation orde
 | [FIX-009](work-packages/FIX-009-phone-ergonomics-touch-targets-filters.md) | Phone ergonomics: touch targets and collapsible filters | M | opus | xhigh | C | FIX-008 | done | agent-6d64 | wp/FIX-009-phone-ergonomics-touch-targets | 2026-12-14 |
 | [FIX-010](work-packages/FIX-010-stock-journal-empty-name-crash.md) | Stock journal pages crash on a product with an empty name | S | opus | xhigh | base | — | done | agent-3ee3 | wp/FIX-010-stock-journal-pages-crash | 2026-12-15 |
 | [FIX-011](work-packages/FIX-011-external-lookup-empty-product-name.md) | External barcode lookup creates products without a name | S | opus | xhigh | base | — | done | agent-3ee3 | wp/FIX-011-external-barcode-lookup-creates | 2026-12-15 |
-| [ADD-001](work-packages/ADD-001-quick-scan-page.md) | Quick scan page for back-to-back stock actions | L | opus | xhigh | B4 | — | in-progress | agent-a34d | wp/ADD-001-quick-scan-page-for | 2026-12-18 |
+| [ADD-001](work-packages/ADD-001-quick-scan-page.md) | Quick scan page for back-to-back stock actions | L | opus | xhigh | B4 | — | done | agent-a34d | wp/ADD-001-quick-scan-page-for | 2026-12-19 |
 | [ADD-002](work-packages/ADD-002-back-navigation.md) | Back navigation: a way back from every second-level screen | M | opus | xhigh | C | — | todo | — | — | — |
