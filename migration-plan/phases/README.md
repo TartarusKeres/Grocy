@@ -60,13 +60,13 @@ Earliest possible start of each remaining WP, assuming unlimited agents. Wave 0 
 
 | Wave | Ready WPs (earliest, unlimited agents) |
 |---|---|
-| 0 | GATE-BASE |
+| 0 | FIX-012, GATE-BASE |
 
 **Everything remaining**
 
 | Wave | Ready WPs (earliest, unlimited agents) |
 |---|---|
-| 0 | ADD-001, ADD-002, GATE-2, GATE-BASE |
+| 0 | ADD-002, FIX-012, GATE-2, GATE-BASE |
 | 1 | P8-06 |
 <!-- mp:generated:end -->
 
