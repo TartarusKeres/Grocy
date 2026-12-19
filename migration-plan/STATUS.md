@@ -179,4 +179,4 @@ Rows for `FIX-NNN` and `ADD-NNN` WPs (PROTOCOL section 8). Keep in creation orde
 | [FIX-012](work-packages/FIX-012-upc-a-leading-zero-and-scan-camera-options.md) | UPC-A barcodes gain a leading 0 when scanned; camera options on /scan | S | opus | xhigh | base | — | done | agent-a34d | wp/FIX-012-upc-a-barcodes-gain | 2026-12-19 |
 | [FIX-013](work-packages/FIX-013-zxing-wasm-camera-fallback.md) | Camera scanning fallback: zxing-wasm instead of @zxing/browser | S | opus | xhigh | base | — | done | agent-a34d | wp/FIX-013-camera-scanning-fallback-zxing | 2026-12-19 |
 | [ADD-001](work-packages/ADD-001-quick-scan-page.md) | Quick scan page for back-to-back stock actions | L | opus | xhigh | B4 | — | done | agent-a34d | wp/ADD-001-quick-scan-page-for | 2026-12-19 |
-| [ADD-002](work-packages/ADD-002-back-navigation.md) | Back navigation: a way back from every second-level screen | M | opus | xhigh | C | — | todo | — | — | — |
+| [ADD-002](work-packages/ADD-002-back-navigation.md) | Back navigation and stock page links | L | opus | xhigh | C | — | todo | — | — | — |

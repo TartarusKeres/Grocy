@@ -27,7 +27,7 @@ Generated from STATUS.md by `mp graph`.
 <!-- mp:generated:start (do not edit by hand; run `mp graph`) -->
 ### Base version
 
-1 of 63 WPs left (S 1 · M 0 · L 0; opus 1).
+0 of 63 WPs left (S 0 · M 0 · L 0; —).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -95,7 +95,7 @@ Generated from STATUS.md by `mp graph`.
 | [FIX-010](work-packages/FIX-010-stock-journal-empty-name-crash.md) | Stock journal pages crash on a product with an empty name | S | opus | xhigh | done |
 | [FIX-011](work-packages/FIX-011-external-lookup-empty-product-name.md) | External barcode lookup creates products without a name | S | opus | xhigh | done |
 | [FIX-012](work-packages/FIX-012-upc-a-leading-zero-and-scan-camera-options.md) | UPC-A barcodes gain a leading 0 when scanned; camera options on /scan | S | opus | xhigh | done |
-| [FIX-013](work-packages/FIX-013-zxing-wasm-camera-fallback.md) | Camera scanning fallback: zxing-wasm instead of @zxing/browser | S | opus | xhigh | todo |
+| [FIX-013](work-packages/FIX-013-zxing-wasm-camera-fallback.md) | Camera scanning fallback: zxing-wasm instead of @zxing/browser | S | opus | xhigh | done |
 
 ### B1 · Files & pictures
 
@@ -153,7 +153,7 @@ Generated from STATUS.md by `mp graph`.
 
 ### C · Hardening & cutover
 
-2 of 11 WPs left (S 0 · M 1 · L 1; opus 2).
+2 of 11 WPs left (S 0 · M 0 · L 2; opus 2).
 
 | WP | Title | Size | Model | Effort | Status |
 |---|---|---|---|---|---|
@@ -168,7 +168,7 @@ Generated from STATUS.md by `mp graph`.
 | [FIX-007](work-packages/FIX-007-auth-hardening-follow-ups.md) | Auth hardening: login throttling, proxy header trust, cookie and response headers | M | opus | xhigh | done |
 | [FIX-008](work-packages/FIX-008-accessibility-fixes-from-ux-review.md) | Accessibility fixes from the UX review | M | opus | xhigh | done |
 | [FIX-009](work-packages/FIX-009-phone-ergonomics-touch-targets-filters.md) | Phone ergonomics: touch targets and collapsible filters | M | opus | xhigh | done |
-| [ADD-002](work-packages/ADD-002-back-navigation.md) | Back navigation: a way back from every second-level screen | M | opus | xhigh | todo |
+| [ADD-002](work-packages/ADD-002-back-navigation.md) | Back navigation and stock page links | L | opus | xhigh | todo |
 
 ### Dropped or merged (ADR-011)
 
