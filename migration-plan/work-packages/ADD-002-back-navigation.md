@@ -67,30 +67,30 @@ Second goal (added 2026-12-19): Stock entries and the Stock journal are easy to 
 ## Tasks
 
 - [ ] **BackLink + history tracker.** A client provider (mounted in `AppProviders`) that records in-app client navigations (pathname/search changes) in sessionStorage. `useBack(fallbackHref)` returns a handler: `?returnto=` (through `safeReturnPath`) first, else `router.back()` when the previous entry is an in-app page, else `router.push(fallbackHref)`. `BackLink` renders a small ghost "Back" link with a left arrow (a real `<a href>` to the fallback, so it works without JS and opens in a new tab), placed above the `<h1>`. Touch target sized per FIX-009 (`max-md:` classes).
-- [ ] **PageHeader `back` prop** (`{ fallbackHref }`), passed through `EditPage`, `JournalPage` and `ListPage`. Top-level sidebar pages pass nothing and show no Back.
-- [ ] **Wire Back into every second-level screen**, fallback = the parent list: product edit (`/products`), barcode form (product form), QU conversion form (owning product or QU), recipe edit (`/recipes`), ingredient form (recipe), stock entry edit (`/stockentries`), spendings report (`/stockoverview`), location content sheet (`/stockoverview`), resolved QU conversions (`/quantityunits`), meal plan sections and section form (`/mealplan`), chore edit (`/chores`), chores journal (`/choresoverview`), user edit and permissions (`/users`), master data edit forms (their list), shopping list form and item form (`/shoppinglist`).
-- [ ] **Cancel = Back.** `EditFooter`'s `cancelHref` becomes the fallback of the same `useBack` logic, so Cancel returns to the origin instead of a fixed list. Existing `returnto` behaviour (product form, barcode form, stock entry form) is unchanged.
-- [ ] **Add Cancel to the product and recipe forms** (they only had the Save buttons). Unsaved-changes guard still applies.
-- [ ] **Filters stop adding history entries:** `router.push` → `router.replace(…, { scroll: false })` for filter changes in stock journal, chores journal, spendings report and location content sheet. Recipes overview: closing the recipe dialog/panel replaces instead of pushing, so Back does not reopen it.
-- [ ] Record the deviation from legacy (in-page Back and Cancel, replace-on-filter) with `mp decide`.
-- [ ] **Sidebar entries.** In the Stock section, right after "Stock overview": "Stock entries" (`/stockentries`) and "Stock journal" (`/stockjournal`, `match: ["/stockjournal/summary"]`), each with its own icon (add names to `NavIconName` and `nav-icons.tsx`, e.g. lucide `Boxes` and `History`). Same gate as Stock overview (`STOCK` flag). Stock entries, Stock journal and Journal summary therefore count as sidebar pages: they show the switcher below, not Back (filters on them still switch to replace). Extend `navigation.test.ts`.
+- [x] **PageHeader `back` prop** (`{ fallbackHref }`), passed through `EditPage`, `JournalPage` and `ListPage`. Top-level sidebar pages pass nothing and show no Back.
+- [x] **Wire Back into every second-level screen**, fallback = the parent list: product edit (`/products`), barcode form (product form), QU conversion form (owning product or QU), recipe edit (`/recipes`), ingredient form (recipe), stock entry edit (`/stockentries`), spendings report (`/stockoverview`), location content sheet (`/stockoverview`), resolved QU conversions (`/quantityunits`), meal plan sections and section form (`/mealplan`), chore edit (`/chores`), chores journal (`/choresoverview`), user edit and permissions (`/users`), master data edit forms (their list), shopping list form and item form (`/shoppinglist`).
+- [x] **Cancel = Back.** `EditFooter`'s `cancelHref` becomes the fallback of the same `useBack` logic, so Cancel returns to the origin instead of a fixed list. Existing `returnto` behaviour (product form, barcode form, stock entry form) is unchanged.
+- [x] **Add Cancel to the product and recipe forms** (they only had the Save buttons). Unsaved-changes guard still applies.
+- [x] **Filters stop adding history entries:** `router.push` → `router.replace(…, { scroll: false })` for filter changes in stock journal, chores journal, spendings report and location content sheet. Recipes overview: closing the recipe dialog/panel replaces instead of pushing, so Back does not reopen it.
+- [x] Record the deviation from legacy (in-page Back and Cancel, replace-on-filter) with `mp decide`.
+- [x] **Sidebar entries.** In the Stock section, right after "Stock overview": "Stock entries" (`/stockentries`) and "Stock journal" (`/stockjournal`, `match: ["/stockjournal/summary"]`), each with its own icon (add names to `NavIconName` and `nav-icons.tsx`, e.g. lucide `Boxes` and `History`). Same gate as Stock overview (`STOCK` flag). Stock entries, Stock journal and Journal summary therefore count as sidebar pages: they show the switcher below, not Back (filters on them still switch to replace). Extend `navigation.test.ts`.
 - [ ] **Stock page switcher** (`navigation/stock-pages-nav.tsx`, `StockPagesNav`). A row of tabs, placed under the page title of all four pages: Stock overview · Stock entries · Stock journal · Journal summary, current page marked (`aria-current="page"`), real `<a href>` links. It carries the product along: when the current page has a product filter, the other tabs link with it (`/stockentries?product=N`, `/stockjournal?product=N`, `/stockjournal/summary?product_id=N`; Stock overview links plain, since it has no product filter). Plain links (push), so each switch is one history entry and Back returns to the previous stock page. Horizontally scrollable on phones, touch targets per FIX-009. Not shown when a page is embedded (`data.embedded`, the dialog mode).
-- [ ] **Replace the old header buttons with the switcher:** stock overview's "Journal" and "Stock entries" buttons and the stock journal's "Journal summary" button go away (the switcher covers them). Reports menu stays.
-- [ ] **Per-product actions on stock overview rows.** "Stock entries" and "Stock journal" move to the top of the row menu, right after the quick consume/open actions and before Purchase, and become `inline` icon buttons on desktop (labels "Stock entries for <product>" and "Stock journal for <product>" for screen readers). The product card dialog keeps its existing links. Same for the stock entries rows ("Stock journal" at the top) and stock journal rows ("Stock entries" at the top), so every row can jump to the same product on the other page.
-- [ ] Record the stock navigation additions (sidebar entries, switcher, row order) with `mp decide`.
-- [ ] Unit tests for `StockPagesNav` (current tab, product carried, `product_id` on summary, hidden when embedded).
-- [ ] Playwright `stock-pages-nav.spec.ts`: sidebar → Stock entries; filter a product → switcher to Stock journal keeps the product → switcher to Journal summary keeps it → switcher to Stock overview; stock overview row → Stock journal lands filtered to that product.
-- [ ] Unit tests for `useBack` (returnto, in-app history, direct landing fallback) and PageHeader rendering.
-- [ ] Playwright `back-navigation.spec.ts`: stock overview → row menu → Stock journal → change a filter → browser back lands on stock overview (filters replaced); chores overview → edit chore → Cancel lands on chores overview; direct landing on `/stockentry/<id>` (edit) → Back goes to `/stockentries`.
+- [x] **Replace the old header buttons with the switcher:** stock overview's "Journal" and "Stock entries" buttons and the stock journal's "Journal summary" button go away (the switcher covers them). Reports menu stays.
+- [x] **Per-product actions on stock overview rows.** "Stock entries" and "Stock journal" move to the top of the row menu, right after the quick consume/open actions and before Purchase, and become `inline` icon buttons on desktop (labels "Stock entries for <product>" and "Stock journal for <product>" for screen readers). The product card dialog keeps its existing links. Same for the stock entries rows ("Stock journal" at the top) and stock journal rows ("Stock entries" at the top), so every row can jump to the same product on the other page.
+- [x] Record the stock navigation additions (sidebar entries, switcher, row order) with `mp decide`.
+- [x] Unit tests for `StockPagesNav` (current tab, product carried, `product_id` on summary, hidden when embedded).
+- [x] Playwright `stock-pages-nav.spec.ts`: sidebar → Stock entries; filter a product → switcher to Stock journal keeps the product → switcher to Journal summary keeps it → switcher to Stock overview; stock overview row → Stock journal lands filtered to that product.
+- [x] Unit tests for `useBack` (returnto, in-app history, direct landing fallback) and PageHeader rendering.
+- [x] Playwright `back-navigation.spec.ts`: stock overview → row menu → Stock journal → change a filter → browser back lands on stock overview (filters replaced); chores overview → edit chore → Cancel lands on chores overview; direct landing on `/stockentry/<id>` (edit) → Back goes to `/stockentries`.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] Every screen listed above shows Back; no sidebar page does.
-- [ ] From any of Stock overview, Stock entries, Stock journal and Journal summary, each of the others is one tap away, with the product filter kept.
-- [ ] Stock entries and Stock journal are in the sidebar and highlight when active.
-- [ ] Back and Cancel never leave the app (a referrer from another site uses the fallback).
-- [ ] Axe gate (`a11y.spec.ts`) and `mobile-ergonomics.spec.ts` still pass.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] Every screen listed above shows Back; no sidebar page does.
+- [x] From any of Stock overview, Stock entries, Stock journal and Journal summary, each of the others is one tap away, with the product filter kept.
+- [x] Stock entries and Stock journal are in the sidebar and highlight when active.
+- [x] Back and Cancel never leave the app (a referrer from another site uses the fallback).
+- [x] Axe gate (`a11y.spec.ts`) and `mobile-ergonomics.spec.ts` still pass.
 
 ## Notes & pitfalls
 
@@ -118,3 +118,5 @@ Second goal (added 2026-12-19): Stock entries and the Stock journal are easy to 
 - Tests that set `history.state` after the tracker is installed: use `History.prototype.replaceState.call(...)` (the wrapper keeps the current index).
 
 ## Work log
+
+- 2026-12-19 · agent-afe7 · Back link + Cancel=Back on second-level screens, filters replace, stock pages switcher, sidebar entries, per-product row actions
