@@ -8,6 +8,8 @@ import {
   productOptions,
   resolveProductCode,
   someNameContains,
+  upcTwin,
+  type PickerProduct,
 } from "./match";
 
 const products = [
@@ -37,6 +39,24 @@ describe("product picker matching", () => {
     expect(resolveProductCode(products, "9900")?.product_id).toBe(3);
     expect(resolveProductCode(products, "990")).toBeNull();
     expect(resolveProductCode(products, "")).toBeNull();
+  });
+
+  it("matches a UPC-A and its EAN-13 form (leading 0) both ways, with the stored code", () => {
+    const upc: PickerProduct[] = [
+      { id: 7, name: "Cereal", barcodes: "012345678905" },
+      { id: 8, name: "Soup", barcodes: ["0098765432109"] },
+    ];
+    expect(resolveProductCode(upc, "0012345678905")).toEqual({
+      product_id: 7,
+      barcode: "012345678905",
+      grocycode: false,
+      stock_entry_id: null,
+    });
+    expect(resolveProductCode(upc, "098765432109")?.barcode).toBe("0098765432109");
+    expect(resolveProductCode(upc, "1012345678905")).toBeNull();
+    expect(resolveProductCode(upc, "12345678905")).toBeNull();
+    expect(upcTwin("4006381333931")).toBeNull();
+    expect(upcTwin("abc")).toBeNull();
   });
 
   it("resolves product and stock entry grocycodes, nothing else", () => {

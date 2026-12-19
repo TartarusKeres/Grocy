@@ -85,7 +85,7 @@ describe("camera engine", () => {
     const scan = await startCameraScan(video, "cam-1", onDetected);
     expect(getUserMedia).toHaveBeenCalledWith(cameraConstraints("cam-1"));
     expect(video.srcObject).toBe(stream);
-    expect(created).toEqual([{ formats: ["ean_8", "ean_13", "qr_code"] }]);
+    expect(created).toEqual([{ formats: ["ean_8", "ean_13", "upc_a", "qr_code"] }]);
     expect(NATIVE_FORMATS).toContain("code_128");
     await vi.waitFor(() => expect(onDetected).toHaveBeenCalledWith("4006381333931"));
     expect(onDetected).toHaveBeenCalledOnce();

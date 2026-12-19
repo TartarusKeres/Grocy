@@ -3,7 +3,8 @@
  * Camera barcode decoding (port of the scanning part of
  * `public/viewjs/components/camerabarcodescanner.js`). Uses the native `BarcodeDetector` when the
  * browser has one that reads EAN-13, otherwise ZXing (`@zxing/browser`, as legacy). Both read the
- * legacy formats: EAN-8, EAN-13, Code 39, Code 128, Data Matrix and QR codes.
+ * legacy formats: EAN-8, EAN-13, Code 39, Code 128, Data Matrix and QR codes, plus UPC-A and UPC-E
+ * (FIX-012), so a 12-digit UPC-A is not reported as an EAN-13 with a leading 0.
  */
 import { BarcodeFormat, DecodeHintType } from "@zxing/library";
 
@@ -17,6 +18,9 @@ const SCAN_INTERVAL_MS = 100;
 export const NATIVE_FORMATS = [
   "ean_8",
   "ean_13",
+  // FIX-012: without the UPC formats a UPC-A is decoded as EAN-13 with a leading 0.
+  "upc_a",
+  "upc_e",
   "code_39",
   "code_128",
   "data_matrix",
@@ -26,6 +30,8 @@ export const NATIVE_FORMATS = [
 const ZXING_FORMATS = [
   BarcodeFormat.EAN_8,
   BarcodeFormat.EAN_13,
+  BarcodeFormat.UPC_A,
+  BarcodeFormat.UPC_E,
   BarcodeFormat.CODE_39,
   BarcodeFormat.CODE_128,
   BarcodeFormat.DATA_MATRIX,

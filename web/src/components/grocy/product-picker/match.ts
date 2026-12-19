@@ -65,8 +65,29 @@ export function resolveProductCode(
   }
   const code = input.toLowerCase();
   const product = products.find((p) => barcodesOf(p).some((b) => b.toLowerCase() === code));
-  if (!product) return null;
-  return { product_id: product.id, barcode: input, grocycode: false, stock_entry_id: null };
+  if (product) {
+    return { product_id: product.id, barcode: input, grocycode: false, stock_entry_id: null };
+  }
+  // FIX-012: a UPC-A (12 digits) and its EAN-13 form (a leading 0) are the same code.
+  const twin = upcTwin(input);
+  if (twin === null) return null;
+  for (const p of products) {
+    const stored = barcodesOf(p).find((b) => b === twin);
+    if (stored !== undefined) {
+      return { product_id: p.id, barcode: stored, grocycode: false, stock_entry_id: null };
+    }
+  }
+  return null;
+}
+
+/**
+ * The other spelling of a UPC-A: `0` + 12 digits ↔ the 12 digits; null for any other code.
+ * Scanners and camera decoders report a UPC-A either way (decision `fix-012-upc-a-ean-13`).
+ */
+export function upcTwin(code: string): string | null {
+  if (/^0\d{12}$/.test(code)) return code.slice(1);
+  if (/^\d{12}$/.test(code)) return `0${code}`;
+  return null;
 }
 
 /** The product whose name equals `text`, ignoring case and surrounding spaces. */
