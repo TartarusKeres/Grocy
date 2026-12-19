@@ -1,6 +1,7 @@
 "use client";
 // Owner WP: P5-11
 // Legacy: views/stockjournalsummary.blade.php, public/viewjs/stockjournalsummary.js
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
 import { DataTable, type DataTableColumn, type DataTableSort } from "@/components/grocy/data-table";
@@ -50,6 +51,8 @@ const DEFAULT_SORT: readonly DataTableSort[] = [{ id: "product", desc: false }];
 export function JournalSummary({ data }: { readonly data: JournalSummaryData }) {
   const [search, setSearch] = useState("");
   const [product, setProduct] = useState("");
+  // The server already filters by `?product_id=` (legacy); the switcher carries it on (ADD-002).
+  const urlProduct = useSearchParams().get("product_id") ?? "";
   const [type, setType] = useState("");
   const [user, setUser] = useState("");
 
@@ -76,7 +79,7 @@ export function JournalSummary({ data }: { readonly data: JournalSummaryData }) 
       title="Stock journal summary"
       filters={
         <>
-          {data.embedded ? null : <StockPagesNav current="summary" productId={product} />}
+          {data.embedded ? null : <StockPagesNav current="summary" productId={product || urlProduct} />}
           <FilterBar onClear={clear}>
             <SearchFilter value={search} onChange={setSearch} />
             {data.embedded ? null : (

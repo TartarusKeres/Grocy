@@ -10,9 +10,7 @@ import { useBack } from "./use-back";
 
 /** A plain left click (no modifier, main button): the only click Back handles itself. */
 function isPlainClick(event: MouseEvent<HTMLAnchorElement>): boolean {
-  return (
-    event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
-  );
+  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 }
 
 export interface BackAnchorProps {
