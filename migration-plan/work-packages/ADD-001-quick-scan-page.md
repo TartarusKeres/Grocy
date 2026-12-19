@@ -67,31 +67,31 @@ One page, `/scan`, where the household scans item after item and books each one 
 
 ## Tasks
 
-- [ ] `mp decide add-001-scan-page` (new page with no legacy equivalent; mode and Auto stored per device; amount prefix syntax).
-- [ ] Page `/scan` (server load: locations, stores, units, settings, permissions; same loaders as the four booking pages where possible) and the client page in `features/scan/`.
-- [ ] Mode bar, Auto switch, per-device persistence, permission filtering.
-- [ ] Scan field: resolution (barcode, grocycode incl. stock entry, name), amount prefix, focus management, same-product increment.
-- [ ] Action panel per mode, reusing the defaults/body helpers in `features/purchase|consume|transfer-inventory/logic.ts`. If a helper the panel needs is private, export it via `mp adopt` of that file (owned by a done WP) rather than copying it.
-- [ ] Auto booking with the "cannot default, open the panel" fallback.
-- [ ] Session log with per-row Undo, sessionStorage persistence, Alt+Z.
-- [ ] Unknown barcode: WorkflowDialog + `returnto=/scan` round trip that reopens the panel.
-- [ ] Continuous camera view with the 2 s duplicate guard.
-- [ ] Sounds, field flash, keyboard map popover.
-- [ ] "Scan" link at the top of the Stock section in the sidebar (adopt `navigation.ts`), hidden when the user has none of the four permissions.
-- [ ] Unit tests for the pure parts (`features/scan/logic.ts`: prefix parsing, same-product increment, auto-book readiness per mode, log reducer).
-- [ ] e2e `scan.spec.ts` (see acceptance).
+- [x] `mp decide add-001-scan-page` (new page with no legacy equivalent; mode and Auto stored per device; amount prefix syntax).
+- [x] Page `/scan` (server load: locations, stores, units, settings, permissions; same loaders as the four booking pages where possible) and the client page in `features/scan/`.
+- [x] Mode bar, Auto switch, per-device persistence, permission filtering.
+- [x] Scan field: resolution (barcode, grocycode incl. stock entry, name), amount prefix, focus management, same-product increment.
+- [x] Action panel per mode, reusing the defaults/body helpers in `features/purchase|consume|transfer-inventory/logic.ts`. If a helper the panel needs is private, export it via `mp adopt` of that file (owned by a done WP) rather than copying it.
+- [x] Auto booking with the "cannot default, open the panel" fallback.
+- [x] Session log with per-row Undo, sessionStorage persistence, Alt+Z.
+- [x] Unknown barcode: WorkflowDialog + `returnto=/scan` round trip that reopens the panel.
+- [x] Continuous camera view with the 2 s duplicate guard.
+- [x] Sounds, field flash, keyboard map popover.
+- [x] "Scan" link at the top of the Stock section in the sidebar (adopt `navigation.ts`), hidden when the user has none of the four permissions.
+- [x] Unit tests for the pure parts (`features/scan/logic.ts`: prefix parsing, same-product increment, auto-book readiness per mode, log reducer).
+- [x] e2e `scan.spec.ts` (see acceptance).
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] e2e, desktop with keyboard only: Purchase 3 different products back to back (scan + Enter each) without touching the mouse; stock amounts on `/stockoverview` match; each produced the same stock_log rows as the equivalent `/purchase` booking (amount, price, best before, location).
-- [ ] e2e: Auto on, Consume: 5 scans of the same barcode book 5 consumptions; Undo on the 3rd log row restores exactly that one.
-- [ ] e2e: `2*<barcode>` purchases 2; same product scanned twice with the panel open shows Amount 2.
-- [ ] e2e: Transfer remembers To across scans; Inventory prefills the current amount.
-- [ ] e2e: unknown barcode → "Add as new product and prefill barcode" → save → back on `/scan` with the panel open for the new product and the log intact.
-- [ ] e2e at 390×844: mode bar, scan field and Book button visible without scrolling with the panel open; touch targets pass `smallTargets()` from `mobile-ergonomics.spec.ts`.
-- [ ] After every booking, error and Esc, `document.activeElement` is the scan field (asserted in e2e).
-- [ ] `a11y.spec.ts` checks extended to `/scan` (or an axe check in `scan.spec.ts`) pass.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] e2e, desktop with keyboard only: Purchase 3 different products back to back (scan + Enter each) without touching the mouse; stock amounts on `/stockoverview` match; each produced the same stock_log rows as the equivalent `/purchase` booking (amount, price, best before, location).
+- [x] e2e: Auto on, Consume: 5 scans of the same barcode book 5 consumptions; Undo on the 3rd log row restores exactly that one.
+- [x] e2e: `2*<barcode>` purchases 2; same product scanned twice with the panel open shows Amount 2.
+- [x] e2e: Transfer remembers To across scans; Inventory prefills the current amount.
+- [x] e2e: unknown barcode → "Add as new product and prefill barcode" → save → back on `/scan` with the panel open for the new product and the log intact.
+- [x] e2e at 390×844: mode bar, scan field and Book button visible without scrolling with the panel open; touch targets pass `smallTargets()` from `mobile-ergonomics.spec.ts`.
+- [x] After every booking, error and Esc, `document.activeElement` is the scan field (asserted in e2e).
+- [x] `a11y.spec.ts` checks extended to `/scan` (or an axe check in `scan.spec.ts`) pass.
 
 ## Notes & pitfalls
 
@@ -104,4 +104,25 @@ One page, `/scan`, where the household scans item after item and books each one 
 
 ## Handoff notes
 
+**What exists**
+- `/scan` page (`app/(app)/scan/page.tsx`): 403 without any of STOCK_PURCHASE/CONSUME/TRANSFER/INVENTORY. Client page `features/scan/components/scan-page.tsx`; panel `action-panel.tsx`, `session-log.tsx`, continuous camera `scan-camera.tsx` (restarts P4-10's `startCameraScan` after each read, 2 s same-code guard extended on every read).
+- Pure logic `features/scan/logic.ts` (prefix parsing, modes/permissions, auto-book readiness, log reducer, shortcuts) and `features/scan/panel.ts` (per-mode prefill from the purchase/consume/transfer-inventory helpers, `panelBlocker`/`manualBlocker`). Bookings in `features/scan/book.ts` call the existing api helpers of the four booking pages (same routes and bodies, so identical stock_log rows).
+- Storage: `features/scan/use-stored.ts` (useSyncExternalStore over local/sessionStorage). Keys `grocy.scan.mode`, `grocy.scan.auto` (device), `grocy.scan.log` (tab session).
+- Server load `features/scan/server/load.ts` reuses `loadPurchasePage` plus the consume/transfer default-amount settings.
+- Sidebar: "Scan" first in the Stock section (`navigation.ts`, `SCAN_PERMISSIONS`), barcode icon.
+- Tests: `features/scan/logic.test.ts`; `tests/e2e/scan.spec.ts` (8 scenarios incl. axe and 390×844); `/scan` added to `a11y.spec.ts`. `smallTargets()` moved from mobile-ergonomics.spec.ts to `tests/helpers/touch-targets.ts` for reuse.
+
+**Decisions**: `add-001-scan-page` (device storage, prefix syntax, Auto rules, Alt+O in addition to O, barcode added on return from the product form, Inventory in stock unit only, Transfer needs location tracking).
+
+**Deviations / gaps**
+- No external barcode lookup or "scan again" in the unknown-barcode dialog on /scan.
+- Undo from the toast and from the log both exist; undoing the same booking twice shows the server error.
+- Purchase does not send `purchased_date` (server default today), even with `show_purchased_date_on_purchase` on; no note field in the panel (barcode note is still posted).
+
+**Tips**: the edge user's `stock_default_purchase_amount` is 0, so name scans in Purchase open with amount 0 (use `1*<code>` or a barcode with an amount in e2e). Beer `4000000000031` is a crate (20 bottles), `4000000000048` a bottle.
+
+**Follow-up ideas (not in scope)**: /scan as entry page option, batch "count everything" inventory sessions, offline queueing, external lookup in the scan dialog.
+
 ## Work log
+
+- 2026-12-19 · agent-a34d · Quick scan page /scan: modes, Auto, prefix, session log with Undo, unknown-barcode round trip, continuous camera, Scan sidebar link; unit + e2e tests
