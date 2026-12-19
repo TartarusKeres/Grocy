@@ -1,9 +1,39 @@
 // Owner WP: P4-10
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import type * as Ponyfill from "barcode-detector/ponyfill";
+import { ZXING_WASM_SHA256 } from "barcode-detector/ponyfill";
 import { afterEach, describe, expect, it, vi } from "vitest";
+
+const ponyfill = vi.hoisted(() => ({
+  created: [] as { formats: string[] }[],
+  prepared: [] as { overrides: { locateFile: (path: string, prefix: string) => string } }[],
+  detect: vi.fn(),
+}));
+
+vi.mock("barcode-detector/ponyfill", async (importOriginal) => {
+  const actual = await importOriginal<typeof Ponyfill>();
+  class BarcodeDetector {
+    constructor(options: { formats: string[] }) {
+      ponyfill.created.push(options);
+    }
+    detect = ponyfill.detect;
+  }
+  return {
+    ...actual,
+    BarcodeDetector,
+    prepareZXingModule: (options: (typeof ponyfill.prepared)[number]) => {
+      ponyfill.prepared.push(options);
+    },
+  };
+});
 
 import {
   CameraUnavailableError,
   NATIVE_FORMATS,
+  ZXING_WASM_PATH,
   cameraConstraints,
   hasTorch,
   setTorch,
@@ -108,5 +138,41 @@ describe("camera engine", () => {
     vi.mocked(video.play).mockRejectedValue(new Error("NotAllowedError"));
     await expect(startCameraScan(video, null, vi.fn())).rejects.toThrow("NotAllowedError");
     expect(track.stop).toHaveBeenCalled();
+  });
+
+  it("falls back to the zxing-wasm ponyfill with the app's own .wasm file", async () => {
+    const { stream } = fakeStream();
+    vi.stubGlobal("navigator", { mediaDevices: { getUserMedia: () => Promise.resolve(stream) } });
+    ponyfill.detect.mockResolvedValueOnce([{ rawValue: "012345678905" }]);
+    const onDetected = vi.fn();
+    await startCameraScan(fakeVideo(), null, onDetected);
+    await vi.waitFor(() => expect(onDetected).toHaveBeenCalledWith("012345678905"));
+    expect(ponyfill.created).toEqual([{ formats: [...NATIVE_FORMATS] }]);
+    const locate = ponyfill.prepared[0]?.overrides.locateFile;
+    expect(locate?.("zxing_reader.wasm", "https://cdn.example/")).toBe(ZXING_WASM_PATH);
+    expect(locate?.("other.js", "/x/")).toBe("/x/other.js");
+  });
+
+  it("uses the ponyfill when the native detector cannot read EAN-13", async () => {
+    const { stream } = fakeStream();
+    vi.stubGlobal("navigator", { mediaDevices: { getUserMedia: () => Promise.resolve(stream) } });
+    class QrOnly {
+      static getSupportedFormats = () => Promise.resolve(["qr_code"]);
+      detect = vi.fn();
+    }
+    vi.stubGlobal("BarcodeDetector", QrOnly);
+    ponyfill.created.length = 0;
+    ponyfill.detect.mockResolvedValueOnce([{ rawValue: "4006381333931" }]);
+    const onDetected = vi.fn();
+    await startCameraScan(fakeVideo(), null, onDetected);
+    await vi.waitFor(() => expect(onDetected).toHaveBeenCalledWith("4006381333931"));
+    expect(ponyfill.created).toHaveLength(1);
+  });
+});
+
+describe("self-hosted zxing-wasm binary", () => {
+  it("public/zxing holds the reader .wasm of the installed zxing-wasm version", () => {
+    const file = readFileSync(join(process.cwd(), "public", ZXING_WASM_PATH));
+    expect(createHash("sha256").update(file).digest("hex")).toBe(ZXING_WASM_SHA256);
   });
 });

@@ -2,11 +2,13 @@
 /**
  * Camera barcode decoding (port of the scanning part of
  * `public/viewjs/components/camerabarcodescanner.js`). Uses the native `BarcodeDetector` when the
- * browser has one that reads EAN-13, otherwise ZXing (`@zxing/browser`, as legacy). Both read the
- * legacy formats: EAN-8, EAN-13, Code 39, Code 128, Data Matrix and QR codes, plus UPC-A and UPC-E
+ * browser has one that reads EAN-13, otherwise the `barcode-detector` ponyfill: zxing-cpp compiled
+ * to WebAssembly (FIX-013, replaces the pure-JS `@zxing/browser`; faster and more accurate). Its
+ * `.wasm` file is served by the app from `public/zxing/`, never from a CDN. Both read the legacy
+ * formats: EAN-8, EAN-13, Code 39, Code 128, Data Matrix and QR codes, plus UPC-A and UPC-E
  * (FIX-012), so a 12-digit UPC-A is not reported as an EAN-13 with a leading 0.
  */
-import { BarcodeFormat, DecodeHintType } from "@zxing/library";
+import { basePath } from "@/client/api";
 
 /** localStorage key of the chosen camera (legacy `window.localStorage.cameraId`). */
 export const CAMERA_STORAGE_KEY = "cameraId";
@@ -27,16 +29,8 @@ export const NATIVE_FORMATS = [
   "qr_code",
 ] as const;
 
-const ZXING_FORMATS = [
-  BarcodeFormat.EAN_8,
-  BarcodeFormat.EAN_13,
-  BarcodeFormat.UPC_A,
-  BarcodeFormat.UPC_E,
-  BarcodeFormat.CODE_39,
-  BarcodeFormat.CODE_128,
-  BarcodeFormat.DATA_MATRIX,
-  BarcodeFormat.QR_CODE,
-];
+/** Where the app serves zxing-wasm's reader binary (copied from `zxing-wasm/dist/reader`). */
+export const ZXING_WASM_PATH = "/zxing/zxing_reader.wasm";
 
 /** The part of the (not yet typed) Shape Detection API this module uses. */
 interface NativeBarcodeDetector {
@@ -72,6 +66,26 @@ async function nativeDetector(): Promise<NativeBarcodeDetector | null> {
   }
 }
 
+let wasmPrepared = false;
+
+/**
+ * The zxing-wasm `BarcodeDetector` ponyfill, loaded on first use. The reader binary comes from
+ * the app (`ZXING_WASM_PATH`, behind the base path), so scanning works offline.
+ */
+async function wasmDetector(): Promise<NativeBarcodeDetector> {
+  const { BarcodeDetector, prepareZXingModule } = await import("barcode-detector/ponyfill");
+  if (!wasmPrepared) {
+    wasmPrepared = true;
+    prepareZXingModule({
+      overrides: {
+        locateFile: (path: string, prefix: string) =>
+          path.endsWith(".wasm") ? `${basePath}${ZXING_WASM_PATH}` : prefix + path,
+      },
+    });
+  }
+  return new BarcodeDetector({ formats: [...NATIVE_FORMATS] });
+}
+
 /** Legacy `decodeFromVideoDevice(cameraId)`: the stored camera, else the back camera. */
 export function cameraConstraints(deviceId: string | null): MediaStreamConstraints {
   return {
@@ -102,7 +116,9 @@ export async function startCameraScan(
     stopped = true;
     stopDecoder();
     for (const t of stream.getTracks()) t.stop();
-    video.srcObject = null;
+    // Only detach our own stream: a newer scan (React dev double effects, camera switch) may
+    // already show its stream in the same element.
+    if (video.srcObject === stream) video.srcObject = null;
   };
   const detected = (code: string) => {
     if (stopped) return;
@@ -111,39 +127,26 @@ export async function startCameraScan(
   };
 
   try {
-    const detector = await nativeDetector();
-    if (detector) {
-      video.srcObject = stream;
-      video.muted = true;
-      video.playsInline = true;
-      await video.play();
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const tick = async () => {
-        if (stopped) return;
-        if (video.readyState >= 2) {
-          try {
-            const [first] = await detector.detect(video);
-            if (first?.rawValue) return detected(first.rawValue);
-          } catch {
-            // A frame that cannot be read: try the next one.
-          }
+    const detector = (await nativeDetector()) ?? (await wasmDetector());
+    video.srcObject = stream;
+    video.muted = true;
+    video.playsInline = true;
+    await video.play();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const tick = async () => {
+      if (stopped) return;
+      if (video.readyState >= 2) {
+        try {
+          const [first] = await detector.detect(video);
+          if (first?.rawValue) return detected(first.rawValue);
+        } catch {
+          // A frame that cannot be read: try the next one.
         }
-        if (!stopped) timer = setTimeout(() => void tick(), SCAN_INTERVAL_MS);
-      };
-      stopDecoder = () => clearTimeout(timer);
-      void tick();
-    } else {
-      const { BrowserMultiFormatReader } = await import("@zxing/browser");
-      const reader = new BrowserMultiFormatReader(
-        new Map([[DecodeHintType.POSSIBLE_FORMATS, ZXING_FORMATS]]),
-        { delayBetweenScanAttempts: SCAN_INTERVAL_MS },
-      );
-      const controls = await reader.decodeFromStream(stream, video, (result) => {
-        if (result) detected(result.getText());
-      });
-      stopDecoder = () => controls.stop();
-      if (stopped) controls.stop();
-    }
+      }
+      if (!stopped) timer = setTimeout(() => void tick(), SCAN_INTERVAL_MS);
+    };
+    stopDecoder = () => clearTimeout(timer);
+    void tick();
   } catch (err) {
     stop();
     throw err;
