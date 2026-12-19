@@ -30,15 +30,15 @@ A 12-digit UPC-A barcode resolves to its product whether it was stored or scanne
 
 ## Tasks
 
-- [ ] Camera engine: read UPC-A and UPC-E too (native `BarcodeDetector` and ZXing), so a UPC-A is reported with its 12 digits instead of as an EAN-13 with a leading 0.
-- [ ] `resolveProductCode`: a 13-digit code starting with 0 also matches the stored 12-digit UPC-A and vice versa; the selection carries the stored barcode (so barcode defaults are found).
-- [ ] /scan camera view: camera select (shared `cameraId` storage) and a torch button (auto torch flag) as in `CameraScannerDialog`.
-- [ ] Unit tests for the matching and the engine formats.
+- [x] Camera engine: read UPC-A and UPC-E too (native `BarcodeDetector` and ZXing), so a UPC-A is reported with its 12 digits instead of as an EAN-13 with a leading 0.
+- [x] `resolveProductCode`: a 13-digit code starting with 0 also matches the stored 12-digit UPC-A and vice versa; the selection carries the stored barcode (so barcode defaults are found).
+- [x] /scan camera view: camera select (shared `cameraId` storage) and a torch button (auto torch flag) as in `CameraScannerDialog`.
+- [x] Unit tests for the matching and the engine formats.
 
 ## Acceptance criteria
 
-- [ ] Global Definition of Done (PROTOCOL section 7)
-- [ ] `resolveProductCode(products, "0012345678905")` finds a product stored with `012345678905`, and the reverse.
+- [x] Global Definition of Done (PROTOCOL section 7)
+- [x] `resolveProductCode(products, "0012345678905")` finds a product stored with `012345678905`, and the reverse.
 
 ## Notes & pitfalls
 
@@ -46,4 +46,17 @@ A 12-digit UPC-A barcode resolves to its product whether it was stored or scanne
 
 ## Handoff notes
 
+**What changed**
+- `components/grocy/barcode-scanner/engine.ts`: reads UPC-A and UPC-E too (native and ZXing), so a 12-digit UPC-A is no longer reported as an EAN-13 with a leading 0.
+- `components/grocy/product-picker/match.ts`: `resolveProductCode` falls back to the other UPC-A spelling (`0`+12 digits ↔ 12 digits) when no exact match exists and returns the stored spelling as `barcode`; new export `upcTwin(code)`. Applies to every product picker and /scan.
+- `features/scan/components/scan-camera.tsx`: camera select (shared `cameraId` localStorage key) and torch button (auto torch flag honoured, kept across the per-read restarts).
+
+**Decision**: `fix-012-upc-a-ean-13`.
+
+**Tests**: match.test.ts (both directions, non-UPC codes untouched), engine.test.ts (formats); e2e barcode-scanner.spec and scan.spec pass.
+
+**Not done**: existing stored barcodes are not normalised; server-side lookups by exact barcode (e.g. `product_barcodes_view?query[]=barcode=`) still need the stored spelling, which the picker now supplies.
+
 ## Work log
+
+- 2026-12-19 · agent-a34d · UPC-A/EAN-13 equivalent matching, UPC formats in the camera engine, camera select and torch on /scan
