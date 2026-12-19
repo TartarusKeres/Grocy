@@ -79,7 +79,9 @@ export function JournalSummary({ data }: { readonly data: JournalSummaryData }) 
       title="Stock journal summary"
       filters={
         <>
-          {data.embedded ? null : <StockPagesNav current="summary" productId={product || urlProduct} />}
+          {data.embedded ? null : (
+            <StockPagesNav current="summary" productId={product || urlProduct} />
+          )}
           <FilterBar onClear={clear}>
             <SearchFilter value={search} onChange={setSearch} />
             {data.embedded ? null : (
