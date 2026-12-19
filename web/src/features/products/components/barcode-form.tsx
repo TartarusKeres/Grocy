@@ -90,6 +90,7 @@ export function BarcodeEditPage({ data, returnTo }: BarcodeEditPageProps) {
   return (
     <EditPage
       title={barcode ? "Edit Barcode" : "Create Barcode"}
+      back={{ fallbackHref: returnTo }}
       description={
         <>
           Barcode for product <strong>{product?.name ?? ""}</strong>

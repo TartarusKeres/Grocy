@@ -90,6 +90,7 @@ export function IngredientForm({ data }: { readonly data: IngredientFormData }) 
   return (
     <EditPage
       title={ingredient ? "Edit recipe ingredient" : "Add recipe ingredient"}
+      back={{ fallbackHref: recipeHref }}
       description={
         <>
           Recipe <strong>{recipe.name}</strong>

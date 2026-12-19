@@ -119,7 +119,10 @@ export function QuantityUnitEditPage({
   };
 
   return (
-    <EditPage title={unit ? "Edit quantity unit" : "Create quantity unit"}>
+    <EditPage
+      title={unit ? "Edit quantity unit" : "Create quantity unit"}
+      back={{ fallbackHref: "/quantityunits" }}
+    >
       <GrocyForm
         form={form}
         initialFocus="name"

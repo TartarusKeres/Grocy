@@ -391,10 +391,14 @@ export function RecipesOverview({ data, params }: RecipesOverviewProps) {
         list={list}
         detail={detail}
         emptyDetail={data.recipes.length === 0 ? "No recipes yet" : null}
-        onBack={() => router.push(hrefFor(null), { scroll: false })}
+        onBack={() => router.replace(hrefFor(null), { scroll: false })}
       />
       {!sideBySide && explicitSelection && panel ? (
-        <Dialog open onOpenChange={(open) => !open && router.push(hrefFor(null))}>
+        <Dialog
+          open
+          // ADD-002: closing replaces, so Back does not reopen the recipe.
+          onOpenChange={(open) => !open && router.replace(hrefFor(null), { scroll: false })}
+        >
           <DialogContent className="max-h-[90vh] overflow-auto sm:max-w-5xl">
             <DialogTitle className="sr-only">{data.details[0]?.name}</DialogTitle>
             {panel}

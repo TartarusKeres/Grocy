@@ -1,7 +1,7 @@
 "use client";
 // Owner WP: P5-07
 // Legacy: views/stockentries.blade.php, public/viewjs/stockentries.js
-import { PackageOpenIcon, PencilIcon, UtensilsIcon } from "lucide-react";
+import { HistoryIcon, PackageOpenIcon, PencilIcon, UtensilsIcon } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -14,6 +14,7 @@ import {
   type DataTableSort,
 } from "@/components/grocy/data-table";
 import { SAVE_ERROR_MESSAGE, errorDetails } from "@/components/grocy/form";
+import { StockPagesNav, stockPageHref } from "@/components/grocy/navigation/stock-pages-nav";
 import {
   FilterBar,
   ListPage,
@@ -227,6 +228,13 @@ export function StockEntries({ data, formatOptions }: StockEntriesProps) {
       inline: true,
       href: `/stockentry/${row.id}?returnto=${encodeURIComponent(here)}`,
     });
+    // ADD-002: the product's journal right after the entry's own actions.
+    actions.push({
+      label: `Stock journal of ${row.product_name}`,
+      icon: <HistoryIcon />,
+      inline: true,
+      href: stockPageHref("journal", p),
+    });
     if (f.shoppingList) {
       actions.push({
         label: "Add to shopping list",
@@ -254,8 +262,7 @@ export function StockEntries({ data, formatOptions }: StockEntriesProps) {
     }
     actions.push(
       { label: "Product overview", onSelect: () => setCardProductId(p) },
-      { label: "Stock journal", href: `/stockjournal?product=${p}` },
-      { label: "Stock journal summary", href: `/stockjournal/summary?product_id=${p}` },
+      { label: "Stock journal summary", href: stockPageHref("summary", p) },
       { label: "Edit product", href: `/product/${p}` },
       {
         label: "Download Stock entry Grocycode",
@@ -270,27 +277,30 @@ export function StockEntries({ data, formatOptions }: StockEntriesProps) {
       title="Stock entries"
       filters={
         data.embedded ? undefined : (
-          <FilterBar
-            onClear={() => {
-              setProductId("");
-              setLocation("");
-            }}
-          >
-            <SelectFilter
-              label="Product"
-              value={productId}
-              onChange={setProductId}
-              options={data.products.map((p) => ({ value: String(p.id), label: p.name }))}
-            />
-            {f.locationTracking ? (
+          <>
+            <StockPagesNav current="entries" productId={productId} />
+            <FilterBar
+              onClear={() => {
+                setProductId("");
+                setLocation("");
+              }}
+            >
               <SelectFilter
-                label="Location"
-                value={location}
-                onChange={setLocation}
-                options={data.locations.map((l) => ({ value: l.name, label: l.name }))}
+                label="Product"
+                value={productId}
+                onChange={setProductId}
+                options={data.products.map((p) => ({ value: String(p.id), label: p.name }))}
               />
-            ) : null}
-          </FilterBar>
+              {f.locationTracking ? (
+                <SelectFilter
+                  label="Location"
+                  value={location}
+                  onChange={setLocation}
+                  options={data.locations.map((l) => ({ value: l.name, label: l.name }))}
+                />
+              ) : null}
+            </FilterBar>
+          </>
         )
       }
     >

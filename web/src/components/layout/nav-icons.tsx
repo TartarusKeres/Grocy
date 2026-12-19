@@ -3,9 +3,11 @@
 import {
   ArrowLeftRight,
   Barcode,
+  History,
   House,
   Info,
   KeyRound,
+  Layers,
   List,
   LogOut,
   Package,
@@ -25,6 +27,8 @@ import type { NavIconName } from "./navigation";
 
 export const NAV_ICONS: Readonly<Record<NavIconName, LucideIcon>> = {
   stock: Package, // fa-box
+  stockentries: Layers, // ADD-002, no legacy entry
+  stockjournal: History, // ADD-002, no legacy entry
   shoppinglist: ShoppingCart, // fa-shopping-cart
   recipes: Pizza, // fa-pizza-slice
   mealplan: Send, // fa-paper-plane

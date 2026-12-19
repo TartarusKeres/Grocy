@@ -42,7 +42,8 @@ export function SpendingsReport({ data }: { readonly data: SpendingsData }) {
       else next.set(key, value);
     }
     const query = next.toString();
-    router.push(query ? `${pathname}?${query}` : pathname);
+    // ADD-002: a filter change replaces the entry, so Back leaves the page.
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
   const presets = useMemo(() => dateRangePresets(data.today), [data.today]);
@@ -93,6 +94,7 @@ export function SpendingsReport({ data }: { readonly data: SpendingsData }) {
     <div className="grid min-w-0 gap-4">
       <PageHeader
         title="Stock report / Spendings"
+        back={{ fallbackHref: "/stockoverview" }}
         actions={
           <div role="group" aria-label="Group by" className="flex flex-wrap items-center gap-2">
             <span className="text-sm text-muted-foreground">Group by:</span>

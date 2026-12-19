@@ -4,6 +4,7 @@
 import { useMemo, useState } from "react";
 
 import { DataTable, type DataTableColumn, type DataTableSort } from "@/components/grocy/data-table";
+import { StockPagesNav } from "@/components/grocy/navigation/stock-pages-nav";
 import {
   FilterBar,
   JournalPage,
@@ -74,29 +75,32 @@ export function JournalSummary({ data }: { readonly data: JournalSummaryData }) 
     <JournalPage
       title="Stock journal summary"
       filters={
-        <FilterBar onClear={clear}>
-          <SearchFilter value={search} onChange={setSearch} />
-          {data.embedded ? null : (
+        <>
+          {data.embedded ? null : <StockPagesNav current="summary" productId={product} />}
+          <FilterBar onClear={clear}>
+            <SearchFilter value={search} onChange={setSearch} />
+            {data.embedded ? null : (
+              <SelectFilter
+                label="Product"
+                value={product}
+                onChange={setProduct}
+                options={data.products.map((p) => ({ value: String(p.id), label: p.name }))}
+              />
+            )}
             <SelectFilter
-              label="Product"
-              value={product}
-              onChange={setProduct}
-              options={data.products.map((p) => ({ value: String(p.id), label: p.name }))}
+              label="Transaction type"
+              value={type}
+              onChange={setType}
+              options={TRANSACTION_TYPE_OPTIONS}
             />
-          )}
-          <SelectFilter
-            label="Transaction type"
-            value={type}
-            onChange={setType}
-            options={TRANSACTION_TYPE_OPTIONS}
-          />
-          <SelectFilter
-            label="User"
-            value={user}
-            onChange={setUser}
-            options={data.users.map((u) => ({ value: String(u.id), label: u.name }))}
-          />
-        </FilterBar>
+            <SelectFilter
+              label="User"
+              value={user}
+              onChange={setUser}
+              options={data.users.map((u) => ({ value: String(u.id), label: u.name }))}
+            />
+          </FilterBar>
+        </>
       }
     >
       <DataTable

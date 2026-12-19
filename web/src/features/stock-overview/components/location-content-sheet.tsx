@@ -56,6 +56,7 @@ export function LocationContentSheet({ data }: { readonly data: LocationContentS
     <div data-template="location-content-sheet" className="grid gap-4">
       <div className="print:hidden">
         <PageHeader
+          back={{ fallbackHref: "/stockoverview" }}
           title={
             <span className="inline-flex items-center gap-2">
               Location Content Sheet
@@ -74,7 +75,9 @@ export function LocationContentSheet({ data }: { readonly data: LocationContentS
             id="include-out-of-stock"
             checked={!data.includeOutOfStock}
             onCheckedChange={(checked) =>
-              router.push(checked ? pathname : `${pathname}?include_out_of_stock=true`)
+              router.replace(checked ? pathname : `${pathname}?include_out_of_stock=true`, {
+                scroll: false,
+              })
             }
           />
           <Label htmlFor="include-out-of-stock" className="font-normal">

@@ -226,6 +226,7 @@ export function QuConversionEditPage(props: QuConversionEditPageProps) {
     <EditPage
       title={props.conversion ? "Edit QU conversion" : "Create QU conversion"}
       description={subtitle(props.fixedFromQuId, props.product, props.units)}
+      back={{ fallbackHref: back }}
     >
       <QuConversionFormBody {...props} cancelHref={back} onSaved={() => router.push(back)} />
     </EditPage>

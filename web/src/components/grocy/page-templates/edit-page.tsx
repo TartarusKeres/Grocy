@@ -16,9 +16,9 @@
  * </EditPage>
  * ```
  */
-import Link from "next/link";
 import { createContext, useContext, useRef, type ReactNode } from "react";
 
+import { BackAnchor } from "@/components/grocy/navigation/back-link";
 import { captureFocusReturn, type RestoreFocus } from "@/components/providers/focus-return";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -32,7 +32,7 @@ import {
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
-import { PageHeader } from "./page-header";
+import { PageHeader, type PageBack } from "./page-header";
 
 export type EditPageMode = "page" | "dialog";
 
@@ -56,6 +56,8 @@ interface EditPageBaseProps {
 
 export interface EditPageAsPageProps extends EditPageBaseProps {
   readonly mode?: "page";
+  /** "Back" above the title (ADD-002); `fallbackHref` is the parent list. */
+  readonly back?: PageBack;
 }
 
 export interface EditPageAsDialogProps extends EditPageBaseProps {
@@ -103,7 +105,7 @@ export function EditPage(props: EditPageProps) {
       data-mode="page"
       className={cn("mx-auto grid w-full max-w-[720px] gap-4", className)}
     >
-      <PageHeader title={title} description={description} actions={actions} />
+      <PageHeader title={title} description={description} actions={actions} back={props.back} />
       <EditModeContext.Provider value="page">{children}</EditModeContext.Provider>
     </div>
   );
@@ -149,7 +151,10 @@ export function EditSection({ title, description, children, className }: EditSec
 export interface EditFooterProps {
   /** The submit button(s): `<SubmitButton>Save</SubmitButton>` first (Enter uses the first). */
   readonly children: ReactNode;
-  /** Cancel navigates here (page mode). */
+  /**
+   * Page mode: Cancel goes back like the Back link (ADD-002): `?returnto=`, then the previous in-app
+   * page, else here.
+   */
   readonly cancelHref?: string;
   /** Cancel handler; in dialog mode Cancel closes the dialog when this is omitted. */
   readonly onCancel?: () => void;
@@ -185,9 +190,9 @@ export function EditFooter({
     );
   } else if (cancelHref) {
     cancel = (
-      <Button asChild variant="outline" size="lg">
-        <Link href={cancelHref}>{cancelLabel}</Link>
-      </Button>
+      <BackAnchor fallbackHref={cancelHref} variant="outline" size="lg">
+        {cancelLabel}
+      </BackAnchor>
     );
   }
   return (

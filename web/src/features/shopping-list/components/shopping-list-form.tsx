@@ -64,11 +64,12 @@ const title = (list: ListRef | null) => (list ? "Edit shopping list" : "Create s
 
 export function ShoppingListEditPage({ list }: { readonly list: ListRef | null }) {
   const router = useRouter();
+  const listHref = `/shoppinglist${list ? `?list=${list.id}` : ""}`;
   return (
-    <EditPage title={title(list)}>
+    <EditPage title={title(list)} back={{ fallbackHref: listHref }}>
       <ShoppingListFormBody
         list={list}
-        cancelHref={`/shoppinglist${list ? `?list=${list.id}` : ""}`}
+        cancelHref={listHref}
         onSaved={(id) => router.push(`/shoppinglist?list=${id}`)}
       />
     </EditPage>

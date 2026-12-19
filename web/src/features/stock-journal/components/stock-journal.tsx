@@ -1,7 +1,7 @@
 "use client";
 // Owner WP: P5-11
 // Legacy: views/stockjournal.blade.php, public/viewjs/stockjournal.js
-import { UndoIcon } from "lucide-react";
+import { LayersIcon, UndoIcon } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 
@@ -12,10 +12,10 @@ import {
   type DataTableRowAction,
   type DataTableSort,
 } from "@/components/grocy/data-table";
+import { StockPagesNav, stockPageHref } from "@/components/grocy/navigation/stock-pages-nav";
 import {
   FilterBar,
   JournalPage,
-  PageActionButton,
   SearchFilter,
   SelectFilter,
   UNDONE_ROW_CLASS,
@@ -135,7 +135,8 @@ export function StockJournal({ data }: { readonly data: StockJournalData }) {
       else next.set(key, value);
     }
     const query = next.toString().replace(/embedded=(&|$)/, "embedded$1");
-    router.push(query ? `${pathname}?${query}` : pathname);
+    // ADD-002: a filter change replaces the entry, so Back leaves the page.
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
   const clear = () => {
@@ -164,6 +165,13 @@ export function StockJournal({ data }: { readonly data: StockJournalData }) {
             onDone: () => router.refresh(),
           }),
       },
+      // ADD-002: the product's stock entries right after Undo.
+      {
+        label: `Stock entries of ${row.product_name}`,
+        icon: <LayersIcon />,
+        inline: true,
+        href: stockPageHref("entries", p),
+      },
     ];
     if (shoppingList) {
       actions.push({
@@ -184,8 +192,7 @@ export function StockJournal({ data }: { readonly data: StockJournalData }) {
       });
     }
     actions.push(
-      { label: "Stock entries", href: `/stockentries?product=${p}` },
-      { label: "Stock journal summary", href: `/stockjournal/summary?product_id=${p}` },
+      { label: "Stock journal summary", href: stockPageHref("summary", p) },
       { label: "Edit product", href: `/product/${p}` },
       { label: "Download Product Grocycode", href: `/product/${p}/grocycode?download=true` },
     );
@@ -195,56 +202,51 @@ export function StockJournal({ data }: { readonly data: StockJournalData }) {
   return (
     <JournalPage
       title="Stock journal"
-      actions={
-        data.embedded ? undefined : (
-          <PageActionButton
-            secondary
-            action={{ label: "Journal summary", href: "/stockjournal/summary" }}
-          />
-        )
-      }
       filters={
-        <FilterBar onClear={clear}>
-          <SearchFilter value={search} onChange={setSearch} />
-          {data.embedded ? null : (
-            <SelectFilter
-              label="Product"
-              value={data.productId}
-              onChange={(value) => navigate({ product: value === "" ? null : value })}
-              options={data.products.map((p) => ({ value: String(p.id), label: p.name }))}
-            />
-          )}
-          <SelectFilter
-            label="Transaction type"
-            value={type}
-            onChange={setType}
-            options={TRANSACTION_TYPE_OPTIONS}
-          />
-          {locationTracking ? (
-            <SelectFilter
-              label="Location"
-              value={location}
-              onChange={setLocation}
-              options={data.locations.map((l) => ({ value: String(l.id), label: l.name }))}
-            />
-          ) : null}
-          <SelectFilter
-            label="User"
-            value={user}
-            onChange={setUser}
-            options={data.users.map((u) => ({ value: String(u.id), label: u.name }))}
-          />
-          <SelectFilter
-            label="Date range"
-            value={data.months === "9999" ? "" : data.months}
-            onChange={(value) => navigate({ months: value === "" ? "9999" : value })}
-            options={DATE_RANGES.filter((r) => r.value !== "9999").concat(
-              DATE_RANGES.some((r) => r.value === data.months)
-                ? []
-                : [{ value: data.months, label: `${data.months} months` }],
+        <>
+          {data.embedded ? null : <StockPagesNav current="journal" productId={data.productId} />}
+          <FilterBar onClear={clear}>
+            <SearchFilter value={search} onChange={setSearch} />
+            {data.embedded ? null : (
+              <SelectFilter
+                label="Product"
+                value={data.productId}
+                onChange={(value) => navigate({ product: value === "" ? null : value })}
+                options={data.products.map((p) => ({ value: String(p.id), label: p.name }))}
+              />
             )}
-          />
-        </FilterBar>
+            <SelectFilter
+              label="Transaction type"
+              value={type}
+              onChange={setType}
+              options={TRANSACTION_TYPE_OPTIONS}
+            />
+            {locationTracking ? (
+              <SelectFilter
+                label="Location"
+                value={location}
+                onChange={setLocation}
+                options={data.locations.map((l) => ({ value: String(l.id), label: l.name }))}
+              />
+            ) : null}
+            <SelectFilter
+              label="User"
+              value={user}
+              onChange={setUser}
+              options={data.users.map((u) => ({ value: String(u.id), label: u.name }))}
+            />
+            <SelectFilter
+              label="Date range"
+              value={data.months === "9999" ? "" : data.months}
+              onChange={(value) => navigate({ months: value === "" ? "9999" : value })}
+              options={DATE_RANGES.filter((r) => r.value !== "9999").concat(
+                DATE_RANGES.some((r) => r.value === data.months)
+                  ? []
+                  : [{ value: data.months, label: `${data.months} months` }],
+              )}
+            />
+          </FilterBar>
+        </>
       }
     >
       <DataTable

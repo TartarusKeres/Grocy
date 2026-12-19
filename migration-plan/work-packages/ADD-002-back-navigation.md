@@ -55,6 +55,8 @@ Second goal (added 2026-12-19): Stock entries and the Stock journal are easy to 
 - `web/src/components/layout/navigation.ts`, `web/src/components/layout/navigation.test.ts`, `web/src/components/layout/nav-icons.tsx` (adopt from P1-13: sidebar entries)
 - `web/tests/e2e/back-navigation.spec.ts` (new)
 - `web/tests/e2e/stock-pages-nav.spec.ts` (new)
+- `web/src/components/layout/navigation.test.ts` (adopted from P1-13, ADD-001: ADD-002: sidebar entries, stock page switcher, row actions)
+- `web/src/components/layout/nav-icons.tsx` (adopted from P1-13, ADD-001: ADD-002: sidebar entries, stock page switcher, row actions)
 
 ## Read first
 

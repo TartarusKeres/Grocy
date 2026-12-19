@@ -118,7 +118,8 @@ export function ChoresJournal({ data }: { readonly data: ChoresJournalData }) {
       else next.set(key, value);
     }
     const query = next.toString().replace(/embedded=(&|$)/, "embedded$1");
-    router.push(query ? `${pathname}?${query}` : pathname);
+    // ADD-002: a filter change replaces the entry, so Back leaves the page.
+    router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
   };
 
   /** Legacy clear: date range "2 years", chore filter reset unless embedded. */
@@ -162,6 +163,7 @@ export function ChoresJournal({ data }: { readonly data: ChoresJournalData }) {
   return (
     <JournalPage
       title="Chores journal"
+      back={{ fallbackHref: "/choresoverview" }}
       filters={
         <FilterBar onClear={clear}>
           <SearchFilter value={search} onChange={setSearch} />

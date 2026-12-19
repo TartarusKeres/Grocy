@@ -124,7 +124,10 @@ export function UserForm({
   };
 
   return (
-    <EditPage title={mode === "create" ? "Create user" : "Edit user"}>
+    <EditPage
+      title={mode === "create" ? "Create user" : "Edit user"}
+      back={{ fallbackHref: "/users" }}
+    >
       <GrocyForm
         form={form}
         onSubmit={save}

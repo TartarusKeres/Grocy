@@ -16,6 +16,8 @@ import type { PermissionName } from "@/server/contracts/permissions";
 /** Icon names used by the navigation (see `nav-icons.tsx`). */
 export type NavIconName =
   | "stock"
+  | "stockentries"
+  | "stockjournal"
   | "shoppinglist"
   | "recipes"
   | "mealplan"
@@ -94,6 +96,16 @@ export function buildNavigation(input: NavigationInput): Navigation {
   }
   if (stock) {
     stockItems.push({ label: "Stock overview", href: "/stockoverview", icon: "stock" });
+    // ADD-002: no legacy sidebar entries; added so the stock pages are easy to find.
+    stockItems.push(
+      {
+        label: "Stock entries",
+        href: "/stockentries",
+        icon: "stockentries",
+        match: ["/stockentry"],
+      },
+      { label: "Stock journal", href: "/stockjournal", icon: "stockjournal" },
+    );
   }
   if (flag(input, "SHOPPINGLIST")) {
     stockItems.push({ label: "Shopping list", href: "/shoppinglist", icon: "shoppinglist" });

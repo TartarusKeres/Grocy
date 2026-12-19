@@ -92,7 +92,7 @@ function title(row: MealPlanSectionRow | null): string {
 export function MealPlanSectionEditPage({ row }: { readonly row: MealPlanSectionRow | null }) {
   const router = useRouter();
   return (
-    <EditPage title={title(row)}>
+    <EditPage title={title(row)} back={{ fallbackHref: SECTIONS_PATH }}>
       <SectionFormBody
         row={row}
         cancelHref={SECTIONS_PATH}

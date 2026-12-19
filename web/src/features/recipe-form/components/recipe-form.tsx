@@ -91,7 +91,7 @@ export function RecipeForm({ data }: { readonly data: RecipeFormData }) {
   }, [recipe, form]);
 
   return (
-    <EditPage title={isEdit ? "Edit recipe" : "Create recipe"}>
+    <EditPage title={isEdit ? "Edit recipe" : "Create recipe"} back={{ fallbackHref: "/recipes" }}>
       <GrocyForm form={form} onSubmit={onSubmit} initialFocus="name" id="recipe-form">
         <EditSection>
           <TextField<RecipeFormValues> name="name" label="Name" required />
@@ -128,7 +128,7 @@ export function RecipeForm({ data }: { readonly data: RecipeFormData }) {
             Save &amp; continue to add ingredients and included recipes
           </p>
         )}
-        <EditFooter>
+        <EditFooter cancelHref="/recipes">
           <SubmitButton action="continue" id="save-recipe-button">
             Save &amp; continue
           </SubmitButton>

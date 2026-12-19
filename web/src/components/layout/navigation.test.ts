@@ -29,7 +29,18 @@ describe("buildNavigation", () => {
   it("mirrors the legacy sidebar order with every feature on", () => {
     const nav = buildNavigation({ flags: ALL_ON, permissions: ALL });
     expect(nav.sections.map((s) => [s.id, s.items.map((i) => i.label)])).toEqual([
-      ["stock", ["Scan", "Stock overview", "Shopping list", "Recipes", "Meal plan"]],
+      [
+        "stock",
+        [
+          "Scan",
+          "Stock overview",
+          "Stock entries",
+          "Stock journal",
+          "Shopping list",
+          "Recipes",
+          "Meal plan",
+        ],
+      ],
       ["household", ["Chores overview"]],
       ["track", ["Purchase", "Consume", "Transfer", "Inventory", "Chore tracking"]],
     ]);
@@ -72,6 +83,8 @@ describe("buildNavigation", () => {
     expect(hrefs(nav)).toEqual([
       "/scan",
       "/stockoverview",
+      "/stockentries",
+      "/stockjournal",
       "/purchase",
       "/consume",
       "/inventory",
@@ -89,7 +102,7 @@ describe("buildNavigation", () => {
   it("hides entries the user lacks the permission for", () => {
     const nav = buildNavigation({ flags: ALL_ON, permissions: ["STOCK_CONSUME"] });
     expect(nav.sections.map((s) => s.items.map((i) => i.href))).toEqual([
-      ["/scan", "/stockoverview", "/shoppinglist"],
+      ["/scan", "/stockoverview", "/stockentries", "/stockjournal", "/shoppinglist"],
       ["/choresoverview"],
       ["/consume"],
     ]);
@@ -107,6 +120,17 @@ describe("buildNavigation", () => {
       ),
     ).not.toContain("/scan");
   });
+
+  it("lists Stock entries and Stock journal under Stock (ADD-002), only with the stock feature", () => {
+    const labels = (flags: Record<string, boolean>) =>
+      buildNavigation({ flags, permissions: ALL }).sections.flatMap((s) =>
+        s.items.map((i) => i.label),
+      );
+    expect(labels({ STOCK: true })).toEqual(
+      expect.arrayContaining(["Stock entries", "Stock journal"]),
+    );
+    expect(labels({ STOCK: false, SHOPPINGLIST: true })).not.toContain("Stock journal");
+  });
 });
 
 describe("isActiveLink", () => {
@@ -120,6 +144,15 @@ describe("isActiveLink", () => {
     ["/productbarcodes", false],
   ])("%s → %s", (path, expected) => {
     expect(isActiveLink(products, path)).toBe(expected);
+  });
+
+  it("marks Stock journal on the summary and Stock entries on a stock entry edit", () => {
+    const stock = buildNavigation({ flags: { STOCK: true }, permissions: ALL }).sections[0]!.items;
+    const entries = stock.find((i) => i.href === "/stockentries")!;
+    const journal = stock.find((i) => i.href === "/stockjournal")!;
+    expect(isActiveLink(journal, "/stockjournal/summary")).toBe(true);
+    expect(isActiveLink(entries, "/stockentry/12")).toBe(true);
+    expect(isActiveLink(entries, "/stockjournal")).toBe(false);
   });
 });
 

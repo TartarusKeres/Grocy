@@ -1,7 +1,15 @@
 "use client";
 // Owner WP: P5-07
 // Legacy: views/stockoverview.blade.php, public/viewjs/stockoverview.js
-import { BoxIcon, PackageOpenIcon, ShoppingCartIcon, SigmaIcon, UtensilsIcon } from "lucide-react";
+import {
+  BoxIcon,
+  HistoryIcon,
+  LayersIcon,
+  PackageOpenIcon,
+  ShoppingCartIcon,
+  SigmaIcon,
+  UtensilsIcon,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
@@ -14,10 +22,10 @@ import {
   type DataTableSort,
 } from "@/components/grocy/data-table";
 import { SAVE_ERROR_MESSAGE, errorDetails } from "@/components/grocy/form";
+import { StockPagesNav, stockPageHref } from "@/components/grocy/navigation/stock-pages-nav";
 import {
   FilterBar,
   OverviewPage,
-  PageActionButton,
   STATUS_ROW_CLASS,
   SearchFilter,
   SelectFilter,
@@ -392,6 +400,21 @@ export function StockOverview({ data, formatOptions }: StockOverviewProps) {
         onSelect: () => void open(row),
       });
     }
+    // ADD-002: the product's entries and journal come first (icon buttons on desktop).
+    actions.push(
+      {
+        label: `Stock entries of ${row.product_name}`,
+        icon: <LayersIcon />,
+        inline: true,
+        href: stockPageHref("entries", p),
+      },
+      {
+        label: `Stock journal of ${row.product_name}`,
+        icon: <HistoryIcon />,
+        inline: true,
+        href: stockPageHref("journal", p),
+      },
+    );
     if (f.shoppingList && canAddToList) {
       actions.push({
         label: "Add to shopping list",
@@ -422,9 +445,7 @@ export function StockOverview({ data, formatOptions }: StockOverviewProps) {
     }
     actions.push(
       { label: "Product overview", onSelect: () => setCardProductId(p) },
-      { label: "Stock entries", href: `/stockentries?product=${p}` },
-      { label: "Stock journal", href: `/stockjournal?product=${p}` },
-      { label: "Stock journal summary", href: `/stockjournal/summary?product_id=${p}` },
+      { label: "Stock journal summary", href: stockPageHref("summary", p) },
     );
     if (canEditProduct) {
       actions.push({
@@ -470,33 +491,32 @@ export function StockOverview({ data, formatOptions }: StockOverviewProps) {
       title="Stock overview"
       description={<span data-testid="stock-overview-summary">{data.summary}</span>}
       actions={
-        <>
-          <PageActionButton secondary action={{ label: "Journal", href: "/stockjournal" }} />
-          <PageActionButton secondary action={{ label: "Stock entries", href: "/stockentries" }} />
-          {reports.length > 0 ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="lg">
-                  Reports
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
-                {reports.map((r) => (
-                  <DropdownMenuItem key={r.href} onSelect={() => router.push(r.href)}>
-                    {r.label}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : null}
-        </>
+        reports.length > 0 ? (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="outline" size="lg">
+                Reports
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {reports.map((r) => (
+                <DropdownMenuItem key={r.href} onSelect={() => router.push(r.href)}>
+                  {r.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        ) : undefined
       }
       summary={
-        <StatusSummary
-          items={statusItems(data)}
-          value={status === "" ? null : status}
-          onChange={(value) => setStatus(value ?? "")}
-        />
+        <>
+          <StockPagesNav current="overview" />
+          <StatusSummary
+            items={statusItems(data)}
+            value={status === "" ? null : status}
+            onChange={(value) => setStatus(value ?? "")}
+          />
+        </>
       }
       filters={
         <FilterBar onClear={clear}>

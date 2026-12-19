@@ -222,12 +222,13 @@ export function ShoppingListItemEditPage({
 }) {
   const router = useRouter();
   const listId = data.item?.shopping_list_id ?? query.list ?? 1;
+  const listHref = `/shoppinglist?list=${listId}`;
   return (
-    <EditPage title={title(data)}>
+    <EditPage title={title(data)} back={{ fallbackHref: listHref }}>
       <ItemFormBody
         data={data}
         query={query}
-        cancelHref={`/shoppinglist?list=${listId}`}
+        cancelHref={listHref}
         onSaved={(id) => router.push(`/shoppinglist?list=${id}`)}
       />
     </EditPage>

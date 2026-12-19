@@ -85,6 +85,7 @@ export function QuConversionsResolved({ product, units, rows }: QuConversionsRes
     <ListPage
       title="QU conversions resolved"
       description={product ? `Product ${product.name}` : undefined}
+      back={{ fallbackHref: product ? `/product/${product.id}` : "/quantityunits" }}
       filters={
         <FilterBar onClear={unitFilter ? () => setUnitFilter("") : undefined}>
           <SelectFilter

@@ -67,6 +67,7 @@ export function MealPlanSectionsList({ rows }: { readonly rows: readonly MealPla
     <>
       <ListPage
         title="Meal plan sections"
+        back={{ fallbackHref: "/mealplan" }}
         primaryAction={add}
         filters={
           <FilterBar onClear={search ? () => setSearch("") : undefined}>

@@ -200,7 +200,11 @@ export function ProductForm({ data, query }: ProductFormProps) {
   ) : undefined;
 
   return (
-    <EditPage title={isEdit ? "Edit product" : "Create product"} actions={headerActions}>
+    <EditPage
+      title={isEdit ? "Edit product" : "Create product"}
+      actions={headerActions}
+      back={{ fallbackHref: "/products" }}
+    >
       <GrocyForm form={form} onSubmit={onSubmit} initialFocus="name" id="product-form">
         <EditSection>
           <TextField<ProductFormValues> name="name" label="Name" required />
@@ -476,7 +480,7 @@ export function ProductForm({ data, query }: ProductFormProps) {
             Save &amp; continue to add quantity unit conversions &amp; barcodes
           </p>
         )}
-        <EditFooter>
+        <EditFooter cancelHref="/products">
           <SubmitButton action="continue" id="save-product-button">
             Save &amp; continue
           </SubmitButton>

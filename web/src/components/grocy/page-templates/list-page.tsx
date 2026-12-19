@@ -15,7 +15,7 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { PageActionButton, PageHeader, type PageAction } from "./page-header";
+import { PageActionButton, PageHeader, type PageAction, type PageBack } from "./page-header";
 
 export interface ListPageProps {
   readonly title: ReactNode;
@@ -29,6 +29,8 @@ export interface ListPageProps {
   /** The DataTable. */
   readonly children: ReactNode;
   readonly className?: string;
+  /** "Back" above the title on a second-level screen (ADD-002). */
+  readonly back?: PageBack;
 }
 
 export function ListPage({
@@ -39,12 +41,14 @@ export function ListPage({
   filters,
   children,
   className,
+  back,
 }: ListPageProps) {
   return (
     <div data-template="list-page" className={cn("grid min-w-0 gap-4", className)}>
       <PageHeader
         title={title}
         description={description}
+        back={back}
         actions={
           actions || primaryAction ? (
             <>

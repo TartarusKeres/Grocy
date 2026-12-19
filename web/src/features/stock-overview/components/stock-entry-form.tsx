@@ -72,7 +72,7 @@ export function StockEntryEditPage({ data }: { readonly data: StockEntryFormData
   const back = () => router.push(data.returnTo);
 
   return (
-    <EditPage title="Edit stock entry">
+    <EditPage title="Edit stock entry" back={{ fallbackHref: data.returnTo }}>
       <GrocyForm
         form={form}
         initialFocus="amount"

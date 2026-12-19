@@ -2,11 +2,12 @@
 // Owner WP: P1-13
 /**
  * Global client providers of the app: TanStack Query (P1-11), user settings, night mode, shell data,
- * tooltips, the confirm-dialog service and the toaster. Strings need no provider (P1-10: `useT()`).
+ * tooltips, the confirm-dialog service, the toaster and the in-app history tracker (ADD-002). Strings need no provider (P1-10: `useT()`).
  */
 import type { ReactNode } from "react";
 
 import { QueryProvider } from "@/client/api";
+import { HistoryTracker } from "@/components/grocy/navigation/history-tracker";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useIsMobile } from "@/components/ui/use-mobile";
@@ -48,6 +49,7 @@ export function AppProviders({
               <ConfirmProvider>
                 {children}
                 <AppToaster />
+                <HistoryTracker />
               </ConfirmProvider>
             </TooltipProvider>
           </NightModeProvider>

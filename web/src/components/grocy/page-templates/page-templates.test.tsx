@@ -28,6 +28,8 @@ import {
 } from "./settings-page";
 
 const toastMock = vi.hoisted(() => ({ success: vi.fn(), error: vi.fn() }));
+const routerMock = vi.hoisted(() => ({ push: vi.fn(), back: vi.fn(), replace: vi.fn() }));
+vi.mock("next/navigation", () => ({ useRouter: () => routerMock }));
 vi.mock("sonner", () => ({ toast: toastMock }));
 
 globalThis.ResizeObserver ??= class {
@@ -212,6 +214,45 @@ describe("EditPage", () => {
     const footer = screen.getByRole("button", { name: "Save" }).parentElement!;
     expect(footer.dataset.slot).toBe("edit-footer");
     expect(footer.lastElementChild?.textContent).toBe("Cancel");
+  });
+
+  it("page mode: shows Back only when `back` is set (ADD-002)", () => {
+    const { unmount } = render(
+      <EditPage title="Edit chore" back={{ fallbackHref: "/chores" }}>
+        <form />
+      </EditPage>,
+    );
+    const back = screen.getByRole("link", { name: "Back" });
+    expect(back.getAttribute("href")).toBe("/chores");
+    // Above the title, inside the header.
+    expect(back.closest("header")).toBeTruthy();
+    unmount();
+    render(
+      <ListPage title="Products">
+        <div />
+      </ListPage>,
+    );
+    expect(screen.queryByRole("link", { name: "Back" })).toBeNull();
+  });
+
+  it("page mode: Cancel goes back through the in-app history (ADD-002)", async () => {
+    const user = userEvent.setup();
+    routerMock.back.mockClear();
+    routerMock.push.mockClear();
+    window.history.replaceState({ __grocyNavIndex: 2 }, "");
+    render(
+      <EditPage title="Edit location">
+        <form>
+          <EditFooter cancelHref="/locations">
+            <button type="submit">Save</button>
+          </EditFooter>
+        </form>
+      </EditPage>,
+    );
+    await user.click(screen.getByRole("link", { name: "Cancel" }));
+    expect(routerMock.back).toHaveBeenCalledTimes(1);
+    expect(routerMock.push).not.toHaveBeenCalled();
+    window.history.replaceState(null, "");
   });
 
   it("dialog mode: renders in a dialog and Cancel closes it", async () => {

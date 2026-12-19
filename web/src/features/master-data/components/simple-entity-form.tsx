@@ -103,7 +103,10 @@ export function SimpleEntityEditPage({ kind, row }: SimpleEntityEditPageProps) {
   const router = useRouter();
   const config = SIMPLE_ENTITIES[kind];
   return (
-    <EditPage title={row ? config.editTitle : config.createTitle}>
+    <EditPage
+      title={row ? config.editTitle : config.createTitle}
+      back={{ fallbackHref: config.listPath }}
+    >
       <SimpleEntityFormBody
         kind={kind}
         row={row}

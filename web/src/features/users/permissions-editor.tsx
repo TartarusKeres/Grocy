@@ -115,6 +115,7 @@ export function PermissionsEditor({
 
   return (
     <EditPage
+      back={{ fallbackHref: "/users" }}
       title={
         <>
           Permissions{" "}

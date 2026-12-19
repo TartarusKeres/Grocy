@@ -219,7 +219,7 @@ export function ChoreForm({ data }: { readonly data: ChoreFormData }) {
   );
 
   return (
-    <EditPage title={chore ? "Edit chore" : "Create chore"}>
+    <EditPage title={chore ? "Edit chore" : "Create chore"} back={{ fallbackHref: "/chores" }}>
       <GrocyForm
         form={form}
         initialFocus="name"

@@ -26,7 +26,7 @@ import { useConfirm } from "@/components/providers/confirm-dialog";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { PageHeader } from "./page-header";
+import { PageHeader, type PageBack } from "./page-header";
 
 export interface JournalPageProps {
   readonly title: ReactNode;
@@ -38,6 +38,8 @@ export interface JournalPageProps {
   /** Usually a `<JournalPager>`. */
   readonly pager?: ReactNode;
   readonly className?: string;
+  /** "Back" above the title on a second-level screen (ADD-002). */
+  readonly back?: PageBack;
 }
 
 export function JournalPage({
@@ -48,10 +50,11 @@ export function JournalPage({
   children,
   pager,
   className,
+  back,
 }: JournalPageProps) {
   return (
     <div data-template="journal-page" className={cn("grid min-w-0 gap-4", className)}>
-      <PageHeader title={title} description={description} actions={actions} />
+      <PageHeader title={title} description={description} actions={actions} back={back} />
       {filters}
       <div className="min-w-0">{children}</div>
       {pager}
