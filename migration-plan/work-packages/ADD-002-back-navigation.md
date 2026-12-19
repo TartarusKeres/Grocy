@@ -100,4 +100,21 @@ Second goal (added 2026-12-19): Stock entries and the Stock journal are easy to 
 
 ## Handoff notes
 
+**What exists**
+- `web/src/components/grocy/navigation/`: `history.ts` (in-app history index in `history.state`, `installHistoryTracker`, `canGoBackInApp`), `history-tracker.tsx` (mounted in `AppProviders`), `use-back.ts` (`useBack(fallbackHref)`: safe `?returnto=` > `router.back()` when the previous entry is in-app > `router.push(fallback)`), `back-link.tsx` (`BackLink`, `BackAnchor`: real `<a href={fallback}>`, plain clicks go back), `stock-pages-nav.tsx` (`StockPagesNav`, `stockPageHref`).
+- `PageHeader`/`EditPage`/`ListPage`/`JournalPage` take `back={{ fallbackHref }}`; sidebar pages pass nothing.
+- `EditFooter cancelHref` is now the fallback of the same Back logic (page mode). Product and recipe forms got Cancel (`/products`, `/recipes`).
+- Back wired on every second-level screen listed in the WP; stock entry edit falls back to its `returnTo`.
+- Filters (stock journal, chores journal, spendings, location content sheet) and closing a recipe use `router.replace(…, { scroll: false })`.
+- Sidebar: Stock entries (`match: /stockentry`) and Stock journal under Stock (`navigation.ts`, icons Layers/History).
+- Switcher on Stock overview (above the status chips), Stock entries, Stock journal, Journal summary (top of `filters`), hidden when embedded; carries the product (`product`, summary `product_id`, summary also reads `?product_id=`). Old header buttons removed.
+- Row actions: overview rows lead with inline "Stock entries of X"/"Stock journal of X"; entries rows "Stock journal of X"; journal rows "Stock entries of X".
+
+**Decisions**: add-002-history-index, add-002-stock-pages-nav.
+
+**Tips**
+- Component tests rendering `PageHeader` with `back`, or `EditFooter` with `cancelHref`, need `vi.mock("next/navigation", …)` (useRouter).
+- e2e clicking Cancel/Back must wait for hydration (e.g. the form's initial focus) or the click is lost.
+- Tests that set `history.state` after the tracker is installed: use `History.prototype.replaceState.call(...)` (the wrapper keeps the current index).
+
 ## Work log
