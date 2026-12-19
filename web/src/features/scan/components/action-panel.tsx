@@ -248,7 +248,10 @@ export function ActionPanel({
         />
       </Field>
       {mode === "purchase" ? (
-        <div data-slot="toggle-row" className="flex items-center gap-2 self-end pb-2 max-md:min-h-10">
+        <div
+          data-slot="toggle-row"
+          className="flex items-center gap-2 self-end pb-2 max-md:min-h-10"
+        >
           <Switch
             id="scan-total-price"
             checked={values.price_type === "total-price"}
@@ -334,7 +337,10 @@ export function ActionPanel({
           </Field>
         ) : null}
         {mode === "consume" ? (
-          <div data-slot="toggle-row" className="flex items-center gap-2 self-end pb-2 max-md:min-h-10">
+          <div
+            data-slot="toggle-row"
+            className="flex items-center gap-2 self-end pb-2 max-md:min-h-10"
+          >
             <Switch
               id="scan-spoiled"
               checked={values.spoiled}

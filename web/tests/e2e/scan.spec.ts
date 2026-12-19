@@ -136,10 +136,7 @@ test("Auto on, Consume: five scans book five; Undo of the third restores that on
 }) => {
   await openScan(page);
   await page.keyboard.press("Alt+2");
-  await expect(page.getByRole("radio", { name: "Consume" })).toHaveAttribute(
-    "data-state",
-    "on",
-  );
+  await expect(page.getByRole("radio", { name: "Consume" })).toHaveAttribute("data-state", "on");
   await page.keyboard.press("Alt+a");
   await expect(page.locator("#scan-auto")).toBeChecked();
   await expect(scanField(page)).toBeFocused();
@@ -164,10 +161,7 @@ test("Auto on, Consume: five scans book five; Undo of the third restores that on
   // The mode and Auto are remembered per device, the log per session.
   await page.reload();
   await expect(page.locator("#scan-auto")).toBeChecked();
-  await expect(page.getByRole("radio", { name: "Consume" })).toHaveAttribute(
-    "data-state",
-    "on",
-  );
+  await expect(page.getByRole("radio", { name: "Consume" })).toHaveAttribute("data-state", "on");
   await expect(logRows(page)).toHaveCount(5);
 });
 

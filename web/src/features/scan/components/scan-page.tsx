@@ -557,9 +557,7 @@ export function ScanPage({ data }: { data: ScanPageData }) {
           onCheckedChange={toggleAuto}
           aria-keyshortcuts="Alt+A"
         />
-        <Label htmlFor="scan-auto">
-          Auto
-        </Label>
+        <Label htmlFor="scan-auto">Auto</Label>
       </div>
       <Popover>
         <PopoverTrigger asChild>

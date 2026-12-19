@@ -69,4 +69,3 @@ export async function smallTargets(page: Page): Promise<SmallTarget[]> {
     return result;
   });
 }
-

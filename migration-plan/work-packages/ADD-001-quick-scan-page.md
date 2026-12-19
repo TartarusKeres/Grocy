@@ -30,6 +30,8 @@ One page, `/scan`, where the household scans item after item and books each one 
 - `web/src/components/layout/navigation.test.ts` (adopt from P1-13)
 - `web/src/components/layout/nav-icons.tsx` (adopt from P1-13, only if a new icon is needed)
 - `web/tests/e2e/a11y.spec.ts` (adopted from P8-05, FIX-008: ADD-001: add /scan to the axe gate)
+- `web/tests/e2e/mobile-ergonomics.spec.ts` (adopted from FIX-009: ADD-001: share smallTargets() with scan.spec.ts)
+- `web/tests/helpers/touch-targets.ts` (adopted from P1-12: ADD-001: share smallTargets() with scan.spec.ts)
 
 ## Read first
 
