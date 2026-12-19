@@ -80,8 +80,10 @@ function IdSelect({
   options,
   invalid,
   allowEmpty,
+  label,
 }: {
   id: string;
+  label?: string;
   value: number | null;
   onChange: (value: number | null) => void;
   options: readonly { value: number; label: string }[];
@@ -93,7 +95,12 @@ function IdSelect({
       value={value === null ? NONE : String(value)}
       onValueChange={(v) => onChange(v === NONE ? null : Number(v))}
     >
-      <SelectTrigger id={id} className="w-full" aria-invalid={invalid || undefined}>
+      <SelectTrigger
+        id={id}
+        className="w-full"
+        aria-label={label}
+        aria-invalid={invalid || undefined}
+      >
         <SelectValue placeholder="" />
       </SelectTrigger>
       <SelectContent>
@@ -203,6 +210,7 @@ export function ActionPanel({
           <div className="w-36">
             <IdSelect
               id="scan-qu"
+              label="Quantity unit"
               value={values.qu_id}
               onChange={(qu_id) => onChange({ qu_id })}
               options={unitSelectOptions}
@@ -240,7 +248,7 @@ export function ActionPanel({
         />
       </Field>
       {mode === "purchase" ? (
-        <div className="flex items-center gap-2 self-end pb-2">
+        <div data-slot="toggle-row" className="flex items-center gap-2 self-end pb-2 max-md:min-h-10">
           <Switch
             id="scan-total-price"
             checked={values.price_type === "total-price"}
@@ -326,7 +334,7 @@ export function ActionPanel({
           </Field>
         ) : null}
         {mode === "consume" ? (
-          <div className="flex items-center gap-2 self-end pb-2">
+          <div data-slot="toggle-row" className="flex items-center gap-2 self-end pb-2 max-md:min-h-10">
             <Switch
               id="scan-spoiled"
               checked={values.spoiled}
@@ -354,7 +362,7 @@ export function ActionPanel({
           </p>
         ) : null}
 
-        <div className="flex flex-wrap gap-2 sm:col-span-2">
+        <div className="flex flex-wrap gap-2 max-md:sticky max-md:bottom-0 max-md:z-10 max-md:-mx-3 max-md:border-t max-md:bg-background max-md:px-3 max-md:py-2 sm:col-span-2">
           <Button type="submit" id="scan-book" disabled={busy} aria-keyshortcuts="Enter">
             Book
           </Button>

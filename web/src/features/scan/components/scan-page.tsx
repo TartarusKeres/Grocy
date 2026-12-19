@@ -98,10 +98,14 @@ function dispatchLog(action: LogAction): void {
   writeStored("session", STORAGE_KEYS.log, JSON.stringify(logReducer(rows, action)));
 }
 
-function focusField(field: PanelField | "scan") {
+/** Focuses a field once it is rendered (the panel may still be committing). */
+function focusField(field: PanelField | "scan", tries = 10) {
   setTimeout(() => {
     const el = document.getElementById(field === "scan" ? "scan-input" : `scan-${field}`);
-    if (!el) return;
+    if (!el) {
+      if (tries > 0) requestAnimationFrame(() => focusField(field, tries - 1));
+      return;
+    }
     el.focus();
     if (el instanceof HTMLInputElement) el.select();
   }, 0);
@@ -140,6 +144,9 @@ export function ScanPage({ data }: { data: ScanPageData }) {
   const [logOpen, setLogOpen] = useState(false);
   const [today] = useState(() => new Date());
   const seq = useRef(0);
+  /** A panel is loading; Enter pressed meanwhile books it once it is ready. */
+  const loading = useRef(false);
+  const bookWhenReady = useRef(false);
   const stickyTo = useRef<number | null>(null);
   const flashTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const panelRef = useRef<Panel | null>(null);
@@ -158,7 +165,8 @@ export function ScanPage({ data }: { data: ScanPageData }) {
       uiSound.error();
       flashOnce("error");
       setPanel({ ...current, invalid: blocker.field, error: blocker.message });
-      focusField(blocker.field);
+      // Nothing to fill in when there is no stock: keep scanning.
+      focusField(blocker.message === NOT_IN_STOCK ? "scan" : blocker.field);
     },
     [flashOnce],
   );
@@ -246,11 +254,14 @@ export function ScanPage({ data }: { data: ScanPageData }) {
       allowAuto: boolean,
     ) => {
       const mine = ++seq.current;
+      loading.current = true;
+      bookWhenReady.current = false;
       let source: PanelSource;
       try {
         source = await fetchPanelSource(selection, inMode);
       } catch (error) {
         if (mine !== seq.current) return;
+        loading.current = false;
         uiSound.error();
         flashOnce("error");
         showGenericError("Error while loading the product", error);
@@ -258,6 +269,9 @@ export function ScanPage({ data }: { data: ScanPageData }) {
         return;
       }
       if (mine !== seq.current) return;
+      loading.current = false;
+      const queuedBook = bookWhenReady.current;
+      bookWhenReady.current = false;
       const values = prefillPanel(source, {
         mode: inMode,
         flags,
@@ -296,6 +310,10 @@ export function ScanPage({ data }: { data: ScanPageData }) {
       }
       if (blocker?.message === NOT_IN_STOCK) next = { ...next, error: NOT_IN_STOCK };
       setPanel(next);
+      if (queuedBook) {
+        await book(next, "book");
+        return;
+      }
       focusField(inMode === "inventory" ? "new_amount" : "scan");
     },
     [auto, book, data, flags, flashOnce, formatOptions, optionsOf, refuse, today],
@@ -352,6 +370,8 @@ export function ScanPage({ data }: { data: ScanPageData }) {
 
   const clearPanel = useCallback(() => {
     seq.current++;
+    loading.current = false;
+    bookWhenReady.current = false;
     setPanel(null);
     setDraft(null);
     focusField("scan");
@@ -400,6 +420,13 @@ export function ScanPage({ data }: { data: ScanPageData }) {
     },
     [queryClient],
   );
+
+  /** Enter in the scan field: book the open panel, or the one still loading. */
+  const bookNow = () => {
+    if (panelRef.current) {
+      if (!busy) void book(panelRef.current, "book");
+    } else if (loading.current) bookWhenReady.current = true;
+  };
 
   const canOpen = flags.openedTracking && data.mayOpen;
 
@@ -523,15 +550,14 @@ export function ScanPage({ data }: { data: ScanPageData }) {
           </ToggleGroupItem>
         ))}
       </ToggleGroup>
-      <div className="flex items-center gap-2">
+      <div data-slot="toggle-row" className="flex items-center gap-2 max-md:min-h-10">
         <Switch
           id="scan-auto"
           checked={auto}
           onCheckedChange={toggleAuto}
           aria-keyshortcuts="Alt+A"
-          className="max-md:scale-125"
         />
-        <Label htmlFor="scan-auto" className="max-md:min-h-10">
+        <Label htmlFor="scan-auto">
           Auto
         </Label>
       </div>
@@ -599,7 +625,7 @@ export function ScanPage({ data }: { data: ScanPageData }) {
                 if (trigger === "blur") return;
                 if (text.trim() === "") {
                   setDraft(null);
-                  if (panelRef.current && !busy) void book(panelRef.current, "book");
+                  bookNow();
                   return;
                 }
                 resolveText(text);
@@ -615,7 +641,7 @@ export function ScanPage({ data }: { data: ScanPageData }) {
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.defaultPrevented) {
                   e.preventDefault();
-                  if (panelRef.current && !busy) void book(panelRef.current, "book");
+                  bookNow();
                 } else if (e.key === "Tab" && !e.shiftKey && draft) {
                   const { code, amount } = parseScanInput(draft);
                   if (amount !== null || resolveProductCode(data.products, code) !== null) {
